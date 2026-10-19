@@ -1,0 +1,16 @@
+{
+  "name": "@dt/daily-feed-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@dt/core": "workspace:*",
+    "@dt/daily": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

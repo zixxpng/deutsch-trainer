@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.12.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check legacy build byte-identity
+        run: |
+          pnpm --filter @dt/legacy build
+          # Verify checksums of legacy output match repo git state
+          git status --porcelain legacy/dist/
+          test -z "$(git status --porcelain legacy/dist/)" || (echo "Legacy dist modified!" && exit 1)
+
+      - name: Lint (Biome)
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit Tests
+        run: pnpm test
+
+      - name: Build Web
+        run: pnpm build:web
+
+      - name: Build Single-File
+        run: pnpm build:single
+
+      - name: Upload Web Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deutsch-trainer-web
+          path: apps/web/dist
+          retention-days: 7
+
+      - name: Upload Single-File Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deutsch-trainer-singlefile
+          path: apps/web/dist-single
+          retention-days: 7
