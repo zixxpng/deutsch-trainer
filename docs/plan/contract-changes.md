@@ -45,3 +45,20 @@ Template:
 - Affected workstreams: WS-05, WS-06 (external items), WS-04, WS-08 (generated content), WS-12
 - Additive or breaking: breaking for invalid data only
 - Decision: applied in WS-00
+
+## CCR-030: Optional grading context (exercise sentence, answer time, mode, Swiss spelling)
+- Requested by: WS-03, 2026-10-19
+- Change (all optional fields, section 4):
+  - `GradeTask` kind `"exact"`: `context?: string` — the exercise sentence with `___` for the gap(s).
+  - `GradeTask` kind `"tiles"`: `pre?: string; post?: string` — the fixed text around the tiles.
+  - `Grader.grade` context: `durationMs?: number`, `mode?: PresentationMode`, `swissSpelling?: boolean`.
+- Why: without the sentence the grader cannot name the reason for a case error ("mit verlangt Dativ"), tell a
+  relative-pronoun slot from an article, or know that a gap is mid-sentence (noun capitalisation). Without `pre`/`post`
+  a tiles answer that is a subordinate clause cannot be checked for verb-final order when the conjunction is fixed text.
+  Task 3.5 rates a fast correct answer in a hard mode as Easy (4), which needs the answer time and the presentation mode.
+  Swiss spelling (task 3.2) is a learner setting the caller passes per call.
+- Workaround until decided: `@dt/grader` reads these fields when present (its exported `GradeContext` type adds the
+  context fields; `createGrader({ swissSpelling })` sets the default). Callers using only v1 fields keep working.
+- Affected workstreams: WS-02 (Üben player passes context, mode, time), WS-07 (typed cards), WS-10 (exams)
+- Additive or breaking: additive
+- Decision: pending
