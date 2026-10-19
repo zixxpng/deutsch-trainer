@@ -104,7 +104,11 @@ if (cov) {
     .slice(0, 40)
     .map(([w, n]) => `${w} (${n})`)
     .join(", ");
-  lines.push("", `Most frequent unresolved tokens: ${top}`, "");
+  const splits = (cov.topCompounds ?? [])
+    .slice(0, 40)
+    .map(([w, n]) => `${w} (${n})`)
+    .join("; ");
+  lines.push("", `Most frequent unresolved tokens: ${top}`, "", `Most frequent compound splits: ${splits}`, "");
 }
 
 const md = `${lines.join("\n")}\n`;

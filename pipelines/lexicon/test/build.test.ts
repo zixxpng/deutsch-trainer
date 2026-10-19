@@ -126,9 +126,11 @@ describe("buildLexicon", () => {
     });
     const resolveText: TextResolver = async (text) => {
       const tokens = tokenize(text);
-      const out: { token: string; via: string }[] = [];
+      const out: { token: string; via: string; detail?: string }[] = [];
       for (const [i, token] of tokens.entries()) {
-        if (/^\p{L}/u.test(token)) out.push({ token, via: (await lexicon.analyse(token, { tokens, index: i })).via });
+        if (!/^\p{L}/u.test(token)) continue;
+        const a = await lexicon.analyse(token, { tokens, index: i });
+        out.push({ token, via: a.via, ...(a.parts ? { detail: a.parts.map((p) => p.lemma).join(" + ") } : {}) });
       }
       return out;
     };
@@ -139,6 +141,7 @@ describe("buildLexicon", () => {
     // dem and Die are not in the fixture; "an" closes the clause and resolves to anfangen.
     expect(result.tokens).toBe(10);
     expect(result.byResolution).toEqual({ exact: 5, separable: 2, compound: 1, none: 2 });
+    expect(result.topCompounds).toEqual([["Wohnungssuche = Wohnung + Suche", 1]]);
     expect(result.topUnresolved.map(([w]) => w).sort()).toEqual(["Die", "dem"]);
   });
 });

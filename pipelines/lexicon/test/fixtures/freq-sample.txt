@@ -26,3 +26,5 @@ hilft 110
 anfangen 100
 bahn 90
 xylofonzwerg 5
+isst 500
+essen 300

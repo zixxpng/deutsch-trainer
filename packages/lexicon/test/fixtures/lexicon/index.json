@@ -1,7 +1,7 @@
 {
   "format": "dt-lexicon-index",
   "version": 1,
-  "dataVersion": "2026-10-19-6920460c0c36cece",
+  "dataVersion": "2026-10-19-cf12cfcdc6b7a7da",
   "builtAt": "2026-10-19T00:00:00.000Z",
   "license": "CC-BY-SA-4.0",
   "attribution": "Wiktionary contributors (en.wiktionary.org), extracted by wiktextract/kaikki.org; CC BY-SA 4.0. Frequency ranks: see LICENSE-DATA.md.",
@@ -25,11 +25,18 @@
       "gzipBytes": 251
     },
     {
+      "key": "as",
+      "entries": 0,
+      "forms": 1,
+      "bytes": 96,
+      "gzipBytes": 105
+    },
+    {
       "key": "ba",
       "entries": 3,
       "forms": 6,
       "bytes": 763,
-      "gzipBytes": 311
+      "gzipBytes": 312
     },
     {
       "key": "be",
@@ -60,6 +67,13 @@
       "gzipBytes": 171
     },
     {
+      "key": "es",
+      "entries": 2,
+      "forms": 2,
+      "bytes": 479,
+      "gzipBytes": 267
+    },
+    {
       "key": "fa",
       "entries": 2,
       "forms": 7,
@@ -78,7 +92,7 @@
       "entries": 1,
       "forms": 3,
       "bytes": 418,
-      "gzipBytes": 257
+      "gzipBytes": 256
     },
     {
       "key": "fu",
@@ -90,9 +104,9 @@
     {
       "key": "ge",
       "entries": 0,
-      "forms": 5,
-      "bytes": 206,
-      "gzipBytes": 138
+      "forms": 6,
+      "bytes": 232,
+      "gzipBytes": 145
     },
     {
       "key": "gr",
@@ -144,6 +158,13 @@
       "gzipBytes": 192
     },
     {
+      "key": "is",
+      "entries": 0,
+      "forms": 1,
+      "bytes": 97,
+      "gzipBytes": 101
+    },
+    {
       "key": "le",
       "entries": 2,
       "forms": 5,
@@ -176,7 +197,7 @@
       "entries": 1,
       "forms": 3,
       "bytes": 303,
-      "gzipBytes": 206
+      "gzipBytes": 205
     },
     {
       "key": "sa",
@@ -223,7 +244,7 @@
   ],
   "prefetch": ["er", "in", "mi", "da"],
   "counts": {
-    "entries": 27,
-    "forms": 83
+    "entries": 29,
+    "forms": 88
   }
 }

@@ -88,11 +88,16 @@ const lexicon = createLexicon({
 const WORD = /^\p{L}/u;
 const resolveText: TextResolver = async (text) => {
   const tokens = tokenize(text);
-  const out: { token: string; via: string }[] = [];
+  const out: { token: string; via: string; detail?: string }[] = [];
   for (let i = 0; i < tokens.length; i++) {
     const token = tokens[i] ?? "";
     if (!WORD.test(token)) continue;
-    let via: string = (await lexicon.analyse(token, { tokens, index: i })).via;
+    const analysis = await lexicon.analyse(token, { tokens, index: i });
+    let via: string = analysis.via;
+    if (analysis.parts) {
+      out.push({ token, via, detail: analysis.parts.map((p) => p.lemma).join(" + ") });
+      continue;
+    }
     if (via === "none" && token.includes("-")) {
       const last = token.split("-").pop() ?? "";
       if ((await lexicon.analyse(last)).via !== "none") via = "hyphen-part";
@@ -137,4 +142,5 @@ console.log(
 if (missing.length > 0) console.log(`  not fetched: ${missing.join(", ")}`);
 const top = result.topUnresolved.map(([w, n]) => `${w} (${n})`).join(", ");
 console.log(`  most frequent unresolved tokens: ${top}`);
+console.log(`  most frequent compound splits: ${result.topCompounds.map(([w, n]) => `${w} (${n})`).join("; ")}`);
 if (values.enforce && !report.met) process.exit(1);

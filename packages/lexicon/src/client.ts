@@ -87,6 +87,7 @@ const CLAUSE_BREAK = new Set([
   "sondern",
 ]);
 const WORD = /^[\p{L}\p{M}'’-]+$/u;
+const SENTENCE_START_AFTER = new Set([".", "!", "?", ":", "…"]);
 
 /** Words and punctuation marks of a sentence, in order (input for `LookupContext`). */
 export function tokenize(sentence: string): string[] {
@@ -238,12 +239,15 @@ export function createLexicon(options: LexiconClientOptions): LexiconClient {
     return out;
   };
 
-  /** Capitalised words read as nouns first, lowercase words as anything else first; then base form, frequency. */
-  const rank = (form: string, entries: LexEntry[]): LexEntry[] => {
+  /**
+   * Capitalised words read as nouns first, lowercase words as anything else first (capitals at the start of a
+   * sentence say nothing); then the base form, then frequency.
+   */
+  const rank = (form: string, entries: LexEntry[], sentenceStart: boolean): LexEntry[] => {
     const capital = form[0] !== undefined && form[0] !== form[0].toLowerCase();
     const score = (e: LexEntry) =>
       [
-        (e.pos === "noun") === capital ? 0 : 1,
+        capital && sentenceStart ? 0 : (e.pos === "noun") === capital ? 0 : 1,
         lowerForm(e.lemma) === lowerForm(form) ? 0 : 1,
         e.frequencyRank ?? Number.MAX_SAFE_INTEGER,
       ] as const;
@@ -295,6 +299,9 @@ export function createLexicon(options: LexiconClientOptions): LexiconClient {
     const plain = refs.filter((r): r is string => typeof r === "string");
     const split = refs.filter((r): r is [string, string] => typeof r !== "string");
     const clause = context ? clauseAround(context.tokens, context.index) : undefined;
+    const sentenceStart =
+      context !== undefined &&
+      (context.index === 0 || SENTENCE_START_AFTER.has(context.tokens[context.index - 1] ?? ""));
 
     // The tapped word is a finite verb whose particle closes the clause: "fängt … an".
     if (clause && clause.at >= 0 && split.length > 0) {
@@ -303,7 +310,7 @@ export function createLexicon(options: LexiconClientOptions): LexiconClient {
       );
       if (confirmed.length > 0) {
         const verbs = await toEntries(confirmed.map(([id]) => id));
-        const others = rank(form, await toEntries(plain));
+        const others = rank(form, await toEntries(plain), sentenceStart);
         return { form, via: "separable", particle: confirmed[0]?.[1] ?? "", entries: [...verbs, ...others] };
       }
     }
@@ -317,12 +324,12 @@ export function createLexicon(options: LexiconClientOptions): LexiconClient {
         }
       }
       if (verbIds.length > 0) {
-        const own = rank(form, await toEntries(plain));
+        const own = rank(form, await toEntries(plain), sentenceStart);
         return { form, via: "separable", particle, entries: [...(await toEntries(verbIds)), ...own] };
       }
     }
     if (plain.length > 0) {
-      return { form, via: wasFolded ? "folded" : "exact", entries: rank(form, await toEntries(plain)) };
+      return { form, via: wasFolded ? "folded" : "exact", entries: rank(form, await toEntries(plain), sentenceStart) };
     }
     // Without a sentence, a split-only form ("fang") still names its separable verb.
     if (split.length > 0) {

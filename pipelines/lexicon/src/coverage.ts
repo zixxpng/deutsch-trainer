@@ -6,7 +6,7 @@
 export type Resolution = string;
 
 /** Resolve every word token of a text, in order. */
-export type TextResolver = (text: string) => Promise<{ token: string; via: Resolution }[]>;
+export type TextResolver = (text: string) => Promise<{ token: string; via: Resolution; detail?: string }[]>;
 
 export interface CoverageResult {
   texts: number;
@@ -18,6 +18,8 @@ export interface CoverageResult {
   meanPerText: number;
   perText: { id: string; tokens: number; coverage: number }[];
   topUnresolved: [string, number][];
+  /** Most frequent compound splits ("Wohnungssuche = Wohnung + Suche"), to judge how often splitting is right. */
+  topCompounds: [string, number][];
 }
 
 export async function coverage(
@@ -27,16 +29,21 @@ export async function coverage(
 ): Promise<CoverageResult> {
   const byResolution: Record<Resolution, number> = {};
   const unresolved = new Map<string, number>();
+  const compounds = new Map<string, number>();
   const perText: CoverageResult["perText"] = [];
   let tokens = 0;
   let resolved = 0;
   for (const t of texts) {
     const results = await resolveText(t.text);
     let ok = 0;
-    for (const { token, via } of results) {
+    for (const { token, via, detail } of results) {
       byResolution[via] = (byResolution[via] ?? 0) + 1;
       if (via === "none") unresolved.set(token, (unresolved.get(token) ?? 0) + 1);
       else ok++;
+      if (via === "compound") {
+        const key = `${token} = ${detail ?? "?"}`;
+        compounds.set(key, (compounds.get(key) ?? 0) + 1);
+      }
     }
     tokens += results.length;
     resolved += ok;
@@ -51,6 +58,7 @@ export async function coverage(
     meanPerText: perText.length === 0 ? 0 : perText.reduce((n, p) => n + p.coverage, 0) / perText.length,
     perText,
     topUnresolved: [...unresolved.entries()].sort((a, b) => b[1] - a[1]).slice(0, top),
+    topCompounds: [...compounds.entries()].sort((a, b) => b[1] - a[1]).slice(0, top),
   };
 }
 

@@ -66,6 +66,18 @@ describe("lookup", () => {
     const lex = createLexicon({ source: staticSource(files) });
     const band = await lex.lookup("Band");
     expect(band.map((e) => e.gender)).toEqual(["m", "n"]);
+    expect((await lex.lookup("Essen")).map((e) => e.pos)).toEqual(["noun", "verb"]);
+    expect((await lex.lookup("essen")).map((e) => e.pos)).toEqual(["verb", "noun"]);
+  });
+
+  it("does not read a capital at the start of a sentence as a noun", async () => {
+    const lex = createLexicon({ source: staticSource(files) });
+    const start = tokenize("Essen wir jetzt? Essen ist fertig.");
+    // Sentence-initial: frequency decides (the verb is more frequent in the sample list).
+    expect((await lex.lookup("Essen", { tokens: start, index: 0 })).map((e) => e.pos)).toEqual(["verb", "noun"]);
+    expect((await lex.lookup("Essen", { tokens: start, index: 4 })).map((e) => e.pos)).toEqual(["verb", "noun"]);
+    const middle = tokenize("Wir kochen das Essen.");
+    expect((await lex.lookup("Essen", { tokens: middle, index: 3 })).map((e) => e.pos)).toEqual(["noun", "verb"]);
   });
 
   it("reads separable verbs in split position from the sentence", async () => {

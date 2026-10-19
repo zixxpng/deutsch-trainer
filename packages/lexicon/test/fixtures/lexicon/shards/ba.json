@@ -10,7 +10,7 @@
       "plural": "Bahnen",
       "genitive": "Bahn",
       "glosses": { "en": ["railway; train", "a road or way"] },
-      "frequencyRank": 21,
+      "frequencyRank": 23,
       "level": "A1"
     },
     "Band:noun": {
@@ -20,7 +20,7 @@
       "plural": "Bände",
       "genitive": "Bandes",
       "glosses": { "en": ["one book of a series; volume"] },
-      "frequencyRank": 15,
+      "frequencyRank": 16,
       "level": "A1"
     },
     "Band:noun:1": {
@@ -30,7 +30,7 @@
       "plural": "Bänder",
       "genitive": "Bandes",
       "glosses": { "en": ["a strip of cloth; ribbon"] },
-      "frequencyRank": 15,
+      "frequencyRank": 16,
       "level": "A1"
     }
   },
