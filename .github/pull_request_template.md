@@ -22,5 +22,5 @@
 - [ ] No paid services, backend or login introduced; works offline and without AI
 - [ ] No secrets, keys, books, PDFs, imported decks or personal data committed
 - [ ] Docs updated and own row in `docs/plan/STATUS.md` updated
-- [ ] UI changes: screenshots at 390 px and 1280 px, light and dark
+- [ ] UI changes: screenshots at 390 px and 1280 px, light and dark (CI uploads them as the `screenshots` artifact)
 - [ ] AI features: eval results in `evals/` attached

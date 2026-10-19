@@ -22,6 +22,7 @@ pipelines/*/dist/
 # Test output
 apps/web/test-results/
 apps/web/playwright-report/
+apps/web/screenshots/
 
 # Tauri
 apps/native/src-tauri/target/

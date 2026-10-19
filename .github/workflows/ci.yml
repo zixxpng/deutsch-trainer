@@ -61,6 +61,15 @@ jobs:
       - name: Playwright smoke tests (vite preview, network mocked)
         run: pnpm e2e
 
+      - name: Upload review screenshots (390 and 1280 px, light and dark)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: apps/web/screenshots
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Upload Playwright traces
         if: failure()
         uses: actions/upload-artifact@v4
