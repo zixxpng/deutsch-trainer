@@ -1,0 +1,101 @@
+# Conventions for every agent
+
+WS-00 copies this file to the repository root as `CLAUDE.md` so every Claude Code session and subagent loads it.
+
+## 1. Read order
+
+1. `docs/plan/README.md` (constraints, decisions, architecture)
+2. this file
+3. `docs/plan/contracts.md` (shared types)
+4. your workstream brief in `docs/plan/workstreams/`
+
+## 2. Product constraints (never break these)
+
+- **No paid services, no servers, no login.** Nothing may require the owner to pay or run a backend.
+- **Every feature works without AI.** AI only adds value on top. Without AI the feature degrades gracefully (see README section 5).
+- **Offline first.** Everything except fetching new daily content, playing videos and calling an AI provider works offline.
+- **Data stays on the device.** No telemetry, no analytics, no tracking. External requests are limited to: the daily content
+  sources, the YouTube player (after the learner's click), the AI provider the learner configured, LanguageTool when the learner
+  presses "prüfen" with that option on, and the optional static daily feed.
+
+## 3. Ownership
+
+- Edit only the paths your workstream owns (README section 7 and the "Owns" line of your brief).
+- Shared files are append-only:
+  - `apps/web/src/features/registry.ts`: one import line for your feature.
+  - `docs/plan/STATUS.md`: your own row and the "Blocked" list.
+  - `docs/plan/contract-changes.md`: append requests.
+- Shared packages with sub-owners (`packages/ai/prompts/*`, `packages/daily/src/*`): stay in your subfolder.
+- Need something from another lane? Use its interface or a stub; ask through STATUS.md.
+
+## 4. Contracts
+
+- `packages/core` holds the contracts from `contracts.md`; frozen at v1 after Gate 0.
+- To change one: append a request to `contract-changes.md`; the coordinator applies approved changes in one pull request.
+
+## 5. Language and tone
+
+- UI copy is German, addressed with "du", sentence case, short. Encouraging but honest: never praise a wrong answer.
+- Code, comments, docs and commit messages are English.
+- German content follows current orthography (ß/ss, capitalisation, „typografische Anführungszeichen“).
+- Helper-language texts come from translation files, never hard-coded in components.
+
+## 6. Design rules
+
+- Design tokens only (colours, spacing, radii, type, motion). No raw hex values in components.
+- Light theme is the default; dark is a soft slate, never pure black (the owner finds harsh dark themes discouraging).
+- One accent colour (highlighter yellow) for what matters: endings, the answer, the current step. Green and red only for feedback.
+- Structure through tone steps, not borders everywhere. No emoji, no all-caps eyebrows, no monospace micro-labels, no gradient blobs.
+- Fonts: Atkinson Hyperlegible Next (UI) and Literata (German texts), **self-hosted** woff2 files (both OFL). No Google Fonts requests.
+- Motion is subtle and purposeful; respect `prefers-reduced-motion`.
+- Accessibility: WCAG 2.2 AA, 44 px touch targets, visible focus, colour never the only signal (der/die/das colours always with the article text).
+- Mobile first: 360 px wide works with no horizontal scrolling; respect safe areas.
+
+## 7. Content rules
+
+- Textbooks in `books/` are a reference for **structure only** (see `guides/book-extraction.md`). Never copy their texts,
+  exercises, dialogues, images or word lists into the repository.
+- Copyrighted web content (news sites, DW, tagesschau …) appears only as headline, short teaser and link. Open-licensed content
+  (CC BY, CC BY-SA, public domain) may appear in full with attribution.
+- YouTube videos only through the official embedded player or a link to YouTube. Never download, re-host or transcribe them.
+- Imported Anki decks belong to the learner: they stay on the device, are never uploaded, never bundled into the repository.
+  The repository may link to recommended public decks but never contains third-party decks.
+- Every external item carries `license`, `attribution` and `sourceUrl` (schemas enforce it). CC BY-SA data (Wiktionary,
+  Klexikon, Wikipedia) stays in separate files with their license notice.
+- No real personal data. Example people are fictional and diverse.
+- Every exercise has one correct answer or an explicit list of alternatives, an explanation, a level tag and a stable `key`.
+- AI-generated content is marked `generatedBy` and passes the content QA script plus a review before release.
+- Level fit: A1 texts 60–120 words, A2 120–200, B1 200–350, B2 350–600, C1 600+.
+
+## 8. Code rules
+
+- TypeScript strict; no `any` except at validated boundaries; Biome clean.
+- Logic in `packages/*` as small pure functions with tests; side effects in `apps/*` and `packages/platform`.
+- Generators use the seeded `createRng(seed)` from `@dt/core`, never `Math.random` directly.
+- Validate all external input with Zod: content files, imported decks, fetched articles and feeds, AI JSON, backup files.
+- **No secrets in the repository or in builds.** Learners' AI keys live only on their device (secure storage in the apps,
+  IndexedDB in the web app), are never logged and are excluded from backups unless the learner opts in.
+- Prompts live in `packages/ai/prompts/<feature>/` as versioned modules (`v3.ts`); every AI call validates its output and has a no-AI fallback.
+- Network code goes through `packages/platform` (native HTTP in Tauri, `fetch` in the browser) so CORS differences stay in one place.
+- Feature flags in `apps/web/src/flags.ts`; unfinished features stay behind a flag on `main`.
+- Each feature folder exports a `FeatureManifest` and registers it in `registry.ts`.
+
+## 9. Tests and quality gates
+
+- Unit tests for all logic; ≥ 80 % line coverage in `engine`, `srs`, `grader`, `learner-model`, `anki`, `daily`.
+- Playwright smoke test for every route you add, with an axe check (no serious violations). Network and AI are mocked in CI.
+- Content changes pass schema validation and the content QA script.
+- Performance budgets (Lighthouse mobile, mid-range phone): initial JS ≤ 180 KB gzip, route chunks ≤ 100 KB gzip, LCP ≤ 2.5 s, CLS < 0.1, INP < 200 ms.
+- AI features need an eval in `evals/` run against the recommended free providers or a local model, with results in the PR.
+
+## 10. Git and pull requests
+
+- Branch `ws-NN/<short-task>`; Conventional Commits (`feat(lesen): add reader view`).
+- Add the attribution trailer your environment specifies to commit messages and pull request descriptions.
+- One pull request per task group; CI green; UI pull requests include screenshots at 390 px and 1280 px, light and dark.
+- Never commit `books/`, PDFs, `.env*`, keys, imported decks or personal data.
+
+## 11. When blocked
+
+Write the question under "Blocked" in `STATUS.md` with your workstream ID and continue with another task.
+Never guess an owner decision (money, legal, public name, which books, which providers to recommend).
