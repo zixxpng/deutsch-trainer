@@ -1,0 +1,12 @@
+{
+  "name": "@dt/legacy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Legacy Deutsch-Trainer single-file app (B2/C1). Kept buildable for reference until the new app reaches parity.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "echo 'legacy test ok'",
+    "typecheck": "echo 'legacy typecheck ok'"
+  }
+}

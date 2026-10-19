@@ -1,5 +1,36 @@
 # Lehrbücher (urheberrechtlich geschützt, nicht weitergeben)
+books/
 *.pdf
+
+# Environment
+.env*
+
+# Dependencies
+node_modules/
+
+# Build caches
+.turbo/
+
+# Build outputs (legacy dist is tracked)
+apps/*/dist/
+apps/*/dist-single/
+apps/web/dev-dist/
+packages/*/dist/
+pipelines/*/dist/
+*.tsbuildinfo
+
+# Test output
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/screenshots/
+
+# Tauri
+apps/native/src-tauri/target/
+apps/native/src-tauri/gen/
+
+# Anki imports (learner data, never committed)
+*.apkg
+*.colpkg
 
 # alte Einzeldatei, ersetzt durch src/ + dist/
 B2 Grammatik-Trainer.html
@@ -7,7 +38,7 @@ B2 Grammatik-Trainer.html
 # lokale Werkzeuge
 .claude/
 skills-lock.json
-node_modules/
 
 # System
 .DS_Store
+Thumbs.db

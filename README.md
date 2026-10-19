@@ -4,10 +4,10 @@ Adaptiver Trainer für B2 und C1, geordnet nach den Kapiteln von *Aspekte neu*: 
 
 ## Benutzen
 
-- **Einfach öffnen:** [`dist/Deutsch-Trainer.html`](dist/Deutsch-Trainer.html) herunterladen und im Browser öffnen. Eine einzige Datei, funktioniert offline auf Handy und Laptop. Der Fortschritt bleibt im Browser; unter *Heute → Statistik und Einstellungen → Sicherung* lässt er sich als Text auf ein anderes Gerät übertragen.
-- **Mit Claude:** `dist/artifact.html` als Artifact auf claude.ai veröffentlichen (Fähigkeiten `db`, `user`, `sample`). Dann wird der Fortschritt mit dem Konto synchronisiert, und im Bereich *Sprechen* spielt Claude das Gegenüber im Rollenspiel und gibt Feedback zu Texten. Ohne Claude gibt es dort eine Textauswertung und eine Musterlösung.
+- **Einfach öffnen:** [`legacy/dist/Deutsch-Trainer.html`](legacy/dist/Deutsch-Trainer.html) herunterladen und im Browser öffnen. Eine einzige Datei, funktioniert offline auf Handy und Laptop. Der Fortschritt bleibt im Browser; unter *Heute → Statistik und Einstellungen → Sicherung* lässt er sich als Text auf ein anderes Gerät übertragen.
+- **Mit Claude:** `legacy/dist/artifact.html` als Artifact auf claude.ai veröffentlichen (Fähigkeiten `db`, `user`, `sample`). Dann wird der Fortschritt mit dem Konto synchronisiert, und im Bereich *Sprechen* spielt Claude das Gegenüber im Rollenspiel und gibt Feedback zu Texten. Ohne Claude gibt es dort eine Textauswertung und eine Musterlösung.
 
-*An adaptive German trainer for learners at B2 and C1 level (UI in German). Open `dist/Deutsch-Trainer.html` in any browser; no installation needed.*
+*An adaptive German trainer for learners at B2 and C1 level (UI in German). Open `legacy/dist/Deutsch-Trainer.html` in any browser; no installation needed.*
 
 ## Aufbau
 
@@ -26,32 +26,23 @@ Adaptiver Trainer für B2 und C1, geordnet nach den Kapiteln von *Aspekte neu*: 
 - **Wiederholung (Leitner):** Falsches kommt am nächsten Tag wieder, Sicheres nach 3, 7, 14, 30, 60 Tagen. Sicher Gekonntes taucht bis dahin nicht mehr auf.
 - **Einstufung:** 18 Aufgaben, die je nach Antwort leichter oder schwerer werden; setzt die Startwerte und empfiehlt ein Kapitel.
 
-## Quellcode
-
+## Quellcode (Legacy-Version)
+ 
 ```
-src/index.html        Gerüst der Seite
-src/styles.css        Gestaltung (Farben und Schriften als Tokens oben)
-src/data/             Inhalte: Übungsbanken, Kurs, Wortschatz, Grammatik, Redemittel
-  buch-b2.js          neue Übungen zu den B2-Grammatikpunkten
-  buch-c1.js          neue Übungen zu den C1-Grammatikpunkten
-  kurs.js             Kapitel, Grammatik-Zuordnung, Strategien
-  kd/b2-01 … c1-10    Kapitelinhalte: Module, Lesetexte mit Fragen, Wortschatz, Szenarien, Porträt, Film
-  sprechen.js         allgemeine Szenarien und Fragen des Tages
-  wortschatz.js       Kapitelwortschatz (plus Wörter aus kd/), Generator
-  grammatik.js        Regelseiten
-  redemittel*.js      Wendungen
-  topics.js           Übungsthemen, Niveau, Regel-Kurzfassung
-src/js/               Ablauf: Übungs-Engine, Anpassung (42-adapt.js), Ansichten, Navigation, Synchronisation
-build.mjs             baut beide Dateien in dist/
+legacy/src/index.html   Gerüst der Seite
+legacy/src/styles.css   Gestaltung (Farben und Schriften als Tokens oben)
+legacy/src/data/        Inhalte: Übungsbanken, Kurs, Wortschatz, Grammatik, Redemittel
+legacy/src/js/          Ablauf: Übungs-Engine, Anpassung, Ansichten, Navigation
+legacy/build.mjs        baut beide Dateien in legacy/dist/
 ```
 
 Neu bauen nach einer Änderung:
 
 ```bash
-node build.mjs
+pnpm --filter @dt/legacy build
 ```
 
-`dist/Deutsch-Trainer.html` ist die eigenständige Datei, `dist/artifact.html` die Fassung zum Veröffentlichen.
+`legacy/dist/Deutsch-Trainer.html` ist die eigenständige Datei, `legacy/dist/artifact.html` die Fassung zum Veröffentlichen.
 
 ## Lizenz
 

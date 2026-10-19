@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/*
+ * Placeholder tokens from WS-00 so the scaffold follows the design rules (light default, soft slate dark, one
+ * highlighter accent). WS-01 (task 1.1) replaces them with the real token set in src/styles/.
+ */
+@theme {
+  --color-bg: oklch(0.985 0.004 95);
+  --color-surface: oklch(0.955 0.006 95);
+  --color-surface-2: oklch(0.92 0.008 95);
+  --color-ink: oklch(0.27 0.02 260);
+  --color-ink-muted: oklch(0.45 0.02 260);
+  --color-hl: oklch(0.92 0.14 100);
+  --color-hl-ink: oklch(0.27 0.02 260);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: oklch(0.27 0.02 260);
+    --color-surface: oklch(0.32 0.02 260);
+    --color-surface-2: oklch(0.37 0.02 260);
+    --color-ink: oklch(0.95 0.008 260);
+    --color-ink-muted: oklch(0.8 0.015 260);
+    --color-hl: oklch(0.88 0.13 100);
+  }
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

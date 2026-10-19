@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.12.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check legacy build byte-identity
+        run: |
+          pnpm --filter @dt/legacy build
+          # The committed legacy/dist is the reference; any byte change shows up as a modified file.
+          git status --porcelain legacy/dist/
+          test -z "$(git status --porcelain legacy/dist/)" || (echo "Legacy dist modified!" && exit 1)
+
+      - name: Lint (Biome)
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Content check
+        run: pnpm content:check
+
+      - name: Build web
+        run: pnpm build:web
+
+      - name: Build single-file
+        run: pnpm build:single
+
+      - name: Install Playwright browser
+        run: pnpm --filter @dt/web exec playwright install --with-deps chromium
+
+      - name: Playwright smoke tests (vite preview, network mocked)
+        run: pnpm e2e
+
+      - name: Upload review screenshots (390 and 1280 px, light and dark)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: apps/web/screenshots
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: apps/web/test-results
+          retention-days: 7
+
+      - name: Upload web build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deutsch-trainer-web
+          path: apps/web/dist
+          retention-days: 7
+
+      - name: Upload single-file build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deutsch-trainer-singlefile
+          path: apps/web/dist-single
+          retention-days: 7

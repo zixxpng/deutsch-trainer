@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noEmit": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "verbatimModuleSyntax": true,
+    "paths": {
+      "@dt/core": ["./packages/core/src/index.ts"],
+      "@dt/core/*": ["./packages/core/src/*"],
+      "@dt/ui": ["./packages/ui/src/index.ts"],
+      "@dt/content": ["./packages/content/src/index.ts"],
+      "@dt/engine": ["./packages/engine/src/index.ts"],
+      "@dt/srs": ["./packages/srs/src/index.ts"],
+      "@dt/anki": ["./packages/anki/src/index.ts"],
+      "@dt/grader": ["./packages/grader/src/index.ts"],
+      "@dt/daily": ["./packages/daily/src/index.ts"],
+      "@dt/lexicon": ["./packages/lexicon/src/index.ts"],
+      "@dt/learner-model": ["./packages/learner-model/src/index.ts"],
+      "@dt/platform": ["./packages/platform/src/index.ts"],
+      "@dt/ai": ["./packages/ai/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "dist", "legacy"]
+}
