@@ -2,14 +2,18 @@
 //   [--report <file>] [--enforce]
 // Token coverage on Klexikon and Wikipedia articles (12.2: ≥ 95 %). With --titles the articles are fetched from
 // the MediaWiki APIs (needs network, used in GitHub Actions); texts stay in memory and are not written anywhere.
+// Tokens are resolved by the real lookup client (@dt/lexicon), sentence by sentence, as the reader will.
 
+import "../node/resolve-ts.ts";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
 import { PIPELINE_DIR } from "../build.ts";
-import { coverage, htmlToText, stripBackMatter } from "../coverage.ts";
-import { LexiconStore } from "../store.ts";
+import { type TextResolver, coverage, htmlToText, stripBackMatter } from "../coverage.ts";
+
+// Loaded after the resolve hook above is registered (the client uses bundler-style ".js" imports).
+const { createLexicon, tokenize, LexiconIndexSchema, shardPath } = await import("@dt/lexicon");
 
 const TARGET = 0.95;
 const USER_AGENT = "deutsch-trainer-lexicon-coverage/1.0 (CI check; https://github.com/zixxpng/deutsch-trainer)";
@@ -74,8 +78,30 @@ if (values.titles) {
   process.exit(2);
 }
 
-const store = new LexiconStore(resolve(values.data));
-const result = coverage(texts, store, 150);
+const dataDir = resolve(values.data);
+const readJson = (path: string): unknown => JSON.parse(readFileSync(join(dataDir, path), "utf8"));
+const index = LexiconIndexSchema.parse(readJson("index.json"));
+const lexicon = createLexicon({
+  source: { index: async () => index, shard: async (key) => readJson(shardPath(key)) },
+  memoryShards: index.shards.length,
+});
+const WORD = /^\p{L}/u;
+const resolveText: TextResolver = async (text) => {
+  const tokens = tokenize(text);
+  const out: { token: string; via: string }[] = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i] ?? "";
+    if (!WORD.test(token)) continue;
+    let via: string = (await lexicon.analyse(token, { tokens, index: i })).via;
+    if (via === "none" && token.includes("-")) {
+      const last = token.split("-").pop() ?? "";
+      if ((await lexicon.analyse(last)).via !== "none") via = "hyphen-part";
+    }
+    out.push({ token, via });
+  }
+  return out;
+};
+const result = await coverage(texts, resolveText, 150);
 const bySource: Record<string, { texts: number; tokens: number; resolved: number; coverage: number }> = {};
 for (const t of result.perText) {
   const src = values.titles ? (t.id.split(":")[0] ?? "local") : "local";
@@ -87,7 +113,7 @@ for (const t of result.perText) {
   s.coverage = s.tokens === 0 ? 0 : s.resolved / s.tokens;
 }
 const report = {
-  dataVersion: store.index.dataVersion,
+  dataVersion: index.dataVersion,
   target: TARGET,
   met: result.coverage >= TARGET,
   missing,
@@ -105,6 +131,9 @@ console.log(
 for (const [src, s] of Object.entries(bySource)) {
   console.log(`  ${src}: ${(s.coverage * 100).toFixed(1)} % of ${s.tokens} tokens in ${s.texts} texts`);
 }
+console.log(
+  `  mean per text: ${(result.meanPerText * 100).toFixed(1)} %; resolved by: ${JSON.stringify(result.byResolution)}`,
+);
 if (missing.length > 0) console.log(`  not fetched: ${missing.join(", ")}`);
 const top = result.topUnresolved.map(([w, n]) => `${w} (${n})`).join(", ");
 console.log(`  most frequent unresolved tokens: ${top}`);

@@ -23,6 +23,7 @@ const POS_MAP: Record<string, LexPos> = {
   intj: "other",
   contraction: "other",
   abbrev: "other",
+  symbol: "other",
 };
 
 /** Raw parts of speech the build reads at all (cheap pre-filter before validation). */

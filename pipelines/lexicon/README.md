@@ -55,6 +55,9 @@ Outputs go to `pipelines/lexicon/dist/` (git-ignored): `lexicon/index.json`, `le
 | Lemmas | ≥ 30,000 |
 | Gold list (`test/gold/gold-list.json`, 200 words) | gender and plural ≥ 98 %, verb forms ≥ 97 % |
 | Shards | each ≤ 200 KB gzip; index, files and references consistent |
-| Coverage (`eval/coverage-titles.json`, 25 Klexikon + 25 Wikipedia articles) | ≥ 95 % of word tokens resolve |
+| Coverage (`eval/coverage-titles.json`, 25 Klexikon + 25 Wikipedia articles) | ≥ 95 % of word tokens resolve, using the lookup client (`@dt/lexicon`: inflection index, separable verbs in their sentence, compounds) |
+
+The coverage CLI runs the real client from `packages/lexicon` under Node's type stripping; `src/node/resolve-ts.ts`
+maps its bundler-style `.js` imports to the `.ts` files.
 
 Sources and licences: [SOURCES.md](SOURCES.md). Data licence notice shipped with the data: [LICENSE-DATA.md](LICENSE-DATA.md).

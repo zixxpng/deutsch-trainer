@@ -1,43 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { coverage, htmlToText, resolveToken, stripBackMatter, wordTokens } from "../src/coverage.ts";
+import { type TextResolver, coverage, htmlToText, stripBackMatter } from "../src/coverage.ts";
 
-const known = new Set(["hund", "katze", "mail", "spielt", "mit", "der"]);
-const lex = { refs: (form: string) => (known.has(form.toLowerCase()) ? ["x:noun"] : []) };
-
-describe("wordTokens", () => {
-  it("keeps words with inner hyphens and apostrophes, drops numbers and punctuation", () => {
-    expect(wordTokens("Der Hund (3 Jahre) schreibt eine E-Mail – gibt's das?")).toEqual([
-      "Der",
-      "Hund",
-      "Jahre",
-      "schreibt",
-      "eine",
-      "E-Mail",
-      "gibt's",
-      "das",
-    ]);
-  });
-});
-
-describe("resolveToken", () => {
-  it("resolves directly or through the last part of a hyphenated word", () => {
-    expect(resolveToken("Hund", lex)).toBe("direct");
-    expect(resolveToken("E-Mail", lex)).toBe("hyphen-part");
-    expect(resolveToken("Zebra", lex)).toBe("unresolved");
-  });
-});
+const known = new Set(["hund", "katze", "spielt", "mit", "der"]);
+/** Fake resolver: words of the text, known ones "exact", the rest "none". */
+const resolveText: TextResolver = async (text) =>
+  (text.match(/\p{L}+/gu) ?? []).map((token) => ({ token, via: known.has(token.toLowerCase()) ? "exact" : "none" }));
 
 describe("coverage", () => {
-  it("counts tokens per text and overall", () => {
-    const r = coverage(
+  it("counts tokens per text, overall and as a mean per text", async () => {
+    const r = await coverage(
       [
         { id: "a", text: "Der Hund spielt mit der Katze." },
         { id: "b", text: "Ein Zebra! Ein Zebra!" },
       ],
-      lex,
+      resolveText,
     );
     expect(r.tokens).toBe(10);
     expect(r.resolved).toBe(6);
+    expect(r.coverage).toBeCloseTo(0.6);
+    expect(r.meanPerText).toBeCloseTo(0.5);
+    expect(r.byResolution).toEqual({ exact: 6, none: 4 });
     expect(r.perText).toEqual([
       { id: "a", tokens: 6, coverage: 1 },
       { id: "b", tokens: 4, coverage: 0 },

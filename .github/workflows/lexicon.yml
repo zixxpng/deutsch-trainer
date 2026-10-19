@@ -42,7 +42,7 @@ jobs:
       FREQ_URL: https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_50k.txt
       NODE_OPTIONS: --max-old-space-size=5120
       # Entries whose raw and normalised data are printed in the build log (artifacts are not readable everywhere).
-      TRACE: März,bzw.,ca.,usw.,vgl.,Chr.,eingemeinden,Sozialisation
+      TRACE: cm,Chr.,Schulsystem,Untersee
     steps:
       - uses: actions/checkout@v4
 

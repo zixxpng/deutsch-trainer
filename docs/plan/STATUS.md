@@ -27,7 +27,7 @@ Each workstream edits only its own row and adds to "Blocked". The coordinator up
 | [WS-09](workstreams/ws-09-platform.md) | Device platform: storage, backup, AI setup, apps | 1 and 3 | 2 | not started | | G0 | Pages deploy needs decision 3 |
 | [WS-10](workstreams/ws-10-learner-model.md) | Learner model, Heute, onboarding, exams | 3 | 3 | not started | | G2 | 10.1 may start in Wave 2 |
 | [WS-11](workstreams/ws-11-launch.md) | Quality, legal, release | 3 | 2 | not started | | G2 | 11.1 and 11.5 start in Wave 2 |
-| [WS-12](workstreams/ws-12-lexicon.md) | Lexicon and dictionary data | 1 | 2 | in review | ws-12/lexicon-build | | 12a: gold list (200 words), build pipeline, inflection index, shards (12.1–12.3) in `pipelines/lexicon`; real numbers from the "Lexicon build" workflow artifact, nothing generated committed |
+| [WS-12](workstreams/ws-12-lexicon.md) | Lexicon and dictionary data | 1 | 2 | in review | ws-12/lexicon-build, ws-12/lookup-client | | 12.1–12.3 (gold list, build pipeline, inflection index, shards) and 12.4 (lookup client, IndexedDB cache, compounds, separable verbs); real-data numbers from the "Lexicon build" workflow, nothing generated committed |
 
 ## Owner decisions
 

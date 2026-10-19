@@ -3,11 +3,11 @@
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { LexiconIndexSchema, refId } from "@dt/lexicon/format";
+import { LexiconIndexSchema, createLexicon, refId, shardPath, tokenize } from "@dt/lexicon";
 import { beforeAll, describe, expect, it } from "vitest";
 import { buildLexicon } from "../src/build.ts";
 import { checkShards } from "../src/check.ts";
-import { coverage } from "../src/coverage.ts";
+import { type TextResolver, coverage } from "../src/coverage.ts";
 import { type GoldList, evaluateGold } from "../src/gold.ts";
 import { LexiconStore } from "../src/store.ts";
 import { KAIKKI_SAMPLE, freqLines } from "./helpers.ts";
@@ -119,12 +119,26 @@ describe("buildLexicon", () => {
     ]);
   });
 
-  it("measures token coverage", () => {
-    const store = new LexiconStore(dir);
-    const result = coverage([{ id: "t1", text: "Er fängt mit dem Tisch an. Die Leute sagen: Obst!" }], store);
-    // er, fängt, mit, Tisch, an?, Leute, sagen, Obst resolve; dem, an, die do not exist in the fixture.
+  it("measures token coverage with the lookup client", async () => {
+    const readJson = (path: string): unknown => JSON.parse(readFileSync(join(dir, path), "utf8"));
+    const lexicon = createLexicon({
+      source: { index: async () => readJson("index.json"), shard: async (k) => readJson(shardPath(k)) },
+    });
+    const resolveText: TextResolver = async (text) => {
+      const tokens = tokenize(text);
+      const out: { token: string; via: string }[] = [];
+      for (const [i, token] of tokens.entries()) {
+        if (/^\p{L}/u.test(token)) out.push({ token, via: (await lexicon.analyse(token, { tokens, index: i })).via });
+      }
+      return out;
+    };
+    const result = await coverage(
+      [{ id: "t1", text: "Er fängt mit dem Tisch an. Die Leute sagen: Wohnungssuche!" }],
+      resolveText,
+    );
+    // dem and Die are not in the fixture; "an" closes the clause and resolves to anfangen.
     expect(result.tokens).toBe(10);
-    expect(result.topUnresolved.map(([w]) => w).sort()).toEqual(["Die", "an", "dem"]);
-    expect(result.coverage).toBeCloseTo(7 / 10);
+    expect(result.byResolution).toEqual({ exact: 5, separable: 2, compound: 1, none: 2 });
+    expect(result.topUnresolved.map(([w]) => w).sort()).toEqual(["Die", "dem"]);
   });
 });
