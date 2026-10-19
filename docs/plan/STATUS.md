@@ -16,7 +16,7 @@ Each workstream edits only its own row and adds to "Blocked". The coordinator up
 | WS | Name | Wave | Lanes | Status | Branch / PR | Blocked by | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [WS-00](workstreams/ws-00-foundation.md) | Foundation and contracts | 0 | 1 | done | ws-00-foundation, [PR #2](https://github.com/zixxpng/deutsch-trainer/pull/2) (merged) | | 0.1–0.9 done. Legacy byte-identical; contracts v1.0.0 with schema/type parity checks (CCR-001–003); contract test suites in `@dt/platform/contract` and `@dt/ai/contract`; router built from the feature registry; Playwright + axe smoke and review screenshots in CI. Tauri skeleton builds and opens the web app on Linux (not in CI until WS-09b) |
-| [WS-01](workstreams/ws-01-design-system.md) | Design system, shell, navigation | 1 | 2 | not started | | G0 | |
+| [WS-01](workstreams/ws-01-design-system.md) | Design system, shell, navigation | 1 | 2 | in review | ws-01/tokens | G0 | 1.1 tokens + self-hosted fonts (from 1.8): Tailwind v4 theme without the default palette, light/dark with a `data-theme` hook, WCAG AA enforced by a unit test (53 pairs × 2 themes, `packages/ui/contrast-report.md`) |
 | [WS-02](workstreams/ws-02-content-port.md) | Content and engine port | 1 | 4 | not started | | G0 | |
 | [WS-03](workstreams/ws-03-grader.md) | Grading and correction engine | 1–2 | 4 | not started | | G0 | 3a in Wave 1 |
 | [WS-04](workstreams/ws-04-rollenspiel.md) | Rollenspiel 2.0 | 2 | 4 | not started | | G1, WS-09a adapters | |
