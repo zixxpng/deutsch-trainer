@@ -18,6 +18,7 @@ const { values } = parseArgs({
     overrides: { type: "string" },
     out: { type: "string", default: join(PIPELINE_DIR, "dist/lexicon") },
     report: { type: "string" },
+    trace: { type: "string" },
   },
 });
 
@@ -41,6 +42,7 @@ const { report } = await buildLexicon({
   outDir,
   sources,
   log: (m) => console.log(m),
+  ...(values.trace ? { trace: new Set(values.trace.split(",").map((w) => w.trim())) } : {}),
 });
 
 const reportPath = resolve(values.report ?? join(outDir, "../report/build-report.json"));
@@ -51,3 +53,5 @@ console.log(
     `(largest ${report.shards.maxGzipBytes} B gzip) → ${outDir}`,
 );
 console.log(`report → ${reportPath}`);
+console.log(`skipped: ${JSON.stringify(report.skipped)}; read: ${JSON.stringify(report.read)}`);
+for (const r of report.rejectedSamples) console.log(`  rejected line ${r.line}: ${r.reason}`);

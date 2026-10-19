@@ -8,7 +8,7 @@ import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
 import { PIPELINE_DIR } from "../build.ts";
-import { coverage, htmlToText } from "../coverage.ts";
+import { coverage, htmlToText, stripBackMatter } from "../coverage.ts";
 import { LexiconStore } from "../store.ts";
 
 const TARGET = 0.95;
@@ -47,7 +47,7 @@ async function fetchArticle(api: string, title: string): Promise<string | null> 
   };
   const extract = await get({ action: "query", prop: "extracts", explaintext: "1", titles: title }).catch(() => null);
   const text = extract?.query?.pages[0]?.extract;
-  if (text && text.trim().length > 200) return text;
+  if (text && text.trim().length > 200) return stripBackMatter(text);
   const parsed = await get({ action: "parse", page: title, prop: "text" }).catch(() => null);
   return parsed?.parse ? htmlToText(parsed.parse.text) : null;
 }
@@ -75,7 +75,7 @@ if (values.titles) {
 }
 
 const store = new LexiconStore(resolve(values.data));
-const result = coverage(texts, store);
+const result = coverage(texts, store, 150);
 const bySource: Record<string, { texts: number; tokens: number; resolved: number; coverage: number }> = {};
 for (const t of result.perText) {
   const src = values.titles ? (t.id.split(":")[0] ?? "local") : "local";
@@ -106,4 +106,6 @@ for (const [src, s] of Object.entries(bySource)) {
   console.log(`  ${src}: ${(s.coverage * 100).toFixed(1)} % of ${s.tokens} tokens in ${s.texts} texts`);
 }
 if (missing.length > 0) console.log(`  not fetched: ${missing.join(", ")}`);
+const top = result.topUnresolved.map(([w, n]) => `${w} (${n})`).join(", ");
+console.log(`  most frequent unresolved tokens: ${top}`);
 if (values.enforce && !report.met) process.exit(1);

@@ -46,8 +46,8 @@ Template:
 - Additive or breaking: breaking for invalid data only
 - Decision: applied in WS-00
 
-## CCR-004: Optional adjective comparison and proper-noun flag on `LexEntry`, `LexEntrySchema` in core
-- Requested by: WS-12, 2026-10-19 (number may need renumbering if another lane appended a CCR in parallel)
+## CCR-040: Optional adjective comparison and proper-noun flag on `LexEntry`, `LexEntrySchema` in core
+- Requested by: WS-12, 2026-10-19 (WS-12 numbers CCRs in its lane range CCR-040 to CCR-049)
 - Change: additive optional fields on `LexEntry`: `comparison?: { comparative: string; superlative: string }` (adjectives
   and adverbs, e.g. "größer", "am größten") and `proper?: boolean` (proper nouns such as "Berlin"); export a
   `LexEntrySchema` from `@dt/core` (today `LexEntryDataSchema` lives in `@dt/lexicon/format` with a compile-time parity

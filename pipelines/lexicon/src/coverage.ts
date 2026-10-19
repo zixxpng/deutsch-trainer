@@ -67,6 +67,15 @@ export function coverage(texts: readonly { id: string; text: string }[], lex: Re
   };
 }
 
+/**
+ * Article prose only: drops the back matter (literature lists, web links, references, "see also"), which is
+ * bibliographic data rather than text a learner reads. Works on TextExtracts plain text ("== Weblinks ==").
+ */
+export function stripBackMatter(text: string): string {
+  const m = /^=+\s*(Literatur|Weblinks|Einzelnachweise|Siehe auch|Anmerkungen|Quellen|Belege)\s*=+\s*$/m.exec(text);
+  return m ? text.slice(0, m.index).trimEnd() : text;
+}
+
 /** Plain text from MediaWiki `action=parse` HTML: drops tables, references, styles and tags. */
 export function htmlToText(html: string): string {
   return html

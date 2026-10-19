@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coverage, htmlToText, resolveToken, wordTokens } from "../src/coverage.ts";
+import { coverage, htmlToText, resolveToken, stripBackMatter, wordTokens } from "../src/coverage.ts";
 
 const known = new Set(["hund", "katze", "mail", "spielt", "mit", "der"]);
 const lex = { refs: (form: string) => (known.has(form.toLowerCase()) ? ["x:noun"] : []) };
@@ -46,6 +46,14 @@ describe("coverage", () => {
       ["Ein", 2],
       ["Zebra", 2],
     ]);
+  });
+});
+
+describe("stripBackMatter", () => {
+  it("cuts article plain text at the first back-matter heading", () => {
+    const text = "Der Hund ist ein Haustier.\n\n== Geschichte ==\nFrüher …\n\n== Literatur ==\nMüller: Hunde. 2001.";
+    expect(stripBackMatter(text)).toBe("Der Hund ist ein Haustier.\n\n== Geschichte ==\nFrüher …");
+    expect(stripBackMatter("Nur Text.")).toBe("Nur Text.");
   });
 });
 

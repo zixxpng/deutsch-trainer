@@ -41,6 +41,8 @@ jobs:
         https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl
       FREQ_URL: https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_50k.txt
       NODE_OPTIONS: --max-old-space-size=5120
+      # Entries whose raw and normalised data are printed in the build log (artifacts are not readable everywhere).
+      TRACE: Fenster,Frage,Freund,für,alt,Gepäck,werden,essen,einkaufen,verkaufen,anfangen,Tag,Wort
     steps:
       - uses: actions/checkout@v4
 
@@ -62,13 +64,15 @@ jobs:
         id: month
         run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
 
-      - name: Cache source downloads
-        uses: actions/cache@v4
+      - name: Restore cached source downloads
+        id: cache
+        uses: actions/cache/restore@v4
         with:
           path: ${{ env.SOURCES }}
           key: lexicon-sources-v1-${{ steps.month.outputs.month }}
 
       - name: Download sources (kaikki.org German extract, frequency list)
+        id: download
         run: |
           set -euo pipefail
           mkdir -p "$SOURCES"
@@ -111,6 +115,14 @@ jobs:
           mkdir -p "$OUT/report"
           cp sources.json "$OUT/report/sources.json"
 
+      # Saved even when a later check fails, so reruns do not download again.
+      - name: Save source downloads
+        if: ${{ !cancelled() && steps.download.outcome == 'success' && steps.cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.SOURCES }}
+          key: lexicon-sources-v1-${{ steps.month.outputs.month }}
+
       - name: Unit tests (pipeline)
         run: pnpm --filter @dt/lexicon-pipeline test
 
@@ -122,7 +134,7 @@ jobs:
           if [ "$FREQUENCY" != "none" ]; then freq_args=(--freq "$SOURCES/de_50k.txt" --freq-format counts); fi
           node pipelines/lexicon/src/cli/build.ts \
             --kaikki "$SOURCES/kaikki-German.jsonl.gz" "${freq_args[@]}" \
-            --sources "$SOURCES/sources.json" \
+            --sources "$SOURCES/sources.json" --trace "$TRACE" \
             --out "$OUT/lexicon" --report "$OUT/report/build-report.json"
 
       - name: Gold list and lemma count
@@ -141,7 +153,7 @@ jobs:
 
       - name: Job summary
         if: ${{ !cancelled() }}
-        run: node pipelines/lexicon/src/cli/summary.ts --report-dir "$OUT/report" --title "Lexicon build (${FREQUENCY})" >> "$GITHUB_STEP_SUMMARY"
+        run: node pipelines/lexicon/src/cli/summary.ts --report-dir "$OUT/report" --title "Lexicon build (${FREQUENCY})" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload shards and reports
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}

@@ -37,6 +37,8 @@ export interface BuildOptions {
   prefetch?: number;
   now?: Date;
   log?: (msg: string) => void;
+  /** Words whose raw and normalised data are logged, to diagnose the real data from CI logs. */
+  trace?: ReadonlySet<string>;
 }
 
 export interface BuildReport {
@@ -53,6 +55,33 @@ export interface BuildReport {
   timingsMs: Record<string, number>;
 }
 
+/** Compact view of a raw wiktextract line for the build log (head lines, forms with tags, sense tags). */
+function traceRaw(raw: unknown): string {
+  const r = raw as {
+    word?: unknown;
+    pos?: unknown;
+    head_templates?: { name?: unknown; expansion?: unknown }[];
+    forms?: { form?: unknown; tags?: unknown; source?: unknown }[];
+    senses?: { tags?: unknown; glosses?: unknown; form_of?: unknown; alt_of?: unknown }[];
+  };
+  const forms = Array.isArray(r.forms)
+    ? r.forms
+        .slice(0, 40)
+        .map((f) => `${String(f.form)}[${Array.isArray(f.tags) ? f.tags.join(",") : ""}]${f.source ? "*" : ""}`)
+        .join(" ")
+    : "-";
+  const heads = Array.isArray(r.head_templates)
+    ? r.head_templates.map((h) => `${h.name}: ${h.expansion}`).join(" | ")
+    : "-";
+  const senses = Array.isArray(r.senses)
+    ? r.senses
+        .slice(0, 6)
+        .map((s) => JSON.stringify({ g: s.glosses, t: s.tags, fo: s.form_of, ao: s.alt_of }))
+        .join(" ")
+    : "-";
+  return `${String(r.word)} (${String(r.pos)}) heads: ${heads} || forms: ${forms} || senses: ${senses}`;
+}
+
 export async function buildLexicon(options: BuildOptions): Promise<{ index: LexiconIndex; report: BuildReport }> {
   const log = options.log ?? (() => {});
   const t0 = Date.now();
@@ -66,16 +95,22 @@ export async function buildLexicon(options: BuildOptions): Promise<{ index: Lexi
   const lines = typeof options.kaikki === "string" ? readLines(options.kaikki) : options.kaikki;
   const entries = readKaikki(lines, read, {
     // German entries of the kept parts of speech; also works on the all-languages raw dump.
-    keep: (raw) =>
-      typeof raw.pos === "string" &&
-      KEPT_RAW_POS.has(raw.pos) &&
-      (raw.lang_code === undefined || raw.lang_code === "de"),
+    keep: (raw) => {
+      const word = (raw as { word?: unknown }).word;
+      if (options.trace && typeof word === "string" && options.trace.has(word)) log(`trace raw ${traceRaw(raw)}`);
+      return (
+        typeof raw.pos === "string" &&
+        KEPT_RAW_POS.has(raw.pos) &&
+        (raw.lang_code === undefined || raw.lang_code === "de")
+      );
+    },
     onReject: (line, reason) => {
-      if (rejectedSamples.length < 20) rejectedSamples.push({ line, reason });
+      if (rejectedSamples.length < 50) rejectedSamples.push({ line, reason });
     },
   });
   for await (const e of entries) {
     const n = normaliseEntry(e);
+    if (options.trace?.has(e.word)) log(`trace normalised ${e.word} (${e.pos}): ${JSON.stringify(n)}`);
     if (n.kind === "lemma") {
       lemmas.push(n);
       if (n.auxDefaulted) auxDefaulted++;

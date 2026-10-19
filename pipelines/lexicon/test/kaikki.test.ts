@@ -42,6 +42,35 @@ describe("readKaikki", () => {
     expect(e).toEqual({ word: "Hund", pos: "noun", senses: [{ glosses: ["dog"] }] });
   });
 
+  it("drops odd items instead of whole entries and accepts null for optional fields", async () => {
+    const [e] = await collect(
+      readKaikki(
+        [
+          JSON.stringify({
+            word: "Freund",
+            pos: "noun",
+            forms: [{ form: "Freunde", tags: ["plural"], source: null }, { tags: ["plural"] }],
+            senses: [
+              {
+                glosses: ["friend", 7],
+                alt_of: [{ extra: "no word here" }],
+                examples: [{ text: "Er ist mein Freund.", translation: null }],
+              },
+            ],
+            sounds: null,
+          }),
+        ],
+        emptyReadStats(),
+      ),
+    );
+    expect(e).toEqual({
+      word: "Freund",
+      pos: "noun",
+      forms: [{ form: "Freunde", tags: ["plural"] }],
+      senses: [{ glosses: ["friend"], alt_of: [], examples: [{ text: "Er ist mein Freund." }] }],
+    });
+  });
+
   it("applies the cheap pre-filter before validation", async () => {
     const stats = emptyReadStats();
     const entries = await collect(readKaikki(sampleLines(), stats, { keep: (raw) => raw.pos === "verb" }));
