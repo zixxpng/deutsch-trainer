@@ -24,7 +24,7 @@ Each workstream edits only its own row and adds to "Blocked". The coordinator up
 | [WS-06](workstreams/ws-06-listening.md) | Listening: daily YouTube shuffle | 2 | 4 | not started | | G1 | 6a may start in Wave 1 |
 | [WS-07](workstreams/ws-07-flashcards.md) | Flashcards, Anki import, FSRS | 2 | 4 | not started | | G1, WS-12 | 7a and 7b may start in Wave 1 |
 | [WS-08](workstreams/ws-08-beginner-levels.md) | Beginner levels A1–B1 | own clock | 5 | waiting for books | | Owner decision 4 (books) | Procedure ready: guides/book-extraction.md |
-| [WS-09](workstreams/ws-09-platform.md) | Device platform: storage, backup, AI setup, apps | 1 and 3 | 2 | in review | ws-09/storage-backup | G0 | 9a: 9.1 Dexie store (100k events: Heute load ≈ 10 ms in Node) and 9.2 backup/restore (JSON or zip, keys opt-in) done as logic + web plumbing; CCR-004 pending. Profil UI (9.4/9.5) next; Pages deploy needs decision 3 |
+| [WS-09](workstreams/ws-09-platform.md) | Device platform: storage, backup, AI setup, apps | 1 and 3 | 2 | in review | ws-09/storage-backup | G0 | 9a: 9.1 Dexie store (100k events: Heute load ≈ 10 ms in Node) and 9.2 backup/restore (JSON or zip, keys opt-in) done as logic + web plumbing; CCR-007 pending. Profil UI (9.4/9.5) next; Pages deploy needs decision 3 |
 | [WS-10](workstreams/ws-10-learner-model.md) | Learner model, Heute, onboarding, exams | 3 | 3 | not started | | G2 | 10.1 may start in Wave 2 |
 | [WS-11](workstreams/ws-11-launch.md) | Quality, legal, release | 3 | 2 | not started | | G2 | 11.1 and 11.5 start in Wave 2 |
 | [WS-12](workstreams/ws-12-lexicon.md) | Lexicon and dictionary data | 1 | 2 | not started | | G0 | |

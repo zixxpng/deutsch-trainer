@@ -46,7 +46,7 @@ Template:
 - Additive or breaking: breaking for invalid data only
 - Decision: applied in WS-00
 
-## CCR-004: Abort signal, response headers and body stream for `NativeBridge.fetch`
+## CCR-007: Abort signal, response headers and body stream for `NativeBridge.fetch`
 - Requested by: WS-09, 2026-10-19
 - Change: `NativeBridge.fetch` init gains `signal?: AbortSignal`; the response gains
   `headers: { get(name: string): string | null }` and `body: ReadableStream<Uint8Array> | null` (null where the platform
