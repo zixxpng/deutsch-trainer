@@ -63,8 +63,8 @@ describe("assemble", () => {
     expect(rank("Band:noun")).toBe(rank("Band:noun:1"));
     expect(lex.entries.get("Obst:noun")?.level).toBe("A2");
     expect(lex.stats.overridesApplied).toBe(1);
-    // All but the two proper nouns and "bzw.", which the sample list does not contain.
-    expect(lex.stats.ranked).toBe(lex.stats.lemmas - 3);
-    expect(lex.entries.get("bzw.:other")?.frequencyRank).toBeUndefined();
+    // All but the two proper nouns and the three lemmas the sample list does not contain.
+    expect(lex.stats.ranked).toBe(lex.stats.lemmas - 5);
+    for (const id of ["bzw.:other", "usw.:adv", "Mai:noun"]) expect(lex.entries.get(id)?.frequencyRank).toBeUndefined();
   });
 });

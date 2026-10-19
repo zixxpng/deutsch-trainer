@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      SOURCES: ${{ github.workspace }}/../lexicon-sources
+      SOURCES: /home/runner/lexicon-sources
       OUT: ${{ github.workspace }}/pipelines/lexicon/dist
       FREQUENCY: ${{ inputs.frequency || 'hermitdave-2018-50k' }}
       KAIKKI_URLS: >-
@@ -42,7 +42,7 @@ jobs:
       FREQ_URL: https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_50k.txt
       NODE_OPTIONS: --max-old-space-size=5120
       # Entries whose raw and normalised data are printed in the build log (artifacts are not readable everywhere).
-      TRACE: anfangen,März,Bodensee,Mainz,dar,darstellen,eingemeindet,bzw.,Sozialisation,Schulsystem
+      TRACE: März,bzw.,ca.,usw.,vgl.,Chr.,eingemeinden,Sozialisation
     steps:
       - uses: actions/checkout@v4
 

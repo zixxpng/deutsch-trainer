@@ -282,9 +282,28 @@ export function cleanGloss(glosses: readonly string[] | undefined): string | und
   return undefined;
 }
 
+/**
+ * Usage qualifiers written in front of a gloss: "(archaic) a road" → ["archaic"]. Sense `tags` are not used for
+ * this: wiktextract copies head-line tags into every sense ("Märzen (obsolete)" would mark März obsolete).
+ */
+export function senseQualifiers(s: KaikkiSense): Set<string> {
+  const out = new Set<string>();
+  for (const g of s.raw_glosses ?? []) {
+    const m = /^\(([^)]*)\)/.exec(g.trim());
+    for (const w of m?.[1]?.split(/[,;]?\s+|,/) ?? []) if (w) out.add(w.toLowerCase());
+  }
+  return out;
+}
+
+const isDispreferred = (s: KaikkiSense) => [...senseQualifiers(s)].some((q) => DISPREFERRED_SENSE_TAGS.has(q));
+const isObsoleteSense = (s: KaikkiSense) => {
+  const q = senseQualifiers(s);
+  return q.has("obsolete") || q.has("archaic");
+};
+
 /** Senses in display order: ordinary senses before obsolete, archaic, rare or dialectal ones. */
 function orderedSenses(senses: readonly KaikkiSense[]): KaikkiSense[] {
-  const preferred = senses.filter((s) => !(s.tags ?? []).some((t) => DISPREFERRED_SENSE_TAGS.has(t)));
+  const preferred = senses.filter((s) => !isDispreferred(s));
   const rest = senses.filter((s) => !preferred.includes(s));
   return [...preferred, ...rest];
 }
@@ -371,21 +390,22 @@ export function normaliseEntry(e: KaikkiEntry): Normalised {
   if (!pos || (e.lang_code !== undefined && e.lang_code !== "de")) return { kind: "skip", reason: "pos" };
   const word = e.word.normalize("NFC").trim();
   // Abbreviations keep their dots ("bzw.", "Chr."); everything else is a single word.
-  const shapeOk = e.pos === "abbrev" ? ABBREVIATION.test(word) && word.length <= 12 : isWord(word) && word.length <= 40;
+  const isAbbrev = e.pos === "abbrev" || word.endsWith(".");
+  const shapeOk = isAbbrev ? ABBREVIATION.test(word) && word.length <= 12 : isWord(word) && word.length <= 40;
   if (!shapeOk || word.includes(":")) return { kind: "skip", reason: "lemma-shape" };
   if (e.senses.length === 0) return { kind: "skip", reason: "no-senses" };
   if (e.senses.every((s) => s.tags?.includes("misspelling"))) return { kind: "skip", reason: "misspelling" };
 
   // Inflected-form and alternative-spelling pages feed the inflection index only.
   // Contractions (im = in dem) and abbreviations (bzw. = beziehungsweise) point elsewhere but are worth an entry.
-  if (e.pos !== "contraction" && e.pos !== "abbrev" && e.senses.every(isFormOfSense) && !hasLemmaHead(e)) {
+  if (e.pos !== "contraction" && !isAbbrev && e.senses.every(isFormOfSense) && !hasLemmaHead(e)) {
     const targets = [
       ...new Set(e.senses.flatMap((s) => [...(s.form_of ?? []), ...(s.alt_of ?? [])].map((l) => l.word.trim()))),
     ].filter(isWord);
     if (targets.length === 0) return { kind: "skip", reason: "unresolvable-form-of" };
     return { kind: "form-of", form: word, pos, targets };
   }
-  if (e.senses.every((s) => (s.tags ?? []).some((t) => t === "obsolete" || t === "archaic"))) {
+  if (e.senses.every(isObsoleteSense)) {
     return { kind: "skip", reason: "obsolete" };
   }
 
@@ -436,9 +456,7 @@ export function normaliseEntry(e: KaikkiEntry): Normalised {
     ...(e.forms ?? []),
     ...principal.map((form) => ({ form, tags: ["principal-part"], source: "head" })),
     // Text tokenisers stop at the dot: "bzw." is read as "bzw".
-    ...(e.pos === "abbrev" && /^[^.]+\.$/.test(word)
-      ? [{ form: word.slice(0, -1), tags: ["alternative"], source: "head" }]
-      : []),
+    ...(isAbbrev && /^[^.]+\.$/.test(word) ? [{ form: word.slice(0, -1), tags: ["alternative"], source: "head" }] : []),
   ]);
   return { kind: "lemma", data, forms, isName: e.pos === "name", auxDefaulted };
 }

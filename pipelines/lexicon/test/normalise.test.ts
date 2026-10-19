@@ -49,6 +49,12 @@ describe("nouns", () => {
     expect((await lemma("Bahn")).data.glosses.en).toEqual(["railway; train", "a road or way"]);
   });
 
+  it("reads usage qualifiers from the gloss, not from sense tags copied from the head line", async () => {
+    const mai = await lemma("Mai");
+    expect(mai.data).toMatchObject({ gender: "m", plural: "Maie", glosses: { en: ["May (the fifth month)"] } });
+    expect(mai.forms.map((f) => f.form)).not.toContain("Maien"); // the obsolete form itself is not indexed
+  });
+
   it("flags proper nouns", async () => {
     const berlin = await lemma("Berlin");
     expect(berlin.isName).toBe(true);
@@ -122,6 +128,10 @@ describe("other parts of speech", () => {
       glosses: { en: ["respectively (short for beziehungsweise)"] },
     });
     expect(bzw.forms).toEqual([{ form: "bzw." }, { form: "bzw" }]);
+    // Also when Wiktionary files the abbreviation under another part of speech.
+    const usw = await lemma("usw.");
+    expect(usw.data).toMatchObject({ lemma: "usw.", pos: "adv" });
+    expect(usw.forms.map((f) => f.form)).toEqual(["usw.", "usw"]);
   });
 
   it("keeps contractions as entries even though their senses point elsewhere", async () => {
