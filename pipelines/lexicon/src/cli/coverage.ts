@@ -1,0 +1,109 @@
+// node src/cli/coverage.ts --data <lexicon dir> (--titles eval/coverage-titles.json | --texts <dir of .txt>)
+//   [--report <file>] [--enforce]
+// Token coverage on Klexikon and Wikipedia articles (12.2: ≥ 95 %). With --titles the articles are fetched from
+// the MediaWiki APIs (needs network, used in GitHub Actions); texts stay in memory and are not written anywhere.
+
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { z } from "zod";
+import { PIPELINE_DIR } from "../build.ts";
+import { coverage, htmlToText } from "../coverage.ts";
+import { LexiconStore } from "../store.ts";
+
+const TARGET = 0.95;
+const USER_AGENT = "deutsch-trainer-lexicon-coverage/1.0 (CI check; https://github.com/zixxpng/deutsch-trainer)";
+
+const TitlesSchema = z.object({
+  description: z.string(),
+  sources: z.array(z.object({ id: z.string(), api: z.string().url(), titles: z.array(z.string()) })),
+});
+
+const { values } = parseArgs({
+  options: {
+    data: { type: "string", default: join(PIPELINE_DIR, "dist/lexicon") },
+    titles: { type: "string" },
+    texts: { type: "string" },
+    report: { type: "string" },
+    enforce: { type: "boolean", default: false },
+  },
+});
+
+const MediaWikiSchema = z.object({
+  query: z
+    .object({
+      pages: z.array(z.object({ title: z.string(), extract: z.string().optional(), missing: z.boolean().optional() })),
+    })
+    .optional(),
+  parse: z.object({ title: z.string(), text: z.string() }).optional(),
+});
+
+async function fetchArticle(api: string, title: string): Promise<string | null> {
+  const get = async (params: Record<string, string>) => {
+    const url = `${api}?${new URLSearchParams({ format: "json", formatversion: "2", redirects: "1", ...params })}`;
+    const res = await fetch(url, { headers: { "User-Agent": USER_AGENT } });
+    if (!res.ok) return null;
+    return MediaWikiSchema.parse(await res.json());
+  };
+  const extract = await get({ action: "query", prop: "extracts", explaintext: "1", titles: title }).catch(() => null);
+  const text = extract?.query?.pages[0]?.extract;
+  if (text && text.trim().length > 200) return text;
+  const parsed = await get({ action: "parse", page: title, prop: "text" }).catch(() => null);
+  return parsed?.parse ? htmlToText(parsed.parse.text) : null;
+}
+
+const texts: { id: string; text: string }[] = [];
+const missing: string[] = [];
+if (values.titles) {
+  const list = TitlesSchema.parse(JSON.parse(readFileSync(values.titles, "utf8")));
+  for (const source of list.sources) {
+    for (const title of source.titles) {
+      const text = await fetchArticle(source.api, title);
+      if (text) texts.push({ id: `${source.id}:${title}`, text });
+      else missing.push(`${source.id}:${title}`);
+    }
+  }
+} else if (values.texts) {
+  for (const f of readdirSync(values.texts)
+    .filter((x) => x.endsWith(".txt"))
+    .sort()) {
+    texts.push({ id: f, text: readFileSync(join(values.texts, f), "utf8") });
+  }
+} else {
+  console.error("coverage.ts needs --titles <file> or --texts <dir>");
+  process.exit(2);
+}
+
+const store = new LexiconStore(resolve(values.data));
+const result = coverage(texts, store);
+const bySource: Record<string, { texts: number; tokens: number; resolved: number; coverage: number }> = {};
+for (const t of result.perText) {
+  const src = values.titles ? (t.id.split(":")[0] ?? "local") : "local";
+  const s = bySource[src] ?? { texts: 0, tokens: 0, resolved: 0, coverage: 0 };
+  bySource[src] = s;
+  s.texts++;
+  s.tokens += t.tokens;
+  s.resolved += Math.round(t.coverage * t.tokens);
+  s.coverage = s.tokens === 0 ? 0 : s.resolved / s.tokens;
+}
+const report = {
+  dataVersion: store.index.dataVersion,
+  target: TARGET,
+  met: result.coverage >= TARGET,
+  missing,
+  bySource,
+  ...result,
+};
+const reportPath = resolve(values.report ?? join(values.data, "../report/coverage-report.json"));
+mkdirSync(dirname(reportPath), { recursive: true });
+writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+
+console.log(
+  `coverage: ${(result.coverage * 100).toFixed(1)} % of ${result.tokens} tokens in ${result.texts} texts ` +
+    `(target ${TARGET * 100} %: ${report.met ? "met" : "NOT met"})`,
+);
+for (const [src, s] of Object.entries(bySource)) {
+  console.log(`  ${src}: ${(s.coverage * 100).toFixed(1)} % of ${s.tokens} tokens in ${s.texts} texts`);
+}
+if (missing.length > 0) console.log(`  not fetched: ${missing.join(", ")}`);
+if (values.enforce && !report.met) process.exit(1);
