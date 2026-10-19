@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deutsch-Trainer</title>
+<meta name="description" content="Adaptiver Deutsch-Trainer für B2 und C1: Kurs nach Aspekte neu, Grammatik, Wortschatz, Lesen und Sprechen mit Feedback.">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1f26" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Deutsch">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161b'/%3E%3Crect x='14' y='36' width='36' height='10' fill='%23ffd84a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23ffffff'%3Ede%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#heute" data-v="heute" aria-label="Deutsch-Trainer, zur Startseite"><span class="brand-mark" aria-hidden="true">de</span><span class="brand-name">Deutsch-<span>Trainer</span></span></a>
+    <nav class="tabs" aria-label="Bereiche">
+      <button type="button" data-v="heute"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span>Heute</span></button>
+      <button type="button" data-v="kurs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.6c3-1.3 6-1.1 9 .9 3-2 6-2.2 9-.9V19c-3-1.3-6-1.1-9 .9-3-2-6-2.2-9-.9z"/><path d="M12 6.5v13.4"/></svg><span>Kurs</span></button>
+      <button type="button" data-v="ueben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg><span>Üben</span></button>
+      <button type="button" data-v="sprechen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Sprechen</span></button>
+      <button type="button" data-v="gram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9.5h16M9.5 4v16"/></svg><span>Grammatik</span></button>
+    </nav>
+    <div class="today" title="Aufgaben heute"><span id="todayTxt">Heute 0/30</span><span class="meter" aria-hidden="true"><i id="todayBar"></i></span></div>
+  </div>
+</header>
+
+<main id="main" class="app" tabindex="-1">
+
+  <!-- ===== Heute ===== -->
+  <section class="view" id="v-heute" aria-labelledby="heuteTitle" hidden></section>
+
+  <!-- ===== Kurs ===== -->
+  <section class="view" id="v-kurs" aria-labelledby="kursTitle" hidden>
+    <div id="kursList" class="view">
+      <div class="pagehead">
+        <h1 id="kursTitle" tabindex="-1">Kurs</h1>
+        <p class="lede">Zwanzig Kapitel, geordnet wie das Lehrwerk <i>Aspekte neu</i>: Themen, Grammatik, Wortschatz und Redemittel zu jedem Kapitel.</p>
+      </div>
+      <div class="seg lvseg" id="lvSeg" role="group" aria-label="Niveau"><button type="button" data-lv="B2">B2</button><button type="button" data-lv="C1">C1</button></div>
+      <div id="kursNext"></div>
+      <ol class="chapters" id="chapters"></ol>
+    </div>
+    <article id="kursChap" class="view" hidden></article>
+  </section>
+
+  <!-- ===== Üben ===== -->
+  <section class="view" id="v-ueben" aria-labelledby="uebenTitle" hidden>
+    <div id="hub" class="view"></div>
+    <div id="sess" class="view" hidden>
+      <div class="sesshead">
+        <button class="iconbtn" id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="backTxt">Übersicht</span></button>
+        <div class="sesstitle"><h1 id="sTitle" tabindex="-1"></h1><span class="tag" id="sTag"></span></div>
+        <button class="iconbtn" id="ruleBtn" type="button" aria-expanded="false" aria-controls="ruleBox">Regel</button>
+      </div>
+      <div class="rulebox" id="ruleBox" hidden></div>
+      <div class="modes" id="modes" role="group" aria-label="Übungsmodus"></div>
+      <div class="subbar">
+        <p class="note" id="modeDesc"></p>
+        <button class="iconbtn" id="openSet" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Filter</button>
+        <button class="toggle" id="speakTog" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Laut-Modus</button>
+      </div>
+      <div class="card pop" id="card"></div>
+    </div>
+  </section>
+
+  <!-- ===== Prüfung (erreichbar über Üben) ===== -->
+  <section class="view" id="v-pruef" aria-label="Prüfung" hidden>
+    <div class="card exam" id="xBody"></div>
+  </section>
+
+  <!-- ===== Sprechen ===== -->
+  <section class="view" id="v-sprechen" aria-labelledby="szTitle" hidden>
+    <div id="szList" class="view"></div>
+    <article id="szPage" class="view" hidden></article>
+  </section>
+
+  <!-- ===== Redemittel (erreichbar über Sprechen) ===== -->
+  <section class="view" id="v-chunks" aria-labelledby="chTitle" hidden>
+    <div class="chap-nav"><button type="button" class="iconbtn" id="chToSz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Sprechen</button></div>
+    <div class="pagehead">
+      <h1 id="chTitle" tabindex="-1">Redemittel</h1>
+      <p class="lede">Feste Wendungen fürs Sprechen und Schreiben, nach Funktion sortiert. Üben oder in der Liste nachschlagen.</p>
+    </div>
+    <div class="seg" id="chSeg" role="group" aria-label="Ansicht"><button type="button" data-cv="ueben">Üben</button><button type="button" data-cv="liste">Liste</button></div>
+    <div class="modes" id="chSide" role="group" aria-label="Sprechen oder Schreiben"></div>
+    <div class="cats" id="chCats" role="group" aria-label="Funktionen"></div>
+    <p class="note" id="chCount"></p>
+    <div id="chPractice" class="view">
+      <div class="modes" id="chModes" role="group" aria-label="Übungsart"></div>
+      <div class="card pop" id="chCard"></div>
+    </div>
+    <div id="chList" class="view" hidden>
+      <label class="sr-only" for="chSearch">Redemittel durchsuchen</label>
+      <input class="search" id="chSearch" type="search" placeholder="Redemittel durchsuchen" autocomplete="off">
+      <div id="chListBody" class="view"></div>
+    </div>
+  </section>
+
+  <!-- ===== Grammatik ===== -->
+  <section class="view" id="v-gram" aria-labelledby="gramTitle" hidden>
+    <div class="pagehead">
+      <h1 id="gramTitle" tabindex="-1">Grammatik</h1>
+      <p class="lede">Alle Regeln an einem Ort, mit Tabellen und Beispielen. Jede Regel führt direkt zur passenden Übung.</p>
+    </div>
+    <label class="sr-only" for="gramSearch">Grammatik durchsuchen</label>
+    <input class="search" id="gramSearch" type="search" placeholder="Suchen, z. B. Passiv, wer, indem" autocomplete="off">
+    <div class="seg lvseg3" id="gramLv" role="group" aria-label="Niveau filtern"><button type="button" data-lv="">Alle</button><button type="button" data-lv="G">Basis</button><button type="button" data-lv="B2">B2</button><button type="button" data-lv="C1">C1</button></div>
+    <div id="gramBody" class="view"></div>
+  </section>
+
+  <!-- ===== Fortschritt ===== -->
+  <section class="view" id="v-stats" aria-labelledby="statsTitle" hidden></section>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="panelhead"><h2 id="setTitle">Filter und Optionen</h2><button class="iconbtn" id="closeSet" type="button">Fertig</button></div>
+    <div class="group"><h3>Thema</h3><div class="chips" id="fCtx"></div></div>
+    <div class="group"><h3>Kasus</h3><div class="chips" id="fCase"></div></div>
+    <div class="group"><h3>Artikel</h3><div class="chips" id="fDet"></div></div>
+    <div class="group"><h3>Optionen</h3><div class="chips" id="fOpt"></div></div>
+    <p class="note">Die Filter gelten für die Kasus-Übungen.</p>
+  </div>
+</div>
+
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

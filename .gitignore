@@ -1,0 +1,13 @@
+# Lehrbücher (urheberrechtlich geschützt, nicht weitergeben)
+*.pdf
+
+# alte Einzeldatei, ersetzt durch src/ + dist/
+B2 Grammatik-Trainer.html
+
+# lokale Werkzeuge
+.claude/
+skills-lock.json
+node_modules/
+
+# System
+.DS_Store
