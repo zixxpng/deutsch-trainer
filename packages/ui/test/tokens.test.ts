@@ -1,9 +1,11 @@
+// @vitest-environment node
 // Guards the design tokens: a token change that breaks contrast, the dark palette or the motion range fails CI.
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { isHexColor, parseHex, relativeLuminance } from "../src/tokens/contrast.js";
 import { type TokenSheet, palette, readTokenSheet } from "../src/tokens/css.js";
+import { COLOR_TOKENS } from "../src/tokens/names.js";
 import { checkPairs, contrastReport } from "../src/tokens/report.js";
 
 const css = readFileSync(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
@@ -65,6 +67,13 @@ describe("colour tokens", () => {
     const bg = relativeLuminance(parseHex(get(dark, "bg")));
     expect(bg).toBeGreaterThan(0.01);
     expect(bg).toBeLessThan(0.05);
+  });
+
+  it("lists every colour token (except deprecated aliases) in COLOR_TOKENS for the gallery", () => {
+    const own = [...sheet.theme]
+      .filter(([k, v]) => k.startsWith("--color-") && !isAlias(v))
+      .map(([k]) => k.slice("--color-".length));
+    expect([...COLOR_TOKENS]).toEqual(own);
   });
 
   it("keeps the light theme on paper, not pure white", () => {

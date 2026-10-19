@@ -1,6 +1,7 @@
 # @dt/ui
 
-Design system of Deutsch-Trainer 2.0: tokens, fonts and (from task 1.2) the shared components.
+Design system of Deutsch-Trainer 2.0: tokens, fonts and the shared components. See them all at `/dev/ui` in a
+web build (`pnpm dev`, then open http://localhost:5173/dev/ui).
 
 **Owning workstream:** [WS-01 (Design system, shell, navigation)](../../docs/plan/workstreams/ws-01-design-system.md)
 
@@ -158,8 +159,9 @@ translucent sticky header.
 | `ease-out` | `cubic-bezier(0.2, 0.7, 0.2, 1)` | things entering (default) |
 | `ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | things leaving |
 | `ease-in-out` | `cubic-bezier(0.45, 0, 0.25, 1)` | things moving on screen |
-| `animate-fade-in`, `animate-fade-out`, `animate-rise-in` | built from the tokens above | enter and exit |
-| `animate-spin`, `animate-pulse` | loaders | stopped by the reduced-motion safety net |
+| `animate-fade-in`, `-fade-out`, `-rise-in`, `-scale-in` | built from the tokens above | enter and exit (feedback, popovers, dialogs) |
+| `animate-slide-up`, `-slide-down`, `-slide-in-end`, `-slide-out-end` | built from the tokens above | sheets: bottom drawer on phones, side panel from 768 px |
+| `animate-spin`, `-pulse`, `-indeterminate` | loaders | stopped by the reduced-motion safety net |
 
 Motion is subtle and purposeful; with reduced motion all durations are 0 (see above). Use `transition` with the
 default duration rather than raw `duration-150`.
@@ -183,9 +185,47 @@ any CDN; the e2e tests fail if one does.
 German text, „“ quotes, – and € are in the latin subset. Licences: SIL Open Font License 1.1, texts in
 [`fonts/`](fonts/); the shipped CSS keeps the copyright notice. The "Über und Lizenzen" page (WS-09) should list both.
 
+## Components
+
+All exported from `@dt/ui`, built on React Aria Components (keyboard, focus management, screen reader semantics)
+and styled only with the tokens. Features compose these; when two features need the same pattern, it moves here
+(WS-01 reviews UI pull requests for that).
+
+| Group | Components | Notes |
+| --- | --- | --- |
+| Actions | `Button` (primary, secondary, raised, ghost, danger; md 44 px, lg 50 px; `isPending`), `IconButton`, `Link`, `SegmentedControl`, `Toggle`, `Chip`, `ChipGroup` | `IconButton` needs `label` (name + tooltip). `raised` is the secondary action on tinted panels. `Toggle` is a switch. `SegmentedControl` is a radio group. |
+| Layout | `Card` (surface, inset, highlight), `List` + `ListItem` (static, `href`, `onPress`), `Section` | `Section` is a region named by its h2/h3. |
+| Overlays | `Dialog`, `Sheet`, `DialogTrigger`, `Popover`, `Tooltip` + `TooltipTrigger`, `ToastRegion` + `showToast` | `Sheet` is a bottom drawer below 768 px and a side panel above. Toasts: the shell mounts one `ToastRegion` (task 1.3); `showToast({ title, description, tone })` from anywhere. |
+| Data | `Tabs`/`TabList`/`Tab`/`TabPanel`, `ProgressBar`, `ProgressRing`, `LevelBadge`, `ArticleTag`, `StatTile`, `Bars`, `Sparkline`, `EmptyState`, `Skeleton`, `SkeletonText`, `Loading` | Charts: one series, thin marks, hover and keyboard tooltip, a hidden table with every value. |
+| Input | `TextField` (`variant="answer"` for German answers), `TextArea` (word counter, `minWords`/`maxWords`), `UmlautBar`, `SearchField` | `UmlautBar` inserts at the caret of `targetRef` and fires the field's `onChange`; shift is one-shot. |
+| Learning | `ExerciseFrame`, `ExerciseSentence`, `Gap`, `ChoiceGroup` + `ChoiceOption`, `Tile` + `TileGroup`, `ChatLog` + `ChatBubble`, `Flashcard`, `AudioPlayerBar`, `WordPopover`, `FeedbackPanel` | Shells for later lanes: `AudioPlayerBar` (the caller owns playback), `WordPopover` (content from WS-12), `FeedbackPanel` (error list from WS-03). |
+
+Conventions:
+
+- **German strings** built into components (Schließen, Lücke, Wörter …) live in `src/strings.ts` and can be overridden
+  per prop, so i18n (task 1.7) can take them over.
+- **The app provides** React Aria's `I18nProvider locale="de-DE"` and `RouterProvider` (in
+  `apps/web/src/routes/__root.tsx`), so number formats are German ("60 %") and `href` navigates client-side.
+- **Status is never colour alone**: correct/wrong options and tiles carry an icon and a hidden "richtig"/"falsch",
+  feedback says the verdict in words, the article is always written next to its tint.
+- **Live regions**: `ExerciseFrame` announces its feedback slot, `ChatLog` is a log, `Flashcard` announces the back on
+  the first flip, `Loading` says "Wird geladen …" once.
+- **Choices made**: Sheet uses React Aria's stable `Modal` (the new React Aria `Sheet` with swipe and snap points can
+  replace it with the motion work in 1.4); Toast wraps React Aria's `UNSTABLE_Toast*` API in one file; the audio
+  position is a native range input because React Aria's slider cannot say "1:23 von 4:56".
+
+## Gallery
+
+`/dev/ui` (`apps/web/src/dev-ui`) shows every component and state, colour swatches with their current values, the
+text styles, and a theme switch (System / Hell / Dunkel) plus a reduced-motion switch that set the `<html>`
+attributes for the visit. It is part of the web build so the Playwright tests (which run against the production
+build) reach it, but it is never linked, sets `noindex`, and its code is a separate chunk (about 81 KB gzip) loaded
+only when the URL is opened. `flags.devGallery` leaves it out of the single-file build.
+
 ## Tests
 
-`pnpm --filter @dt/ui test` runs `test/tokens.test.ts`, which parses `tokens.css` and fails when:
+`pnpm --filter @dt/ui test` runs the component tests (Testing Library, jsdom, German locale: roles, names, keyboard,
+states, callbacks) and `test/tokens.test.ts`, which parses `tokens.css` and fails when:
 
 - a pair in `src/tokens/pairs.ts` falls below WCAG 2.2 AA in light or dark (4.5:1 text, 3:1 focus/controls/fills);
 - the two dark blocks (system and `data-theme`) differ, or a colour token has no dark value;
@@ -195,7 +235,9 @@ German text, „“ quotes, – and € are in the latin subset. Licences: SIL O
 - `contrast-report.md` is out of date. After an intended token change run `pnpm --filter @dt/ui test -u`.
 
 The Playwright spec `apps/web/e2e/design-tokens.spec.ts` checks the same rules in the built app: theme switching,
-reduced motion, fonts from the app's own origin and from the offline single-file build.
+reduced motion, fonts from the app's own origin and from the offline single-file build. `apps/web/e2e/dev-ui.spec.ts`
+runs axe (no serious or critical violations) on the gallery in light and dark, also with a dialog and a sheet open,
+checks 360 px for horizontal scrolling, and drives a choice exercise and the umlaut bar by keyboard.
 
 ## From the legacy app
 

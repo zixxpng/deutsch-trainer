@@ -13,10 +13,12 @@ const sizes = [
 test("capture review screenshots", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "captured once; sizes are set per shot");
   await page.goto("/");
-  const hrefs = await page
+  const navHrefs = await page
     .getByRole("navigation", { name: "Hauptnavigation" })
     .getByRole("link")
     .evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? ""));
+  // The WS-01 component gallery is not in the nav but is part of every UI review.
+  const hrefs = [...navHrefs, "/dev/ui"];
 
   for (const size of sizes) {
     await page.setViewportSize({ width: size.width, height: size.height });

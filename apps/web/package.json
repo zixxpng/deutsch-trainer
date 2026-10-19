@@ -22,6 +22,7 @@
     "@tanstack/react-router": "^1.99.0",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",
+    "react-aria-components": "^1.22.1",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {

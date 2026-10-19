@@ -1,0 +1,34 @@
+import type { ReactNode } from "react";
+import { cx } from "../lib/cx.js";
+
+export interface EmptyStateProps {
+  title: ReactNode;
+  description?: ReactNode;
+  /** A lucide icon; shown in a soft circle. */
+  icon?: ReactNode;
+  /** The one thing to do next (a Button or Link). */
+  action?: ReactNode;
+  /** Heading level of the title in the page outline. */
+  level?: 2 | 3;
+  className?: string;
+}
+
+/** What a list or page shows before there is anything in it: say what goes here and how to start. */
+export function EmptyState({ title, description, icon, action, level = 2, className }: EmptyStateProps) {
+  const Heading = level === 2 ? "h2" : "h3";
+  return (
+    <div className={cx("flex flex-col items-center gap-3 rounded-lg bg-surface px-5 py-8 text-center", className)}>
+      {icon && (
+        <span
+          aria-hidden="true"
+          className="grid size-12 place-items-center rounded-full bg-surface-2 text-ink-2 [&_svg]:size-6"
+        >
+          {icon}
+        </span>
+      )}
+      <Heading className="type-subheading">{title}</Heading>
+      {description && <p className="max-w-sm text-ink-2 text-sm">{description}</p>}
+      {action && <div className="mt-1 flex flex-wrap justify-center gap-2">{action}</div>}
+    </div>
+  );
+}
