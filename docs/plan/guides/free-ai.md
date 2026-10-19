@@ -33,13 +33,14 @@ The desktop and Android apps send requests through Tauri's native HTTP client, s
 | Cerebras | about 1 million tokens/day, 30 requests/minute | sent to Cerebras | Context may be limited on the free tier |
 | Mistral "Experiment" | about 1 request/second, large monthly token allowance | free tier requires opting in to training on your data | European company; strong in German; phone verification |
 
-| **Google AI Studio (Gemini)** — default | per model, e.g. Gemini Flash ≈ 10 requests/minute and ≈ 1,500 requests/day; Pro models much lower | free-tier content may be used to improve Google's products; human reviewers may read it | Not available for apps serving users in the EU/EEA, Switzerland or UK — the platform targets other regions. Best free German quality, JSON schema output, works from the browser |
+| **Google AI Studio (Gemini)** — default | per model and project. **Not verified in October 2026:** the official rate-limit page couldn't be read from the build container, and community reports since December 2025 mention free daily caps as low as 20 requests/day for Flash models (earlier figures: ≈ 10 requests/minute, ≈ 1,500/day). Check the AI Studio quota page before writing setup texts | free-tier content may be used to improve Google's products; human reviewers may read it | Not available for apps serving users in the EU/EEA, Switzerland or UK — the platform targets other regions. Best free German quality, JSON schema output, works from the browser |
 
 Excluded: **GitHub Models** (retired in July 2026), paid keys of any provider.
 
 ## 3. How the app uses AI (so free limits last)
 
-- One adapter for all providers: OpenAI-compatible chat completions (`/v1/chat/completions`), plus Ollama's native API.
+- One adapter interface for all providers: Gemini's native API (default), OpenAI-compatible chat completions
+  (`/v1/chat/completions`) for OpenRouter, Groq, Cerebras, Mistral and LM Studio, plus Ollama's native API.
   Learners can add any other OpenAI-compatible endpoint by URL, key and model name.
 - Requests per feature (approximate):
   - Role-play turn: 1 request (partner reply). Corrections: 1 request per turn in "live" mode, or 1 request at the end in
@@ -89,3 +90,33 @@ Schreib keine persönlichen Daten in Übungen oder Rollenspiele. Für volle Priv
 
 `evals/` runs the grading, role-play and reading evals against each recommended provider/model using the owner's own free
 keys or a local model. Results decide the "empfohlen" badges in settings and are committed as `evals/results/<date>.md`.
+
+## 7. Implementation status (WS-09, `packages/ai`, October 2026)
+
+Adapters: `GeminiClient` (REST v1beta, SSE streaming, `responseJsonSchema`), `OpenAICompatibleClient` (SSE, JSON mode
+per provider), `OllamaClient` (`/api/chat` NDJSON, `/api/tags`, `format` schema), `ChromeTranslatorClient`
+(feature-detected, translation only), `NoAIClient`. `ClaudeSampleClient` is left for the personal claude.ai edition (9.10).
+All requests go through `NativeBridge.fetch`; keys are read from the secure store at call time, sent in headers (never in
+URLs) and redacted from kept error details.
+
+Presets and **provisional** default models (from the providers' documentation in October 2026; the evals replace them):
+
+| Preset | Base URL | Default model | Web build | JSON |
+| --- | --- | --- | --- | --- |
+| Gemini (default) | `https://generativelanguage.googleapis.com/v1beta` | `gemini-3.8-flash` (newest stable Flash; `gemini-3.7-flash` was deprecated on 2026-10-08) | yes | JSON Schema |
+| Ollama | `http://localhost:11434` | none: the learner picks an installed model | after allowing the origin | JSON Schema (`format`) |
+| LM Studio | `http://localhost:1234/v1` | none: a loaded model | after switching on CORS | JSON Schema |
+| OpenRouter | `https://openrouter.ai/api/v1` | `openrouter/free` (free-models router; picks a free model per request) | yes | JSON Schema |
+| Groq | `https://api.groq.com/openai/v1` | `openai/gpt-oss-120b` | no | JSON mode |
+| Cerebras | `https://api.cerebras.ai/v1` | `gpt-oss-120b` | no (unverified) | JSON mode |
+| Mistral | `https://api.mistral.ai/v1` | `mistral-small-latest` | no | JSON mode |
+| Eigener Anbieter | entered by the learner | entered by the learner | the connection test decides | instruction only |
+
+Behaviour: JSON replies are repaired (code fences, prose around the JSON, trailing commas, comments) and validated with
+Zod; one retry shows the model its error; then `bad_output`. A 429 blocks further calls to that provider until the
+`retry-after` / Gemini `RetryInfo` / OpenRouter reset time has passed; nothing retries automatically. OpenRouter
+one-click connect uses OAuth PKCE (verifier in session storage, exchange on return, key into the secure store).
+
+Verification: contract and response tests use **documentation-based fixtures** (`packages/ai/test/fixtures/README.md`);
+nothing has been checked against a live provider yet. Gate 1 needs one local (Ollama or LM Studio) and one free cloud
+provider (Gemini) tested live with the owner's key.

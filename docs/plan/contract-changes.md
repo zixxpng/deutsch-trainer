@@ -60,3 +60,15 @@ Template:
   WS-06 (may read headers such as ETag)
 - Additive or breaking: additive
 - Decision: pending
+
+## CCR-005: `"gemini"` as an `AIProviderConfig.kind`
+- Requested by: WS-09, 2026-10-19
+- Change: `AIProviderConfig.kind` gains `"gemini"` (and the id comment lists `"gemini"`).
+- Why: owner decision 1 makes Gemini the default provider, and `GeminiClient` uses Gemini's native API (streaming,
+  JSON Schema output), but the kind union only knows `"openai-compatible" | "ollama" | "claude-sample" | "chrome-translator"`.
+- Workaround until decided: `configFromPreset("gemini")` reports kind `"openai-compatible"` (Gemini also serves that API)
+  and `createAIClient` routes the reserved id `"gemini"` to `GeminiClient`. After the change, only the preset and the
+  router change in `@dt/ai`.
+- Affected workstreams: WS-09 (presets, setup screen), WS-04 and WS-03 only if they switch on `kind` (they shouldn't need to)
+- Additive or breaking: additive
+- Decision: pending
