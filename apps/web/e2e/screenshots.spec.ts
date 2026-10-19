@@ -28,7 +28,12 @@ test("capture review screenshots", async ({ page }, testInfo) => {
         await page.goto(href);
         await page.getByRole("heading", { level: 1 }).waitFor();
         const name = href === "/" ? "heute" : href.slice(1).replaceAll("/", "-");
+        // Full-page captures keep the original viewport, which pins bottom-sticky bars (the exercise
+        // action bar) over content further down; grow the viewport to the page so they sit in place.
+        const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+        await page.setViewportSize({ width: size.width, height: Math.max(size.height, pageHeight) });
         await page.screenshot({ path: `${outDir}/${name}-${size.name}-${scheme}.png`, fullPage: true });
+        await page.setViewportSize({ width: size.width, height: size.height });
       }
     }
   }
