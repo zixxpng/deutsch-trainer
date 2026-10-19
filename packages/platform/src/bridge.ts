@@ -1,41 +1,95 @@
 import type { BuildTarget, NativeBridge } from "@dt/core";
 
-export function createWebNativeBridge(target: BuildTarget = "web"): NativeBridge {
-  const store = new Map<string, string>();
+/**
+ * What `NativeBridge.fetch` needs for streaming AI replies and rate limits, beyond contract v1 (requested in CCR-004):
+ * an abort signal, the response headers (retry-after) and the body as a stream. The bridges in this package
+ * implement it; AI adapters treat the extra fields as optional, so a plain v1 bridge still works (without
+ * incremental streaming).
+ */
+export interface BridgeFetchInit {
+  method?: string | undefined;
+  headers?: Record<string, string> | undefined;
+  body?: string | undefined;
+  timeoutMs?: number | undefined;
+  signal?: AbortSignal | undefined;
+}
+
+export interface BridgeResponse {
+  status: number;
+  headers: { get(name: string): string | null };
+  /** null when the platform can't stream (then use text()). */
+  body: ReadableStream<Uint8Array> | null;
+  text(): Promise<string>;
+  json<T>(): Promise<T>;
+}
+
+export interface WebNativeBridge extends NativeBridge {
+  fetch(url: string, init?: BridgeFetchInit): Promise<BridgeResponse>;
+}
+
+export interface WebNativeBridgeOptions {
+  /** Persistent secure store (the web platform passes IndexedDB); defaults to memory only. */
+  secureStore?: NativeBridge["secureStore"] | undefined;
+  /** For tests; defaults to the global fetch. */
+  fetchImpl?: typeof fetch | undefined;
+}
+
+/** Aborts when `outer` aborts, or after `timeoutMs` if the response headers haven't arrived by then. */
+function linkedSignal(outer: AbortSignal | undefined, timeoutMs: number | undefined) {
+  if (!outer && !timeoutMs) return { signal: undefined, settle() {} };
+  const controller = new AbortController();
+  const abort = () => controller.abort(outer?.reason);
+  if (outer?.aborted) abort();
+  else outer?.addEventListener("abort", abort, { once: true });
+  const timer = timeoutMs
+    ? setTimeout(() => controller.abort(new DOMException("Timeout", "TimeoutError")), timeoutMs)
+    : undefined;
+  return {
+    signal: controller.signal,
+    settle() {
+      if (timer) clearTimeout(timer);
+    },
+  };
+}
+
+function memorySecureStore(): NativeBridge["secureStore"] {
+  const memory = new Map<string, string>();
+  return {
+    async get(key: string) {
+      return memory.get(key) ?? null;
+    },
+    async set(key: string, value: string) {
+      memory.set(key, value);
+    },
+    async remove(key: string) {
+      memory.delete(key);
+    },
+  };
+}
+
+export function createWebNativeBridge(target: BuildTarget = "web", opts: WebNativeBridgeOptions = {}): WebNativeBridge {
+  const doFetch = opts.fetchImpl ?? ((...args: Parameters<typeof fetch>) => fetch(...args));
 
   return {
     target,
     async fetch(url, init) {
-      let signal: AbortSignal | undefined;
-      let timeoutId: ReturnType<typeof setTimeout> | undefined;
-
-      if (init?.timeoutMs) {
-        const controller = new AbortController();
-        signal = controller.signal;
-        timeoutId = setTimeout(() => controller.abort(), init.timeoutMs);
-      }
-
+      const link = linkedSignal(init?.signal, init?.timeoutMs);
       try {
-        const fetchInit: RequestInit = {
-          method: init?.method ?? "GET",
-        };
+        const fetchInit: RequestInit = { method: init?.method ?? "GET" };
         if (init?.headers) fetchInit.headers = init.headers;
-        if (init?.body) fetchInit.body = init.body;
-        if (signal) fetchInit.signal = signal;
+        if (init?.body !== undefined) fetchInit.body = init.body;
+        if (link.signal) fetchInit.signal = link.signal;
 
-        const res = await fetch(url, fetchInit);
-
+        const res = await doFetch(url, fetchInit);
         return {
           status: res.status,
-          async text() {
-            return res.text();
-          },
-          async json<T>() {
-            return res.json() as Promise<T>;
-          },
+          headers: res.headers,
+          body: res.body,
+          text: () => res.text(),
+          json: <T>() => res.json() as Promise<T>,
         };
       } finally {
-        if (timeoutId) clearTimeout(timeoutId);
+        link.settle();
       }
     },
     canFetchCrossOrigin(_url: string) {
@@ -75,17 +129,7 @@ export function createWebNativeBridge(target: BuildTarget = "web"): NativeBridge
       }, 100);
       return true;
     },
-    secureStore: {
-      async get(key: string) {
-        return store.get(key) ?? null;
-      },
-      async set(key: string, value: string) {
-        store.set(key, value);
-      },
-      async remove(key: string) {
-        store.delete(key);
-      },
-    },
+    secureStore: opts.secureStore ?? memorySecureStore(),
   };
 }
 

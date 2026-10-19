@@ -1,15 +1,16 @@
-import type { FeatureId, LearnerState, LearningEvent, ProgressStore, Skill } from "@dt/core";
+import type { FeatureId, LearnerState, LearningEvent, ProgressStore } from "@dt/core";
+import { type StateReducer, basicStateReducer, compareEvents, deriveState } from "./derive.js";
 
-const byTime = (a: LearningEvent, b: LearningEvent) => a.ts - b.ts || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-
-/** In-memory ProgressStore for tests and the single-file build until WS-09 adds the Dexie store. */
+/** In-memory ProgressStore for tests; the apps and builds use DexieProgressStore. */
 export class MemoryProgressStore implements ProgressStore {
   private events: LearningEvent[] = [];
   private ids = new Set<string>();
   private listeners: Set<(s: LearnerState) => void> = new Set();
   private cachedState: LearnerState | null = null;
+  private reducer: StateReducer;
 
-  constructor(initialEvents: LearningEvent[] = []) {
+  constructor(initialEvents: LearningEvent[] = [], opts: { reducer?: StateReducer } = {}) {
+    this.reducer = opts.reducer ?? basicStateReducer;
     this.insert(initialEvents);
   }
 
@@ -56,48 +57,8 @@ export class MemoryProgressStore implements ProgressStore {
   }
 
   async state(): Promise<LearnerState> {
-    if (this.cachedState) {
-      return this.cachedState;
-    }
-
-    const defaultSkills: Record<Skill, { r: number; n: number; cefr: null; confidence: number }> = {
-      grammatik: { r: 1000, n: 0, cefr: null, confidence: 0 },
-      wortschatz: { r: 1000, n: 0, cefr: null, confidence: 0 },
-      lesen: { r: 1000, n: 0, cefr: null, confidence: 0 },
-      hoeren: { r: 1000, n: 0, cefr: null, confidence: 0 },
-      schreiben: { r: 1000, n: 0, cefr: null, confidence: 0 },
-      sprechen: { r: 1000, n: 0, cefr: null, confidence: 0 },
-    };
-
-    const s: LearnerState = {
-      version: 1,
-      ratings: {},
-      skills: defaultSkills,
-      errorProfile: {},
-      srs: {},
-      streak: { days: 0, lastDay: "", freezes: 0 },
-    };
-
-    // Calculate basic aggregates from events
-    for (const ev of this.events) {
-      if (ev.skill && s.skills[ev.skill]) {
-        s.skills[ev.skill].n += 1;
-      }
-      if (ev.topicId) {
-        const tr = s.ratings[ev.topicId] ?? { r: 1000, n: 0, updated: ev.ts };
-        tr.n += 1;
-        tr.updated = ev.ts;
-        s.ratings[ev.topicId] = tr;
-      }
-      if (ev.outcome.errors) {
-        for (const err of ev.outcome.errors) {
-          s.errorProfile[err] = (s.errorProfile[err] ?? 0) + 1;
-        }
-      }
-    }
-
-    this.cachedState = s;
-    return s;
+    if (!this.cachedState) this.cachedState = deriveState(this.events, this.reducer);
+    return this.cachedState;
   }
 
   subscribe(cb: (s: LearnerState) => void): () => void {
@@ -120,7 +81,7 @@ export class MemoryProgressStore implements ProgressStore {
       fresh.push(e);
     }
     if (fresh.length > 0) {
-      this.events = [...this.events, ...fresh].sort(byTime);
+      this.events = [...this.events, ...fresh].sort(compareEvents);
     }
     return fresh.length;
   }
