@@ -1,5 +1,17 @@
-import type { FeatureId, FeatureManifest } from "@dt/core";
-import type React from "react";
+// Feature registry: builds the router and the nav from every FeatureManifest.
+// Lanes append one import line and one array entry for their feature; nothing else changes here.
+
+import type { FeatureManifest } from "@dt/core";
+import {
+  type AnyRoute,
+  type RouterHistory,
+  createBrowserHistory,
+  createHashHistory,
+  createRouter,
+} from "@tanstack/react-router";
+import type { NavGroups } from "../app/nav.js";
+import { rootRoute } from "../routes/__root.js";
+import { buildTarget } from "../target.js";
 import { feedbackFeature } from "./feedback/index.js";
 import { grammatikFeature } from "./grammatik/index.js";
 import { heuteFeature } from "./heute/index.js";
@@ -13,11 +25,7 @@ import { pruefungFeature } from "./pruefung/index.js";
 import { sprechenFeature } from "./sprechen/index.js";
 import { uebenFeature } from "./ueben/index.js";
 
-export interface RegisteredFeature extends FeatureManifest {
-  component: React.ComponentType;
-}
-
-export const featureRegistry: RegisteredFeature[] = [
+export const features: FeatureManifest[] = [
   heuteFeature,
   kursFeature,
   uebenFeature,
@@ -32,22 +40,45 @@ export const featureRegistry: RegisteredFeature[] = [
   onboardingFeature,
 ];
 
-export function getFeature(id: FeatureId): RegisteredFeature | undefined {
-  return featureRegistry.find((f) => f.id === id);
+/** FeatureManifest.routes is `unknown[]` in @dt/core (core does not depend on the router); check it here. */
+function isRoute(r: unknown): r is AnyRoute {
+  return typeof r === "object" && r !== null && "options" in r && "addChildren" in r;
 }
 
-export function getNavItems() {
-  const tabs = featureRegistry
-    .filter((f) => f.nav && f.nav.placement === "tab")
-    .sort((a, b) => (a.nav?.order ?? 0) - (b.nav?.order ?? 0));
+export function featureRoutes(list: FeatureManifest[] = features): AnyRoute[] {
+  return list.flatMap((f) =>
+    f.routes.map((r) => {
+      if (!isRoute(r)) throw new Error(`Feature "${f.id}" registered something that is not a route.`);
+      return r;
+    }),
+  );
+}
 
-  const rails = featureRegistry
-    .filter((f) => f.nav && f.nav.placement === "rail")
-    .sort((a, b) => (a.nav?.order ?? 0) - (b.nav?.order ?? 0));
+/** A nav entry links to the feature's first route. */
+export function buildNav(list: FeatureManifest[] = features): NavGroups {
+  const nav: NavGroups = { tab: [], rail: [], menu: [] };
+  const sorted = [...list].sort((a, b) => (a.nav?.order ?? 0) - (b.nav?.order ?? 0));
+  for (const f of sorted) {
+    const first = f.routes[0];
+    if (!f.nav || !isRoute(first)) continue;
+    const href = (first.options as { path?: string }).path ?? "/";
+    nav[f.nav.placement].push({ id: f.id, label: f.nav.label, icon: f.nav.icon, href });
+  }
+  return nav;
+}
 
-  const menus = featureRegistry
-    .filter((f) => f.nav && f.nav.placement === "menu")
-    .sort((a, b) => (a.nav?.order ?? 0) - (b.nav?.order ?? 0));
+/**
+ * The single-file build runs from file://, where only the hash part of the URL can change; the hosted web app
+ * uses normal paths (WS-09 adds the GitHub Pages fallback).
+ */
+function defaultHistory(): RouterHistory {
+  return buildTarget === "single-file" ? createHashHistory() : createBrowserHistory();
+}
 
-  return { tabs, rails, menus };
+export function createAppRouter(opts: { history?: RouterHistory } = {}) {
+  return createRouter({
+    routeTree: rootRoute.addChildren(featureRoutes()),
+    context: { nav: buildNav() },
+    history: opts.history ?? defaultHistory(),
+  });
 }

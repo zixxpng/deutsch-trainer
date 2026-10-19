@@ -11,15 +11,15 @@ import type { Level, SourceRef } from "./types.js";
 
 export interface CoachState {
   goalsDone: string[];
-  stageId?: string;
-  summary?: string;
+  stageId?: string | undefined;
+  summary?: string | undefined;
 }
 
 export interface CoachResult {
   corrections: GradeError[];
-  naturalAlternative?: string; // how a native speaker would say it, at the learner's level
+  naturalAlternative?: string | undefined; // how a native speaker would say it, at the learner's level
   goalsDone: string[]; // goal ids achieved so far
-  stageId?: string;
+  stageId?: string | undefined;
   hints: string[]; // 3 possible next replies at the learner's level
 }
 
@@ -42,7 +42,7 @@ export interface SourceAdapter {
   fetchCandidates(
     date: string,
     bridge: NativeBridge,
-  ): Promise<{ title: string; url: string; teaser?: string; published?: string }[]>;
+  ): Promise<{ title: string; url: string; teaser?: string | undefined; published?: string | undefined }[]>;
   fetchFull?(url: string, bridge: NativeBridge): Promise<{ text: string; attribution: string }>; // tier "full" only
 }
 
@@ -59,6 +59,6 @@ export interface BackupFile {
     articlesRead: string[];
     scenarios: Record<string, unknown>;
   };
-  keys?: Record<string, string>; // only if the learner opted in
-  mediaIndex?: { id: string; bytes: number }[]; // media travel in a zip next to backup.json
+  keys?: Record<string, string> | undefined; // only if the learner opted in
+  mediaIndex?: { id: string; bytes: number }[] | undefined; // media travel in a zip next to backup.json
 }

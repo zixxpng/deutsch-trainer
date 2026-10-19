@@ -5,15 +5,17 @@ import type { FeatureId, Level, Skill } from "./types.js";
 
 export interface FeatureManifest {
   id: FeatureId;
-  nav?: {
-    label: string;
-    icon: string;
-    order: number;
-    placement: "tab" | "rail" | "menu";
-  };
+  nav?:
+    | {
+        label: string;
+        icon: string;
+        order: number;
+        placement: "tab" | "rail" | "menu";
+      }
+    | undefined;
   routes: unknown[]; // TanStack Router route objects for this feature
-  planProviders?: PlanProvider[]; // contribute items to the Heute plan
-  search?: (q: string) => Promise<SearchHit[]>; // global search (⌘K)
+  planProviders?: PlanProvider[] | undefined; // contribute items to the Heute plan
+  search?: ((q: string) => Promise<SearchHit[]>) | undefined; // global search (⌘K)
 }
 
 export interface PlanContext {
@@ -40,7 +42,7 @@ export type PlanProvider = (ctx: PlanContext) => Promise<PlanItem[]>;
 
 export interface SearchHit {
   title: string;
-  subtitle?: string;
+  subtitle?: string | undefined;
   href: string;
   kind: string;
 }

@@ -1,6 +1,6 @@
 import type { BuildTarget } from "@dt/core";
 
-declare const process: { env?: { BUILD_TARGET?: string } };
+/** Set per build in vite.config.ts and vite.singlefile.config.ts; the Tauri apps set theirs in WS-09. */
+declare const __BUILD_TARGET__: BuildTarget | undefined;
 
-export const buildTarget: BuildTarget =
-  (typeof process !== "undefined" && (process.env?.BUILD_TARGET as BuildTarget)) || "web";
+export const buildTarget: BuildTarget = typeof __BUILD_TARGET__ !== "undefined" ? __BUILD_TARGET__ : "web";

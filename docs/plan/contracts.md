@@ -4,6 +4,11 @@ WS-00 implements everything here in `packages/core` (types + Zod schemas, export
 interfaces in `packages/platform` and `packages/ai` (with stubs). After Gate 0 these are frozen; changes go through `contract-changes.md`.
 The code below is the specification; field names are binding, comments explain intent.
 
+Implementation notes (v1.0.0): the TypeScript in `packages/core` writes every optional property as `?: T | undefined`,
+because the repository compiles with `exactOptionalPropertyTypes` and Zod infers optional fields that way; without it,
+data parsed by a schema would not be assignable to the contract type. `packages/core/test/schema-types.check.ts`
+asserts that every schema and its type match in both directions.
+
 ## 1. Basics
 
 ```ts
@@ -23,7 +28,8 @@ export type FeatureId =
 export interface Rng { next(): number; int(maxExclusive: number): number; pick<T>(a: readonly T[]): T; shuffle<T>(a: T[]): T[] }
 export declare function createRng(seed: string | number): Rng;
 
-/** Where a piece of content comes from. Required on everything external. */
+/** Where a piece of content comes from. Required on everything external.
+ *  The schema enforces: kind "external" needs attribution and sourceUrl; kind "generated" needs generatedBy (CCR-003). */
 export interface SourceRef {
   kind: "original" | "generated" | "external" | "user";   // "user" = imported by the learner (e.g. an Anki deck), never leaves the device
   license: "proprietary-own" | "CC0" | "CC-BY" | "CC-BY-SA" | "PD" | "link-only" | "user-owned";
@@ -77,10 +83,13 @@ export type Exercise =
   | (ExerciseBase & { kind: "choice"; sentence?: string; options: string[]; answer: string })
   | (ExerciseBase & { kind: "gap"; sentence: string /* "___" per gap */; answers: string[][] /* per gap: accepted forms */; options?: string[] })
   | (ExerciseBase & { kind: "tiles"; pre: string; post: string; tiles: string[]; decoys?: string[]; alternatives?: string[][] })
-  | (ExerciseBase & { kind: "rewrite"; source: string; instruction: string; models: string[] /* accepted model answers */; target?: string /* structure, e.g. "Passiv Perfekt" */ })
+  | (ExerciseBase & { kind: "rewrite"; original: string /* sentence to rewrite (CCR-001) */; instruction: string; models: string[] /* accepted model answers */; target?: string /* structure, e.g. "Passiv Perfekt" */ })
   | (ExerciseBase & { kind: "open"; question: string; rubricId: RubricId; minWords?: number; maxWords?: number })
   | (ExerciseBase & { kind: "dictation"; audioId: string; transcript: string })
   | (ExerciseBase & { kind: "kasus"; phrase: KasusPhrase /* ported Kasus engine data */ });
+
+/** Ported Kasus engine data. Open placeholder until WS-02 ports the engine and requests the real shape (CCR-002). */
+export type KasusPhrase = Record<string, unknown>;
 
 /** How an exercise is presented; the adaptive engine chooses. */
 export type PresentationMode = "choose" | "type" | "write" | "tiles" | "speak-aloud";

@@ -1,6 +1,12 @@
 import type { ChatMessage } from "@dt/core";
 import { describe, expect, it } from "vitest";
-import { MockAIClient, NoAIClient } from "../src/index.js";
+import { describeAIClientContract } from "../src/contract/index.js";
+import { MockAIClient, NoAIClient, isAIError } from "../src/index.js";
+
+describeAIClientContract(
+  "MockAIClient",
+  (script) => new MockAIClient({ streamResponses: [script.text], jsonResponses: script.json }),
+);
 
 describe("AIClient implementations and stubs", () => {
   it("NoAIClient reports unconfigured and errors on calls", async () => {
@@ -16,8 +22,9 @@ describe("AIClient implementations and stubs", () => {
     expect(events.length).toBe(1);
     expect(events[0]?.type).toBe("error");
 
-    await expect(client.json(messages, {})).rejects.toThrow("not_configured");
-    await expect(client.translate("Haus", "en")).rejects.toThrow("not_configured");
+    expect(events[0]).toMatchObject({ code: "not_configured" });
+    await expect(client.json(messages, {})).rejects.toSatisfy((e: unknown) => isAIError(e, "not_configured"));
+    await expect(client.translate("Haus", "en")).rejects.toSatisfy((e: unknown) => isAIError(e, "not_configured"));
   });
 
   it("MockAIClient streams fixture text with deltas and done", async () => {

@@ -20,14 +20,28 @@ export const FeatureIdSchema = z.enum([
   "feedback",
 ]);
 
-export const SourceRefSchema = z.object({
-  kind: z.enum(["original", "generated", "external", "user"]),
-  license: z.enum(["proprietary-own", "CC0", "CC-BY", "CC-BY-SA", "PD", "link-only", "user-owned"]),
-  attribution: z.string().optional(),
-  sourceUrl: z.string().optional(),
-  generatedBy: z.string().optional(),
-  reviewed: z.boolean().optional(),
-});
+export const LicenseSchema = z.enum(["proprietary-own", "CC0", "CC-BY", "CC-BY-SA", "PD", "link-only", "user-owned"]);
+
+/** External items must name attribution and source URL; generated items must name the model (CLAUDE.md §7). */
+export const SourceRefSchema = z
+  .object({
+    kind: z.enum(["original", "generated", "external", "user"]),
+    license: LicenseSchema,
+    attribution: z.string().optional(),
+    sourceUrl: z.string().optional(),
+    generatedBy: z.string().optional(),
+    reviewed: z.boolean().optional(),
+  })
+  .superRefine((s, ctx) => {
+    if (s.kind === "external") {
+      if (!s.attribution)
+        ctx.addIssue({ code: "custom", path: ["attribution"], message: "external items need attribution" });
+      if (!s.sourceUrl) ctx.addIssue({ code: "custom", path: ["sourceUrl"], message: "external items need sourceUrl" });
+    }
+    if (s.kind === "generated" && !s.generatedBy) {
+      ctx.addIssue({ code: "custom", path: ["generatedBy"], message: "generated items need generatedBy" });
+    }
+  });
 
 export const ErrorTagSchema = z.enum([
   "KASUS.AKK_DAT",
@@ -90,16 +104,8 @@ export const ExerciseBaseSchema = z.object({
   source: SourceRefSchema,
 });
 
-export const KasusPhraseSchema = z.object({
-  raw: z.string(),
-  head: z.string(),
-  gender: z.enum(["m", "f", "n", "pl"]),
-  targetCase: z.enum(["nom", "akk", "dat", "gen"]),
-  articleType: z.enum(["def", "indef", "pos", "neg", "none"]),
-  adjectives: z.array(z.string()).optional(),
-  prep: z.string().optional(),
-  prepCase: z.enum(["akk", "dat", "gen", "two-way"]).optional(),
-});
+// Placeholder until WS-02 defines the ported Kasus engine data (CCR-002).
+export const KasusPhraseSchema = z.record(z.string(), z.unknown());
 
 export const RubricIdSchema = z.enum([
   "short-answer",
@@ -138,7 +144,7 @@ export const ExerciseTilesSchema = ExerciseBaseSchema.extend({
 
 export const ExerciseRewriteSchema = ExerciseBaseSchema.extend({
   kind: z.literal("rewrite"),
-  source: z.string(),
+  original: z.string(),
   instruction: z.string(),
   models: z.array(z.string()),
   target: z.string().optional(),
@@ -302,7 +308,7 @@ export const ArticleSchema = z.object({
     url: z.string(),
     feed: z.string().optional(),
   }),
-  license: SourceRefSchema.shape.license,
+  license: LicenseSchema,
   attribution: z.string(),
   title: z.string(),
   teaser: z.string(),

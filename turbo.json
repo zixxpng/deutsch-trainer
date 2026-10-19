@@ -3,15 +3,17 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**"]
+      "outputs": ["dist/**"],
+      "env": ["BUILD_TARGET"]
     },
     "build:web": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**"]
+      "outputs": ["dist/**"],
+      "env": ["BUILD_TARGET"]
     },
     "build:single": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**"]
+      "outputs": ["dist-single/**"]
     },
     "dev": {
       "cache": false,
@@ -20,15 +22,16 @@
     "test": {
       "dependsOn": ["^build"]
     },
-    "lint": {},
     "typecheck": {
       "dependsOn": ["^build"]
     },
     "e2e": {
-      "dependsOn": ["build"]
+      "dependsOn": ["build:web", "build:single"],
+      "cache": false,
+      "passThroughEnv": ["CI", "PLAYWRIGHT_*"]
     },
     "content:check": {
-      "dependsOn": ["^build"]
+      "cache": false
     }
   }
 }

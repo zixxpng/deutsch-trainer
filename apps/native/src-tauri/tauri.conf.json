@@ -4,14 +4,15 @@
   "version": "2.0.0",
   "identifier": "io.github.deutschtrainer",
   "build": {
-    "beforeDevCommand": "pnpm --filter @dt/web build",
-    "beforeBuildCommand": "pnpm --filter @dt/web build",
+    "beforeDevCommand": "pnpm --filter @dt/web dev",
+    "beforeBuildCommand": "pnpm --filter @dt/web build:web",
     "devUrl": "http://localhost:5173",
     "frontendDist": "../../web/dist"
   },
   "app": {
     "windows": [
       {
+        "label": "main",
         "title": "Deutsch-Trainer",
         "width": 1200,
         "height": 800,

@@ -1,31 +1,42 @@
 import type { FeatureId, LearnerState, LearningEvent, ProgressStore, Skill } from "@dt/core";
 
+const byTime = (a: LearningEvent, b: LearningEvent) => a.ts - b.ts || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+
+/** In-memory ProgressStore for tests and the single-file build until WS-09 adds the Dexie store. */
 export class MemoryProgressStore implements ProgressStore {
   private events: LearningEvent[] = [];
+  private ids = new Set<string>();
   private listeners: Set<(s: LearnerState) => void> = new Set();
   private cachedState: LearnerState | null = null;
 
   constructor(initialEvents: LearningEvent[] = []) {
-    this.events = [...initialEvents];
+    this.insert(initialEvents);
   }
 
   async append(e: LearningEvent | LearningEvent[]): Promise<void> {
-    const newEvents = Array.isArray(e) ? e : [e];
-    this.events.push(...newEvents);
-    this.cachedState = null; // Invalidate cache
+    // Events are a set by id, so merging the same backup twice adds nothing.
+    if (this.insert(Array.isArray(e) ? e : [e]) === 0) return;
+    this.cachedState = null;
     const s = await this.state();
     for (const cb of this.listeners) {
       cb(s);
     }
   }
 
+  /** Removes every event; used by MemoryBackupService for "replace" restores. */
+  async clear(): Promise<void> {
+    this.events = [];
+    this.ids.clear();
+    this.cachedState = null;
+  }
+
   async query(q: {
-    since?: number;
-    feature?: FeatureId;
-    itemKey?: string;
-    limit?: number;
+    since?: number | undefined;
+    feature?: FeatureId | undefined;
+    itemKey?: string | undefined;
+    limit?: number | undefined;
   }): Promise<LearningEvent[]> {
-    let result = this.events;
+    let result = [...this.events];
     if (q.since !== undefined) {
       const since = q.since;
       result = result.filter((e) => e.ts >= since);
@@ -98,5 +109,19 @@ export class MemoryProgressStore implements ProgressStore {
 
   getEvents(): LearningEvent[] {
     return [...this.events];
+  }
+
+  /** Adds unknown events, keeps the log in time order and returns how many were new. */
+  private insert(events: LearningEvent[]): number {
+    const fresh: LearningEvent[] = [];
+    for (const e of events) {
+      if (this.ids.has(e.id)) continue;
+      this.ids.add(e.id);
+      fresh.push(e);
+    }
+    if (fresh.length > 0) {
+      this.events = [...this.events, ...fresh].sort(byTime);
+    }
+    return fresh.length;
   }
 }

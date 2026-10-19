@@ -2,6 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
+import { defineBuildTarget } from "./build-target.js";
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), viteSingleFile()],
@@ -12,7 +13,5 @@ export default defineConfig({
     cssCodeSplit: false,
     outDir: "dist-single",
   },
-  define: {
-    "process.env.BUILD_TARGET": JSON.stringify("single-file"),
-  },
+  define: defineBuildTarget("single-file"),
 });

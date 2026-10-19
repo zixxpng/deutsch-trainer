@@ -1,25 +1,16 @@
 import type { FeatureManifest } from "@dt/core";
-import type React from "react";
+import { createRoute } from "@tanstack/react-router";
+import { PlaceholderPage } from "../../app/PlaceholderPage.js";
+import { rootRoute } from "../../routes/__root.js";
 
-export function LesenPage() {
-  return (
-    <div className="p-6 max-w-4xl mx-auto space-y-6">
-      <header>
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-100">Lesen</h1>
-        <p className="text-zinc-400 mt-1">Tägliche Artikel mit automatischer Einstufung, Glossar und Kontextübungen.</p>
-      </header>
-      <div className="p-6 rounded-2xl bg-zinc-900 border border-zinc-800">
-        <p className="text-zinc-300">Lies aktuelle Texte und teste dein Textverständnis.</p>
-      </div>
-    </div>
-  );
+function LesenPage() {
+  return <PlaceholderPage title="Lesen" lead="Tägliche Artikel mit Einstufung, Glossar und Übungen." />;
 }
 
-export const lesenFeature: FeatureManifest & {
-  component: React.ComponentType;
-} = {
+const route = createRoute({ getParentRoute: () => rootRoute, path: "/lesen", component: LesenPage });
+
+export const lesenFeature: FeatureManifest = {
   id: "lesen",
   nav: { label: "Lesen", icon: "Glasses", order: 6, placement: "rail" },
-  routes: [],
-  component: LesenPage,
+  routes: [route],
 };

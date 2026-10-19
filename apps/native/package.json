@@ -6,7 +6,6 @@
   "description": "Tauri 2 desktop & mobile shell for Deutsch-Trainer",
   "scripts": {
     "dev": "echo 'native dev placeholder (runs in WS-09b)'",
-    "build": "echo 'native build placeholder (runs in WS-09b)'",
     "test": "echo 'native test placeholder'",
     "typecheck": "echo 'native typecheck placeholder'"
   }

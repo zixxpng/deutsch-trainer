@@ -20,7 +20,7 @@ export type CardTemplate =
 export interface Note {
   id: string;
   deckId: string;
-  level?: Level;
+  level?: Level | undefined;
   fields: Record<string, string>; // e.g. { lemma: "Tisch", article: "der", plural: "Tische", meaning_en: "table" }
   templates: CardTemplate[];
   tags: string[];
@@ -36,9 +36,9 @@ export interface Card {
 export interface Deck {
   id: string;
   title: string;
-  level?: Level;
+  level?: Level | undefined;
   kind: "system" | "chapter" | "grammar" | "personal" | "anki";
-  description?: string;
+  description?: string | undefined;
 }
 
 /** Anki import (packages/anki). */

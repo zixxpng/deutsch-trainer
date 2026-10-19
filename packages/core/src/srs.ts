@@ -9,7 +9,7 @@ export interface CardState {
   reps: number;
   lapses: number;
   state: "new" | "learning" | "review" | "relearning";
-  last?: number;
+  last?: number | undefined;
 }
 
 export interface Scheduler {

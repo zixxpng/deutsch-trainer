@@ -20,8 +20,8 @@ export type GradeTask =
       type: "exact";
       exerciseId: string;
       accepted: string[];
-      lemmaHint?: string;
-      voc?: boolean;
+      lemmaHint?: string | undefined;
+      voc?: boolean | undefined;
     }
   | { type: "tiles"; exerciseId: string; accepted: string[][] }
   | {
@@ -30,16 +30,16 @@ export type GradeTask =
       source: string;
       instruction: string;
       models: string[];
-      target?: string;
+      target?: string | undefined;
     }
   | {
       type: "open";
-      exerciseId?: string;
+      exerciseId?: string | undefined;
       question: string;
-      context?: string;
+      context?: string | undefined;
       rubricId: RubricId;
       level: Level;
-      points?: string[];
+      points?: string[] | undefined;
     }
   | { type: "dictation"; transcript: string }
   | {
@@ -53,12 +53,12 @@ export interface GradeError {
   start: number;
   end: number; // character span in the learner's answer
   text: string;
-  suggestion?: string;
+  suggestion?: string | undefined;
   tag: ErrorTag;
   severity: Severity;
   message: string; // simple German
-  helper?: string; // same in the helper language, if requested
-  refId?: string;
+  helper?: string | undefined; // same in the helper language, if requested
+  refId?: string | undefined;
 }
 
 export interface GradeResult {
@@ -66,10 +66,10 @@ export interface GradeResult {
   score: number; // 0..1
   layer: "exact" | "rules" | "languagetool" | "ai";
   errors: GradeError[];
-  corrected?: string;
-  explanation?: string;
-  rubric?: { criterion: string; score: number; max: number; comment: string }[];
-  cefr?: Level;
+  corrected?: string | undefined;
+  explanation?: string | undefined;
+  rubric?: { criterion: string; score: number; max: number; comment: string }[] | undefined;
+  cefr?: Level | undefined;
   confidence: number; // 0..1; below 0.7 the UI offers "Meine Antwort stimmt auch"
   srsRating: 1 | 2 | 3 | 4; // FSRS: Again, Hard, Good, Easy
 }
@@ -80,9 +80,9 @@ export interface Grader {
     answer: string,
     ctx: {
       level: Level;
-      helperLang?: HelperLang;
-      ai?: AIClient;
-      languageTool?: boolean;
+      helperLang?: HelperLang | undefined;
+      ai?: AIClient | undefined;
+      languageTool?: boolean | undefined;
     },
   ): Promise<GradeResult>;
 }

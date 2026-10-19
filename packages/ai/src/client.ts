@@ -1,4 +1,11 @@
 import type { AIClient, AIProviderConfig, ChatMessage, HelperLang, StreamEvent } from "@dt/core";
+import { AIError, isSafeParser } from "./errors.js";
+
+type CallOptions = {
+  temperature?: number | undefined;
+  maxTokens?: number | undefined;
+  signal?: AbortSignal | undefined;
+};
 
 export class NoAIClient implements AIClient {
   configured(): boolean {
@@ -9,10 +16,7 @@ export class NoAIClient implements AIClient {
     return null;
   }
 
-  async *stream(
-    _messages: ChatMessage[],
-    _opts?: { temperature?: number; maxTokens?: number; signal?: AbortSignal },
-  ): AsyncIterable<StreamEvent> {
+  async *stream(_messages: ChatMessage[], _opts?: CallOptions): AsyncIterable<StreamEvent> {
     yield {
       type: "error",
       code: "not_configured",
@@ -20,22 +24,19 @@ export class NoAIClient implements AIClient {
     };
   }
 
-  async json<T>(
-    _messages: ChatMessage[],
-    _schema: unknown,
-    _opts?: { temperature?: number; maxTokens?: number; signal?: AbortSignal },
-  ): Promise<T> {
-    throw new Error("not_configured: Kein KI-Anbieter konfiguriert.");
+  async json<T>(_messages: ChatMessage[], _schema: unknown, _opts?: CallOptions): Promise<T> {
+    throw new AIError("not_configured", "Kein KI-Anbieter konfiguriert.");
   }
 
   async translate(_text: string, _to: HelperLang): Promise<string> {
-    throw new Error("not_configured: Kein KI-Anbieter konfiguriert.");
+    throw new AIError("not_configured", "Kein KI-Anbieter konfiguriert.");
   }
 }
 
 export interface MockAIClientOptions {
   provider?: AIProviderConfig;
   streamResponses?: string[];
+  /** Raw model outputs, replayed in order. Like a real client, an invalid output is retried once with the next one. */
   jsonResponses?: unknown[];
   translations?: Record<string, string>;
 }
@@ -76,10 +77,7 @@ export class MockAIClient implements AIClient {
     return this.customProvider;
   }
 
-  async *stream(
-    messages: ChatMessage[],
-    _opts?: { temperature?: number; maxTokens?: number; signal?: AbortSignal },
-  ): AsyncIterable<StreamEvent> {
+  async *stream(messages: ChatMessage[], _opts?: CallOptions): AsyncIterable<StreamEvent> {
     this.recordedStreamCalls.push({ messages });
     const text = this.streamQueue.shift() ?? "Mock streaming response";
 
@@ -101,17 +99,20 @@ export class MockAIClient implements AIClient {
     };
   }
 
-  async json<T>(
-    messages: ChatMessage[],
-    schema: unknown,
-    _opts?: { temperature?: number; maxTokens?: number; signal?: AbortSignal },
-  ): Promise<T> {
+  async json<T>(messages: ChatMessage[], schema: unknown, _opts?: CallOptions): Promise<T> {
     this.recordedJsonCalls.push({ messages, schema });
     if (this.jsonQueue.length === 0) {
-      throw new Error("bad_output: Mock JSON queue empty.");
+      throw new Error("MockAIClient: no JSON response queued.");
     }
-    const nextItem = this.jsonQueue.shift();
-    return nextItem as T;
+    let lastError = "";
+    for (let attempt = 0; attempt < 2 && this.jsonQueue.length > 0; attempt++) {
+      const output = this.jsonQueue.shift();
+      if (!isSafeParser(schema)) return output as T;
+      const parsed = schema.safeParse(output);
+      if (parsed.success) return parsed.data as T;
+      lastError = parsed.error.message;
+    }
+    throw new AIError("bad_output", `Die KI-Antwort hatte nicht das erwartete Format. ${lastError}`);
   }
 
   async translate(text: string, to: HelperLang): Promise<string> {

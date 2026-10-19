@@ -11,18 +11,18 @@ export interface LearningEvent {
   ts: number; // ms epoch
   feature: FeatureId;
   skill: Skill;
-  itemKey?: string; // exercise key, card id, article id, scenario id, listening id
-  topicId?: string;
-  level?: Level;
-  mode?: PresentationMode | "review" | "quiz" | "chat" | "essay" | "mock-exam" | "placement";
-  difficulty?: number; // engine's difficulty estimate at the time
+  itemKey?: string | undefined; // exercise key, card id, article id, scenario id, listening id
+  topicId?: string | undefined;
+  level?: Level | undefined;
+  mode?: PresentationMode | "review" | "quiz" | "chat" | "essay" | "mock-exam" | "placement" | undefined;
+  difficulty?: number | undefined; // engine's difficulty estimate at the time
   outcome: {
     verdict: GradeResult["verdict"];
     score: number;
-    errors?: ErrorTag[];
+    errors?: ErrorTag[] | undefined;
   };
-  durationMs?: number;
-  meta?: Record<string, string | number | boolean>;
+  durationMs?: number | undefined;
+  meta?: Record<string, string | number | boolean> | undefined;
 }
 
 export interface TopicRating {
@@ -38,9 +38,11 @@ export interface LearnerState {
   errorProfile: Partial<Record<ErrorTag, number>>; // decayed counts
   srs: Record<string, CardState>; // item key or card id → FSRS state
   streak: { days: number; lastDay: string; freezes: number };
-  placement?: {
-    date: string;
-    level: Level;
-    perSkill: Partial<Record<Skill, Level>>;
-  };
+  placement?:
+    | {
+        date: string;
+        level: Level;
+        perSkill: Partial<Record<Skill, Level>>;
+      }
+    | undefined;
 }

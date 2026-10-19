@@ -5,3 +5,4 @@ export {
   MockAIClient,
   type MockAIClientOptions,
 } from "./client.js";
+export { AIError, isAIError } from "./errors.js";

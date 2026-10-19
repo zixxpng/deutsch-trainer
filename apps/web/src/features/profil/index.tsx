@@ -1,25 +1,18 @@
 import type { FeatureManifest } from "@dt/core";
-import type React from "react";
+import { createRoute } from "@tanstack/react-router";
+import { PlaceholderPage } from "../../app/PlaceholderPage.js";
+import { rootRoute } from "../../routes/__root.js";
 
-export function ProfilPage() {
+function ProfilPage() {
   return (
-    <div className="p-6 max-w-4xl mx-auto space-y-6">
-      <header>
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-100">Profil & Einstellungen</h1>
-        <p className="text-zinc-400 mt-1">Lernfortschritt, Fehlerheft, Datensicherung und KI-Anbieter.</p>
-      </header>
-      <div className="p-6 rounded-2xl bg-zinc-900 border border-zinc-800">
-        <p className="text-zinc-300">Verwalte deine Sicherungen lokal oder konfiguriere kostenlose KI-Schlüssel.</p>
-      </div>
-    </div>
+    <PlaceholderPage title="Profil und Einstellungen" lead="Fortschritt, Fehlerheft, Sicherung und KI-Anbieter." />
   );
 }
 
-export const profilFeature: FeatureManifest & {
-  component: React.ComponentType;
-} = {
+const route = createRoute({ getParentRoute: () => rootRoute, path: "/profil", component: ProfilPage });
+
+export const profilFeature: FeatureManifest = {
   id: "profil",
   nav: { label: "Profil", icon: "User", order: 10, placement: "menu" },
-  routes: [],
-  component: ProfilPage,
+  routes: [route],
 };

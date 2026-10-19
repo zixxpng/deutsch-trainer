@@ -7,6 +7,8 @@
 - **Run all unit tests:** `pnpm test`
 - **Typecheck:** `pnpm typecheck`
 - **Lint & format check:** `pnpm lint` (or `pnpm lint:fix`)
+- **Content check:** `pnpm content:check` (JSON under `content/`; WS-02 adds schema validation)
+- **Playwright smoke + axe:** `pnpm e2e` (builds web and single-file first; runs against `vite preview`)
 - **Build web app:** `pnpm build:web` (outputs to `apps/web/dist`)
 - **Build single-file offline HTML:** `pnpm build:single` (outputs to `apps/web/dist-single`)
 - **Build legacy app:** `pnpm --filter @dt/legacy build` (outputs to `legacy/dist`)

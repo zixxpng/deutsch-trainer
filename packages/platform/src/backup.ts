@@ -1,11 +1,13 @@
-import type { BackupFile, BackupService, LearningEvent, ProgressStore } from "@dt/core";
+import type { BackupFile, BackupService } from "@dt/core";
 import { BackupFileSchema } from "@dt/core";
+import type { MemoryProgressStore } from "./store.js";
 
+/** In-memory BackupService over a MemoryProgressStore; WS-09 adds cards, settings, keys and media. */
 export class MemoryBackupService implements BackupService {
-  private store: ProgressStore;
+  private store: MemoryProgressStore;
   private lastBackup: number | null = null;
 
-  constructor(store: ProgressStore) {
+  constructor(store: MemoryProgressStore) {
     this.store = store;
   }
 
@@ -33,12 +35,14 @@ export class MemoryBackupService implements BackupService {
     });
   }
 
-  async restore(file: File, _mode: "replace" | "merge"): Promise<{ events: number; cards: number }> {
-    const text = await file.text();
-    const parsed = JSON.parse(text);
-    const valid = BackupFileSchema.parse(parsed);
+  async restore(file: File, mode: "replace" | "merge"): Promise<{ events: number; cards: number }> {
+    // Validate everything before touching the store, so a bad file changes nothing.
+    const valid = BackupFileSchema.parse(JSON.parse(await file.text()));
 
-    await this.store.append(valid.events as LearningEvent[]);
+    if (mode === "replace") {
+      await this.store.clear();
+    }
+    await this.store.append(valid.events);
     return {
       events: valid.events.length,
       cards: valid.cards.notes.length,

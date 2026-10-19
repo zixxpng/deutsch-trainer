@@ -1,25 +1,16 @@
 import type { FeatureManifest } from "@dt/core";
-import type React from "react";
+import { createRoute } from "@tanstack/react-router";
+import { PlaceholderPage } from "../../app/PlaceholderPage.js";
+import { rootRoute } from "../../routes/__root.js";
 
-export function UebenPage() {
-  return (
-    <div className="p-6 max-w-4xl mx-auto space-y-6">
-      <header>
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-100">Üben</h1>
-        <p className="text-zinc-400 mt-1">75 adaptive Themen mit automatischer Schwierigkeitsanpassung.</p>
-      </header>
-      <div className="p-6 rounded-2xl bg-zinc-900 border border-zinc-800">
-        <p className="text-zinc-300">Wähle ein Thema für eine Trainingsrunde à 10 Aufgaben.</p>
-      </div>
-    </div>
-  );
+function UebenPage() {
+  return <PlaceholderPage title="Üben" lead="Adaptive Themen, die sich deinem Niveau anpassen." />;
 }
 
-export const uebenFeature: FeatureManifest & {
-  component: React.ComponentType;
-} = {
+const route = createRoute({ getParentRoute: () => rootRoute, path: "/ueben", component: UebenPage });
+
+export const uebenFeature: FeatureManifest = {
   id: "ueben",
   nav: { label: "Üben", icon: "Dumbbell", order: 3, placement: "tab" },
-  routes: [],
-  component: UebenPage,
+  routes: [route],
 };

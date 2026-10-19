@@ -9,10 +9,8 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "build": "tsc --noEmit",
     "test": "echo 'No tests yet'",
-    "typecheck": "tsc --noEmit",
-    "content:check": "echo 'Content schema check passed'"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@dt/core": "workspace:*"

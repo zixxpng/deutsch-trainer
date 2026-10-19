@@ -1,27 +1,16 @@
 import type { FeatureManifest } from "@dt/core";
-import type React from "react";
+import { createRoute } from "@tanstack/react-router";
+import { PlaceholderPage } from "../../app/PlaceholderPage.js";
+import { rootRoute } from "../../routes/__root.js";
 
-export function HoerenPage() {
-  return (
-    <div className="p-6 max-w-4xl mx-auto space-y-6">
-      <header>
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-100">Hören</h1>
-        <p className="text-zinc-400 mt-1">Kuratierte deutsche YouTube-Kanäle und täglicher Hörübungs-Shuffle.</p>
-      </header>
-      <div className="p-6 rounded-2xl bg-zinc-900 border border-zinc-800">
-        <p className="text-zinc-300">
-          Entdecke Videos passend zu deinem Niveau aus Deutschland, Österreich und der Schweiz.
-        </p>
-      </div>
-    </div>
-  );
+function HoerenPage() {
+  return <PlaceholderPage title="Hören" lead="Jeden Tag neue Videos aus deutschen YouTube-Kanälen, mit Aufgaben." />;
 }
 
-export const hoerenFeature: FeatureManifest & {
-  component: React.ComponentType;
-} = {
+const route = createRoute({ getParentRoute: () => rootRoute, path: "/hoeren", component: HoerenPage });
+
+export const hoerenFeature: FeatureManifest = {
   id: "hoeren",
   nav: { label: "Hören", icon: "Headphones", order: 7, placement: "rail" },
-  routes: [],
-  component: HoerenPage,
+  routes: [route],
 };

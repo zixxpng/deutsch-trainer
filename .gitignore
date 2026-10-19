@@ -14,8 +14,18 @@ node_modules/
 # Build outputs (legacy dist is tracked)
 apps/*/dist/
 apps/*/dist-single/
+apps/web/dev-dist/
 packages/*/dist/
+pipelines/*/dist/
 *.tsbuildinfo
+
+# Test output
+apps/web/test-results/
+apps/web/playwright-report/
+
+# Tauri
+apps/native/src-tauri/target/
+apps/native/src-tauri/gen/
 
 # Anki imports (learner data, never committed)
 *.apkg

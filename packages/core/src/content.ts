@@ -1,6 +1,7 @@
 // Section 3: Content types
 
-import type { Level, Skill, SourceRef } from "./types.js";
+import type { RubricId } from "./grading.js";
+import type { Level, Rng, Skill, SourceRef } from "./types.js";
 
 export interface ExerciseBase {
   id: string;
@@ -16,10 +17,10 @@ export interface ExerciseBase {
   source: SourceRef;
 }
 
-/** Placeholder for the Kasus engine data type. */
-export interface KasusPhrase {
-  [key: string]: unknown;
-}
+/**
+ * Ported Kasus engine data. Placeholder until WS-02 ports the engine and defines the shape (CCR-002).
+ */
+export type KasusPhrase = Record<string, unknown>;
 
 export type Exercise =
   | (ExerciseBase & { kind: "choice"; sentence?: string | undefined; options: string[]; answer: string })
@@ -34,7 +35,7 @@ export type Exercise =
     })
   | (ExerciseBase & {
       kind: "rewrite";
-      source: string;
+      original: string; // sentence to rewrite; not `source`, which ExerciseBase uses for SourceRef (CCR-001)
       instruction: string;
       models: string[];
       target?: string | undefined;
@@ -49,8 +50,6 @@ export type Exercise =
   | (ExerciseBase & { kind: "dictation"; audioId: string; transcript: string })
   | (ExerciseBase & { kind: "kasus"; phrase: KasusPhrase });
 
-import type { RubricId } from "./grading.js";
-
 /** How an exercise is presented; the adaptive engine chooses. */
 export type PresentationMode = "choose" | "type" | "write" | "tiles" | "speak-aloud";
 
@@ -58,8 +57,8 @@ export interface Generator {
   id: string;
   topicId: string;
   level: Level;
-  make(rng: import("./types.js").Rng): Exercise;
-  byIndex?(i: number, rng: import("./types.js").Rng): Exercise | null;
+  make(rng: Rng): Exercise;
+  byIndex?(i: number, rng: Rng): Exercise | null;
 }
 
 export interface Topic {

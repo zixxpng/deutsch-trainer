@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: "pnpm"
 
       - name: Install dependencies
@@ -33,7 +33,7 @@ jobs:
       - name: Check legacy build byte-identity
         run: |
           pnpm --filter @dt/legacy build
-          # Verify checksums of legacy output match repo git state
+          # The committed legacy/dist is the reference; any byte change shows up as a modified file.
           git status --porcelain legacy/dist/
           test -z "$(git status --porcelain legacy/dist/)" || (echo "Legacy dist modified!" && exit 1)
 
@@ -43,23 +43,40 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      - name: Unit Tests
+      - name: Unit tests
         run: pnpm test
 
-      - name: Build Web
+      - name: Content check
+        run: pnpm content:check
+
+      - name: Build web
         run: pnpm build:web
 
-      - name: Build Single-File
+      - name: Build single-file
         run: pnpm build:single
 
-      - name: Upload Web Build Artifact
+      - name: Install Playwright browser
+        run: pnpm --filter @dt/web exec playwright install --with-deps chromium
+
+      - name: Playwright smoke tests (vite preview, network mocked)
+        run: pnpm e2e
+
+      - name: Upload Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: apps/web/test-results
+          retention-days: 7
+
+      - name: Upload web build artifact
         uses: actions/upload-artifact@v4
         with:
           name: deutsch-trainer-web
           path: apps/web/dist
           retention-days: 7
 
-      - name: Upload Single-File Build Artifact
+      - name: Upload single-file build artifact
         uses: actions/upload-artifact@v4
         with:
           name: deutsch-trainer-singlefile

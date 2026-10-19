@@ -1,25 +1,21 @@
 import type { FeatureManifest } from "@dt/core";
-import type React from "react";
+import { createRoute } from "@tanstack/react-router";
+import { PlaceholderPage } from "../../app/PlaceholderPage.js";
+import { rootRoute } from "../../routes/__root.js";
 
-export function SprechenPage() {
+function SprechenPage() {
   return (
-    <div className="p-6 max-w-4xl mx-auto space-y-6">
-      <header>
-        <h1 className="text-3xl font-bold tracking-tight text-zinc-100">Sprechen & Rollenspiel</h1>
-        <p className="text-zinc-400 mt-1">112 Alltagsszenarien, Prüfungsgespräche und Dialoge mit KI-Partner.</p>
-      </header>
-      <div className="p-6 rounded-2xl bg-zinc-900 border border-zinc-800">
-        <p className="text-zinc-300">Übe realistische Dialoge für Alltag, Beruf und Prüfung.</p>
-      </div>
-    </div>
+    <PlaceholderPage
+      title="Sprechen und Rollenspiel"
+      lead="Alltagsszenarien, Prüfungsgespräche und Dialoge, mit oder ohne KI."
+    />
   );
 }
 
-export const sprechenFeature: FeatureManifest & {
-  component: React.ComponentType;
-} = {
+const route = createRoute({ getParentRoute: () => rootRoute, path: "/sprechen", component: SprechenPage });
+
+export const sprechenFeature: FeatureManifest = {
   id: "sprechen",
   nav: { label: "Sprechen", icon: "Mic", order: 8, placement: "rail" },
-  routes: [],
-  component: SprechenPage,
+  routes: [route],
 };

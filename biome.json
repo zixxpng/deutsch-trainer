@@ -32,6 +32,17 @@
     }
   },
   "files": {
-    "ignore": ["node_modules", "dist", "legacy", ".turbo", "*.min.js"]
+    "ignore": [
+      "node_modules",
+      "dist",
+      "dist-single",
+      "dev-dist",
+      "test-results",
+      "playwright-report",
+      "target",
+      "legacy",
+      ".turbo",
+      "*.min.js"
+    ]
   }
 }
