@@ -1,7 +1,7 @@
 import type { BuildTarget, NativeBridge } from "@dt/core";
 
 /**
- * What `NativeBridge.fetch` needs for streaming AI replies and rate limits, beyond contract v1 (requested in CCR-004):
+ * What `NativeBridge.fetch` needs for streaming AI replies and rate limits, beyond contract v1 (requested in CCR-007):
  * an abort signal, the response headers (retry-after) and the body as a stream. The bridges in this package
  * implement it; AI adapters treat the extra fields as optional, so a plain v1 bridge still works (without
  * incremental streaming).

@@ -2,7 +2,7 @@ import type { NativeBridge } from "@dt/core";
 
 /**
  * The HTTP function adapters call: `NativeBridge.fetch`, so CORS differences between builds stay in
- * `packages/platform`. `signal`, `headers` and `body` are the CCR-004 extensions; adapters work without them
+ * `packages/platform`. `signal`, `headers` and `body` are the CCR-007 extensions; adapters work without them
  * (no incremental streaming, no retry-after header).
  */
 export interface AIHttpInit {

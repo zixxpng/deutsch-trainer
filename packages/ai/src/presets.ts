@@ -153,7 +153,7 @@ export const keyRefFor = (id: string) => `ai.key.${id}`;
 
 /**
  * Builds the stored provider config for a preset. Custom providers get ids "custom-1", "custom-2", …
- * Gemini is reported as kind "openai-compatible" until CCR-005 adds "gemini" (Gemini also serves that API);
+ * Gemini is reported as kind "openai-compatible" until CCR-008 adds "gemini" (Gemini also serves that API);
  * createAIClient routes it by its id.
  */
 export function configFromPreset(
