@@ -1,0 +1,6948 @@
+{
+  "version": 1,
+  "name": "grader-deterministic",
+  "description": "Deterministic gold set for the WS-03 grader (layers L0–L3, no AI). Each task lists the expected answer(s), accepted alternatives and learner answers with the verdict and error tags a careful teacher would give. Items are original (fictional people, no textbook content).",
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  },
+  "tasks": [
+    {
+      "id": "a1-ex-kommen",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze die Verbform.",
+      "context": "Ich ___ aus Ghana.",
+      "expected": ["komme"],
+      "lemmaHint": "kommen",
+      "answers": [
+        {
+          "answer": "komme",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Komme",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": " komme. ",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "„komme“",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "kommst",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        },
+        {
+          "answer": "kome",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "kommen",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        },
+        {
+          "answer": "",
+          "verdict": "wrong",
+          "tags": ["INHALT"],
+          "category": "empty"
+        },
+        {
+          "answer": "   ",
+          "verdict": "wrong",
+          "tags": ["INHALT"],
+          "category": "empty"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-sprechen",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze die Verbform.",
+      "context": "Du ___ sehr gut Deutsch.",
+      "expected": ["sprichst"],
+      "lemmaHint": "sprechen",
+      "answers": [
+        {
+          "answer": "sprichst",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Sprichst!",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "sprechst",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        },
+        {
+          "answer": "spricht",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        },
+        {
+          "answer": "sprichs",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-heissen",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze die Verbform.",
+      "context": "Wie ___ du?",
+      "expected": ["heißt"],
+      "lemmaHint": "heißen",
+      "answers": [
+        {
+          "answer": "heißt",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "heisst",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        },
+        {
+          "answer": "heist",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        },
+        {
+          "answer": "heißen",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        },
+        {
+          "answer": "heiße",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-heissen-ch",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze die Verbform (Schweizer Schreibung erlaubt).",
+      "context": "Wie ___ du?",
+      "expected": ["heißt"],
+      "lemmaHint": "heißen",
+      "options": {
+        "swiss": true
+      },
+      "answers": [
+        {
+          "answer": "heisst",
+          "verdict": "correct",
+          "tags": [],
+          "category": "eszett"
+        },
+        {
+          "answer": "heißt",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "heist",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "heissen",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-sein-wir",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze „sein“.",
+      "context": "Wir ___ aus der Türkei.",
+      "expected": ["sind"],
+      "lemmaHint": "sein",
+      "answers": [
+        {
+          "answer": "sind",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Sind",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "seid",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        },
+        {
+          "answer": "bin",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        },
+        {
+          "answer": "ist",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-sein-ihr",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze „sein“.",
+      "context": "Ihr ___ heute sehr früh hier.",
+      "expected": ["seid"],
+      "lemmaHint": "sein",
+      "answers": [
+        {
+          "answer": "seid",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "seid.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "seit",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "seit-seid"
+        },
+        {
+          "answer": "sind",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-haben",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze „haben“.",
+      "context": "Er ___ zwei Schwestern.",
+      "expected": ["hat"],
+      "lemmaHint": "haben",
+      "answers": [
+        {
+          "answer": "hat",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Hat",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "habt",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        },
+        {
+          "answer": "hast",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-kein",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze „kein“ in der richtigen Form.",
+      "context": "Ich habe ___ Auto.",
+      "expected": ["kein"],
+      "lemmaHint": "kein",
+      "answers": [
+        {
+          "answer": "kein",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Kein",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "nicht",
+          "verdict": "wrong",
+          "tags": ["NEGATION"],
+          "category": "negation"
+        },
+        {
+          "answer": "keine",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-in",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze die Präposition.",
+      "context": "Ich wohne ___ Berlin.",
+      "expected": ["in"],
+      "answers": [
+        {
+          "answer": "in",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "In",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "nach",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        },
+        {
+          "answer": "im",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        },
+        {
+          "answer": "inn",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-wo",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze das Fragewort.",
+      "context": "___ wohnst du?",
+      "expected": ["Wo"],
+      "answers": [
+        {
+          "answer": "Wo",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "wo",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Wohin",
+          "verdict": "wrong",
+          "tags": ["WORTWAHL"],
+          "category": "wrong-word"
+        },
+        {
+          "answer": "Woher",
+          "verdict": "wrong",
+          "tags": ["WORTWAHL"],
+          "category": "wrong-word"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-meine",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze „mein“ in der richtigen Form.",
+      "context": "Das ist ___ Mutter.",
+      "expected": ["meine"],
+      "lemmaHint": "mein",
+      "answers": [
+        {
+          "answer": "meine",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Meine",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "meine.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "mein",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-zwei",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Schreib die Zahl als Wort.",
+      "context": "Ich habe ___ Kinder.",
+      "expected": ["zwei"],
+      "answers": [
+        {
+          "answer": "zwei",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "2",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "drei",
+          "verdict": "wrong",
+          "tags": ["WORTWAHL"],
+          "category": "wrong-word"
+        },
+        {
+          "answer": "zwie",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-kinder",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze den Plural.",
+      "context": "Ich habe zwei ___.",
+      "expected": ["Kinder"],
+      "lemmaHint": "Kind",
+      "answers": [
+        {
+          "answer": "Kinder",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Kind",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "plural"
+        },
+        {
+          "answer": "kinder",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Kindern",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "plural"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-einen",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze „ein“ in der richtigen Form.",
+      "context": "Ich habe ___ Bruder.",
+      "expected": ["einen"],
+      "lemmaHint": "ein",
+      "answers": [
+        {
+          "answer": "einen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Einen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "ein",
+          "verdict": "wrong",
+          "tags": ["KASUS.AKK_DAT"],
+          "category": "case"
+        },
+        {
+          "answer": "einem",
+          "verdict": "wrong",
+          "tags": ["KASUS.AKK_DAT"],
+          "category": "case"
+        },
+        {
+          "answer": "eine",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-mit-dem",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze den Artikel.",
+      "context": "Ich fahre mit ___ Bus.",
+      "expected": ["dem"],
+      "lemmaHint": "der",
+      "answers": [
+        {
+          "answer": "dem",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "dem.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "den",
+          "verdict": "wrong",
+          "tags": ["KASUS.PRAEPOSITION"],
+          "category": "case"
+        },
+        {
+          "answer": "der",
+          "verdict": "wrong",
+          "tags": ["KASUS.PRAEPOSITION"],
+          "category": "case"
+        },
+        {
+          "answer": "die",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-die-lampe",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze den Artikel.",
+      "context": "Das ist ___ Lampe.",
+      "expected": ["die"],
+      "lemmaHint": "der",
+      "answers": [
+        {
+          "answer": "die",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "der",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        },
+        {
+          "answer": "das",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-geht",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze.",
+      "context": "Wie ___ dir?",
+      "expected": ["geht's", "geht es"],
+      "alternatives": ["gehts"],
+      "answers": [
+        {
+          "answer": "geht's",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "geht’s",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "geht es",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "gehts",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "geht",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "missing-word"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-sie-hoeflich",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze das Pronomen (höflich).",
+      "context": "Können ___ mir bitte helfen?",
+      "expected": ["Sie"],
+      "answers": [
+        {
+          "answer": "Sie",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "sie",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "du",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "Ihnen",
+          "verdict": "wrong",
+          "tags": ["KASUS.AKK_DAT"],
+          "category": "pronoun"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-ihr-koffer",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze das Possessivpronomen (höflich).",
+      "context": "Ist das ___ Koffer, Frau Yilmaz?",
+      "expected": ["Ihr"],
+      "answers": [
+        {
+          "answer": "Ihr",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "ihr",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Ihre",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        },
+        {
+          "answer": "Ihren",
+          "verdict": "wrong",
+          "tags": ["KASUS.AKK_DAT"],
+          "category": "case"
+        }
+      ]
+    },
+    {
+      "id": "a1-ex-tuer-nfd",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Ergänze das Nomen.",
+      "context": "Mach bitte die ___ zu.",
+      "expected": ["Tür"],
+      "answers": [
+        {
+          "answer": "Tür",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Tür",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Tur",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "Tuer",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "tür",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        }
+      ]
+    },
+    {
+      "id": "a1-voc-tisch",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Schreib das Wort mit Artikel: table",
+      "expected": ["der Tisch"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "der Tisch",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Der Tisch.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Tisch",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "das Tisch",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        },
+        {
+          "answer": "der tisch",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "der Tish",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "a1-voc-lampe",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Schreib das Wort mit Artikel: lamp",
+      "expected": ["die Lampe"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "die Lampe",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Lampe",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "der Lampe",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        },
+        {
+          "answer": "die lampe",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "das Lampe",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        }
+      ]
+    },
+    {
+      "id": "a1-voc-buch",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Schreib das Wort mit Artikel: book",
+      "expected": ["das Buch"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "das Buch",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "das  Buch",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Buch",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "der Buch",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        },
+        {
+          "answer": "das buch",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "das Buhc",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "a1-voc-tuer",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Schreib das Wort mit Artikel: door",
+      "expected": ["die Tür"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "die Tür",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "die Tur",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "die Tuer",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "Tür",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "der Tür",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        }
+      ]
+    },
+    {
+      "id": "a1-voc-strasse",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Schreib das Wort mit Artikel: street",
+      "expected": ["die Straße"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "die Straße",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "die Strasse",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        },
+        {
+          "answer": "Straße",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "das Straße",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        },
+        {
+          "answer": "die strasse",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG", "GROSS_KLEIN"],
+          "category": "eszett"
+        }
+      ]
+    },
+    {
+      "id": "a1-voc-strasse-ch",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Schreib das Wort mit Artikel (Schweizer Schreibung erlaubt): street",
+      "expected": ["die Straße"],
+      "voc": true,
+      "options": {
+        "swiss": true
+      },
+      "answers": [
+        {
+          "answer": "die Strasse",
+          "verdict": "correct",
+          "tags": [],
+          "category": "eszett"
+        },
+        {
+          "answer": "die Straße",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "die Strase",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "a1-voc-fruehstueck",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Schreib das Wort mit Artikel: breakfast",
+      "expected": ["das Frühstück"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "das Frühstück",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "das Fruhstuck",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "das Frühstuck",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "die Frühstück",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        },
+        {
+          "answer": "Frühstück",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        }
+      ]
+    },
+    {
+      "id": "a1-voc-bahnhof",
+      "level": "A1",
+      "type": "exact",
+      "prompt": "Schreib das Wort mit Artikel: station",
+      "expected": ["der Bahnhof"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "der Bahnhof",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "der Banhof",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "die Bahnhof",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        },
+        {
+          "answer": "der bahnhof",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "der Bahnhöfe",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "plural"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-gegessen",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze das Partizip II.",
+      "context": "Ich habe gestern Pizza ___.",
+      "expected": ["gegessen"],
+      "lemmaHint": "essen",
+      "answers": [
+        {
+          "answer": "gegessen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Gegessen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "geessen",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "gegesst",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "gegesen",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "gessen",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-geputzt",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze das Partizip II.",
+      "context": "Wir haben das Zimmer ___.",
+      "expected": ["geputzt"],
+      "lemmaHint": "putzen",
+      "answers": [
+        {
+          "answer": "geputzt",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "geputzen",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "putzt",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "geputz",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-angerufen",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze das Partizip II.",
+      "context": "Ich habe dich gestern ___.",
+      "expected": ["angerufen"],
+      "lemmaHint": "anrufen",
+      "answers": [
+        {
+          "answer": "angerufen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "angeruft",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "geanrufen",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "angerufen!",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-telefoniert",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze das Partizip II.",
+      "context": "Ich habe gestern mit Ana ___.",
+      "expected": ["telefoniert"],
+      "lemmaHint": "telefonieren",
+      "answers": [
+        {
+          "answer": "telefoniert",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "getelefoniert",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "telefonierte",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "telephoniert",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-ist-geflogen",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze „haben“ oder „sein“.",
+      "context": "Lena ___ nach Wien geflogen.",
+      "expected": ["ist"],
+      "answers": [
+        {
+          "answer": "ist",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "hat",
+          "verdict": "wrong",
+          "tags": ["VERB.HILFSVERB"],
+          "category": "auxiliary"
+        },
+        {
+          "answer": "sind",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-haben-geschlafen",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze „haben“ oder „sein“.",
+      "context": "Wir ___ lange geschlafen.",
+      "expected": ["haben"],
+      "answers": [
+        {
+          "answer": "haben",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Haben",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "sind",
+          "verdict": "wrong",
+          "tags": ["VERB.HILFSVERB"],
+          "category": "auxiliary"
+        },
+        {
+          "answer": "habe",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-mir-helfen",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze das Pronomen.",
+      "context": "Kannst du ___ helfen?",
+      "expected": ["mir"],
+      "lemmaHint": "ich",
+      "answers": [
+        {
+          "answer": "mir",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "mich",
+          "verdict": "wrong",
+          "tags": ["REKTION"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "ich",
+          "verdict": "wrong",
+          "tags": ["REKTION"],
+          "category": "pronoun"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-ihn-sehen",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze das Pronomen.",
+      "context": "Ich sehe ___ jeden Tag.",
+      "expected": ["ihn"],
+      "lemmaHint": "er",
+      "answers": [
+        {
+          "answer": "ihn",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "ihm",
+          "verdict": "wrong",
+          "tags": ["KASUS.AKK_DAT"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "er",
+          "verdict": "wrong",
+          "tags": ["KASUS.AKK_DAT"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "in",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "homophone"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-mit-dir",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze das Pronomen.",
+      "context": "Ich gehe mit ___ ins Kino.",
+      "expected": ["dir"],
+      "lemmaHint": "du",
+      "answers": [
+        {
+          "answer": "dir",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Dir",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "dich",
+          "verdict": "wrong",
+          "tags": ["KASUS.PRAEPOSITION"],
+          "category": "pronoun"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-neue-kollege",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze die Adjektivendung.",
+      "context": "Der ___ Kollege heißt Mehmet.",
+      "expected": ["neue"],
+      "lemmaHint": "neu",
+      "answers": [
+        {
+          "answer": "neue",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "neuer",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "neuen",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "neue.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-guten-job",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze die Adjektivendung.",
+      "context": "Ich suche einen ___ Job.",
+      "expected": ["guten"],
+      "lemmaHint": "gut",
+      "answers": [
+        {
+          "answer": "guten",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "gute",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "guter",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "gutten",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-kleinen-wohnung",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze die Adjektivendung.",
+      "context": "Ich wohne in einer ___ Wohnung.",
+      "expected": ["kleinen"],
+      "lemmaHint": "klein",
+      "answers": [
+        {
+          "answer": "kleinen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "kleine",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "kleiner",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "klainen",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-aelter",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze den Komparativ.",
+      "context": "Mein Bruder ist ___ als ich.",
+      "expected": ["älter"],
+      "lemmaHint": "alt",
+      "answers": [
+        {
+          "answer": "älter",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "alter",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "aelter",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "alt",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-schoenste",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze den Superlativ.",
+      "context": "Das ist der ___ Tag des Jahres.",
+      "expected": ["schönste"],
+      "lemmaHint": "schön",
+      "answers": [
+        {
+          "answer": "schönste",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "schönsten",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "schonste",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "schoenste",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-kann",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze das Modalverb.",
+      "context": "Ich ___ heute nicht kommen.",
+      "expected": ["kann"],
+      "lemmaHint": "können",
+      "answers": [
+        {
+          "answer": "kann",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "können",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        },
+        {
+          "answer": "kannst",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        },
+        {
+          "answer": "konnte",
+          "verdict": "wrong",
+          "tags": ["VERB.TEMPUS"],
+          "category": "tense"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-moechtest",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze „möchten“.",
+      "context": "___ du einen Kaffee?",
+      "expected": ["Möchtest"],
+      "lemmaHint": "möchten",
+      "answers": [
+        {
+          "answer": "Möchtest",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "möchtest",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Mochtest",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "Möchtes",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-ankommen",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze beide Lücken.",
+      "context": "Der Zug ___ um acht Uhr ___.",
+      "expected": ["kommt … an"],
+      "lemmaHint": "ankommen",
+      "answers": [
+        {
+          "answer": "kommt an",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "kommt … an",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "kommt ... an",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "ankommt",
+          "verdict": "wrong",
+          "tags": ["VERB.TRENNBAR"],
+          "category": "separable"
+        },
+        {
+          "answer": "kommt",
+          "verdict": "wrong",
+          "tags": ["VERB.TRENNBAR"],
+          "category": "separable"
+        },
+        {
+          "answer": "kommen an",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-aufstehen",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze beide Lücken.",
+      "context": "Ich ___ morgen früh ___.",
+      "expected": ["stehe … auf"],
+      "lemmaHint": "aufstehen",
+      "answers": [
+        {
+          "answer": "stehe auf",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "aufstehe",
+          "verdict": "wrong",
+          "tags": ["VERB.TRENNBAR"],
+          "category": "separable"
+        },
+        {
+          "answer": "stehe",
+          "verdict": "wrong",
+          "tags": ["VERB.TRENNBAR"],
+          "category": "separable"
+        },
+        {
+          "answer": "steht auf",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-mich-freuen",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze das Reflexivpronomen.",
+      "context": "Ich freue ___ auf den Urlaub.",
+      "expected": ["mich"],
+      "answers": [
+        {
+          "answer": "mich",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "mir",
+          "verdict": "wrong",
+          "tags": ["KASUS.AKK_DAT"],
+          "category": "reflexive"
+        },
+        {
+          "answer": "sich",
+          "verdict": "wrong",
+          "tags": ["VERB.REFLEXIV"],
+          "category": "reflexive"
+        },
+        {
+          "answer": "mich.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-auf-den-tisch",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze den Artikel.",
+      "context": "Ich lege das Buch auf ___ Tisch.",
+      "expected": ["den"],
+      "lemmaHint": "der",
+      "answers": [
+        {
+          "answer": "den",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "dem",
+          "verdict": "wrong",
+          "tags": ["KASUS.PRAEPOSITION"],
+          "category": "case"
+        },
+        {
+          "answer": "der",
+          "verdict": "wrong",
+          "tags": ["KASUS.PRAEPOSITION"],
+          "category": "case"
+        },
+        {
+          "answer": "das",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-auf-dem-tisch",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze den Artikel.",
+      "context": "Das Buch liegt auf ___ Tisch.",
+      "expected": ["dem"],
+      "lemmaHint": "der",
+      "answers": [
+        {
+          "answer": "dem",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Dem",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "den",
+          "verdict": "wrong",
+          "tags": ["KASUS.PRAEPOSITION"],
+          "category": "case"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-am-montag",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze die Präposition (mit Artikel).",
+      "context": "Wir treffen uns ___ Montag.",
+      "expected": ["am"],
+      "answers": [
+        {
+          "answer": "am",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "an dem",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "im",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        },
+        {
+          "answer": "um",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-zum-arzt",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze die Präposition (mit Artikel).",
+      "context": "Ich gehe heute ___ Arzt.",
+      "expected": ["zum"],
+      "answers": [
+        {
+          "answer": "zum",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "zu dem",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "zur",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        },
+        {
+          "answer": "beim",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-dass",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze die Konjunktion.",
+      "context": "Ich hoffe, ___ du bald kommst.",
+      "expected": ["dass"],
+      "answers": [
+        {
+          "answer": "dass",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "das",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "dass-das"
+        },
+        {
+          "answer": "daß",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        },
+        {
+          "answer": "Dass",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-seit",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze die Präposition.",
+      "context": "Ich wohne ___ drei Jahren in Graz.",
+      "expected": ["seit"],
+      "answers": [
+        {
+          "answer": "seit",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "seid",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "seit-seid"
+        },
+        {
+          "answer": "vor",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        },
+        {
+          "answer": "Seit",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-weil",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze den Konnektor.",
+      "context": "Ich bleibe zu Hause, ___ ich krank bin.",
+      "expected": ["weil"],
+      "answers": [
+        {
+          "answer": "weil",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "denn",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "connector"
+        },
+        {
+          "answer": "obwohl",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "connector"
+        },
+        {
+          "answer": "wail",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-als",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze „wenn“ oder „als“.",
+      "context": "___ ich ein Kind war, wohnte ich in Izmir.",
+      "expected": ["Als"],
+      "answers": [
+        {
+          "answer": "Als",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "als",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Wenn",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "connector"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-war",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze „sein“ im Präteritum.",
+      "context": "Gestern ___ ich krank.",
+      "expected": ["war"],
+      "lemmaHint": "sein",
+      "answers": [
+        {
+          "answer": "war",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "bin",
+          "verdict": "wrong",
+          "tags": ["VERB.TEMPUS"],
+          "category": "tense"
+        },
+        {
+          "answer": "wahr",
+          "verdict": "wrong",
+          "tags": ["WORTWAHL"],
+          "category": "homophone"
+        },
+        {
+          "answer": "wäre",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "mood"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-hatten",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze „haben“ im Präteritum.",
+      "context": "Wir ___ keine Zeit.",
+      "expected": ["hatten"],
+      "lemmaHint": "haben",
+      "answers": [
+        {
+          "answer": "hatten",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "hätten",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "hatte",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        },
+        {
+          "answer": "haten",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-den-neuen-film",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze die Wortgruppe.",
+      "context": "Ich habe ___ gesehen. (der neue Film)",
+      "expected": ["den neuen Film"],
+      "answers": [
+        {
+          "answer": "den neuen Film",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "den  neuen   Film",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "der neue Film",
+          "verdict": "wrong",
+          "tags": ["KASUS.AKK_DAT", "ENDUNG.ADJEKTIV"],
+          "category": "case"
+        },
+        {
+          "answer": "den neuen film",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "den neuen",
+          "verdict": "wrong",
+          "tags": ["SONSTIGES"],
+          "category": "missing-word"
+        },
+        {
+          "answer": "den neue Film",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "dem neuen Film",
+          "verdict": "wrong",
+          "tags": ["KASUS.AKK_DAT"],
+          "category": "case"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-um-acht",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze die Zeitangabe.",
+      "context": "Wir treffen uns ___. (um, acht Uhr)",
+      "expected": ["um acht Uhr"],
+      "answers": [
+        {
+          "answer": "um acht Uhr",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "acht Uhr",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "missing-word"
+        },
+        {
+          "answer": "um 8 Uhr",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "um acht uhr",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "am acht Uhr",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        }
+      ]
+    },
+    {
+      "id": "a2-ex-heute-nachmittag",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Ergänze die Zeitangabe.",
+      "context": "Ich gehe ___ einkaufen. (heute, Nachmittag)",
+      "expected": ["heute Nachmittag"],
+      "answers": [
+        {
+          "answer": "heute Nachmittag",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "heute nachmittag",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Heute Nachmittag",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "a2-voc-aepfel",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Schreib den Plural mit Artikel: der Apfel",
+      "expected": ["die Äpfel"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "die Äpfel",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "die Apfel",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "die Aepfel",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "Äpfel",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "die Äpfeln",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "plural"
+        }
+      ]
+    },
+    {
+      "id": "a2-voc-sich-freuen",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Schreib das Verb: to be happy",
+      "expected": ["sich freuen"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "sich freuen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "freuen",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "sich fräuen",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "a2-voc-kennenlernen",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Schreib das Verb: to get to know someone",
+      "expected": ["jemanden kennenlernen"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "jemanden kennenlernen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "kennenlernen",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "kennen lernen",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "jemanden kenenlernen",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "a2-voc-fahrrad",
+      "level": "A2",
+      "type": "exact",
+      "prompt": "Schreib das Wort mit Artikel: bicycle",
+      "expected": ["das Fahrrad"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "das Fahrrad",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "das Farrad",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "der Fahrrad",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        },
+        {
+          "answer": "das Fahrad",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "Fahrrad",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-meines-nachbarn",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze den Genitiv.",
+      "context": "Das ist das Auto ___ Nachbarn.",
+      "expected": ["meines"],
+      "lemmaHint": "mein",
+      "answers": [
+        {
+          "answer": "meines",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "meinem",
+          "verdict": "wrong",
+          "tags": ["KASUS.GENITIV"],
+          "category": "case"
+        },
+        {
+          "answer": "meinen",
+          "verdict": "wrong",
+          "tags": ["KASUS.GENITIV"],
+          "category": "case"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-des-autos",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze die Nomenendung.",
+      "context": "Die Farbe des ___ gefällt mir.",
+      "expected": ["Autos"],
+      "lemmaHint": "Auto",
+      "answers": [
+        {
+          "answer": "Autos",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Auto",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "ending"
+        },
+        {
+          "answer": "autos",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-wegen",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze die Präposition.",
+      "context": "___ des Regens bleiben wir zu Hause.",
+      "expected": ["Wegen"],
+      "answers": [
+        {
+          "answer": "Wegen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "wegen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Trotz",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        },
+        {
+          "answer": "Weil",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "wrong-word"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-kollegen",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze das Nomen (n-Deklination).",
+      "context": "Ich habe mit dem ___ gesprochen.",
+      "expected": ["Kollegen"],
+      "lemmaHint": "Kollege",
+      "answers": [
+        {
+          "answer": "Kollegen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Kollege",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "ending"
+        },
+        {
+          "answer": "kollegen",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Kolegen",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-studenten",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze das Nomen (n-Deklination).",
+      "context": "Kennst du den ___?",
+      "expected": ["Studenten"],
+      "lemmaHint": "Student",
+      "answers": [
+        {
+          "answer": "Studenten",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Student",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "ending"
+        },
+        {
+          "answer": "Studenten.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Studentin",
+          "verdict": "wrong",
+          "tags": ["WORTWAHL"],
+          "category": "wrong-word"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-kindern",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze den Dativ Plural.",
+      "context": "Ich helfe den ___.",
+      "expected": ["Kindern"],
+      "lemmaHint": "Kind",
+      "answers": [
+        {
+          "answer": "Kindern",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Kinder",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "ending"
+        },
+        {
+          "answer": "kindern",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-rel-den",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze das Relativpronomen.",
+      "context": "Der Film, ___ ich gesehen habe, war spannend.",
+      "expected": ["den"],
+      "alternatives": ["welchen"],
+      "answers": [
+        {
+          "answer": "den",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "welchen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "der",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "dem",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "die",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-rel-der",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze das Relativpronomen.",
+      "context": "Die Frau, ___ ich geholfen habe, heißt Amira.",
+      "expected": ["der"],
+      "alternatives": ["welcher"],
+      "answers": [
+        {
+          "answer": "der",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "die",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "dem",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-rel-in-dem",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze das Relativpronomen.",
+      "context": "Das ist das Haus, in ___ ich wohne.",
+      "expected": ["dem"],
+      "alternatives": ["welchem"],
+      "answers": [
+        {
+          "answer": "dem",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "welchem",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "das",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "den",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-rel-das",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze das Relativpronomen.",
+      "context": "Das ist das Buch, ___ ich dir empfohlen habe.",
+      "expected": ["das"],
+      "alternatives": ["welches"],
+      "answers": [
+        {
+          "answer": "das",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "welches",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "dass",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "dass-das"
+        },
+        {
+          "answer": "die",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-haette",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze den Konjunktiv II.",
+      "context": "Wenn ich mehr Geld ___, würde ich reisen.",
+      "expected": ["hätte"],
+      "lemmaHint": "haben",
+      "answers": [
+        {
+          "answer": "hätte",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Hätte",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "hatte",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "haette",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "habe",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "mood"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-wuerde",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze „werden“ im Konjunktiv II.",
+      "context": "Ich ___ gern mehr reisen.",
+      "expected": ["würde"],
+      "lemmaHint": "werden",
+      "answers": [
+        {
+          "answer": "würde",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "wurde",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "werde",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "mood"
+        },
+        {
+          "answer": "wuerde",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-wird-geliefert",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze das Passiv.",
+      "context": "Das Paket ___ morgen geliefert.",
+      "expected": ["wird"],
+      "answers": [
+        {
+          "answer": "wird",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "ist",
+          "verdict": "wrong",
+          "tags": ["VERB.PASSIV"],
+          "category": "passive"
+        },
+        {
+          "answer": "werden",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-wurde-gebaut",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze das Passiv im Präteritum.",
+      "context": "Die Brücke ___ 1950 gebaut.",
+      "expected": ["wurde"],
+      "answers": [
+        {
+          "answer": "wurde",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "würde",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "wird",
+          "verdict": "wrong",
+          "tags": ["VERB.TEMPUS"],
+          "category": "tense"
+        },
+        {
+          "answer": "war",
+          "verdict": "wrong",
+          "tags": ["VERB.PASSIV"],
+          "category": "passive"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-anzurufen",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze den Infinitiv mit „zu“.",
+      "context": "Ich habe vergessen, dich ___.",
+      "expected": ["anzurufen"],
+      "lemmaHint": "anrufen",
+      "answers": [
+        {
+          "answer": "anzurufen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "zu anrufen",
+          "verdict": "wrong",
+          "tags": ["VERB.TRENNBAR"],
+          "category": "separable"
+        },
+        {
+          "answer": "anzurufen.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "anzuruffen",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-wann",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze das Fragewort.",
+      "context": "Kannst du mir sagen, ___ der Bus fährt?",
+      "expected": ["wann"],
+      "answers": [
+        {
+          "answer": "wann",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "wenn",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "homophone"
+        },
+        {
+          "answer": "Wann",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-ob",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze die Konjunktion.",
+      "context": "Ich weiß nicht, ___ er heute kommt.",
+      "expected": ["ob"],
+      "answers": [
+        {
+          "answer": "ob",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "wenn",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "connector"
+        },
+        {
+          "answer": "dass",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "connector"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-trotzdem",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze den Konnektor.",
+      "context": "Es regnet, ___ gehen wir spazieren.",
+      "expected": ["trotzdem"],
+      "answers": [
+        {
+          "answer": "trotzdem",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "obwohl",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "connector"
+        },
+        {
+          "answer": "trozdem",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "deshalb",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "connector"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-wohnte",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze das Präteritum.",
+      "context": "Früher ___ ich in Hamburg.",
+      "expected": ["wohnte"],
+      "lemmaHint": "wohnen",
+      "answers": [
+        {
+          "answer": "wohnte",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "wohne",
+          "verdict": "wrong",
+          "tags": ["VERB.TEMPUS"],
+          "category": "tense"
+        },
+        {
+          "answer": "wohnt",
+          "verdict": "wrong",
+          "tags": ["VERB.TEMPUS"],
+          "category": "tense"
+        },
+        {
+          "answer": "wonte",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-gingen",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze das Präteritum.",
+      "context": "Gestern ___ wir ins Theater.",
+      "expected": ["gingen"],
+      "lemmaHint": "gehen",
+      "answers": [
+        {
+          "answer": "gingen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "gehten",
+          "verdict": "wrong",
+          "tags": ["VERB.TEMPUS"],
+          "category": "tense"
+        },
+        {
+          "answer": "ging",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        },
+        {
+          "answer": "gegangen",
+          "verdict": "wrong",
+          "tags": ["VERB.TEMPUS"],
+          "category": "tense"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-hatte-gegessen",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze das Plusquamperfekt.",
+      "context": "Nachdem er gegessen ___, ging er schlafen.",
+      "expected": ["hatte"],
+      "answers": [
+        {
+          "answer": "hatte",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "hat",
+          "verdict": "wrong",
+          "tags": ["VERB.TEMPUS"],
+          "category": "tense"
+        },
+        {
+          "answer": "war",
+          "verdict": "wrong",
+          "tags": ["VERB.HILFSVERB"],
+          "category": "auxiliary"
+        },
+        {
+          "answer": "hätte",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "umlaut"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-heissen-kaffee",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze die Adjektivendung.",
+      "context": "Ich trinke gern ___ Kaffee.",
+      "expected": ["heißen"],
+      "lemmaHint": "heiß",
+      "answers": [
+        {
+          "answer": "heißen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "heiße",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "heissen",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        },
+        {
+          "answer": "heißer",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-neuen-nachbarn",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze die Adjektivendung.",
+      "context": "Ich spreche mit den ___ Nachbarn.",
+      "expected": ["neuen"],
+      "lemmaHint": "neu",
+      "answers": [
+        {
+          "answer": "neuen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "neue",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "neuem",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-warten-auf",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze die Präposition.",
+      "context": "Ich warte ___ den Bus.",
+      "expected": ["auf"],
+      "answers": [
+        {
+          "answer": "auf",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "für",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        },
+        {
+          "answer": "Auf",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-woran",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze das Fragewort.",
+      "context": "___ denkst du gerade?",
+      "expected": ["Woran"],
+      "answers": [
+        {
+          "answer": "Woran",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "woran",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Worauf",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-mir-haende",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze das Reflexivpronomen.",
+      "context": "Ich wasche ___ die Hände.",
+      "expected": ["mir"],
+      "answers": [
+        {
+          "answer": "mir",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "mich",
+          "verdict": "wrong",
+          "tags": ["KASUS.AKK_DAT"],
+          "category": "reflexive"
+        },
+        {
+          "answer": "sich",
+          "verdict": "wrong",
+          "tags": ["VERB.REFLEXIV"],
+          "category": "reflexive"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-keine-zeit",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze die Negation.",
+      "context": "Ich habe ___ Zeit.",
+      "expected": ["keine"],
+      "answers": [
+        {
+          "answer": "keine",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "nicht",
+          "verdict": "wrong",
+          "tags": ["NEGATION"],
+          "category": "negation"
+        },
+        {
+          "answer": "kein",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        },
+        {
+          "answer": "keinen",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-der-nachbarin",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze die Wortgruppe.",
+      "context": "Ich danke ___ für die Hilfe. (die Nachbarin)",
+      "expected": ["der Nachbarin"],
+      "answers": [
+        {
+          "answer": "der Nachbarin",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "die Nachbarin",
+          "verdict": "wrong",
+          "tags": ["REKTION"],
+          "category": "case"
+        },
+        {
+          "answer": "der Nachbarinn",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "der nachbarin",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-naechste-woche",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze die Zeitangabe.",
+      "context": "Wir fahren ___ in die Berge. (nächste Woche)",
+      "expected": ["nächste Woche"],
+      "answers": [
+        {
+          "answer": "nächste Woche",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "nächsten Woche",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "nächste woche",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "nachste Woche",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-erinnern-an",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze die Präposition.",
+      "context": "Ich erinnere mich gern ___ meinen ersten Schultag.",
+      "expected": ["an"],
+      "answers": [
+        {
+          "answer": "an",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "an an",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "extra-word"
+        },
+        {
+          "answer": "auf",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-freuen-auf",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze die Präposition.",
+      "context": "Ich freue mich schon ___ das Wochenende.",
+      "expected": ["auf"],
+      "answers": [
+        {
+          "answer": "auf",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "auf auf",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "extra-word"
+        },
+        {
+          "answer": "für",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-weiss",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze „wissen“.",
+      "context": "Ich ___ nicht, wo er wohnt.",
+      "expected": ["weiß"],
+      "lemmaHint": "wissen",
+      "answers": [
+        {
+          "answer": "weiß",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "weiss",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        },
+        {
+          "answer": "weis",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        },
+        {
+          "answer": "weißt",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        },
+        {
+          "answer": "Weiß",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "b1-ex-weiss-ch",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Ergänze „wissen“ (Schweizer Schreibung erlaubt).",
+      "context": "Ich ___ nicht, wo er wohnt.",
+      "expected": ["weiß"],
+      "lemmaHint": "wissen",
+      "options": {
+        "swiss": true
+      },
+      "answers": [
+        {
+          "answer": "weiss",
+          "verdict": "correct",
+          "tags": [],
+          "category": "eszett"
+        },
+        {
+          "answer": "weiß",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "weis",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "wissen",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "b1-voc-entschuldigung",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Schreib das Wort mit Artikel: apology",
+      "expected": ["die Entschuldigung"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "die Entschuldigung",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "die Entschuldigun",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "die Entschudligung",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "die Entschuldigungen",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "plural"
+        },
+        {
+          "answer": "der Entschuldigung",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        }
+      ]
+    },
+    {
+      "id": "b1-voc-termin",
+      "level": "B1",
+      "type": "exact",
+      "prompt": "Schreib das Wort mit Artikel: appointment",
+      "expected": ["der Termin"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "der Termin",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "das Termin",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        },
+        {
+          "answer": "der Termine",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "plural"
+        },
+        {
+          "answer": "der Thermin",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-haette-gewusst",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze den Konjunktiv II der Vergangenheit.",
+      "context": "Wenn ich das gewusst ___, wäre ich gekommen.",
+      "expected": ["hätte"],
+      "answers": [
+        {
+          "answer": "hätte",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "hatte",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "wäre",
+          "verdict": "wrong",
+          "tags": ["VERB.HILFSVERB"],
+          "category": "auxiliary"
+        },
+        {
+          "answer": "hätten",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-bezahlt-werden",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze das Passiv mit Modalverb.",
+      "context": "Die Rechnung muss bis Freitag bezahlt ___.",
+      "expected": ["werden"],
+      "answers": [
+        {
+          "answer": "werden",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "worden",
+          "verdict": "wrong",
+          "tags": ["VERB.PASSIV"],
+          "category": "passive"
+        },
+        {
+          "answer": "wird",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-sei",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze den Konjunktiv I.",
+      "context": "Sie sagt, sie ___ krank.",
+      "expected": ["sei"],
+      "lemmaHint": "sein",
+      "answers": [
+        {
+          "answer": "sei",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "ist",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "mood"
+        },
+        {
+          "answer": "wäre",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "mood"
+        },
+        {
+          "answer": "seie",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "mood"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-habe",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze den Konjunktiv I.",
+      "context": "Er behauptet, er ___ das nicht gewusst.",
+      "expected": ["habe"],
+      "lemmaHint": "haben",
+      "answers": [
+        {
+          "answer": "habe",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "habe.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "hat",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "mood"
+        },
+        {
+          "answer": "hätte",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "mood"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-trotz",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze die Präposition.",
+      "context": "___ des schlechten Wetters fand das Konzert statt.",
+      "expected": ["Trotz"],
+      "answers": [
+        {
+          "answer": "Trotz",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "trotz",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Wegen",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-raschen",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze die Adjektivendung.",
+      "context": "Wir sprachen über die Folgen des ___ Klimawandels.",
+      "expected": ["raschen"],
+      "lemmaHint": "rasch",
+      "answers": [
+        {
+          "answer": "raschen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "rasche",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "raschem",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-weinende",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze das Partizip I.",
+      "context": "Das ___ Kind schlief schließlich ein.",
+      "expected": ["weinende"],
+      "lemmaHint": "weinen",
+      "answers": [
+        {
+          "answer": "weinende",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "weinend",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "weinenden",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "weinende.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-unterschriebenen",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze das Partizip II als Adjektiv.",
+      "context": "Die ___ Unterlagen liegen auf dem Tisch.",
+      "expected": ["unterschriebenen"],
+      "lemmaHint": "unterschreiben",
+      "answers": [
+        {
+          "answer": "unterschriebenen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "unterschriebene",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "unterschreibenen",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-entscheidung-treffen",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze das passende Verb.",
+      "context": "Wir müssen bald eine Entscheidung ___.",
+      "expected": ["treffen"],
+      "answers": [
+        {
+          "answer": "treffen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "machen",
+          "verdict": "wrong",
+          "tags": ["KOLLOKATION"],
+          "category": "collocation"
+        },
+        {
+          "answer": "treffen.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "trefen",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-rolle",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze das passende Nomen.",
+      "context": "Diese Frage spielt eine wichtige ___.",
+      "expected": ["Rolle"],
+      "answers": [
+        {
+          "answer": "Rolle",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "rolle",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Rollen",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "plural"
+        },
+        {
+          "answer": "Funktion",
+          "verdict": "wrong",
+          "tags": ["KOLLOKATION"],
+          "category": "collocation"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-interessieren-fuer",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze die Präposition.",
+      "context": "Ich interessiere mich ___ moderne Kunst.",
+      "expected": ["für"],
+      "answers": [
+        {
+          "answer": "für",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "an",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        },
+        {
+          "answer": "fur",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "fuer",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "Für",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-stolz-auf",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze die Präposition.",
+      "context": "Sie ist sehr stolz ___ ihre Tochter.",
+      "expected": ["auf"],
+      "answers": [
+        {
+          "answer": "auf",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "über",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        },
+        {
+          "answer": "von",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-um-zu",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze den Konnektor.",
+      "context": "Er spart Geld, ___ ein Auto zu kaufen.",
+      "expected": ["um"],
+      "answers": [
+        {
+          "answer": "um",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "damit",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "connector"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-desto",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze den Konnektor.",
+      "context": "Je mehr ich lerne, ___ besser verstehe ich.",
+      "expected": ["desto"],
+      "alternatives": ["umso"],
+      "answers": [
+        {
+          "answer": "desto",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "umso",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "dann",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "connector"
+        },
+        {
+          "answer": "desdo",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-was",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze das Relativpronomen.",
+      "context": "Das ist alles, ___ ich weiß.",
+      "expected": ["was"],
+      "answers": [
+        {
+          "answer": "was",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "das",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "dass",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "dass-das"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-deren",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze das Relativpronomen.",
+      "context": "Die Frau, ___ Sohn in Berlin studiert, ist Ärztin.",
+      "expected": ["deren"],
+      "answers": [
+        {
+          "answer": "deren",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "dessen",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "die",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "Deren",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-koennen-ersatzinf",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze das Modalverb.",
+      "context": "Ich habe gestern nicht kommen ___.",
+      "expected": ["können"],
+      "lemmaHint": "können",
+      "answers": [
+        {
+          "answer": "können",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "gekonnt",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "konnen",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "kann",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-ist-geoeffnet",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze das Zustandspassiv.",
+      "context": "Die Tür ___ seit acht Uhr geöffnet.",
+      "expected": ["ist"],
+      "answers": [
+        {
+          "answer": "ist",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "wird",
+          "verdict": "wrong",
+          "tags": ["VERB.PASSIV"],
+          "category": "passive"
+        },
+        {
+          "answer": "hat",
+          "verdict": "wrong",
+          "tags": ["VERB.HILFSVERB"],
+          "category": "auxiliary"
+        }
+      ]
+    },
+    {
+      "id": "b2-ex-sowohl",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Ergänze den Konnektor.",
+      "context": "Er spricht ___ Deutsch als auch Englisch.",
+      "expected": ["sowohl"],
+      "answers": [
+        {
+          "answer": "sowohl",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "weder",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "connector"
+        },
+        {
+          "answer": "sowol",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "b2-voc-ruecksicht",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Schreib das Wort mit Artikel: consideration",
+      "expected": ["die Rücksicht"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "die Rücksicht",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "die Rucksicht",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "die Rücksich",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "der Rücksicht",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        }
+      ]
+    },
+    {
+      "id": "b2-voc-voraussetzung",
+      "level": "B2",
+      "type": "exact",
+      "prompt": "Schreib das Wort mit Artikel: requirement",
+      "expected": ["die Voraussetzung"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "die Voraussetzung",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "die Vorraussetzung",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "die Voraussetzungen",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "plural"
+        },
+        {
+          "answer": "Voraussetzung",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-waere-verabschiedet",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze den Konjunktiv II.",
+      "context": "Wenn das Gesetz früher verabschiedet worden ___, hätte man viel Geld gespart.",
+      "expected": ["wäre"],
+      "answers": [
+        {
+          "answer": "wäre",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "war",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "mood"
+        },
+        {
+          "answer": "hätte",
+          "verdict": "wrong",
+          "tags": ["VERB.HILFSVERB"],
+          "category": "auxiliary"
+        },
+        {
+          "answer": "waere",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "wären",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-beschlossenen",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze das Partizipialattribut.",
+      "context": "Die von der Regierung ___ Maßnahmen stießen auf Kritik.",
+      "expected": ["beschlossenen"],
+      "lemmaHint": "beschließen",
+      "answers": [
+        {
+          "answer": "beschlossenen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "beschlossene",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "beschließenden",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "beschloßenen",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-erhoehung",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Bilde das Nomen.",
+      "context": "Die ___ der Mieten belastet viele Familien.",
+      "expected": ["Erhöhung"],
+      "lemmaHint": "erhöhen",
+      "answers": [
+        {
+          "answer": "Erhöhung",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Erhöhen",
+          "verdict": "wrong",
+          "tags": ["WORTWAHL"],
+          "category": "wrong-word"
+        },
+        {
+          "answer": "erhöhung",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Erhohung",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "Erhöhungen",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "plural"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-in-anbetracht",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze die Präposition.",
+      "context": "___ Anbetracht der Lage verschieben wir die Reise.",
+      "expected": ["In"],
+      "answers": [
+        {
+          "answer": "In",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "in",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Im",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        },
+        {
+          "answer": "Auf",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-des-diebstahls",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze den Artikel.",
+      "context": "Man beschuldigte ihn ___ Diebstahls.",
+      "expected": ["des"],
+      "lemmaHint": "der",
+      "answers": [
+        {
+          "answer": "des",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "dem",
+          "verdict": "wrong",
+          "tags": ["KASUS.GENITIV"],
+          "category": "case"
+        },
+        {
+          "answer": "den",
+          "verdict": "wrong",
+          "tags": ["KASUS.GENITIV"],
+          "category": "case"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-dennoch",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze den Konnektor.",
+      "context": "Er war müde, ___ arbeitete er weiter.",
+      "expected": ["dennoch"],
+      "alternatives": ["trotzdem"],
+      "answers": [
+        {
+          "answer": "dennoch",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "trotzdem",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "obwohl",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "connector"
+        },
+        {
+          "answer": "dennoh",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-muss-vermutung",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze das Modalverb (Vermutung).",
+      "context": "Er ___ krank sein, er sieht sehr blass aus.",
+      "expected": ["muss"],
+      "alternatives": ["müsste"],
+      "lemmaHint": "müssen",
+      "answers": [
+        {
+          "answer": "muss",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "müsste",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "müssen",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-zu-loesenden",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze das Gerundivum.",
+      "context": "Die ___ Probleme sind enorm. (lösen)",
+      "expected": ["zu lösenden"],
+      "answers": [
+        {
+          "answer": "zu lösenden",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "zulösenden",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "zu lösende",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-der-experten",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze den Artikel (Plural).",
+      "context": "Die Meinung ___ Experten ist umstritten.",
+      "expected": ["der"],
+      "answers": [
+        {
+          "answer": "der",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "den",
+          "verdict": "wrong",
+          "tags": ["KASUS.GENITIV"],
+          "category": "case"
+        },
+        {
+          "answer": "die",
+          "verdict": "wrong",
+          "tags": ["KASUS.GENITIV"],
+          "category": "case"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-zufolge",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze die nachgestellte Präposition.",
+      "context": "Dem Bericht ___ ist die Lage ernst.",
+      "expected": ["zufolge"],
+      "alternatives": ["nach", "gemäß"],
+      "answers": [
+        {
+          "answer": "zufolge",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "nach",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "gemäß",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "zu folge",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "gemäss",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-angesichts-der",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze den Artikel.",
+      "context": "Angesichts ___ Lage verschieben wir die Entscheidung.",
+      "expected": ["der"],
+      "answers": [
+        {
+          "answer": "der",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "die",
+          "verdict": "wrong",
+          "tags": ["KASUS.GENITIV"],
+          "category": "case"
+        },
+        {
+          "answer": "Der",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-belaufen-auf",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze die Präposition.",
+      "context": "Die Kosten belaufen sich ___ zwei Millionen Euro.",
+      "expected": ["auf"],
+      "answers": [
+        {
+          "answer": "auf",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "an",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        },
+        {
+          "answer": "um",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-abgelehnt",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze das Partizip II.",
+      "context": "Er hat das Angebot ___, obwohl es attraktiv war.",
+      "expected": ["abgelehnt"],
+      "lemmaHint": "ablehnen",
+      "answers": [
+        {
+          "answer": "abgelehnt",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "geablehnt",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "abgelehnen",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "abgelent",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-darauf",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze das Präpositionaladverb.",
+      "context": "Sie bestand ___, selbst zu kommen.",
+      "expected": ["darauf"],
+      "answers": [
+        {
+          "answer": "darauf",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "dafür",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-wuerde-stelle",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze „werden“ im Konjunktiv II.",
+      "context": "Wäre ich an deiner Stelle, ___ ich das Angebot annehmen.",
+      "expected": ["würde"],
+      "answers": [
+        {
+          "answer": "würde",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "werde",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "mood"
+        },
+        {
+          "answer": "wurde",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "umlaut"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-stiess-auf",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze die Präposition.",
+      "context": "Der Vorschlag stieß ___ breite Zustimmung.",
+      "expected": ["auf"],
+      "answers": [
+        {
+          "answer": "auf",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "an",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        },
+        {
+          "answer": "zu",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "preposition"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-deren-studie",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze das Relativpronomen.",
+      "context": "Die Studie, ___ Ergebnisse gestern veröffentlicht wurden, sorgt für Aufsehen.",
+      "expected": ["deren"],
+      "answers": [
+        {
+          "answer": "deren",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "dessen",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "derer",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-dem-man-vertrauen",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze das Relativpronomen.",
+      "context": "Er ist ein Mensch, ___ man vertrauen kann.",
+      "expected": ["dem"],
+      "alternatives": ["welchem"],
+      "answers": [
+        {
+          "answer": "dem",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "welchem",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "den",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "der",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        }
+      ]
+    },
+    {
+      "id": "c1-ex-haetten-k1",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Ergänze die indirekte Rede.",
+      "context": "Die Forscher erklärten, sie ___ das Problem gelöst.",
+      "expected": ["hätten"],
+      "alternatives": ["haben"],
+      "answers": [
+        {
+          "answer": "hätten",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "haben",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "hatten",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "hätte",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "c1-voc-glaubwuerdigkeit",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Schreib das Wort mit Artikel: credibility",
+      "expected": ["die Glaubwürdigkeit"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "die Glaubwürdigkeit",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "die Glaubwurdigkeit",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "die Glaubwürdigkiet",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "das Glaubwürdigkeit",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        }
+      ]
+    },
+    {
+      "id": "c1-voc-massnahme",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Schreib das Wort mit Artikel: measure",
+      "expected": ["die Maßnahme"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "die Maßnahme",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "die Massnahme",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        },
+        {
+          "answer": "die Maßnahmen",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "plural"
+        },
+        {
+          "answer": "Maßnahme",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        }
+      ]
+    },
+    {
+      "id": "c1-voc-in-kauf-nehmen",
+      "level": "C1",
+      "type": "exact",
+      "prompt": "Schreib den Ausdruck: to accept something (a disadvantage)",
+      "expected": ["etwas in Kauf nehmen"],
+      "voc": true,
+      "answers": [
+        {
+          "answer": "etwas in Kauf nehmen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "in Kauf nehmen",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "in kauf nehmen",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "in Kauf nemen",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "a1-ti-berlin",
+      "level": "A1",
+      "type": "tiles",
+      "prompt": "Bilde einen Satz.",
+      "expected": [["Ich", "wohne", "in", "Berlin"]],
+      "alternatives": [["In", "Berlin", "wohne", "ich"]],
+      "answers": [
+        {
+          "answer": "Ich wohne in Berlin",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "In Berlin wohne ich",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Ich in Berlin wohne",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Wohne ich in Berlin",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "a1-ti-kino",
+      "level": "A1",
+      "type": "tiles",
+      "prompt": "Bilde einen Satz.",
+      "expected": [["Heute", "gehe", "ich", "ins", "Kino"]],
+      "answers": [
+        {
+          "answer": "Heute gehe ich ins Kino",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Ich gehe heute ins Kino",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        },
+        {
+          "answer": "Heute ich gehe ins Kino",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Ins Kino gehe ich heute",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        },
+        {
+          "answer": "Heute gehe ins Kino ich",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.MITTELFELD"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "a1-ti-wo-wohnst",
+      "level": "A1",
+      "type": "tiles",
+      "prompt": "Bilde eine Frage.",
+      "expected": [["Wo", "wohnst", "du"]],
+      "answers": [
+        {
+          "answer": "Wo wohnst du",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Wo du wohnst",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.FRAGE"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "a1-ti-kommst-du",
+      "level": "A1",
+      "type": "tiles",
+      "prompt": "Bilde eine Ja/Nein-Frage.",
+      "expected": [["Kommst", "du", "morgen"]],
+      "answers": [
+        {
+          "answer": "Kommst du morgen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Du kommst morgen",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.FRAGE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Morgen kommst du",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.FRAGE"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "a2-ti-anrufen",
+      "level": "A2",
+      "type": "tiles",
+      "prompt": "Bilde einen Satz.",
+      "expected": [["Ich", "rufe", "dich", "morgen", "an"]],
+      "answers": [
+        {
+          "answer": "Ich rufe dich morgen an",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Ich rufe an dich morgen",
+          "verdict": "wrong",
+          "tags": ["VERB.TRENNBAR"],
+          "category": "separable"
+        },
+        {
+          "answer": "Morgen rufe ich dich an",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        },
+        {
+          "answer": "Ich rufe morgen dich an",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.MITTELFELD"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "a2-ti-fussball",
+      "level": "A2",
+      "type": "tiles",
+      "prompt": "Bilde einen Satz im Perfekt.",
+      "expected": [["Wir", "haben", "gestern", "Fußball", "gespielt"]],
+      "answers": [
+        {
+          "answer": "Wir haben gestern Fußball gespielt",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Wir haben gespielt gestern Fußball",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Gestern haben wir Fußball gespielt",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        },
+        {
+          "answer": "Wir gestern haben Fußball gespielt",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Fußball haben wir gestern gespielt",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        }
+      ]
+    },
+    {
+      "id": "a2-ti-weil-krank",
+      "level": "A2",
+      "type": "tiles",
+      "prompt": "Bilde den Nebensatz.",
+      "expected": [["weil", "ich", "heute", "krank", "bin"]],
+      "answers": [
+        {
+          "answer": "weil ich heute krank bin",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "weil ich bin heute krank",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "weil heute ich krank bin",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.MITTELFELD"],
+          "category": "word-order"
+        },
+        {
+          "answer": "weil ich krank heute bin",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.MITTELFELD"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "a2-ti-dass-kommt",
+      "level": "A2",
+      "type": "tiles",
+      "prompt": "Bilde den Nebensatz.",
+      "expected": [["dass", "er", "morgen", "kommt"]],
+      "answers": [
+        {
+          "answer": "dass er morgen kommt",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "dass er kommt morgen",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "dass kommt er morgen",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "a2-ti-muss-arbeiten",
+      "level": "A2",
+      "type": "tiles",
+      "prompt": "Bilde einen Satz.",
+      "expected": [["Ich", "muss", "heute", "lange", "arbeiten"]],
+      "answers": [
+        {
+          "answer": "Ich muss heute lange arbeiten",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Ich muss arbeiten heute lange",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Heute muss ich lange arbeiten",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        },
+        {
+          "answer": "Ich heute muss lange arbeiten",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "a2-ti-mit-dem-bus",
+      "level": "A2",
+      "type": "tiles",
+      "prompt": "Bilde einen Satz (Achtung: eine Karte passt nicht).",
+      "expected": [["Ich", "fahre", "mit", "dem", "Bus"]],
+      "answers": [
+        {
+          "answer": "Ich fahre mit dem Bus",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Ich fahre mit den Bus",
+          "verdict": "wrong",
+          "tags": ["KASUS.PRAEPOSITION"],
+          "category": "case"
+        },
+        {
+          "answer": "Mit dem Bus fahre ich",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        },
+        {
+          "answer": "Ich mit dem Bus fahre",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "b1-ti-relativ",
+      "level": "B1",
+      "type": "tiles",
+      "prompt": "Bilde einen Satz mit Relativsatz.",
+      "expected": [["Das", "ist", "der", "Mann", ",", "der", "neben", "mir", "wohnt"]],
+      "answers": [
+        {
+          "answer": "Das ist der Mann , der neben mir wohnt",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Das ist der Mann, der neben mir wohnt",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Das ist der Mann , der wohnt neben mir",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "b1-ti-wenn-zeit",
+      "level": "B1",
+      "type": "tiles",
+      "prompt": "Bilde einen Satz.",
+      "expected": [["Wenn", "ich", "Zeit", "habe", ",", "komme", "ich"]],
+      "answers": [
+        {
+          "answer": "Wenn ich Zeit habe , komme ich",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Wenn ich Zeit habe , ich komme",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Wenn ich habe Zeit , komme ich",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Ich komme , wenn ich Zeit habe",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        }
+      ]
+    },
+    {
+      "id": "b1-ti-angerufen",
+      "level": "B1",
+      "type": "tiles",
+      "prompt": "Bilde einen Satz im Perfekt.",
+      "expected": [["Ich", "habe", "meine", "Freundin", "gestern", "angerufen"]],
+      "answers": [
+        {
+          "answer": "Ich habe meine Freundin gestern angerufen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Gestern habe ich meine Freundin angerufen",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        },
+        {
+          "answer": "Ich habe angerufen meine Freundin gestern",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Ich habe gestern meine Freundin angerufen",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        }
+      ]
+    },
+    {
+      "id": "b1-ti-wann-zug",
+      "level": "B1",
+      "type": "tiles",
+      "prompt": "Bilde eine indirekte Frage.",
+      "expected": [["Weißt", "du", ",", "wann", "der", "Zug", "kommt"]],
+      "answers": [
+        {
+          "answer": "Weißt du , wann der Zug kommt",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Weißt du , wann kommt der Zug",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "b2-ti-gebaut",
+      "level": "B2",
+      "type": "tiles",
+      "prompt": "Bilde einen Satz im Passiv.",
+      "expected": [["Das", "Haus", "wurde", "1990", "gebaut"]],
+      "answers": [
+        {
+          "answer": "Das Haus wurde 1990 gebaut",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "1990 wurde das Haus gebaut",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        },
+        {
+          "answer": "Das Haus wurde gebaut 1990",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Das Haus 1990 wurde gebaut",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "b2-ti-obwohl",
+      "level": "B2",
+      "type": "tiles",
+      "prompt": "Bilde einen Satz.",
+      "expected": [["Obwohl", "es", "regnete", ",", "gingen", "wir", "spazieren"]],
+      "answers": [
+        {
+          "answer": "Obwohl es regnete , gingen wir spazieren",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Obwohl es regnete , wir gingen spazieren",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Wir gingen spazieren , obwohl es regnete",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        },
+        {
+          "answer": "Obwohl es regnete , gingen spazieren wir",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "b2-ti-es-ihm",
+      "level": "B2",
+      "type": "tiles",
+      "prompt": "Bilde einen Satz.",
+      "expected": [["Ich", "habe", "es", "ihm", "gestern", "gegeben"]],
+      "answers": [
+        {
+          "answer": "Ich habe es ihm gestern gegeben",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Ich habe ihm es gestern gegeben",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.MITTELFELD"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Gestern habe ich es ihm gegeben",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        },
+        {
+          "answer": "Ich habe es ihm gegeben gestern",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "c1-ti-nachdem",
+      "level": "C1",
+      "type": "tiles",
+      "prompt": "Bilde einen Satz.",
+      "expected": [["Nachdem", "sie", "das", "Projekt", "abgeschlossen", "hatte", ",", "machte", "sie", "Urlaub"]],
+      "answers": [
+        {
+          "answer": "Nachdem sie das Projekt abgeschlossen hatte , machte sie Urlaub",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Nachdem sie das Projekt hatte abgeschlossen , machte sie Urlaub",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Sie machte Urlaub , nachdem sie das Projekt abgeschlossen hatte",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        },
+        {
+          "answer": "Nachdem sie das Projekt abgeschlossen hatte , sie machte Urlaub",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "c1-ti-je-desto",
+      "level": "C1",
+      "type": "tiles",
+      "prompt": "Bilde einen Satz.",
+      "expected": [["Je", "länger", "ich", "in", "Wien", "lebe", ",", "desto", "besser", "gefällt", "es", "mir"]],
+      "answers": [
+        {
+          "answer": "Je länger ich in Wien lebe , desto besser gefällt es mir",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Je länger ich lebe in Wien , desto besser gefällt es mir",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Je länger ich in Wien lebe , desto besser es gefällt mir",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "a1-rw-frage",
+      "level": "A1",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Du kommst aus Polen.",
+      "instruction": "Mach daraus eine Ja/Nein-Frage.",
+      "expected": ["Kommst du aus Polen?"],
+      "answers": [
+        {
+          "answer": "Kommst du aus Polen?",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Kommst du aus Polen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Du kommst aus Polen?",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.FRAGE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Kommt du aus Polen?",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        },
+        {
+          "answer": "Kommst du aus polen?",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Aus Polen kommst du?",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.FRAGE"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "a1-rw-kein",
+      "level": "A1",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Ich trinke Kaffee.",
+      "instruction": "Verneine den Satz.",
+      "expected": ["Ich trinke keinen Kaffee."],
+      "answers": [
+        {
+          "answer": "Ich trinke keinen Kaffee.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Ich trinke nicht Kaffee.",
+          "verdict": "wrong",
+          "tags": ["NEGATION"],
+          "category": "negation"
+        },
+        {
+          "answer": "Ich trinke kein Kaffee.",
+          "verdict": "wrong",
+          "tags": ["KASUS.AKK_DAT"],
+          "category": "case"
+        },
+        {
+          "answer": "Ich trinke keine Kaffee.",
+          "verdict": "wrong",
+          "tags": ["GENUS"],
+          "category": "gender"
+        },
+        {
+          "answer": "Ich trinke Kaffee.",
+          "verdict": "wrong",
+          "tags": ["INHALT"],
+          "category": "unchanged"
+        },
+        {
+          "answer": "Ich trinke keinen Kaffe.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "a2-rw-heute",
+      "level": "A2",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Ich gehe ins Kino.",
+      "instruction": "Beginne mit „Heute“.",
+      "expected": ["Heute gehe ich ins Kino."],
+      "answers": [
+        {
+          "answer": "Heute gehe ich ins Kino.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "heute gehe ich ins Kino",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Heute ich gehe ins Kino.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Ich gehe heute ins Kino.",
+          "verdict": "wrong",
+          "tags": ["INHALT"],
+          "category": "instruction"
+        },
+        {
+          "answer": "Heute gehe ich ins Kinno.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "a2-rw-perfekt-kaufen",
+      "level": "A2",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Ich kaufe ein Buch.",
+      "instruction": "Schreib den Satz im Perfekt.",
+      "expected": ["Ich habe ein Buch gekauft."],
+      "target": "Perfekt",
+      "answers": [
+        {
+          "answer": "Ich habe ein Buch gekauft.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Ich habe ein Buch gekauft",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Ich habe gekauft ein Buch.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Ich bin ein Buch gekauft.",
+          "verdict": "wrong",
+          "tags": ["VERB.HILFSVERB"],
+          "category": "auxiliary"
+        },
+        {
+          "answer": "Ich habe ein Buch gekaufen.",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "Ich habe ein buch gekauft.",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Ich kaufe ein Buch.",
+          "verdict": "wrong",
+          "tags": ["INHALT"],
+          "category": "unchanged"
+        },
+        {
+          "answer": "Ein Buch habe ich gekauft.",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        }
+      ]
+    },
+    {
+      "id": "a2-rw-perfekt-fahren",
+      "level": "A2",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Wir fahren nach Hamburg.",
+      "instruction": "Schreib den Satz im Perfekt.",
+      "expected": ["Wir sind nach Hamburg gefahren."],
+      "target": "Perfekt",
+      "answers": [
+        {
+          "answer": "Wir sind nach Hamburg gefahren.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Wir haben nach Hamburg gefahren.",
+          "verdict": "wrong",
+          "tags": ["VERB.HILFSVERB"],
+          "category": "auxiliary"
+        },
+        {
+          "answer": "Wir sind nach Hamburg gefahrt.",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "Wir sind gefahren nach Hamburg.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Nach Hamburg sind wir gefahren.",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        }
+      ]
+    },
+    {
+      "id": "a2-rw-weil",
+      "level": "A2",
+      "type": "rewrite",
+      "prompt": "Verbinde die Sätze.",
+      "source": "Ich lerne Deutsch. Ich möchte in Wien studieren.",
+      "instruction": "Verbinde die Sätze mit „weil“.",
+      "expected": ["Ich lerne Deutsch, weil ich in Wien studieren möchte."],
+      "answers": [
+        {
+          "answer": "Ich lerne Deutsch, weil ich in Wien studieren möchte.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Ich lerne Deutsch weil ich in Wien studieren möchte.",
+          "verdict": "partial",
+          "tags": ["ZEICHENSETZUNG"],
+          "category": "punctuation"
+        },
+        {
+          "answer": "Ich lerne Deutsch, weil ich möchte in Wien studieren.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Weil ich in Wien studieren möchte, lerne ich Deutsch.",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        },
+        {
+          "answer": "Weil ich in Wien studieren möchte, ich lerne Deutsch.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Ich lerne Deutsch, weil ich in Wien studieren möchte",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "a2-rw-deshalb",
+      "level": "A2",
+      "type": "rewrite",
+      "prompt": "Verbinde die Sätze.",
+      "source": "Ich kann nicht kommen. Ich bin krank.",
+      "instruction": "Verbinde die Sätze mit „deshalb“.",
+      "expected": ["Ich bin krank, deshalb kann ich nicht kommen.", "Ich bin krank. Deshalb kann ich nicht kommen."],
+      "answers": [
+        {
+          "answer": "Ich bin krank, deshalb kann ich nicht kommen.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Ich bin krank, deshalb ich kann nicht kommen.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Ich bin krank. Deshalb kann ich nicht kommen.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Ich bin krank deshalb kann ich nicht kommen.",
+          "verdict": "partial",
+          "tags": ["ZEICHENSETZUNG"],
+          "category": "punctuation"
+        }
+      ]
+    },
+    {
+      "id": "b1-rw-dass",
+      "level": "B1",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Er kommt morgen.",
+      "instruction": "Beginne mit „Ich glaube, dass …“.",
+      "expected": ["Ich glaube, dass er morgen kommt."],
+      "answers": [
+        {
+          "answer": "Ich glaube, dass er morgen kommt.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Ich glaube, dass er kommt morgen.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Ich glaube, das er morgen kommt.",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "dass-das"
+        },
+        {
+          "answer": "Ich glaube dass er morgen kommt.",
+          "verdict": "partial",
+          "tags": ["ZEICHENSETZUNG"],
+          "category": "punctuation"
+        },
+        {
+          "answer": "Ich glaube, daß er morgen kommt.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        },
+        {
+          "answer": "Ich glaube, dass er morgen kommen.",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "b1-rw-relativ",
+      "level": "B1",
+      "type": "rewrite",
+      "prompt": "Verbinde die Sätze.",
+      "source": "Das ist die Frau. Sie wohnt neben mir.",
+      "instruction": "Verbinde die Sätze mit einem Relativsatz.",
+      "expected": ["Das ist die Frau, die neben mir wohnt."],
+      "answers": [
+        {
+          "answer": "Das ist die Frau, die neben mir wohnt.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Das ist die Frau, die wohnt neben mir.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Das ist die Frau, der neben mir wohnt.",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "Das ist die Frau, dass neben mir wohnt.",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "Das ist die Frau die neben mir wohnt.",
+          "verdict": "partial",
+          "tags": ["ZEICHENSETZUNG"],
+          "category": "punctuation"
+        }
+      ]
+    },
+    {
+      "id": "b1-rw-praeteritum",
+      "level": "B1",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Ich gehe nach Hause.",
+      "instruction": "Schreib den Satz im Präteritum.",
+      "expected": ["Ich ging nach Hause."],
+      "target": "Präteritum",
+      "answers": [
+        {
+          "answer": "Ich ging nach Hause.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Ich gehte nach Hause.",
+          "verdict": "wrong",
+          "tags": ["VERB.TEMPUS"],
+          "category": "tense"
+        },
+        {
+          "answer": "Ich bin nach Hause gegangen.",
+          "verdict": "wrong",
+          "tags": ["VERB.TEMPUS"],
+          "category": "tense"
+        },
+        {
+          "answer": "Ich ging nach hause.",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Ich ging nachhause.",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        }
+      ]
+    },
+    {
+      "id": "b1-rw-wunsch",
+      "level": "B1",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Ich habe keine Zeit.",
+      "instruction": "Formuliere einen Wunsch mit „wenn“ im Konjunktiv II.",
+      "expected": ["Wenn ich doch Zeit hätte!", "Wenn ich nur Zeit hätte!", "Wenn ich Zeit hätte!"],
+      "target": "Konjunktiv II",
+      "answers": [
+        {
+          "answer": "Wenn ich doch Zeit hätte!",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Wenn ich nur Zeit hätte",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Wenn ich Zeit hätte.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Wenn ich doch Zeit hatte!",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "Wenn ich doch Zeit haette!",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "Wenn ich doch hätte Zeit!",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Wenn ich bloß Zeit hätte!",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "Wenn ich doch nur Zeit hätte!",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        }
+      ]
+    },
+    {
+      "id": "b1-rw-passiv",
+      "level": "B1",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Man repariert das Auto.",
+      "instruction": "Schreib den Satz im Passiv.",
+      "expected": ["Das Auto wird repariert."],
+      "target": "Passiv Präsens",
+      "answers": [
+        {
+          "answer": "Das Auto wird repariert.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Das Auto ist repariert.",
+          "verdict": "wrong",
+          "tags": ["VERB.PASSIV"],
+          "category": "passive"
+        },
+        {
+          "answer": "Das Auto wird reparieren.",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "Das Auto wird repariert",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Das Auto werden repariert.",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "ending"
+        }
+      ]
+    },
+    {
+      "id": "b1-rw-indirekte-frage",
+      "level": "B1",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Wann beginnt der Kurs?",
+      "instruction": "Beginne mit „Weißt du, …“.",
+      "expected": ["Weißt du, wann der Kurs beginnt?"],
+      "answers": [
+        {
+          "answer": "Weißt du, wann der Kurs beginnt?",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Weißt du, wann beginnt der Kurs?",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Weisst du, wann der Kurs beginnt?",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        },
+        {
+          "answer": "Weißt du wann der Kurs beginnt?",
+          "verdict": "partial",
+          "tags": ["ZEICHENSETZUNG"],
+          "category": "punctuation"
+        },
+        {
+          "answer": "Weißt du, wenn der Kurs beginnt?",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "homophone"
+        },
+        {
+          "answer": "Weißt du, wann der Kurs beginnt",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "b2-rw-passiv-perfekt",
+      "level": "B2",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Die Firma hat den Vertrag unterschrieben.",
+      "instruction": "Schreib den Satz im Passiv Perfekt.",
+      "expected": ["Der Vertrag ist von der Firma unterschrieben worden.", "Der Vertrag ist unterschrieben worden."],
+      "target": "Passiv Perfekt",
+      "answers": [
+        {
+          "answer": "Der Vertrag ist von der Firma unterschrieben worden.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Der Vertrag ist von der Firma unterschrieben geworden.",
+          "verdict": "wrong",
+          "tags": ["VERB.PASSIV"],
+          "category": "passive"
+        },
+        {
+          "answer": "Der Vertrag hat von der Firma unterschrieben worden.",
+          "verdict": "wrong",
+          "tags": ["VERB.HILFSVERB"],
+          "category": "auxiliary"
+        },
+        {
+          "answer": "Der Vertrag ist von der Firma worden unterschrieben.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Der Vertrag ist von die Firma unterschrieben worden.",
+          "verdict": "wrong",
+          "tags": ["KASUS.PRAEPOSITION"],
+          "category": "case"
+        },
+        {
+          "answer": "Von der Firma ist der Vertrag unterschrieben worden.",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        },
+        {
+          "answer": "Der Vertrag ist unterschrieben worden.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        }
+      ]
+    },
+    {
+      "id": "b2-rw-wegen",
+      "level": "B2",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Weil es stark regnete, fiel das Spiel aus.",
+      "instruction": "Ersetze den Nebensatz durch eine Präposition mit Genitiv.",
+      "expected": ["Wegen des starken Regens fiel das Spiel aus."],
+      "answers": [
+        {
+          "answer": "Wegen des starken Regens fiel das Spiel aus.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Wegen des starken Regen fiel das Spiel aus.",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "ending"
+        },
+        {
+          "answer": "Wegen des starke Regens fiel das Spiel aus.",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ADJEKTIV"],
+          "category": "ending"
+        },
+        {
+          "answer": "Wegen des starken Regens das Spiel fiel aus.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Wegen des starken Regens fiel das Spiel aus",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Das Spiel fiel wegen des starken Regens aus.",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        }
+      ]
+    },
+    {
+      "id": "b2-rw-indirekte-rede",
+      "level": "B2",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Der Minister sagt: „Ich habe keine Zeit.“",
+      "instruction": "Gib die Aussage in indirekter Rede wieder (Konjunktiv I).",
+      "expected": ["Der Minister sagt, er habe keine Zeit."],
+      "alternatives": ["Der Minister sagt, dass er keine Zeit habe."],
+      "target": "Konjunktiv I",
+      "answers": [
+        {
+          "answer": "Der Minister sagt, er habe keine Zeit.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Der Minister sagt, er hat keine Zeit.",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "mood"
+        },
+        {
+          "answer": "Der Minister sagt, er hätte keine Zeit.",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "mood"
+        },
+        {
+          "answer": "Der Minister sagt er habe keine Zeit.",
+          "verdict": "partial",
+          "tags": ["ZEICHENSETZUNG"],
+          "category": "punctuation"
+        },
+        {
+          "answer": "Der Minister sagt, dass er keine Zeit habe.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        }
+      ]
+    },
+    {
+      "id": "b2-rw-dessen",
+      "level": "B2",
+      "type": "rewrite",
+      "prompt": "Verbinde die Sätze.",
+      "source": "Das ist der Autor. Seine Bücher sind sehr bekannt.",
+      "instruction": "Verbinde die Sätze mit einem Relativsatz.",
+      "expected": ["Das ist der Autor, dessen Bücher sehr bekannt sind."],
+      "answers": [
+        {
+          "answer": "Das ist der Autor, dessen Bücher sehr bekannt sind.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Das ist der Autor, deren Bücher sehr bekannt sind.",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "Das ist der Autor, dessen Bücher sind sehr bekannt.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Das ist der Autor, dessen Bücher sehr bekannt sind",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Das ist der Autor, wessen Bücher sehr bekannt sind.",
+          "verdict": "wrong",
+          "tags": ["PRONOMEN"],
+          "category": "pronoun"
+        }
+      ]
+    },
+    {
+      "id": "b2-rw-irreal",
+      "level": "B2",
+      "type": "rewrite",
+      "prompt": "Forme die Sätze um.",
+      "source": "Ich hatte keine Zeit. Ich bin nicht gekommen.",
+      "instruction": "Formuliere einen irrealen Bedingungssatz mit „wenn“.",
+      "expected": ["Wenn ich Zeit gehabt hätte, wäre ich gekommen."],
+      "target": "Konjunktiv II Vergangenheit",
+      "answers": [
+        {
+          "answer": "Wenn ich Zeit gehabt hätte, wäre ich gekommen.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Wenn ich Zeit gehabt hätte, hätte ich gekommen.",
+          "verdict": "wrong",
+          "tags": ["VERB.HILFSVERB"],
+          "category": "auxiliary"
+        },
+        {
+          "answer": "Wenn ich Zeit gehabt hätte, ich wäre gekommen.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Wenn ich Zeit hätte gehabt, wäre ich gekommen.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Wenn ich Zeit gehabt hatte, wäre ich gekommen.",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "Ich wäre gekommen, wenn ich Zeit gehabt hätte.",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        }
+      ]
+    },
+    {
+      "id": "c1-rw-nominal",
+      "level": "C1",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Nachdem die Verträge unterschrieben worden waren, begann die Zusammenarbeit.",
+      "instruction": "Ersetze den Nebensatz durch eine Präpositionalgruppe.",
+      "expected": [
+        "Nach der Unterzeichnung der Verträge begann die Zusammenarbeit.",
+        "Nach Unterzeichnung der Verträge begann die Zusammenarbeit."
+      ],
+      "answers": [
+        {
+          "answer": "Nach der Unterzeichnung der Verträge begann die Zusammenarbeit.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Nach Unterzeichnung der Verträge begann die Zusammenarbeit.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Nach der Unterzeichnung die Verträge begann die Zusammenarbeit.",
+          "verdict": "wrong",
+          "tags": ["KASUS.GENITIV"],
+          "category": "case"
+        },
+        {
+          "answer": "Nach der Unterzeichnung der Verträge die Zusammenarbeit begann.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Die Zusammenarbeit begann nach der Unterzeichnung der Verträge.",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        },
+        {
+          "answer": "Nach der Unterzeichnung der Vertrage begann die Zusammenarbeit.",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.NOMEN"],
+          "category": "umlaut"
+        }
+      ]
+    },
+    {
+      "id": "c1-rw-obwohl",
+      "level": "C1",
+      "type": "rewrite",
+      "prompt": "Verbinde die Sätze.",
+      "source": "Er war krank. Trotzdem ging er zur Arbeit.",
+      "instruction": "Verbinde die Sätze mit „obwohl“.",
+      "expected": ["Obwohl er krank war, ging er zur Arbeit.", "Er ging zur Arbeit, obwohl er krank war."],
+      "answers": [
+        {
+          "answer": "Obwohl er krank war, ging er zur Arbeit.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Er ging zur Arbeit, obwohl er krank war.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Obwohl er krank war, er ging zur Arbeit.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.V2"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Obwohl er war krank, ging er zur Arbeit.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Obwohl er krank war ging er zur Arbeit.",
+          "verdict": "partial",
+          "tags": ["ZEICHENSETZUNG"],
+          "category": "punctuation"
+        },
+        {
+          "answer": "Trotzdem er krank war, ging er zur Arbeit.",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "connector"
+        }
+      ]
+    },
+    {
+      "id": "c1-rw-passiv-modal",
+      "level": "C1",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Man muss das Problem schnell lösen.",
+      "instruction": "Schreib den Satz im Passiv.",
+      "expected": ["Das Problem muss schnell gelöst werden."],
+      "target": "Passiv mit Modalverb",
+      "answers": [
+        {
+          "answer": "Das Problem muss schnell gelöst werden.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Das Problem muss schnell werden gelöst.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Das Problem muss schnell gelöst sein.",
+          "verdict": "wrong",
+          "tags": ["VERB.PASSIV"],
+          "category": "passive"
+        },
+        {
+          "answer": "Das Problem muss schnell gelösst werden.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "Schnell muss das Problem gelöst werden.",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        },
+        {
+          "answer": "Das Problem müsste schnell gelöst werden.",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "mood"
+        }
+      ]
+    },
+    {
+      "id": "c1-rw-lassen",
+      "level": "C1",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Man kann das Problem lösen.",
+      "instruction": "Formuliere mit „sich lassen“.",
+      "expected": ["Das Problem lässt sich lösen."],
+      "answers": [
+        {
+          "answer": "Das Problem lässt sich lösen.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Das Problem lasst sich lösen.",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "Das Problem lässt sich lösen",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Das Problem lässt lösen.",
+          "verdict": "wrong",
+          "tags": ["VERB.REFLEXIV"],
+          "category": "reflexive"
+        },
+        {
+          "answer": "Das Problem lässt sich gelöst.",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "Das Problem läßt sich lösen.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        }
+      ]
+    },
+    {
+      "id": "c1-rw-betracht",
+      "level": "C1",
+      "type": "rewrite",
+      "prompt": "Forme den Satz um.",
+      "source": "Wir müssen das Problem berücksichtigen.",
+      "instruction": "Formuliere mit „in Betracht ziehen“.",
+      "expected": ["Wir müssen das Problem in Betracht ziehen."],
+      "answers": [
+        {
+          "answer": "Wir müssen das Problem in Betracht ziehen.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Wir müssen das Problem in Betracht nehmen.",
+          "verdict": "wrong",
+          "tags": ["KOLLOKATION"],
+          "category": "collocation"
+        },
+        {
+          "answer": "Wir müssen das Problem in betracht ziehen.",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Wir müssen in Betracht das Problem ziehen.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.MITTELFELD"],
+          "category": "word-order"
+        },
+        {
+          "answer": "Das Problem müssen wir in Betracht ziehen.",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "word-order-ok"
+        }
+      ]
+    },
+    {
+      "id": "a1-di-lina",
+      "level": "A1",
+      "type": "dictation",
+      "prompt": "Schreib, was du hörst.",
+      "expected": ["Ich heiße Lina und wohne in Köln."],
+      "answers": [
+        {
+          "answer": "Ich heiße Lina und wohne in Köln.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "ich heiße Lina und wohne in Köln.",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Ich heisse Lina und wohne in Köln.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        },
+        {
+          "answer": "Ich heiße Lina und wohne in Koln.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "Ich heiße Lina und wohne Köln.",
+          "verdict": "wrong",
+          "tags": ["PRAEPOSITION"],
+          "category": "missing-word"
+        },
+        {
+          "answer": "Ich heiße Lina und wohne in Köln",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "a2-di-see",
+      "level": "A2",
+      "type": "dictation",
+      "prompt": "Schreib, was du hörst.",
+      "expected": ["Am Wochenende fahren wir an den See."],
+      "answers": [
+        {
+          "answer": "Am Wochenende fahren wir an den See.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Am Wochenende fahren wir an dem See.",
+          "verdict": "wrong",
+          "tags": ["KASUS.PRAEPOSITION"],
+          "category": "case"
+        },
+        {
+          "answer": "am Wochenende fahren wir an den See.",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Am wochenende fahren wir an den See.",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Am Wochenende fahren wir an den Seh.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "Am Wochenende fahren wir an den See",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        }
+      ]
+    },
+    {
+      "id": "a2-di-salz",
+      "level": "A2",
+      "type": "dictation",
+      "prompt": "Schreib, was du hörst.",
+      "expected": ["Kannst du mir bitte das Salz geben?"],
+      "answers": [
+        {
+          "answer": "Kannst du mir bitte das Salz geben?",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Kanst du mir bitte das Salz geben?",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "Kannst du mich bitte das Salz geben?",
+          "verdict": "wrong",
+          "tags": ["KASUS.AKK_DAT"],
+          "category": "pronoun"
+        },
+        {
+          "answer": "Kannst du mir bitte das salz geben?",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Kannst du mir bitte Salz geben?",
+          "verdict": "wrong",
+          "tags": ["ENDUNG.ARTIKEL"],
+          "category": "missing-word"
+        }
+      ]
+    },
+    {
+      "id": "b1-di-regen",
+      "level": "B1",
+      "type": "dictation",
+      "prompt": "Schreib, was du hörst.",
+      "expected": ["Weil es geregnet hat, sind wir zu Hause geblieben."],
+      "answers": [
+        {
+          "answer": "Weil es geregnet hat, sind wir zu Hause geblieben.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Weil es geregnet hat sind wir zu Hause geblieben.",
+          "verdict": "partial",
+          "tags": ["ZEICHENSETZUNG"],
+          "category": "punctuation"
+        },
+        {
+          "answer": "Weil es geregnet hat, sind wir zu hause geblieben.",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Weil es geregnet hat, sind wir zuhause geblieben.",
+          "verdict": "acceptable",
+          "tags": [],
+          "category": "variant"
+        },
+        {
+          "answer": "Weil es geregnet hat, haben wir zu Hause geblieben.",
+          "verdict": "wrong",
+          "tags": ["VERB.HILFSVERB"],
+          "category": "auxiliary"
+        },
+        {
+          "answer": "Weil es geregent hat, sind wir zu Hause geblieben.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        }
+      ]
+    },
+    {
+      "id": "b1-di-ob",
+      "level": "B1",
+      "type": "dictation",
+      "prompt": "Schreib, was du hörst.",
+      "expected": ["Ich weiß nicht, ob sie heute Zeit hat."],
+      "answers": [
+        {
+          "answer": "Ich weiß nicht, ob sie heute Zeit hat.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Ich weiss nicht, ob sie heute Zeit hat.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        },
+        {
+          "answer": "Ich weiß nicht ob sie heute Zeit hat.",
+          "verdict": "partial",
+          "tags": ["ZEICHENSETZUNG"],
+          "category": "punctuation"
+        },
+        {
+          "answer": "Ich weiß nicht, ob sie heute zeit hat.",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Ich weiß nicht, ob sie heute Zeit hatt.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "Ich weiß nicht, ob sie hat heute Zeit.",
+          "verdict": "wrong",
+          "tags": ["WORTSTELLUNG.VERBENDE"],
+          "category": "word-order"
+        }
+      ]
+    },
+    {
+      "id": "b2-di-ergebnisse",
+      "level": "B2",
+      "type": "dictation",
+      "prompt": "Schreib, was du hörst.",
+      "expected": ["Die Ergebnisse der Studie wurden gestern veröffentlicht."],
+      "answers": [
+        {
+          "answer": "Die Ergebnisse der Studie wurden gestern veröffentlicht.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Die Ergebnisse der Studie wurden gestern veröffentlich.",
+          "verdict": "wrong",
+          "tags": ["VERB.PARTIZIP"],
+          "category": "participle"
+        },
+        {
+          "answer": "Die Ergebnisse der Studie wurden gestern veroeffentlicht.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "Die Ergebnise der Studie wurden gestern veröffentlicht.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "Die Ergebnisse der Studie würden gestern veröffentlicht.",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUNKTIV"],
+          "category": "umlaut"
+        }
+      ]
+    },
+    {
+      "id": "b2-di-anschluss",
+      "level": "B2",
+      "type": "dictation",
+      "prompt": "Schreib, was du hörst.",
+      "expected": ["Trotz der Verspätung erreichten wir den Anschlusszug."],
+      "answers": [
+        {
+          "answer": "Trotz der Verspätung erreichten wir den Anschlusszug.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Trotz der Verspätung erreichten wir den Anschlußzug.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        },
+        {
+          "answer": "Trotz der Verspätung erreichten wir den Anschlusszug",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Trotz die Verspätung erreichten wir den Anschlusszug.",
+          "verdict": "wrong",
+          "tags": ["KASUS.GENITIV"],
+          "category": "case"
+        },
+        {
+          "answer": "Trotz der Verspätung erreichen wir den Anschlusszug.",
+          "verdict": "wrong",
+          "tags": ["VERB.TEMPUS"],
+          "category": "tense"
+        },
+        {
+          "answer": "Trotz der Verspätung erreichten wir dem Anschlusszug.",
+          "verdict": "wrong",
+          "tags": ["KASUS.AKK_DAT"],
+          "category": "case"
+        }
+      ]
+    },
+    {
+      "id": "c1-di-kurs",
+      "level": "C1",
+      "type": "dictation",
+      "prompt": "Schreib, was du hörst.",
+      "expected": ["Ungeachtet der Kritik hält die Regierung an ihrem Kurs fest."],
+      "answers": [
+        {
+          "answer": "Ungeachtet der Kritik hält die Regierung an ihrem Kurs fest.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Ungeachtet der Kritik hält die Regierung an ihren Kurs fest.",
+          "verdict": "wrong",
+          "tags": ["KASUS.PRAEPOSITION"],
+          "category": "case"
+        },
+        {
+          "answer": "Ungeachtet der Kritik halt die Regierung an ihrem Kurs fest.",
+          "verdict": "wrong",
+          "tags": ["VERB.KONJUGATION"],
+          "category": "umlaut"
+        },
+        {
+          "answer": "ungeachtet der Kritik hält die Regierung an ihrem Kurs fest.",
+          "verdict": "partial",
+          "tags": ["GROSS_KLEIN"],
+          "category": "capitalisation"
+        },
+        {
+          "answer": "Ungeachtet der Kritik hält die Regierung an ihrem Kurs fest",
+          "verdict": "correct",
+          "tags": [],
+          "category": "normalisation"
+        },
+        {
+          "answer": "Ungeachtet der Kritik hält die Regierung an ihrem Kurs.",
+          "verdict": "wrong",
+          "tags": ["VERB.TRENNBAR"],
+          "category": "separable"
+        }
+      ]
+    },
+    {
+      "id": "c1-di-massnahmen",
+      "level": "C1",
+      "type": "dictation",
+      "prompt": "Schreib, was du hörst.",
+      "expected": ["Es lässt sich nicht leugnen, dass die Maßnahmen gewirkt haben."],
+      "answers": [
+        {
+          "answer": "Es lässt sich nicht leugnen, dass die Maßnahmen gewirkt haben.",
+          "verdict": "correct",
+          "tags": [],
+          "category": "exact"
+        },
+        {
+          "answer": "Es lässt sich nicht leugnen, das die Maßnahmen gewirkt haben.",
+          "verdict": "wrong",
+          "tags": ["KONNEKTOR"],
+          "category": "dass-das"
+        },
+        {
+          "answer": "Es lässt sich nicht leugnen, dass die Massnahmen gewirkt haben.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "eszett"
+        },
+        {
+          "answer": "Es lässt sich nicht leugnen dass die Maßnahmen gewirkt haben.",
+          "verdict": "partial",
+          "tags": ["ZEICHENSETZUNG"],
+          "category": "punctuation"
+        },
+        {
+          "answer": "Es lässt sich nicht läugnen, dass die Maßnahmen gewirkt haben.",
+          "verdict": "partial",
+          "tags": ["RECHTSCHREIBUNG"],
+          "category": "typo"
+        },
+        {
+          "answer": "Es lässt sich nicht leugnen, dass die Maßnahmen gewirkt hatten.",
+          "verdict": "wrong",
+          "tags": ["VERB.TEMPUS"],
+          "category": "tense"
+        }
+      ]
+    }
+  ]
+}
