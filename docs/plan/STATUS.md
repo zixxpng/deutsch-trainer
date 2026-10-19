@@ -1,0 +1,56 @@
+# Status board
+
+Each workstream edits only its own row and adds to "Blocked". The coordinator updates gates and owner decisions.
+
+## Gates
+
+| Gate | Meaning | Status |
+| --- | --- | --- |
+| G0 | Monorepo builds, CI green, contracts v1, legacy unchanged, single-file build works | not started |
+| G1 | New web app matches legacy (Kurs, Üben, Grammatik, basic Heute); design approved; backup/restore works; AI adapters tested with one local and one free cloud provider; grader core passes | not started |
+| G2 | All new features complete behind flags; daily engine works on device and as GitHub Action; evals pass for recommended free models; A1–B1 reviewed (if books provided) | not started |
+| G3 | Release: web app on GitHub Pages, desktop and Android builds on GitHub Releases, accessibility and performance budgets, user guides | not started |
+
+## Workstreams
+
+| WS | Name | Wave | Lanes | Status | Branch / PR | Blocked by | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [WS-00](workstreams/ws-00-foundation.md) | Foundation and contracts | 0 | 1 | not started | | | |
+| [WS-01](workstreams/ws-01-design-system.md) | Design system, shell, navigation | 1 | 2 | not started | | G0 | |
+| [WS-02](workstreams/ws-02-content-port.md) | Content and engine port | 1 | 4 | not started | | G0 | |
+| [WS-03](workstreams/ws-03-grader.md) | Grading and correction engine | 1–2 | 4 | not started | | G0 | 3a in Wave 1 |
+| [WS-04](workstreams/ws-04-rollenspiel.md) | Rollenspiel 2.0 | 2 | 4 | not started | | G1, WS-09a adapters | |
+| [WS-05](workstreams/ws-05-articles.md) | Daily articles | 2 | 4 | not started | | G1, WS-12 | 5a may start in Wave 1 |
+| [WS-06](workstreams/ws-06-listening.md) | Listening: daily YouTube shuffle | 2 | 4 | not started | | G1 | 6a may start in Wave 1 |
+| [WS-07](workstreams/ws-07-flashcards.md) | Flashcards, Anki import, FSRS | 2 | 4 | not started | | G1, WS-12 | 7a and 7b may start in Wave 1 |
+| [WS-08](workstreams/ws-08-beginner-levels.md) | Beginner levels A1–B1 | own clock | 5 | waiting for books | | Owner decision 4 (books) | Procedure ready: guides/book-extraction.md |
+| [WS-09](workstreams/ws-09-platform.md) | Device platform: storage, backup, AI setup, apps | 1 and 3 | 2 | not started | | G0 | Pages deploy needs decision 3 |
+| [WS-10](workstreams/ws-10-learner-model.md) | Learner model, Heute, onboarding, exams | 3 | 3 | not started | | G2 | 10.1 may start in Wave 2 |
+| [WS-11](workstreams/ws-11-launch.md) | Quality, legal, release | 3 | 2 | not started | | G2 | 11.1 and 11.5 start in Wave 2 |
+| [WS-12](workstreams/ws-12-lexicon.md) | Lexicon and dictionary data | 1 | 2 | not started | | G0 | |
+
+## Owner decisions
+
+| # | Decision | Default until decided | Decided |
+| --- | --- | --- | --- |
+| 1 | Free AI providers to support first | Gemini (Google AI Studio free tier) default; local, OpenRouter, Groq, Mistral as alternatives | yes (2026-10-19): not aimed at EU users, Gemini allowed |
+| 2 | Builds | Web app (GitHub Pages) + desktop app + Android app; single HTML file as portable extra | |
+| 3 | Make the repository public (free GitHub Pages and Actions) | Stay private until Gate 3; use CI artifacts and the single-file build meanwhile | |
+| 4 | A1–B1 textbooks (PDFs in `books/`) | — (WS-08 waits; procedure ready) | |
+| 5 | Helper languages | English first | |
+| 6 | AI news digests (own texts from news facts) | Off | |
+| 7 | Recommended Anki decks shown in the app | WS-07 proposes a list for approval | |
+| 8 | Personal claude.ai edition | Keep the current artifact; evaluate a new edition in WS-09 (9.10) | |
+| 9 | Impressum for the public web page | Owner checks; placeholders until then | |
+
+## Owner setup checklist (all free, all optional until the gate that needs them)
+
+- [ ] For evals: a free Google AI Studio key (plus optionally a local model or other free keys), stored only locally, never committed
+- [ ] Optional: free YouTube Data API key as a GitHub secret (adds video durations to the daily feed)
+- [ ] When ready to publish: make the repository public and enable GitHub Pages
+- [ ] For app updates: a Tauri updater signing key (generated free; private key as a GitHub secret)
+- [ ] A1–B1 textbook PDFs in `books/` when available
+
+## Blocked
+
+_Add entries as `WS-NN: question (date)`._
