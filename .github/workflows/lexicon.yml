@@ -1,0 +1,154 @@
+name: Lexicon build
+
+# Builds the WS-12 lexicon from the real sources and checks the acceptance numbers: gold list (gender and plural
+# ≥ 98 %, verb forms ≥ 97 %), lemma count (≥ 30,000), shard sizes (≤ 200 KB gzip) and token coverage on Klexikon and
+# Wikipedia articles (≥ 95 %). The shards and reports are uploaded as an artifact; nothing is committed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      frequency:
+        description: Frequency source for ranks and levels
+        type: choice
+        default: hermitdave-2018-50k
+        options:
+          - hermitdave-2018-50k
+          - none
+  push:
+    branches: ["ws-12/**"]
+    paths:
+      - "pipelines/lexicon/**"
+      - "packages/lexicon/**"
+      - ".github/workflows/lexicon.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SOURCES: ${{ github.workspace }}/../lexicon-sources
+      OUT: ${{ github.workspace }}/pipelines/lexicon/dist
+      FREQUENCY: ${{ inputs.frequency || 'hermitdave-2018-50k' }}
+      KAIKKI_URLS: >-
+        https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz
+        https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl
+      FREQ_URL: https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_50k.txt
+      NODE_OPTIONS: --max-old-space-size=5120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.12.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: "pnpm"
+
+      - name: Install pipeline dependencies
+        run: pnpm install --frozen-lockfile --filter "@dt/lexicon-pipeline..."
+
+      - name: Cache key (monthly refresh)
+        id: month
+        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache source downloads
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.SOURCES }}
+          key: lexicon-sources-v1-${{ steps.month.outputs.month }}
+
+      - name: Download sources (kaikki.org German extract, frequency list)
+        run: |
+          set -euo pipefail
+          mkdir -p "$SOURCES"
+          cd "$SOURCES"
+          if [ ! -s kaikki-German.jsonl.gz ]; then
+            for url in $KAIKKI_URLS; do
+              echo "trying $url"
+              if [[ "$url" == *.gz ]]; then
+                curl -fSL --retry 3 --retry-delay 15 -o kaikki.part "$url" && gzip -t kaikki.part && break
+              else
+                curl -fSL --retry 3 --retry-delay 15 "$url" | gzip -1 > kaikki.part && break
+              fi
+              rm -f kaikki.part
+            done
+            test -s kaikki.part || { echo "::error::could not download the kaikki.org German extract"; exit 1; }
+            mv kaikki.part kaikki-German.jsonl.gz
+            echo "$url" > kaikki.url
+            date -u +%F > kaikki.date
+          fi
+          if [ ! -s de_50k.txt ]; then
+            curl -fSL --retry 3 --retry-delay 15 -o de_50k.txt "$FREQ_URL"
+            date -u +%F > freq.date
+          fi
+          ls -l
+          jq -n \
+            --arg kurl "$(cat kaikki.url)" --arg kdate "$(cat kaikki.date)" \
+            --arg ksha "$(sha256sum kaikki-German.jsonl.gz | cut -d' ' -f1)" \
+            --arg furl "$FREQ_URL" --arg fdate "$(cat freq.date)" \
+            --arg fsha "$(sha256sum de_50k.txt | cut -d' ' -f1)" \
+            --arg freq "$FREQUENCY" \
+            '[{id: "kaikki-de", name: "kaikki.org German extract of the English Wiktionary (wiktextract)",
+               url: $kurl, license: "CC-BY-SA-4.0 (Wiktionary: CC BY-SA 4.0 / GFDL)",
+               attribution: "Wiktionary contributors; extraction by wiktextract/kaikki.org (Tatu Ylonen)",
+               retrieved: $kdate, sha256: $ksha}]
+             + (if $freq == "none" then [] else
+               [{id: "hermitdave-2018-50k", name: "FrequencyWords de_50k (OpenSubtitles 2018)",
+                 url: $furl, license: "CC-BY-SA-4.0 (pending owner confirmation)",
+                 attribution: "Hermit Dave, FrequencyWords; OpenSubtitles.org via OPUS",
+                 retrieved: $fdate, sha256: $fsha}] end)' > sources.json
+          mkdir -p "$OUT/report"
+          cp sources.json "$OUT/report/sources.json"
+
+      - name: Unit tests (pipeline)
+        run: pnpm --filter @dt/lexicon-pipeline test
+
+      - name: Build lexicon
+        id: build
+        run: |
+          set -euo pipefail
+          freq_args=()
+          if [ "$FREQUENCY" != "none" ]; then freq_args=(--freq "$SOURCES/de_50k.txt" --freq-format counts); fi
+          node pipelines/lexicon/src/cli/build.ts \
+            --kaikki "$SOURCES/kaikki-German.jsonl.gz" "${freq_args[@]}" \
+            --sources "$SOURCES/sources.json" \
+            --out "$OUT/lexicon" --report "$OUT/report/build-report.json"
+
+      - name: Gold list and lemma count
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node pipelines/lexicon/src/cli/evaluate.ts --data "$OUT/lexicon" --report "$OUT/report/gold-report.json" --enforce
+
+      - name: Shard size check
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node pipelines/lexicon/src/cli/check-shards.ts --data "$OUT/lexicon" --report "$OUT/report/shard-report.json"
+
+      - name: Token coverage (Klexikon and Wikipedia)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          node pipelines/lexicon/src/cli/coverage.ts --data "$OUT/lexicon" \
+            --titles pipelines/lexicon/eval/coverage-titles.json --report "$OUT/report/coverage-report.json" --enforce
+
+      - name: Job summary
+        if: ${{ !cancelled() }}
+        run: node pipelines/lexicon/src/cli/summary.ts --report-dir "$OUT/report" --title "Lexicon build (${FREQUENCY})" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload shards and reports
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-${{ github.run_number }}
+          path: |
+            ${{ env.OUT }}/lexicon
+            ${{ env.OUT }}/report
+          retention-days: 14
