@@ -45,3 +45,17 @@ Template:
 - Affected workstreams: WS-05, WS-06 (external items), WS-04, WS-08 (generated content), WS-12
 - Additive or breaking: breaking for invalid data only
 - Decision: applied in WS-00
+
+## CCR-004: Optional adjective comparison and proper-noun flag on `LexEntry`, `LexEntrySchema` in core
+- Requested by: WS-12, 2026-10-19 (number may need renumbering if another lane appended a CCR in parallel)
+- Change: additive optional fields on `LexEntry`: `comparison?: { comparative: string; superlative: string }` (adjectives
+  and adverbs, e.g. "größer", "am größten") and `proper?: boolean` (proper nouns such as "Berlin"); export a
+  `LexEntrySchema` from `@dt/core` (today `LexEntryDataSchema` lives in `@dt/lexicon/format` with a compile-time parity
+  check against the contract type).
+- Why: the WordPopover (12.5) and WS-07 adjective cards need the comparison forms, which Wiktionary provides but
+  `LexEntry` cannot hold; proper nouns currently become `pos: "noun"` without level, indistinguishable from common nouns.
+  Workaround until decided: comparison forms are only in the inflection index (lookup of "größer" works, display does
+  not); proper nouns are nouns without rank or level; plural-only nouns have no gender and `plural` equal to the lemma.
+- Affected workstreams: WS-12, WS-07 (adjective cards), WS-05 (glossary)
+- Additive or breaking: additive
+- Decision: pending
