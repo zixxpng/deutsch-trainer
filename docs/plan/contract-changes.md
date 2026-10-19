@@ -45,3 +45,47 @@ Template:
 - Affected workstreams: WS-05, WS-06 (external items), WS-04, WS-08 (generated content), WS-12
 - Additive or breaking: breaking for invalid data only
 - Decision: applied in WS-00
+
+## CCR-004: Represent the legacy "Basis" tier and engine topics
+- Requested by: WS-02, 2026-10-19
+- Change: additive optional fields. `Topic.basis?: true` and `GrammarRef.basis?: true` mark content of the legacy level "G"
+  ("Basis", the tier below B2: `LVBASE` G 1000 < B2 1120 < C1 1240), whose `level` is set to `"B1"`.
+  `Topic.special?: "kasus" | "pron"` marks topics practised with a dedicated engine instead of generators
+  (`generators: []`). Zod: the same fields on `TopicSchema` (and on the `GrammarRef` schema, see CCR-005).
+- Why: `Level` has no value for "G", but 14 topics and 16 grammar pages use it, and the engine port (2.4), the B2 exam
+  ("Basis- und B2-Themen") and the legacy progress import (2.7) need to tell those items apart. Mapping G to B1 alone would
+  lose that; adding "G" to `Level` would leak a legacy tier into every level switch. Without `special`, the two topics
+  without generators (Kasus, Pronomen) cannot be told apart from broken topics.
+- Workaround until decided: `@dt/content` extends the schemas with exactly these fields (`packages/content/src/schemas.ts`).
+- Affected workstreams: WS-02 (engine, Üben), WS-10 (placement, exams), WS-08 (B1 content next to the Basis topics)
+- Additive or breaking: additive
+- Decision: pending
+
+## CCR-005: Schemas for GrammarRef and Redemittel; grammar page links; sources on every item
+- Requested by: WS-02, 2026-10-19
+- Change: add `GrammarRefSchema`, `RedemittelCategorySchema` and `RedemittelSchema` to `@dt/core` (the types exist, the
+  schemas do not). Add optional `GrammarRef.topicIds?: string[]` (topics to practise the rule, legacy `t2`) and
+  `GrammarRef.bookChapter?: string` (where the rule is taught, e.g. "B2 · Kapitel 5", legacy `src`). Add optional
+  `source?: SourceRef` to `GrammarRef`, `RedemittelCategory`, `Redemittel`, `Topic` and `VocabEntry` so every item can
+  carry its source (CLAUDE.md §7).
+- Why: content files must be validated with core schemas; today WS-02 mirrors three types in `@dt/content` (kept
+  identical by a type test). The grammar reference links rules to practice ("Üben" buttons) and to course chapters; v1
+  has nowhere to put those links. Items without a `source` field get it from their file today.
+- Workaround until decided: mirrors and extra fields in `packages/content/src/schemas.ts`; the compiler copies each
+  file's `source` onto the items it emits.
+- Affected workstreams: WS-02, WS-07 (decks from Redemittel and grammar), WS-12 (VocabEntry sources)
+- Additive or breaking: additive
+- Decision: pending
+
+## CCR-006: Module headings and plural-only nouns
+- Requested by: WS-02, 2026-10-19
+- Change: additive optional fields `Module.title?: string` and `Module.goal?: string` (the chapter plan lists each module
+  with a heading and what the learner does there, legacy `KURS[..].m`), and `VocabEntry.pluralOnly?: true` for nouns
+  without a singular (legacy "Pl", shown as "nur Plural"; `plural` stays unset).
+- Why: all 80 legacy modules have a heading and a goal line; v1 `Module` only has `summary`. `VocabEntry.plural` can say
+  "no plural" (`null`) or "unknown" (unset) but not "only plural" (8 legacy nouns), which flashcards and the article
+  drill need (legacy skips the article question for these nouns).
+- Workaround until decided: extra fields in `packages/content/src/schemas.ts` (`ModuleSchema`, `VocabEntrySchema`).
+- Affected workstreams: WS-02 (Kurs view), WS-07 (plural cards), WS-08 (beginner chapters use the same shape), WS-12
+- Additive or breaking: additive
+- Decision: pending

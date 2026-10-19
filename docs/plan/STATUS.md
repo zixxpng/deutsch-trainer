@@ -17,7 +17,7 @@ Each workstream edits only its own row and adds to "Blocked". The coordinator up
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [WS-00](workstreams/ws-00-foundation.md) | Foundation and contracts | 0 | 1 | done | ws-00-foundation, [PR #2](https://github.com/zixxpng/deutsch-trainer/pull/2) (merged) | | 0.1–0.9 done. Legacy byte-identical; contracts v1.0.0 with schema/type parity checks (CCR-001–003); contract test suites in `@dt/platform/contract` and `@dt/ai/contract`; router built from the feature registry; Playwright + axe smoke and review screenshots in CI. Tauri skeleton builds and opens the web app on Linux (not in CI until WS-09b) |
 | [WS-01](workstreams/ws-01-design-system.md) | Design system, shell, navigation | 1 | 2 | not started | | G0 | |
-| [WS-02](workstreams/ws-02-content-port.md) | Content and engine port | 1 | 4 | not started | | G0 | |
+| [WS-02](workstreams/ws-02-content-port.md) | Content and engine port | 1 | 4 | in review (2a) | ws-02/content-compiler | G0 | 2.1–2.2 done: content compiler (chunks + manifest, single-file bundle), `content:check` with readable errors, legacy data ported to `content/` (counts and 1,670 entries checked against legacy); CCR-004–006 pending. 2.3–2.8 not started |
 | [WS-03](workstreams/ws-03-grader.md) | Grading and correction engine | 1–2 | 4 | not started | | G0 | 3a in Wave 1 |
 | [WS-04](workstreams/ws-04-rollenspiel.md) | Rollenspiel 2.0 | 2 | 4 | not started | | G1, WS-09a adapters | |
 | [WS-05](workstreams/ws-05-articles.md) | Daily articles | 2 | 4 | not started | | G1, WS-12 | 5a may start in Wave 1 |
@@ -54,3 +54,9 @@ Each workstream edits only its own row and adds to "Blocked". The coordinator up
 ## Blocked
 
 _Add entries as `WS-NN: question (date)`._
+
+- WS-02: The ported B2/C1 course follows the textbook series "Aspekte neu B2/C1" (legacy `kurs.js`, `kd/*.js`,
+  `wortschatz.js`, `redemittel-buch.js`, now `content/levels/*`, `content/redemittel/2-kapitel.json`): chapter, module and
+  strategy titles, the book name and portrait/film subjects look taken from the book, module summaries describe the
+  book's texts, and the word lists follow its chapters (definitions reworded). Ported unchanged as briefed. Keep as is,
+  rename the headings, or rewrite before the repository or the app goes public? Not blocking WS-02. (2026-10-19)
