@@ -22,6 +22,7 @@ const POS_MAP: Record<string, LexPos> = {
   particle: "other",
   intj: "other",
   contraction: "other",
+  abbrev: "other",
 };
 
 /** Raw parts of speech the build reads at all (cheap pre-filter before validation). */
@@ -52,6 +53,7 @@ export interface Skipped {
 export type Normalised = LemmaCandidate | FormOfCandidate | Skipped;
 
 const HELPER_SET: ReadonlySet<string> = new Set(HELPER_LANGS);
+const ABBREVIATION = /^\p{L}[\p{L}.]*$/u;
 const DISPREFERRED_SENSE_TAGS = new Set(["obsolete", "archaic", "dated", "rare", "dialectal", "nonstandard"]);
 const LEMMA_HEAD = /^de-(noun|proper noun|verb|adj|adv|prep|pron|conj|det|art|num|particle|interj|contraction)/;
 const PREPOSITIONS = new Set(
@@ -163,6 +165,21 @@ export function nounInfo(e: KaikkiEntry, firstSense: KaikkiSense | undefined) {
 
 const PRINCIPAL = /([^,()]+?)(?=,| or |\)|$)/.source;
 
+const QUALIFIER_TAGS = new Set([
+  "colloquial",
+  "dialectal",
+  "regional",
+  "nonstandard",
+  "rare",
+  "archaic",
+  "obsolete",
+  "dated",
+]);
+/** Usage or region qualifiers ("colloquial", "Northwest-German", "Austria"): wiktextract writes regions capitalised. */
+function isQualifierTag(tag: string): boolean {
+  return QUALIFIER_TAGS.has(tag) || /^\p{Lu}/u.test(tag);
+}
+
 export function verbInfo(e: KaikkiEntry, firstSense: KaikkiSense | undefined) {
   const forms = e.forms ?? [];
   const expansion = headExpansion(e);
@@ -193,14 +210,21 @@ export function verbInfo(e: KaikkiEntry, firstSense: KaikkiSense | undefined) {
     ) ?? firstMatch(expansion, new RegExp(`past participle ${PRINCIPAL}`));
   if (!present3 || !preterite || !participle) return { verb: undefined, auxDefaulted: false };
 
+  // Standard auxiliaries only: "haben or (Northwest German colloquial) sein" is haben. Head-line forms carry the
+  // qualifiers; the conjugation table's "haben or sein" cell does not, so it is only a fallback.
   const auxSet = new Set<string>();
-  for (const f of forms) {
-    if (!f.tags?.includes("auxiliary")) continue;
-    for (const part of f.form.split(/\s+or\s+|,\s*/)) {
-      const v = part.trim();
-      if (v === "haben" || v === "sein") auxSet.add(v);
+  const auxFrom = (list: readonly KaikkiForm[]) => {
+    for (const f of list) {
+      const tags = f.tags ?? [];
+      if (!tags.includes("auxiliary") || tags.some(isQualifierTag)) continue;
+      for (const part of f.form.split(/\s+or\s+|,\s*/)) {
+        const v = part.trim();
+        if (v === "haben" || v === "sein") auxSet.add(v);
+      }
     }
-  }
+  };
+  auxFrom(forms.filter(isHeadForm));
+  if (auxSet.size === 0) auxFrom(forms.filter((f) => !isHeadForm(f)));
   if (auxSet.size === 0 && expansion) {
     const m = /auxiliary (haben|sein)(?: or (haben|sein))?/.exec(expansion);
     if (m?.[1]) auxSet.add(m[1]);
@@ -346,12 +370,15 @@ export function normaliseEntry(e: KaikkiEntry): Normalised {
   const pos = POS_MAP[e.pos];
   if (!pos || (e.lang_code !== undefined && e.lang_code !== "de")) return { kind: "skip", reason: "pos" };
   const word = e.word.normalize("NFC").trim();
-  if (!isWord(word) || word.length > 40 || word.includes(":")) return { kind: "skip", reason: "lemma-shape" };
+  // Abbreviations keep their dots ("bzw.", "Chr."); everything else is a single word.
+  const shapeOk = e.pos === "abbrev" ? ABBREVIATION.test(word) && word.length <= 12 : isWord(word) && word.length <= 40;
+  if (!shapeOk || word.includes(":")) return { kind: "skip", reason: "lemma-shape" };
   if (e.senses.length === 0) return { kind: "skip", reason: "no-senses" };
   if (e.senses.every((s) => s.tags?.includes("misspelling"))) return { kind: "skip", reason: "misspelling" };
 
   // Inflected-form and alternative-spelling pages feed the inflection index only.
-  if (e.pos !== "contraction" && e.senses.every(isFormOfSense) && !hasLemmaHead(e)) {
+  // Contractions (im = in dem) and abbreviations (bzw. = beziehungsweise) point elsewhere but are worth an entry.
+  if (e.pos !== "contraction" && e.pos !== "abbrev" && e.senses.every(isFormOfSense) && !hasLemmaHead(e)) {
     const targets = [
       ...new Set(e.senses.flatMap((s) => [...(s.form_of ?? []), ...(s.alt_of ?? [])].map((l) => l.word.trim()))),
     ].filter(isWord);
@@ -408,6 +435,10 @@ export function normaliseEntry(e: KaikkiEntry): Normalised {
   const forms = inflectionsOf(word, pos, [
     ...(e.forms ?? []),
     ...principal.map((form) => ({ form, tags: ["principal-part"], source: "head" })),
+    // Text tokenisers stop at the dot: "bzw." is read as "bzw".
+    ...(e.pos === "abbrev" && /^[^.]+\.$/.test(word)
+      ? [{ form: word.slice(0, -1), tags: ["alternative"], source: "head" }]
+      : []),
   ]);
   return { kind: "lemma", data, forms, isName: e.pos === "name", auxDefaulted };
 }

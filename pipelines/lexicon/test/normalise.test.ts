@@ -69,8 +69,10 @@ describe("verbs", () => {
     expect(auxDefaulted).toBe(false);
   });
 
-  it("reports both auxiliaries", async () => {
+  it("reports both auxiliaries only when both are standard", async () => {
     expect((await lemma("fahren")).data.verb?.aux).toBe("both");
+    // "haben or (Northwest German colloquial) sein": the qualified sein does not count.
+    expect((await lemma("anfangen")).data.verb?.aux).toBe("haben");
   });
 
   it("reads principal parts from the head expansion and indexes them", async () => {
@@ -110,6 +112,16 @@ describe("other parts of speech", () => {
   it("reads case government of prepositions from templates and categories", async () => {
     expect((await lemma("mit")).data.governs).toEqual(["+ D"]);
     expect((await lemma("in")).data.governs).toEqual(["+ A", "+ D"]);
+  });
+
+  it("keeps abbreviations with their dot and indexes them without it", async () => {
+    const bzw = await lemma("bzw.");
+    expect(bzw.data).toMatchObject({
+      lemma: "bzw.",
+      pos: "other",
+      glosses: { en: ["respectively (short for beziehungsweise)"] },
+    });
+    expect(bzw.forms).toEqual([{ form: "bzw." }, { form: "bzw" }]);
   });
 
   it("keeps contractions as entries even though their senses point elsewhere", async () => {

@@ -32,12 +32,13 @@ Outputs go to `pipelines/lexicon/dist/` (git-ignored): `lexicon/index.json`, `le
 1. **Read** (`src/kaikki.ts`): stream the JSONL line by line (gunzip on the fly), pre-filter by part of speech and
    language, validate the used fields with Zod; malformed lines are counted, not fatal.
 2. **Normalise** (`src/normalise.ts`, `src/forms.ts`): nouns, verbs, adjectives, adverbs, prepositions,
-   conjunctions, pronouns; determiners, numerals, particles, interjections and contractions as `other`; proper nouns
-   as nouns when the frequency list attests them. Gender, plural (null = no plural), genitive from head-line forms,
+   conjunctions, pronouns; determiners, numerals, particles, interjections, contractions and abbreviations
+   (indexed with and without the dot) as `other`; proper nouns as nouns without rank or level. Gender, plural (null = no plural), genitive from head-line forms,
    then the head expansion text, then the declension table. Verb principal parts and auxiliary likewise; separable
    prefix from the split present form; reflexive from the first sense; governed prepositions and cases from
    `+obj` templates, gloss notes and preposition categories; IPA; up to three short English glosses; one short usage
-   example. Inflected-form and alternative-spelling pages only feed the index.
+   example. Inflected-form and alternative-spelling pages only feed the index. Auxiliaries with a usage or region
+   qualifier ("Northwest German colloquial sein") do not count, so `both` means both are standard.
 3. **Assemble** (`src/assemble.ts`): ids `lemma:pos[:n]` (homographs numbered in source order), the inflection index
    (lowercase form → lemma ids; finite forms of separable verbs in split position as `[id, particle]`, resolved by the
    client only when the particle follows in the sentence), frequency ranks per lemma (a form's count is shared by the

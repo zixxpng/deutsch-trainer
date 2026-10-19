@@ -36,17 +36,16 @@ describe("assemble", () => {
     expect(lex.stats.splitRefs).toBeGreaterThan(0);
   });
 
-  it("drops proper nouns without frequency evidence and never ranks them", async () => {
+  it("keeps proper nouns for lookup but never ranks them", async () => {
     const { lemmas, formOf } = await candidates();
-    expect(assemble(lemmas, formOf).entries.has("Berlin:noun")).toBe(false);
-
     const { counts } = frequencyTable(freqLines(), "counts");
     const lex = assemble(lemmas, formOf, { frequency: counts });
     expect(lex.entries.has("Berlin:noun")).toBe(true);
-    expect(lex.entries.get("Berlin:noun")?.frequencyRank).toBeUndefined();
+    expect(lex.entries.has("Musterhausen:noun")).toBe(true);
+    expect(lex.entries.get("Berlin:noun")?.frequencyRank).toBeUndefined(); // "berlin" is in the list, still no rank
     expect(lex.entries.get("Berlin:noun")?.level).toBeUndefined();
-    expect(lex.entries.has("Musterhausen:noun")).toBe(false);
-    expect(lex.stats.names).toEqual({ kept: 1, dropped: 1 });
+    expect(lex.forms.get("berlins")).toEqual(["Berlin:noun"]);
+    expect(lex.stats.names).toBe(2);
   });
 
   it("ranks lemmas through their inflected forms and estimates levels", async () => {
@@ -64,6 +63,8 @@ describe("assemble", () => {
     expect(rank("Band:noun")).toBe(rank("Band:noun:1"));
     expect(lex.entries.get("Obst:noun")?.level).toBe("A2");
     expect(lex.stats.overridesApplied).toBe(1);
-    expect(lex.stats.ranked).toBe(lex.stats.lemmas - 1); // all but the proper noun
+    // All but the two proper nouns and "bzw.", which the sample list does not contain.
+    expect(lex.stats.ranked).toBe(lex.stats.lemmas - 3);
+    expect(lex.entries.get("bzw.:other")?.frequencyRank).toBeUndefined();
   });
 });

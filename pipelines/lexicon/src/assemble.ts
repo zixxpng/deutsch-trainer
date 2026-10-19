@@ -19,7 +19,8 @@ export interface LexiconData {
 export interface AssembleStats {
   lemmas: number;
   lemmasByPos: Record<string, number>;
-  names: { kept: number; dropped: number };
+  /** Proper nouns (kept as nouns, without rank or level). */
+  names: number;
   formOfPages: { resolved: number; unresolved: number };
   forms: number;
   splitRefs: number;
@@ -32,35 +33,25 @@ export interface AssembleStats {
 }
 
 export interface AssembleOptions {
-  /** Lowercase form → count. Without it, there are no ranks, no levels from rank, and no proper nouns. */
+  /** Lowercase form → count. Without it, there are no ranks and no levels from rank. */
   frequency?: ReadonlyMap<string, number>;
   overrides?: ReadonlyMap<string, Level>;
 }
 
 const groupKey = (lemma: string, pos: LexPos) => `${lemma}|${pos}`;
 
-/**
- * Proper nouns are kept only when the frequency list attests them (otherwise the lexicon fills up with surnames
- * and villages); they get no rank or level.
- */
+/** Proper nouns (place names such as Bodensee, Mainz) are kept for lookup but get no rank or level. */
 export function assemble(
   lemmas: readonly LemmaCandidate[],
   formOf: readonly FormOfCandidate[],
   options: AssembleOptions = {},
 ): LexiconData {
   const { frequency, overrides = new Map() } = options;
-  const names = { kept: 0, dropped: 0 };
-  const kept = lemmas.filter((c) => {
-    if (!c.isName) return true;
-    const attested = (frequency?.get(lowerForm(c.data.lemma)) ?? 0) > 0;
-    if (attested) names.kept++;
-    else names.dropped++;
-    return attested;
-  });
+  const names = lemmas.filter((c) => c.isName).length;
 
   // Ids: homographs (same lemma and part of speech) numbered in source order, common nouns before proper nouns.
   const byGroup = new Map<string, LemmaCandidate[]>();
-  for (const c of kept) {
+  for (const c of lemmas) {
     const g = groupKey(c.data.lemma, c.data.pos);
     const list = byGroup.get(g);
     if (list) list.push(c);

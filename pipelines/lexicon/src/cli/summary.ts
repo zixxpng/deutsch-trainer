@@ -79,7 +79,7 @@ if (build) {
     `- Lines read: ${r.lines} (parsed ${r.parsed}, invalid JSON ${r.invalidJson}, invalid shape ${r.invalidShape}, other parts of speech ${r.skippedByFilter})`,
     `- Lemmas by part of speech: ${list(a.lemmasByPos)}`,
     `- Inflection index: ${a.forms} forms (split-position verb refs ${a.splitRefs}); form-of pages resolved ${a.formOfPages.resolved}, unresolved ${a.formOfPages.unresolved}`,
-    `- Proper nouns kept (attested in the frequency list): ${a.names.kept}, dropped: ${a.names.dropped}`,
+    `- Proper nouns (no rank or level): ${a.names}`,
     `- With gender ${a.withGender}, with plural info ${a.withPlural}, with verb forms ${a.withVerbForms}; auxiliary defaulted to haben: ${build.auxDefaulted}`,
     `- Ranked lemmas: ${a.ranked}; levels: ${list(a.levels)}; overrides matched ${build.overrides.matched}/${build.overrides.total}`,
     `- Skipped entries: ${list(build.skipped)}`,

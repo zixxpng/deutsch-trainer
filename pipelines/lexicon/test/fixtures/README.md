@@ -8,10 +8,10 @@ from kaikki.org, Wiktionary or a frequency list, and none of it is a measurement
   cases the normaliser has to handle: head-line forms and declension/conjugation tables, a badly parsed head line
   (Herz), plural-only and no-plural nouns, a feminine counterpart that must not count as an inflection (Lehrerin),
   homographs (Band), inflected-form and alternative-spelling pages (Tische, daß), a separable verb with
-  split-position cells (anfangen), aux "sein or haben" (fahren), principal parts only in the head expansion (sagen),
+  split-position cells and a qualified second auxiliary (anfangen), aux "sein or haben" (fahren), principal parts only in the head expansion (sagen),
   a reflexive verb with a governed preposition (freuen), dative government (helfen, mit), a two-way preposition (in),
-  a contraction (im), an adjective with comparative and superlative cells (groß), a pronoun table with other
-  pronouns' rows (er), proper nouns with and without frequency evidence (Berlin, Musterhausen), an obsolete-only
+  a contraction (im), an abbreviation (bzw.), an adjective with comparative and superlative cells (groß), a pronoun table with other
+  pronouns' rows (er), two proper nouns (Berlin, Musterhausen), an obsolete-only
   entry, a filtered part of speech and two malformed lines.
 - `freq-sample.txt`: a tiny made-up frequency list in the `counts` format (`<word> <count>`).
 
