@@ -1,0 +1,15 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "da",
+  "entries": {
+    "dass:conj": {
+      "lemma": "dass",
+      "pos": "conj",
+      "glosses": { "en": ["that (introducing a clause)"] },
+      "frequencyRank": 4,
+      "level": "A1"
+    }
+  },
+  "forms": { "dass": ["dass:conj"], "daß": ["dass:conj"] }
+}

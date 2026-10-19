@@ -1,0 +1,229 @@
+{
+  "format": "dt-lexicon-index",
+  "version": 1,
+  "dataVersion": "2026-10-19-6920460c0c36cece",
+  "builtAt": "2026-10-19T00:00:00.000Z",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Wiktionary contributors (en.wiktionary.org), extracted by wiktextract/kaikki.org; CC BY-SA 4.0. Frequency ranks: see LICENSE-DATA.md.",
+  "entryUrlTemplate": "https://en.wiktionary.org/wiki/{lemma}#German",
+  "sources": [
+    {
+      "id": "synthetic-fixture",
+      "name": "Synthetic test fixture (pipelines/lexicon/test/fixtures), not real data",
+      "url": "https://github.com/zixxpng/deutsch-trainer/tree/main/pipelines/lexicon/test/fixtures",
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Deutsch-Trainer test fixture"
+    }
+  ],
+  "maxKeyDepth": 2,
+  "shards": [
+    {
+      "key": "an",
+      "entries": 1,
+      "forms": 6,
+      "bytes": 485,
+      "gzipBytes": 251
+    },
+    {
+      "key": "ba",
+      "entries": 3,
+      "forms": 6,
+      "bytes": 763,
+      "gzipBytes": 311
+    },
+    {
+      "key": "be",
+      "entries": 1,
+      "forms": 2,
+      "bytes": 254,
+      "gzipBytes": 175
+    },
+    {
+      "key": "bz",
+      "entries": 1,
+      "forms": 2,
+      "bytes": 223,
+      "gzipBytes": 166
+    },
+    {
+      "key": "da",
+      "entries": 1,
+      "forms": 2,
+      "bytes": 238,
+      "gzipBytes": 185
+    },
+    {
+      "key": "er",
+      "entries": 1,
+      "forms": 1,
+      "bytes": 218,
+      "gzipBytes": 171
+    },
+    {
+      "key": "fa",
+      "entries": 2,
+      "forms": 7,
+      "bytes": 768,
+      "gzipBytes": 309
+    },
+    {
+      "key": "fi",
+      "entries": 0,
+      "forms": 2,
+      "bytes": 154,
+      "gzipBytes": 120
+    },
+    {
+      "key": "fr",
+      "entries": 1,
+      "forms": 3,
+      "bytes": 418,
+      "gzipBytes": 257
+    },
+    {
+      "key": "fu",
+      "entries": 0,
+      "forms": 1,
+      "bytes": 98,
+      "gzipBytes": 103
+    },
+    {
+      "key": "ge",
+      "entries": 0,
+      "forms": 5,
+      "bytes": 206,
+      "gzipBytes": 138
+    },
+    {
+      "key": "gr",
+      "entries": 1,
+      "forms": 7,
+      "bytes": 357,
+      "gzipBytes": 193
+    },
+    {
+      "key": "ha",
+      "entries": 0,
+      "forms": 1,
+      "bytes": 98,
+      "gzipBytes": 103
+    },
+    {
+      "key": "he",
+      "entries": 2,
+      "forms": 5,
+      "bytes": 591,
+      "gzipBytes": 312
+    },
+    {
+      "key": "hi",
+      "entries": 0,
+      "forms": 1,
+      "bytes": 99,
+      "gzipBytes": 103
+    },
+    {
+      "key": "ih",
+      "entries": 0,
+      "forms": 2,
+      "bytes": 111,
+      "gzipBytes": 107
+    },
+    {
+      "key": "im",
+      "entries": 1,
+      "forms": 1,
+      "bytes": 202,
+      "gzipBytes": 164
+    },
+    {
+      "key": "in",
+      "entries": 1,
+      "forms": 1,
+      "bytes": 246,
+      "gzipBytes": 192
+    },
+    {
+      "key": "le",
+      "entries": 2,
+      "forms": 5,
+      "bytes": 490,
+      "gzipBytes": 238
+    },
+    {
+      "key": "ma",
+      "entries": 1,
+      "forms": 3,
+      "bytes": 276,
+      "gzipBytes": 187
+    },
+    {
+      "key": "mi",
+      "entries": 1,
+      "forms": 1,
+      "bytes": 222,
+      "gzipBytes": 178
+    },
+    {
+      "key": "mu",
+      "entries": 1,
+      "forms": 1,
+      "bytes": 226,
+      "gzipBytes": 162
+    },
+    {
+      "key": "ob",
+      "entries": 1,
+      "forms": 3,
+      "bytes": 303,
+      "gzipBytes": 206
+    },
+    {
+      "key": "sa",
+      "entries": 1,
+      "forms": 3,
+      "bytes": 329,
+      "gzipBytes": 208
+    },
+    {
+      "key": "se",
+      "entries": 0,
+      "forms": 1,
+      "bytes": 96,
+      "gzipBytes": 100
+    },
+    {
+      "key": "su",
+      "entries": 1,
+      "forms": 2,
+      "bytes": 275,
+      "gzipBytes": 186
+    },
+    {
+      "key": "ti",
+      "entries": 1,
+      "forms": 5,
+      "bytes": 522,
+      "gzipBytes": 308
+    },
+    {
+      "key": "us",
+      "entries": 1,
+      "forms": 2,
+      "bytes": 205,
+      "gzipBytes": 158
+    },
+    {
+      "key": "wo",
+      "entries": 1,
+      "forms": 2,
+      "bytes": 302,
+      "gzipBytes": 198
+    }
+  ],
+  "prefetch": ["er", "in", "mi", "da"],
+  "counts": {
+    "entries": 27,
+    "forms": 83
+  }
+}

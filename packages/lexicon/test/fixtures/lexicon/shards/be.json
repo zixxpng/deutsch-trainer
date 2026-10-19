@@ -1,0 +1,15 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "be",
+  "entries": {
+    "Berlin:noun": {
+      "lemma": "Berlin",
+      "pos": "noun",
+      "gender": "n",
+      "genitive": "Berlins",
+      "glosses": { "en": ["the capital city of Germany"] }
+    }
+  },
+  "forms": { "berlin": ["Berlin:noun"], "berlins": ["Berlin:noun"] }
+}

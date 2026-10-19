@@ -1,0 +1,32 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "fa",
+  "entries": {
+    "fahren:verb": {
+      "lemma": "fahren",
+      "pos": "verb",
+      "verb": { "present3": "fährt", "preterite": "fuhr", "participle": "gefahren", "aux": "both" },
+      "glosses": { "en": ["to travel by vehicle", "to drive (a vehicle)"] },
+      "frequencyRank": 8,
+      "level": "A1"
+    },
+    "fangen:verb": {
+      "lemma": "fangen",
+      "pos": "verb",
+      "verb": { "present3": "fängt", "preterite": "fing", "participle": "gefangen", "aux": "haben" },
+      "glosses": { "en": ["to catch"] },
+      "frequencyRank": 7,
+      "level": "A1"
+    }
+  },
+  "forms": {
+    "fahren": ["fahren:verb"],
+    "fang": [["anfangen:verb", "an"]],
+    "fange": ["fangen:verb", ["anfangen:verb", "an"]],
+    "fangen": ["fangen:verb", ["anfangen:verb", "an"]],
+    "fährt": ["fahren:verb"],
+    "fängst": ["fangen:verb", ["anfangen:verb", "an"]],
+    "fängt": ["fangen:verb", ["anfangen:verb", "an"]]
+  }
+}

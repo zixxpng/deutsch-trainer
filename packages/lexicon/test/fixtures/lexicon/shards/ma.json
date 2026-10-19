@@ -1,0 +1,17 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "ma",
+  "entries": {
+    "Mai:noun": {
+      "lemma": "Mai",
+      "pos": "noun",
+      "gender": "m",
+      "plural": "Maie",
+      "genitive": "Mais",
+      "glosses": { "en": ["May (the fifth month)"] },
+      "level": "A1"
+    }
+  },
+  "forms": { "mai": ["Mai:noun"], "maie": ["Mai:noun"], "mais": ["Mai:noun"] }
+}

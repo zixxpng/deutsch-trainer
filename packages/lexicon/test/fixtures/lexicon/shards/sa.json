@@ -1,0 +1,16 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "sa",
+  "entries": {
+    "sagen:verb": {
+      "lemma": "sagen",
+      "pos": "verb",
+      "verb": { "present3": "sagt", "preterite": "sagte", "participle": "gesagt", "aux": "haben" },
+      "glosses": { "en": ["to say"] },
+      "frequencyRank": 11,
+      "level": "A1"
+    }
+  },
+  "forms": { "sagen": ["sagen:verb"], "sagt": ["sagen:verb"], "sagte": ["sagen:verb"] }
+}

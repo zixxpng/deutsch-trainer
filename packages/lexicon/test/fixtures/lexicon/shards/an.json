@@ -1,0 +1,29 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "an",
+  "entries": {
+    "anfangen:verb": {
+      "lemma": "anfangen",
+      "pos": "verb",
+      "verb": {
+        "present3": "fängt an",
+        "preterite": "fing an",
+        "participle": "angefangen",
+        "aux": "haben",
+        "separable": "an"
+      },
+      "glosses": { "en": ["to begin, to start"] },
+      "frequencyRank": 20,
+      "level": "A1"
+    }
+  },
+  "forms": {
+    "anfange": ["anfangen:verb"],
+    "anfangen": ["anfangen:verb"],
+    "anfangend": ["anfangen:verb"],
+    "anfängt": ["anfangen:verb"],
+    "angefangen": ["anfangen:verb"],
+    "anzufangen": ["anfangen:verb"]
+  }
+}

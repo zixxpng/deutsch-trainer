@@ -1,0 +1,18 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "wo",
+  "entries": {
+    "Wohnung:noun": {
+      "lemma": "Wohnung",
+      "pos": "noun",
+      "gender": "f",
+      "plural": "Wohnungen",
+      "genitive": "Wohnung",
+      "glosses": { "en": ["flat, apartment"] },
+      "frequencyRank": 13,
+      "level": "A1"
+    }
+  },
+  "forms": { "wohnung": ["Wohnung:noun"], "wohnungen": ["Wohnung:noun"] }
+}

@@ -1,0 +1,14 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "mu",
+  "entries": {
+    "Musterhausen:noun": {
+      "lemma": "Musterhausen",
+      "pos": "noun",
+      "gender": "n",
+      "glosses": { "en": ["a made-up village name"] }
+    }
+  },
+  "forms": { "musterhausen": ["Musterhausen:noun"] }
+}
