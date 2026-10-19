@@ -1,0 +1,118 @@
+{
+  "scenarios": [
+    {
+      "id": "c1-4-region",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-4",
+      "type": "monolog",
+      "title": "Vortrag: Der wirtschaftliche Wandel einer Region",
+      "situation": "Halte einen Kurzvortrag über eine Stadt oder Region, die du kennst, und ihren wirtschaftlichen Wandel. Sprich frei mit Notizen.",
+      "points": [
+        "Ausgangssituation früher",
+        "Welche Veränderungen gab es und warum?",
+        "Folgen für die Menschen",
+        "Heutige Situation und Ausblick"
+      ],
+      "redemittel": ["s_praes", "s_histor", "w_folge"],
+      "grammarFocus": "Nominalisierung von Temporalsätzen: seit dem Beginn, nach der Schließung, vor der Krise",
+      "minWords": 170,
+      "model": "Ich möchte Ihnen heute die Stadt Casablanca vorstellen und zeigen, wie sie sich wirtschaftlich verändert hat. Vor der Kolonialzeit war Casablanca ein kleiner Hafenort. Mit dem Ausbau des Hafens Anfang des 20. Jahrhunderts begann ein rasantes Wachstum, sodass die Stadt zum wichtigsten Wirtschaftszentrum Marokkos wurde. Nach der Unabhängigkeit zogen Hunderttausende Menschen vom Land in die Stadt, auf der Suche nach Arbeit in Fabriken und im Hafen. Seit der Gründung neuer Finanz- und Technologiezentren in den letzten zwanzig Jahren gewinnen Dienstleistungen an Bedeutung. Für viele Menschen bedeutete dieser Wandel neue Chancen, für andere jedoch steigende Mieten und lange Pendelwege. Zusammenfassend lässt sich sagen, dass Casablanca heute moderner denn je ist, die Frage einer gerechten Entwicklung aber noch offen bleibt.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-4-gewissen",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-4",
+      "type": "dialog",
+      "title": "Gewissensfrage: Billig oder fair?",
+      "situation": "Du bist mit einer Freundin shoppen. Sie will drei T-Shirts für je fünf Euro kaufen. Du sprichst sie auf die Produktionsbedingungen an.",
+      "partnerRole": "Die Freundin Sophie: Studentin mit wenig Geld, findet faire Mode zu teuer und hält Einzelpersonen für machtlos. Sie argumentiert sachlich und ehrlich.",
+      "opening": "Guck mal, die sind im Angebot! Fünf Euro pro Stück. Da nehme ich gleich drei. Ist doch super, oder?",
+      "points": [
+        "Das Thema taktvoll ansprechen",
+        "Argumente zu Produktion und Verantwortung",
+        "Ihre finanzielle Situation ernst nehmen",
+        "Realistische Alternativen vorschlagen"
+      ],
+      "redemittel": ["s_meinung", "s_wider", "s_rat"],
+      "grammarFocus": "Kausalsätze nominal und verbal: wegen der niedrigen Löhne / weil die Löhne so niedrig sind",
+      "minWords": 0,
+      "example": "Ja, der Preis ist verlockend. Aber hast du dich mal gefragt, wie so ein Preis zustande kommt? Wegen der extrem niedrigen Löhne bleibt für die Näherinnen fast nichts übrig.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-4-begriff",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-4",
+      "type": "text",
+      "title": "Einen Begriff definieren und Stellung nehmen: Globalisierung",
+      "situation": "Für ein Glossar zum Thema Wirtschaft sollst du den Begriff „Globalisierung“ definieren und anschließend in einem kurzen Absatz zu ihren Vor- und Nachteilen Stellung nehmen.",
+      "points": ["Definition", "Beispiele aus dem Alltag", "Vorteile", "Nachteile und eigene Stellungnahme"],
+      "redemittel": ["s_begriff", "w_gegen", "w_fazit"],
+      "grammarFocus": "Nominalstil: durch die Verlagerung, aufgrund der Vernetzung, infolge des Wettbewerbs",
+      "minWords": 170,
+      "model": "Unter Globalisierung versteht man die zunehmende weltweite Verflechtung von Wirtschaft, Politik, Kultur und Kommunikation. Im Alltag zeigt sie sich etwa daran, dass ein Smartphone aus Bauteilen von drei Kontinenten besteht oder dass man in jeder Großstadt Sushi und Döner essen kann. Durch die Öffnung der Märkte sind viele Waren günstiger geworden, und in Schwellenländern sind Millionen Menschen der Armut entkommen. Zudem fördert der Austausch das Verständnis zwischen Kulturen. Infolge der Verlagerung von Produktionsstätten haben jedoch viele Beschäftigte in Industrieländern ihre Arbeit verloren, während in anderen Ländern oft unter schlechten Bedingungen produziert wird. Hinzu kommen Umweltbelastungen durch lange Transportwege. Meiner Ansicht nach ist die Globalisierung weder gut noch schlecht; entscheidend ist, ob es gelingt, sie durch internationale Regeln gerechter zu gestalten.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-4-bank",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-4",
+      "type": "dialog",
+      "title": "Bankgespräch: einen Gründerkredit beantragen",
+      "situation": "Du willst ein kleines Café mit marokkanischen Spezialitäten eröffnen und brauchst 40.000 Euro. Du hast einen Termin bei der Bank.",
+      "partnerRole": "Der Firmenkundenberater Herr Albrecht: höflich, aber vorsichtig. Er fragt nach Businessplan, Erfahrung, Eigenkapital, Sicherheiten, Zielgruppe und Konkurrenz, eine Frage nach der anderen, und äußert Bedenken.",
+      "opening": "Guten Tag, nehmen Sie bitte Platz. Sie möchten also ein Café eröffnen. Erzählen Sie mir doch zuerst, was Ihr Konzept besonders macht.",
+      "points": [
+        "Das Konzept überzeugend vorstellen",
+        "Fragen zu Finanzen und Erfahrung beantworten",
+        "Auf Bedenken eingehen",
+        "Konditionen erfragen und das Ergebnis zusammenfassen"
+      ],
+      "redemittel": ["s_praes", "s_bitte", "s_nachfr"],
+      "grammarFocus": "Modalsätze nominal/verbal: durch eine gezielte Werbung / indem wir gezielt werben",
+      "minWords": 0,
+      "example": "Gern. Unser Café verbindet marokkanische Teekultur mit hausgemachtem Gebäck. Durch eine Lage in der Nähe der Universität erreichen wir vor allem Studierende und Berufstätige in der Mittagspause.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-4-crowd",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-4",
+      "type": "text",
+      "title": "Eine Projektidee für eine Crowdfunding-Seite beschreiben",
+      "situation": "Du willst ein Projekt über Crowdfunding finanzieren (z. B. eine App, ein Sprachcafé, ein Kurzfilm). Schreib den Text für die Projektseite.",
+      "points": [
+        "Was ist die Idee?",
+        "Warum ist sie wichtig, wem hilft sie?",
+        "Wofür wird das Geld verwendet?",
+        "Welche Gegenleistungen gibt es?"
+      ],
+      "redemittel": ["s_ueberz", "s_praes"],
+      "grammarFocus": "Finalsätze nominal und verbal: zur Finanzierung / um … zu finanzieren",
+      "minWords": 150,
+      "model": "Unser Projekt „Sprachbrücke“ ist ein wöchentliches Sprachcafé in Freiberg, in dem Zugewanderte und Einheimische ins Gespräch kommen. Viele Neuankömmlinge lernen zwar im Kurs Grammatik, haben aber kaum Gelegenheit, im Alltag Deutsch zu sprechen. Gleichzeitig möchten viele Freibergerinnen und Freiberger Kontakt zu neuen Nachbarn, wissen aber nicht, wie. Um einen festen Raum zu mieten und Material anzuschaffen, benötigen wir 3.000 Euro. Zur Finanzierung von Ausflügen und einem Sommerfest sind weitere 1.000 Euro geplant. Als Dankeschön erhalten Unterstützerinnen und Unterstützer je nach Betrag eine handgeschriebene Postkarte, eine Einladung zum Fest oder einen Kochabend mit Gerichten aus fünf Ländern. Jeder Euro hilft, dass aus Fremden Nachbarn werden.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    }
+  ]
+}

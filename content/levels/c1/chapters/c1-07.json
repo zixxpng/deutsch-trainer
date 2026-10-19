@@ -1,0 +1,436 @@
+{
+  "id": "C1-7",
+  "level": "C1",
+  "number": 7,
+  "title": "Recht so!",
+  "themes": "Missglückte Verbrechen, Jugendsünden, kuriose Gesetze, Krimis",
+  "intro": {
+    "summary": "Situationen und Definitionen juristischer Begriffe zuordnen: Diebstahl oder Betrug? Ordnungswidrigkeit oder Straftat? Man klärt Begriffe, die im Alltag oft verwechselt werden.",
+    "words": [
+      {
+        "lemma": "die Ordnungswidrigkeit",
+        "kind": "N",
+        "article": "die",
+        "plural": "Ordnungswidrigkeiten",
+        "definition": "leichter Verstoß, der mit einem Bußgeld bestraft wird"
+      },
+      {
+        "lemma": "die Straftat",
+        "kind": "N",
+        "article": "die",
+        "plural": "Straftaten",
+        "definition": "Handlung, die gegen das Strafgesetz verstößt"
+      },
+      {
+        "lemma": "der Betrug",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "Täuschung, um sich einen Vorteil zu verschaffen"
+      },
+      {
+        "lemma": "das Bußgeld",
+        "kind": "N",
+        "article": "das",
+        "plural": "Bußgelder",
+        "definition": "Geldstrafe für eine Ordnungswidrigkeit"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Dumm gelaufen",
+      "goal": "über Meldungen von missglückten Verbrechen berichten",
+      "skills": ["L", "S"],
+      "summary": "Dumm gelaufen: Kurze Meldungen über missglückte Verbrechen, etwa Einbrecher, die einschlafen, oder Diebe, die ihren Ausweis verlieren. Man berichtet darüber. Dazu Besonderheiten des Passivs: unpersönliches Passiv und Passiv mit Modalverben.",
+      "words": [
+        {
+          "lemma": "der Einbruch",
+          "kind": "N",
+          "article": "der",
+          "plural": "Einbrüche",
+          "definition": "gewaltsames Eindringen in ein Gebäude, um zu stehlen"
+        },
+        {
+          "lemma": "die Beute",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "das, was ein Dieb gestohlen hat"
+        },
+        {
+          "lemma": "festnehmen",
+          "kind": "V",
+          "definition": "jemanden verhaften"
+        },
+        {
+          "lemma": "der Tatort",
+          "kind": "N",
+          "article": "der",
+          "plural": "Tatorte",
+          "definition": "Ort, an dem eine Straftat geschah"
+        },
+        {
+          "lemma": "ermitteln",
+          "kind": "V",
+          "definition": "als Polizei Informationen über eine Tat sammeln"
+        },
+        {
+          "lemma": "überführen",
+          "kind": "V",
+          "definition": "beweisen, dass jemand eine Tat begangen hat"
+        }
+      ],
+      "redemittel": ["w_spannung", "s_erfahr"],
+      "scenarioIds": ["c1-7-meldung"],
+      "reading": {
+        "title": "Das Selfie des Einbrechers",
+        "text": "In Bremen wurde in der Nacht zum Sonntag in ein Elektronikgeschäft eingebrochen. Die Täter hatten offenbar genau geplant, wie die Alarmanlage ausgeschaltet werden konnte, und erbeuteten mehrere Tablets. Ein Detail hatten sie allerdings übersehen: Einer der Männer testete eines der Ausstellungsgeräte und machte dabei versehentlich ein Foto von sich, das automatisch in die Cloud des Geschäfts hochgeladen wurde. Am Montagmorgen musste die Polizei nur noch das Bild mit ihrer Datenbank abgleichen. Der 24-Jährige konnte noch am selben Tag in seiner Wohnung festgenommen werden, wo auch ein Großteil der Beute sichergestellt wurde. Er soll bereits wegen ähnlicher Delikte aufgefallen sein.",
+        "questions": [
+          {
+            "q": "Was wurde aus dem Geschäft gestohlen?",
+            "answer": "mehrere Tablets",
+            "distractors": ["Bargeld", "Fernseher", "Kameras"]
+          },
+          {
+            "q": "Welchen Fehler machte einer der Täter?",
+            "answer": "Er fotografierte sich versehentlich selbst.",
+            "distractors": ["Er vergaß seine Tasche.", "Er löste den Alarm aus.", "Er rief bei der Polizei an."]
+          },
+          {
+            "q": "Wie wurde der Täter gefunden?",
+            "answer": "durch den Abgleich des Fotos mit der Datenbank",
+            "distractors": ["durch einen Zeugen", "durch Fingerabdrücke", "durch eine Belohnung"]
+          },
+          {
+            "q": "Was soll laut Meldung auf den Täter zutreffen?",
+            "answer": "Er ist schon wegen ähnlicher Delikte aufgefallen.",
+            "distractors": ["Er arbeitete im Geschäft.", "Er hat sich selbst gestellt.", "Er war betrunken."]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Jugendsünden?!",
+      "goal": "Grafiken verstehen; einer Diskussion folgen",
+      "skills": ["S", "H"],
+      "summary": "Jugendsünden?!: Grafiken zur Jugendkriminalität und eine Diskussion darüber, wie man mit jugendlichen Straftätern umgehen sollte, mit harten Strafen oder mit Erziehung und zweiten Chancen. Man entnimmt Informationen und folgt der Diskussion im Detail.",
+      "words": [
+        {
+          "lemma": "die Jugendkriminalität",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Straftaten von Jugendlichen"
+        },
+        {
+          "lemma": "der Jugendarrest",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "kurze Freiheitsstrafe für Jugendliche"
+        },
+        {
+          "lemma": "die Bewährung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Strafe, die nicht vollstreckt wird, wenn man sich eine Zeit lang nichts zuschulden kommen lässt"
+        },
+        {
+          "lemma": "die Resozialisierung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Wiedereingliederung von Straftätern in die Gesellschaft"
+        },
+        {
+          "lemma": "abschrecken",
+          "kind": "V",
+          "definition": "durch Angst vor Folgen von etwas abhalten"
+        },
+        {
+          "lemma": "der Täter-Opfer-Ausgleich",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "Gespräch und Wiedergutmachung zwischen Täter und Opfer"
+        }
+      ],
+      "redemittel": ["w_grafik", "s_disk", "s_meinung"],
+      "scenarioIds": ["c1-7-jugend"],
+      "reading": {
+        "title": "Erziehen statt strafen",
+        "text": "Das deutsche Jugendstrafrecht folgt dem Grundsatz „Erziehung vor Strafe“. Bei Jugendlichen zwischen 14 und 17 Jahren steht nicht die Vergeltung im Vordergrund, sondern die Frage, wie weitere Straftaten verhindert werden können. Richterinnen und Richter können daher Arbeitsstunden, Anti-Gewalt-Trainings oder einen Täter-Opfer-Ausgleich anordnen. Erst als letztes Mittel kommt eine Jugendstrafe in Betracht. Statistiken zeigen, dass die meisten Jugendlichen nur ein einziges Mal straffällig werden und die Kriminalität mit dem Erwachsenwerden meist von selbst abnimmt. Kritiker fordern dennoch härtere Strafen für Mehrfachtäter, da milde Maßnahmen in diesen Fällen zu wenig abschreckend seien.",
+        "questions": [
+          {
+            "q": "Welcher Grundsatz gilt im Jugendstrafrecht?",
+            "answer": "Erziehung vor Strafe",
+            "distractors": [
+              "Strafe vor Erziehung",
+              "gleiche Strafen wie für Erwachsene",
+              "keine Strafen für Jugendliche"
+            ]
+          },
+          {
+            "q": "Was können Richter zum Beispiel anordnen?",
+            "answer": "Arbeitsstunden oder Anti-Gewalt-Trainings",
+            "distractors": ["den Führerscheinentzug der Eltern", "eine Ausweisung", "eine Geldstrafe für die Schule"]
+          },
+          {
+            "q": "Was zeigen Statistiken?",
+            "answer": "Die meisten Jugendlichen werden nur einmal straffällig.",
+            "distractors": [
+              "Jugendkriminalität steigt mit dem Alter.",
+              "Alle jugendlichen Täter werden wieder straffällig.",
+              "Nur Mädchen werden straffällig."
+            ]
+          },
+          {
+            "q": "Was fordern Kritiker?",
+            "answer": "härtere Strafen für Mehrfachtäter",
+            "distractors": [
+              "die Abschaffung von Strafen",
+              "kürzere Verfahren für alle",
+              "mehr Freizeitangebote statt Gerichte"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Da lacht Justitia …",
+      "goal": "einen Artikel über kuriose Vorschriften verstehen",
+      "skills": ["L", "W"],
+      "summary": "Da lacht Justitia …: Ein Artikel über kuriose Vorschriften und Gesetze, etwa zur Mittagsruhe, zum Hupen oder zum Wäscheaufhängen am Sonntag, und darüber, warum es sie gibt. Dazu das modale Partizip (die einzuhaltenden Ruhezeiten).",
+      "words": [
+        {
+          "lemma": "die Vorschrift",
+          "kind": "N",
+          "article": "die",
+          "plural": "Vorschriften",
+          "definition": "offizielle Regel, an die man sich halten muss"
+        },
+        {
+          "lemma": "kurios",
+          "kind": "Adj",
+          "definition": "seltsam, ungewöhnlich und lustig"
+        },
+        {
+          "lemma": "die Ruhezeit",
+          "kind": "N",
+          "article": "die",
+          "plural": "Ruhezeiten",
+          "definition": "Zeit, in der man keinen Lärm machen darf"
+        },
+        {
+          "lemma": "die Hausordnung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Hausordnungen",
+          "definition": "Regeln für das Zusammenleben in einem Mietshaus"
+        },
+        {
+          "lemma": "zuwiderhandeln",
+          "kind": "V",
+          "definition": "gegen eine Regel verstoßen (formell)"
+        },
+        {
+          "lemma": "die Rechtsprechung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Entscheidungen der Gerichte"
+        }
+      ],
+      "redemittel": ["w_zusammen", "s_meinung"],
+      "scenarioIds": ["c1-7-vorschrift"],
+      "reading": {
+        "title": "Ruhe bitte!",
+        "text": "In kaum einem Land wird das Bedürfnis nach Ruhe so ernst genommen wie in Deutschland. Neben der gesetzlich geschützten Sonntagsruhe regeln viele Hausordnungen eine Mittagsruhe zwischen 13 und 15 Uhr sowie eine Nachtruhe ab 22 Uhr. Die einzuhaltenden Zeiten sind allerdings nicht überall gleich, und nicht jede Regel in einer Hausordnung ist rechtlich wirksam. So haben Gerichte entschieden, dass Kinderlärm grundsätzlich hinzunehmen ist und dass ein generelles Duschverbot nach 22 Uhr unzulässig wäre. Auch das Musizieren in der eigenen Wohnung darf nicht vollständig untersagt werden, wohl aber zeitlich begrenzt. Die Rechtsprechung versucht somit, einen Ausgleich zwischen dem Ruhebedürfnis der einen und der Freiheit der anderen zu schaffen.",
+        "questions": [
+          {
+            "q": "Welche Ruhezeiten regeln viele Hausordnungen?",
+            "answer": "Mittagsruhe von 13 bis 15 Uhr und Nachtruhe ab 22 Uhr",
+            "distractors": ["Ruhe den ganzen Samstag", "Ruhe ab 18 Uhr", "Ruhe nur an Feiertagen"]
+          },
+          {
+            "q": "Was haben Gerichte zum Kinderlärm entschieden?",
+            "answer": "Er ist grundsätzlich hinzunehmen.",
+            "distractors": [
+              "Er ist ab 18 Uhr verboten.",
+              "Eltern müssen Bußgelder zahlen.",
+              "Er ist nur im Garten erlaubt."
+            ]
+          },
+          {
+            "q": "Wie ist es mit dem Musizieren in der Wohnung?",
+            "answer": "Es darf zeitlich begrenzt, aber nicht ganz verboten werden.",
+            "distractors": [
+              "Es ist komplett verboten.",
+              "Es ist jederzeit erlaubt.",
+              "Es ist nur mit Erlaubnis der Polizei erlaubt."
+            ]
+          },
+          {
+            "q": "Was versucht die Rechtsprechung?",
+            "answer": "einen Ausgleich zwischen Ruhe und Freiheit zu schaffen",
+            "distractors": [
+              "möglichst viele Verbote durchzusetzen",
+              "Hausordnungen abzuschaffen",
+              "nur Vermieter zu schützen"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kriminell",
+      "goal": "einen Artikel über Krimis zusammenfassen; eine Entscheidung aushandeln",
+      "skills": ["H", "L", "S", "W"],
+      "summary": "Kriminell: Ein Artikel über die Faszination von Krimis in Buch, Film und Fernsehen. Man fasst ihn zusammen, diskutiert verschiedene Vorschläge und handelt eine gemeinsame Entscheidung aus.",
+      "words": [
+        {
+          "lemma": "der Krimi",
+          "kind": "N",
+          "article": "der",
+          "plural": "Krimis",
+          "definition": "Kriminalroman oder Kriminalfilm"
+        },
+        {
+          "lemma": "der Kommissar",
+          "kind": "N",
+          "article": "der",
+          "plural": "Kommissare",
+          "definition": "Polizist, der Verbrechen aufklärt"
+        },
+        {
+          "lemma": "die Spannung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Gefühl, wenn man unbedingt wissen will, wie es weitergeht"
+        },
+        {
+          "lemma": "der Verdächtige",
+          "kind": "N",
+          "article": "der",
+          "plural": "Verdächtigen",
+          "definition": "Person, von der man glaubt, sie habe die Tat begangen"
+        },
+        {
+          "lemma": "das Motiv",
+          "kind": "N",
+          "article": "das",
+          "plural": "Motive",
+          "definition": "Grund für eine Tat"
+        },
+        {
+          "lemma": "aushandeln",
+          "kind": "V",
+          "definition": "durch Verhandeln eine Einigung erreichen"
+        }
+      ],
+      "redemittel": ["w_zusammen", "s_plan", "s_disk"],
+      "scenarioIds": ["c1-7-zusammenfassung", "c1-7-entscheidung"],
+      "reading": {
+        "title": "Warum wir Mord und Totschlag lieben",
+        "text": "Jeder vierte verkaufte Roman in Deutschland ist ein Krimi, und am Sonntagabend schalten regelmäßig Millionen den „Tatort“ ein. Woher kommt diese Faszination für Verbrechen? Literaturwissenschaftler verweisen auf die klare Struktur: Am Anfang steht eine Störung der Ordnung, am Ende wird sie wiederhergestellt. Diese Sicherheit wirke in einer unübersichtlichen Welt beruhigend. Psychologen ergänzen, dass Krimis es ermöglichen, Angst und Spannung aus sicherer Distanz zu erleben. Zudem regen sie zum Mitdenken an, denn Leserinnen und Zuschauer versuchen, den Fall vor dem Kommissar zu lösen. Regionalkrimis, die in bekannten Städten spielen, verbinden diesen Reiz mit Lokalkolorit und sind daher besonders erfolgreich.",
+        "questions": [
+          {
+            "q": "Wie hoch ist der Anteil der Krimis an verkauften Romanen?",
+            "answer": "etwa ein Viertel",
+            "distractors": ["etwa die Hälfte", "fast alle", "unter einem Prozent"]
+          },
+          {
+            "q": "Was macht laut Literaturwissenschaftlern den Reiz aus?",
+            "answer": "die klare Struktur mit wiederhergestellter Ordnung",
+            "distractors": ["die Länge der Bücher", "die vielen Bilder", "die einfache Sprache"]
+          },
+          {
+            "q": "Was ergänzen Psychologen?",
+            "answer": "Krimis lassen Angst aus sicherer Distanz erleben.",
+            "distractors": [
+              "Krimis machen aggressiv.",
+              "Krimis sind nur für Kinder geeignet.",
+              "Krimis verursachen Schlafprobleme."
+            ]
+          },
+          {
+            "q": "Warum sind Regionalkrimis besonders erfolgreich?",
+            "answer": "Sie verbinden Spannung mit Lokalkolorit.",
+            "distractors": ["Sie sind kürzer.", "Sie haben keine Morde.", "Sie werden nur verfilmt."]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Besonderheiten des Passivs",
+      "refId": "r_passc1",
+      "practice": [
+        {
+          "topicId": "passc1"
+        }
+      ]
+    },
+    {
+      "title": "Modales Partizip",
+      "refId": "r_modpart",
+      "practice": [
+        {
+          "topicId": "modpart"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Tatort",
+    "summary": "Die Krimireihe der ARD läuft seit 1970 und ist eine der langlebigsten Fernsehserien im deutschsprachigen Raum. Wechselnde Ermittlerteams aus Städten in Deutschland, Österreich und der Schweiz lösen sonntags um 20.15 Uhr ihre Fälle. Für viele ist der „Tatort“ ein festes Ritual, oft auch gemeinsam in Kneipen beim „Public Viewing“."
+  },
+  "film": {
+    "title": "Computer vor Gericht",
+    "summary": "Ein Film über künstliche Intelligenz in der Justiz: Programme werten Akten aus, schätzen Rückfallrisiken ein oder unterstützen Richter. Wer trägt die Verantwortung, wenn ein Algorithmus irrt, und wie fair sind solche Systeme?",
+    "words": [
+      {
+        "lemma": "die Justiz",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Rechtsprechung und Gerichte"
+      },
+      {
+        "lemma": "der Algorithmus",
+        "kind": "N",
+        "article": "der",
+        "plural": "Algorithmen",
+        "definition": "Rechenvorschrift für ein Programm"
+      },
+      {
+        "lemma": "das Urteil",
+        "kind": "N",
+        "article": "das",
+        "plural": "Urteile",
+        "definition": "Entscheidung eines Gerichts"
+      },
+      {
+        "lemma": "die Voreingenommenheit",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "unfaire Bevorzugung oder Benachteiligung"
+      }
+    ]
+  },
+  "exam": "Goethe C1 Schreiben Teil 2 (Zusammenfassung/Stellungnahme): Modul 4 · Goethe C1 Hören: Diskussion (Modul 2)",
+  "strategy": {
+    "title": "Eine Zusammenfassung schreiben",
+    "tip": "Präsens, keine eigene Meinung, keine wörtlichen Zitate. Einleitung mit Thema, Quelle und Autor, dann die Kernaussagen in logischer Reihenfolge, am Ende das Ergebnis."
+  },
+  "redemittel": ["w_zusammen", "s_plan", "w_grafik"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}
