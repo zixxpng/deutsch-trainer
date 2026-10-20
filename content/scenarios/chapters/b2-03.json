@@ -1,0 +1,122 @@
+{
+  "scenarios": [
+    {
+      "id": "b2-3-stellensuche",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-3",
+      "type": "monolog",
+      "title": "Wie hast du deine Stelle gefunden?",
+      "situation": "In einem Forum für Berufseinsteiger erzählst du, wie du deine letzte Stelle oder einen Nebenjob gefunden hast.",
+      "points": [
+        "Wie hast du gesucht?",
+        "Welche Schwierigkeiten gab es?",
+        "Was hat am Ende geklappt?",
+        "Welchen Tipp gibst du anderen?"
+      ],
+      "redemittel": ["s_erfahr", "s_rat"],
+      "grammarFocus": "zweiteilige Konnektoren: nicht nur … sondern auch, weder … noch, je … desto",
+      "minWords": 100,
+      "model": "Meinen Job an der Hotelrezeption habe ich weder über eine Anzeige noch über ein Portal gefunden, sondern über eine Kommilitonin. Vorher hatte ich mich bei vielen Cafés und Geschäften beworben, aber je länger ich suchte, desto mehr Absagen bekam ich. Das Problem war, dass ich nicht nur wenig Erfahrung hatte, sondern auch noch keine guten Deutschkenntnisse. Meine Kommilitonin hat mich dann ihrer Chefin vorgestellt, und ich durfte einen Probetag machen. Mein Tipp: Erzählt allen, dass ihr einen Job sucht. Viele Stellen werden nämlich nie ausgeschrieben.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-3-glueck",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-3",
+      "type": "dialog",
+      "title": "Diskussion: Was macht im Job glücklich?",
+      "situation": "Ein Freund hat ein Angebot mit viel mehr Gehalt, aber langweiligen Aufgaben. Er fragt dich um Rat. Ihr diskutiert, was im Beruf wichtiger ist.",
+      "partnerRole": "Der Freund Malte: findet Geld am wichtigsten, weil er sparen will. Er hört zu, bringt aber Gegenargumente und fragt nach deiner Erfahrung.",
+      "opening": "Ich habe das Angebot bekommen: 800 Euro mehr im Monat! Okay, die Arbeit ist ziemlich eintönig, aber Geld ist doch das Wichtigste, oder?",
+      "points": [
+        "Deine Meinung zu Geld und Sinn",
+        "Ein Beispiel aus deiner Erfahrung",
+        "Auf seine Argumente reagieren",
+        "Einen Rat geben"
+      ],
+      "redemittel": ["s_meinung", "s_wider", "s_rat"],
+      "grammarFocus": "zwar … aber, entweder … oder, einerseits … andererseits",
+      "minWords": 0,
+      "example": "Zwar ist mehr Geld natürlich toll, aber du verbringst jeden Tag acht Stunden mit dieser Arbeit. Einerseits kannst du mehr sparen, andererseits besteht die Gefahr, dass du schnell unzufrieden wirst.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-3-teamevent",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-3",
+      "type": "monolog",
+      "title": "Deine Meinung zu Teambildungsevents",
+      "situation": "Deine Firma plant ein Teamevent (Klettern, Kochen oder ein Escape-Room) am Samstag. Im Team-Meeting sollst du deine Meinung sagen.",
+      "points": [
+        "Wie findest du solche Events?",
+        "Was gefällt dir daran, was nicht?",
+        "Welches Event würdest du vorschlagen und warum?"
+      ],
+      "redemittel": ["s_meinung", "s_plan"],
+      "grammarFocus": "um … zu, ohne … zu, anstatt … zu",
+      "minWords": 90,
+      "model": "Grundsätzlich finde ich Teamevents sinnvoll, um die Kollegen außerhalb des Büros besser kennenzulernen. Nicht so gut finde ich, dass das Event am Samstag stattfinden soll. Viele haben am Wochenende Familie oder andere Pflichten, und niemand sollte teilnehmen müssen, ohne gefragt zu werden. Anstatt zu klettern, würde ich lieber einen Kochkurs vorschlagen. Dabei kann jeder mitmachen, ohne sportlich zu sein, und am Ende essen alle zusammen. Das ist für mich der schönste Teil eines Teamevents.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-3-bewerbung",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-3",
+      "type": "text",
+      "title": "Bewerbung: Rezeptionist/in in einem Stadthotel",
+      "situation": "Ein Hotel in Dresden sucht Mitarbeitende für die Rezeption (Teilzeit, Schichtdienst, Englisch erwünscht). Schreib das Anschreiben.",
+      "points": [
+        "Grund für die Bewerbung",
+        "Bisherige Erfahrung und Stärken",
+        "Sprachkenntnisse",
+        "Möglicher Eintrittstermin und Schluss"
+      ],
+      "redemittel": ["w_bewerb", "w_brief_a", "w_brief_c"],
+      "grammarFocus": "formelle Sprache, Nomen-Verb-Verbindungen, um … zu",
+      "minWords": 150,
+      "model": "Sehr geehrte Frau Neumann,\nmit großem Interesse habe ich Ihre Anzeige gelesen und bewerbe mich hiermit um die Stelle an der Rezeption Ihres Hotels.\nZurzeit studiere ich in Freiberg und arbeite seit einem Jahr als Aushilfe an der Rezeption eines Tagungshotels. Dort bin ich für den Check-in und Check-out, Reservierungen und die Beantwortung von Gästeanfragen zuständig. Durch diese Tätigkeit weiß ich, wie wichtig Freundlichkeit und Geduld sind, auch wenn viel los ist. Schichtdienst bin ich gewohnt.\nNeben Deutsch spreche ich fließend Arabisch, Französisch und Englisch, was mir im Kontakt mit internationalen Gästen sehr hilft.\nIch könnte zum 1. November bei Ihnen beginnen. Über die Einladung zu einem persönlichen Gespräch würde ich mich sehr freuen.\nMit freundlichen Grüßen\nLina Haddad",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-3-gespraech",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-3",
+      "type": "dialog",
+      "title": "Vorstellungsgespräch",
+      "situation": "Du hast dich als Rezeptionist/in beworben und sitzt jetzt im Vorstellungsgespräch.",
+      "partnerRole": "Die Personalleiterin Frau Neumann: professionell und freundlich. Sie stellt typische Fragen (über dich, Stärken und Schwächen, Umgang mit schwierigen Gästen, Gehalt) nacheinander, eine Frage pro Nachricht, und geht auf die Antworten ein.",
+      "opening": "Guten Tag und herzlich willkommen! Schön, dass Sie da sind. Erzählen Sie doch zuerst ein bisschen über sich.",
+      "points": [
+        "Dich kurz und strukturiert vorstellen",
+        "Stärken mit Beispielen belegen",
+        "Eine Schwäche ehrlich nennen",
+        "Am Ende eigene Fragen stellen"
+      ],
+      "redemittel": ["w_bewerb", "s_erfahr"],
+      "grammarFocus": "Perfekt für Erfahrungen, Konjunktiv II für höfliche Fragen (Könnten Sie mir sagen, …?)",
+      "minWords": 0,
+      "example": "Gern. Ich heiße Lina Haddad, ich studiere in Freiberg und arbeite seit einem Jahr an der Rezeption eines Tagungshotels. Dort habe ich gelernt, auch in stressigen Situationen ruhig zu bleiben.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    }
+  ]
+}

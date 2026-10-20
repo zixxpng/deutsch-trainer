@@ -1,0 +1,441 @@
+{
+  "id": "C1-4",
+  "level": "C1",
+  "number": 4,
+  "title": "Wirtschaftsgipfel",
+  "themes": "Strukturwandel, Gewissensfragen, Globalisierung, Crowdfunding",
+  "intro": {
+    "summary": "Wortschatz zum Thema Wirtschaft klären: Angebot und Nachfrage, Inflation, Export, Konjunktur. Man ordnet Begriffe und erklärt sie mit eigenen Worten.",
+    "words": [
+      {
+        "lemma": "die Konjunktur",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "allgemeine wirtschaftliche Entwicklung"
+      },
+      {
+        "lemma": "die Inflation",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Anstieg der Preise, wodurch Geld an Wert verliert"
+      },
+      {
+        "lemma": "der Export",
+        "kind": "N",
+        "article": "der",
+        "plural": "Exporte",
+        "definition": "Verkauf von Waren ins Ausland"
+      },
+      {
+        "lemma": "Angebot und Nachfrage",
+        "kind": "A",
+        "definition": "wie viel angeboten wird und wie viel Menschen kaufen wollen"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Vom Kohlenpott …",
+      "goal": "einem Vortrag über das Ruhrgebiet Informationen entnehmen; selbst vortragen",
+      "skills": ["H", "S"],
+      "summary": "Vom Kohlenpott …: Ein Vortrag über die Entwicklung des Ruhrgebiets von der Industrieregion mit Kohle und Stahl über die Krise bis zum Strukturwandel mit Hochschulen, Kultur und Dienstleistungen. Man entnimmt Informationen und hält selbst einen Vortrag mit Notizen. Dazu Nominalisierung und Verbalisierung von Temporalsätzen.",
+      "words": [
+        {
+          "lemma": "der Strukturwandel",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "grundlegende Veränderung der Wirtschaft einer Region"
+        },
+        {
+          "lemma": "die Zeche",
+          "kind": "N",
+          "article": "die",
+          "plural": "Zechen",
+          "definition": "Bergwerk, besonders für Kohle"
+        },
+        {
+          "lemma": "die Schwerindustrie",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Industrie für Kohle, Stahl und Maschinen"
+        },
+        {
+          "lemma": "die Arbeitslosigkeit",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Zustand, keine Arbeit zu haben"
+        },
+        {
+          "lemma": "die Ansiedlung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Ansiedlungen",
+          "definition": "das Niederlassen von Firmen an einem Ort"
+        },
+        {
+          "lemma": "der Wiederaufbau",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "das erneute Aufbauen nach einer Zerstörung"
+        }
+      ],
+      "redemittel": ["s_praes", "s_histor"],
+      "scenarioIds": ["c1-4-region"],
+      "reading": {
+        "title": "Glück auf und Adieu",
+        "text": "Über hundert Jahre lang prägten Kohle und Stahl das Ruhrgebiet. Nach dem Zweiten Weltkrieg trug die Region maßgeblich zum Wiederaufbau der Bundesrepublik bei; in den Zechen arbeiteten zeitweise über 600.000 Menschen, darunter viele Gastarbeiter. Seit dem Beginn der Kohlekrise Ende der 1950er-Jahre verlor der Bergbau jedoch kontinuierlich an Bedeutung, da importierte Kohle und Erdöl billiger waren. Mit der Schließung der letzten Steinkohlezeche in Bottrop im Dezember 2018 endete eine Epoche. Bereits während des Niedergangs hatte der Strukturwandel eingesetzt: Heute ist das Ruhrgebiet eine der dichtesten Hochschullandschaften Europas, und ehemalige Industrieanlagen dienen als Museen, Konzerthallen und Parks.",
+        "questions": [
+          {
+            "q": "Was prägte das Ruhrgebiet über hundert Jahre?",
+            "answer": "Kohle und Stahl",
+            "distractors": ["Landwirtschaft", "Tourismus", "Autoindustrie"]
+          },
+          {
+            "q": "Warum verlor der Bergbau an Bedeutung?",
+            "answer": "Importierte Kohle und Erdöl waren billiger.",
+            "distractors": [
+              "Die Kohle war aufgebraucht.",
+              "Bergbau wurde verboten.",
+              "Es gab keine Arbeitskräfte mehr."
+            ]
+          },
+          {
+            "q": "Wann schloss die letzte Steinkohlezeche?",
+            "answer": "im Dezember 2018",
+            "distractors": ["Ende der 1950er-Jahre", "nach dem Zweiten Weltkrieg", "im Jahr 1990"]
+          },
+          {
+            "q": "Wofür ist das Ruhrgebiet heute bekannt?",
+            "answer": "für viele Hochschulen und Industriekultur",
+            "distractors": ["für neue Kohlebergwerke", "für den Weinanbau", "für große Flughäfen"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Mit gutem Gewissen?",
+      "goal": "sich mit Gewissensfragen auseinandersetzen",
+      "skills": ["W", "L"],
+      "summary": "Mit gutem Gewissen?: Gewissensfragen im Alltag: Darf man billige Kleidung kaufen, wenn sie unter schlechten Bedingungen hergestellt wurde? Wie viel Verantwortung tragen Konsumenten? Man setzt sich mit Dilemmata auseinander und vertritt die eigene Meinung.",
+      "words": [
+        {
+          "lemma": "das Gewissen",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "innere Stimme, die sagt, was richtig und falsch ist"
+        },
+        {
+          "lemma": "das Dilemma",
+          "kind": "N",
+          "article": "das",
+          "plural": "Dilemmata",
+          "definition": "Situation, in der man zwischen zwei schlechten Möglichkeiten wählen muss"
+        },
+        {
+          "lemma": "fair gehandelt",
+          "kind": "A",
+          "definition": "zu gerechten Bedingungen produziert und verkauft"
+        },
+        {
+          "lemma": "die Ausbeutung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Ausnutzen von Menschen für den eigenen Profit"
+        },
+        {
+          "lemma": "der Konsument",
+          "kind": "N",
+          "article": "der",
+          "plural": "Konsumenten",
+          "definition": "Person, die Waren kauft und nutzt"
+        },
+        {
+          "lemma": "die Lieferkette",
+          "kind": "N",
+          "article": "die",
+          "plural": "Lieferketten",
+          "definition": "Weg eines Produkts von der Herstellung bis zum Verkauf"
+        }
+      ],
+      "redemittel": ["w_these", "w_begr", "w_gegen"],
+      "scenarioIds": ["c1-4-gewissen"],
+      "reading": {
+        "title": "Das T-Shirt für fünf Euro",
+        "text": "Ein T-Shirt für fünf Euro wirkt wie ein Schnäppchen, doch der Preis spiegelt nicht die tatsächlichen Kosten wider. Nach Angaben von Menschenrechtsorganisationen erhalten Näherinnen in manchen Herstellungsländern weniger als ein Prozent des Verkaufspreises. Hinzu kommen Umweltschäden durch Chemikalien und hohen Wasserverbrauch. Viele Verbraucher geben in Umfragen an, sie würden für fair produzierte Kleidung mehr bezahlen; an der Kasse entscheiden sie sich dennoch häufig für das günstigere Produkt. Fachleute sprechen von einer Lücke zwischen Einstellung und Verhalten. Ein Lieferkettengesetz verpflichtet größere deutsche Unternehmen inzwischen, Menschenrechtsverletzungen bei ihren Zulieferern vorzubeugen. Kritiker bezweifeln allerdings, dass die Kontrollen ausreichen.",
+        "questions": [
+          {
+            "q": "Wie viel des Verkaufspreises erhalten Näherinnen teilweise?",
+            "answer": "weniger als ein Prozent",
+            "distractors": ["etwa die Hälfte", "zehn Prozent", "den ganzen Preis"]
+          },
+          {
+            "q": "Welche weiteren Kosten werden genannt?",
+            "answer": "Umweltschäden durch Chemikalien und Wasserverbrauch",
+            "distractors": ["hohe Transportkosten", "Werbung im Fernsehen", "Steuern in Deutschland"]
+          },
+          {
+            "q": "Was meinen Fachleute mit der „Lücke zwischen Einstellung und Verhalten“?",
+            "answer": "Viele wollen fair kaufen, tun es aber nicht.",
+            "distractors": [
+              "Viele kaufen nur faire Produkte.",
+              "Viele wissen nichts über Produktion.",
+              "Viele kaufen gar keine Kleidung."
+            ]
+          },
+          {
+            "q": "Was regelt das Lieferkettengesetz?",
+            "answer": "Große Firmen müssen Menschenrechtsverletzungen bei Zulieferern vorbeugen.",
+            "distractors": [
+              "Kleidung darf nur in Deutschland produziert werden.",
+              "T-Shirts müssen teurer werden.",
+              "Verbraucher müssen faire Produkte kaufen."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Die Welt ist ein Dorf",
+      "goal": "einen Begriff definieren; zur Globalisierung Stellung nehmen",
+      "skills": ["L", "H"],
+      "summary": "Die Welt ist ein Dorf: Was bedeutet Globalisierung? Man definiert den Begriff, liest Texte zu wirtschaftlichen und kulturellen Folgen und nimmt zu Vor- und Nachteilen Stellung. Dazu Nominalisierung und Verbalisierung von Kausal- und Modalsätzen.",
+      "words": [
+        {
+          "lemma": "die Globalisierung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "weltweite Verflechtung von Wirtschaft und Gesellschaft"
+        },
+        {
+          "lemma": "verlagern",
+          "kind": "V",
+          "definition": "an einen anderen Ort bringen, z. B. die Produktion"
+        },
+        {
+          "lemma": "der Standort",
+          "kind": "N",
+          "article": "der",
+          "plural": "Standorte",
+          "definition": "Ort, an dem eine Firma produziert"
+        },
+        {
+          "lemma": "der Wettbewerb",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "Konkurrenz zwischen Anbietern"
+        },
+        {
+          "lemma": "die Abhängigkeit",
+          "kind": "N",
+          "article": "die",
+          "plural": "Abhängigkeiten",
+          "definition": "Zustand, auf etwas angewiesen zu sein"
+        },
+        {
+          "lemma": "vernetzt",
+          "kind": "Adj",
+          "definition": "mit vielen anderen verbunden"
+        }
+      ],
+      "redemittel": ["s_begriff", "w_gegen", "s_meinung"],
+      "scenarioIds": ["c1-4-begriff"],
+      "reading": {
+        "title": "Wenn ein Schiff feststeckt",
+        "text": "Im März 2021 lief das Containerschiff „Ever Given“ im Suezkanal auf Grund und blockierte die Wasserstraße sechs Tage lang. Hunderte Schiffe stauten sich, und weltweit verzögerten sich Lieferungen von Autoteilen, Elektronik und Möbeln. Der Vorfall machte deutlich, wie eng die Weltwirtschaft vernetzt ist. Durch die Verlagerung der Produktion in Länder mit niedrigen Löhnen sind Waren zwar billiger geworden, gleichzeitig ist jedoch die Abhängigkeit von langen Transportwegen gestiegen. Seitdem diskutieren viele Unternehmen darüber, Lieferketten zu verkürzen oder mehrere Lieferanten in verschiedenen Regionen zu nutzen. Ein vollständiger Rückzug aus der Globalisierung gilt unter Ökonomen allerdings als weder realistisch noch wünschenswert.",
+        "questions": [
+          {
+            "q": "Was passierte im März 2021?",
+            "answer": "Ein Containerschiff blockierte den Suezkanal.",
+            "distractors": [
+              "Der Suezkanal wurde geschlossen.",
+              "Ein Schiff sank im Atlantik.",
+              "Ein Hafen in Europa brannte."
+            ]
+          },
+          {
+            "q": "Welche Folge hatte der Vorfall?",
+            "answer": "Weltweit verzögerten sich Lieferungen.",
+            "distractors": [
+              "Die Preise für Benzin sanken.",
+              "Neue Fabriken wurden gebaut.",
+              "Der Kanal wurde erweitert."
+            ]
+          },
+          {
+            "q": "Was ist durch die Verlagerung der Produktion gestiegen?",
+            "answer": "die Abhängigkeit von langen Transportwegen",
+            "distractors": ["die Löhne in Europa", "die Zahl der Fabriken in Deutschland", "die Qualität aller Waren"]
+          },
+          {
+            "q": "Wie sehen Ökonomen einen vollständigen Rückzug aus der Globalisierung?",
+            "answer": "weder realistisch noch wünschenswert",
+            "distractors": ["als einzige Lösung", "als einfach umsetzbar", "als bereits beschlossen"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Wer soll das bezahlen?",
+      "goal": "Crowdfunding verstehen; ein Bankgespräch führen",
+      "skills": ["H", "L", "S", "W"],
+      "summary": "Wer soll das bezahlen?: Crowdfunding als Finanzierungsweg für Projekte. Man versteht das Konzept, beschreibt eine eigene Projektidee, schreibt bei einem Vortrag über Bankgespräche mit und führt selbst ein Bankgespräch.",
+      "words": [
+        {
+          "lemma": "das Crowdfunding",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "Finanzierung eines Projekts durch viele kleine Beträge"
+        },
+        {
+          "lemma": "der Kredit",
+          "kind": "N",
+          "article": "der",
+          "plural": "Kredite",
+          "definition": "Geld, das man sich von einer Bank leiht"
+        },
+        {
+          "lemma": "die Sicherheit",
+          "kind": "N",
+          "article": "die",
+          "plural": "Sicherheiten",
+          "definition": "hier: Wert, den man der Bank als Garantie gibt"
+        },
+        {
+          "lemma": "der Zinssatz",
+          "kind": "N",
+          "article": "der",
+          "plural": "Zinssätze",
+          "definition": "Preis für geliehenes Geld in Prozent"
+        },
+        {
+          "lemma": "der Businessplan",
+          "kind": "N",
+          "article": "der",
+          "plural": "Businesspläne",
+          "definition": "schriftlicher Plan für ein Unternehmen mit Zahlen"
+        },
+        {
+          "lemma": "die Gegenleistung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Gegenleistungen",
+          "definition": "das, was man für etwas zurückgibt"
+        }
+      ],
+      "redemittel": ["s_praes", "s_bitte", "s_ueberz"],
+      "scenarioIds": ["c1-4-bank", "c1-4-crowd"],
+      "reading": {
+        "title": "Tausend kleine Investoren",
+        "text": "Als die beiden Gründerinnen von „Glasklar“ eine Mehrweg-Trinkflasche aus recyceltem Glas entwickeln wollten, lehnte ihre Hausbank einen Kredit ab, da sie keine Sicherheiten vorweisen konnten. Statt aufzugeben, starteten sie eine Crowdfunding-Kampagne im Internet. Innerhalb von sechs Wochen unterstützten über 1.100 Menschen das Projekt mit Beträgen zwischen fünf und fünfhundert Euro. Als Gegenleistung erhielten sie je nach Höhe eine Flasche, ein Set oder eine Einladung zur Firmeneröffnung. Neben dem Geld lieferte die Kampagne einen weiteren Vorteil: Die Gründerinnen konnten testen, ob überhaupt Nachfrage besteht. Experten weisen jedoch darauf hin, dass nur ein Teil aller Kampagnen das Finanzierungsziel erreicht und dass eine überzeugende Präsentation entscheidend ist.",
+        "questions": [
+          {
+            "q": "Warum lehnte die Bank den Kredit ab?",
+            "answer": "Die Gründerinnen hatten keine Sicherheiten.",
+            "distractors": [
+              "Das Produkt war verboten.",
+              "Der Zinssatz war zu niedrig.",
+              "Die Gründerinnen waren zu jung."
+            ]
+          },
+          {
+            "q": "Wie viele Menschen unterstützten das Projekt?",
+            "answer": "über 1.100",
+            "distractors": ["genau 500", "etwa 50", "über 100.000"]
+          },
+          {
+            "q": "Was bekamen die Unterstützer?",
+            "answer": "je nach Betrag eine Flasche, ein Set oder eine Einladung",
+            "distractors": ["Anteile an der Firma", "ihr Geld mit Zinsen zurück", "nichts"]
+          },
+          {
+            "q": "Welchen zusätzlichen Vorteil hatte die Kampagne?",
+            "answer": "Man konnte die Nachfrage testen.",
+            "distractors": [
+              "Man musste keine Steuern zahlen.",
+              "Man bekam einen Bankkredit.",
+              "Man brauchte keine Werbung mehr."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Nominalisierung und Verbalisierung: Temporalsätze",
+      "refId": "r_nvc1",
+      "practice": [
+        {
+          "topicId": "nvtk"
+        }
+      ]
+    },
+    {
+      "title": "Nominalisierung und Verbalisierung: Kausal- und Modalsätze",
+      "refId": "r_nvc1",
+      "practice": [
+        {
+          "topicId": "nvtk"
+        },
+        {
+          "topicId": "modsatz"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Petra Jenner",
+    "summary": "Managerin in der IT-Branche, die in leitenden Positionen großer Technologiekonzerne im deutschsprachigen Raum tätig war. In Interviews spricht sie über Führung, Unternehmenskultur und darüber, wie mehr Frauen den Weg in Spitzenpositionen finden können."
+  },
+  "film": {
+    "title": "Perfektes Timing – ein Crowdfunding-Video",
+    "summary": "Ein Film über die Entstehung eines Crowdfunding-Videos: Wie überzeugt man in zwei Minuten Hunderte Fremde davon, Geld in eine Idee zu stecken? Es geht um Storytelling, Glaubwürdigkeit und den richtigen Moment.",
+    "words": [
+      {
+        "lemma": "das Storytelling",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "Vermitteln von Inhalten durch Geschichten"
+      },
+      {
+        "lemma": "glaubwürdig",
+        "kind": "Adj",
+        "definition": "so, dass man es glauben kann"
+      },
+      {
+        "lemma": "die Zielgruppe",
+        "kind": "N",
+        "article": "die",
+        "plural": "Zielgruppen",
+        "definition": "Gruppe von Menschen, die man erreichen will"
+      },
+      {
+        "lemma": "überzeugen",
+        "kind": "V",
+        "definition": "jemanden dazu bringen, etwas zu glauben oder zu tun"
+      }
+    ]
+  },
+  "exam": "Goethe C1 Sprechen Teil 1 (Vortrag mit Notizen): Modul 1 · Goethe C1 Hören (Vortrag mitschreiben): Modul 4",
+  "strategy": {
+    "title": "Mit Notizen frei sprechen",
+    "tip": "Karteikarten mit Stichwörtern statt ganzer Sätze. Pro Karte ein Gedanke, groß geschrieben und nummeriert. Den ersten und letzten Satz darfst du auswendig lernen."
+  },
+  "redemittel": ["s_begriff", "s_praes", "w_grafik"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

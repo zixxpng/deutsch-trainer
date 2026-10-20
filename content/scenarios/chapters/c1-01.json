@@ -1,0 +1,123 @@
+{
+  "scenarios": [
+    {
+      "id": "c1-1-zeit",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-1",
+      "type": "monolog",
+      "title": "Zeitempfinden: Rast die Zeit auch für dich?",
+      "situation": "In einer Gesprächsrunde wird gefragt, wie ihr Zeit erlebt und was ihr tut, damit sie nicht einfach verfliegt.",
+      "points": [
+        "Wann vergeht für dich die Zeit besonders schnell oder langsam?",
+        "Wie erklärst du dir das?",
+        "Welche Rolle spielen Routinen?",
+        "Was tust du bewusst dagegen?"
+      ],
+      "redemittel": ["s_erfahr", "s_meinung"],
+      "grammarFocus": "Konnektoren: folglich, andernfalls, außer wenn, es sei denn",
+      "minWords": 120,
+      "model": "Seit ich arbeite und studiere, habe ich das Gefühl, dass die Wochen nur so verfliegen. Montags plane ich noch, und plötzlich ist schon wieder Freitag. Ich erkläre mir das vor allem mit meinen Routinen: Mein Alltag besteht aus Vorlesungen, Schichten im Hotel und Lernen, folglich ähneln sich die Tage sehr. Im Urlaub dagegen kommt mir eine Woche wie ein Monat vor, außer wenn ich die ganze Zeit am Strand liege. Deshalb versuche ich inzwischen, mir jede Woche eine kleine neue Erfahrung vorzunehmen, etwa ein Museum oder ein Rezept, das ich noch nie gekocht habe. Andernfalls würde ich am Ende des Jahres wahrscheinlich denken, es sei gerade erst Januar gewesen.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-1-verein",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-1",
+      "type": "dialog",
+      "title": "Jemanden für einen Verein gewinnen",
+      "situation": "Du engagierst dich in einem Verein (z. B. Sprachcafé, Sportverein, Tafel) und versuchst, einen Kollegen zum Mitmachen zu überreden.",
+      "partnerRole": "Der Kollege Martin: sympathisch, aber skeptisch, hat wenig Zeit, mag keine festen Verpflichtungen und hält Vereine für altmodisch. Er bringt immer wieder Einwände.",
+      "opening": "Ein Verein? Ach nee, ich weiß nicht. Das ist doch alles so verstaubt, mit Vorstand und Protokoll und so. Und ehrlich gesagt habe ich auch gar keine Zeit.",
+      "points": [
+        "Den Verein kurz und anschaulich vorstellen",
+        "Auf seine Einwände eingehen",
+        "Persönliche Vorteile für ihn nennen",
+        "Ihn zu einem unverbindlichen Termin einladen"
+      ],
+      "redemittel": ["s_ueberz", "s_wider"],
+      "grammarFocus": "Konnektoren: es sei denn, außer wenn; Konjunktiv II für Vorschläge",
+      "minWords": 0,
+      "example": "Das dachte ich am Anfang auch. Aber bei uns ist das ganz anders: Es gibt keine festen Termine, du kommst einfach, wenn du Zeit hast, es sei denn, du willst ein eigenes Projekt übernehmen.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-1-handy",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-1",
+      "type": "text",
+      "title": "Kommentar: Brauchen wir ein Recht auf Unerreichbarkeit?",
+      "situation": "Eine Gewerkschaft fordert, dass Arbeitgeber nach Feierabend keine E-Mails und Nachrichten mehr schicken dürfen. Schreib einen Kommentar für einen Blog.",
+      "points": [
+        "Worum geht es?",
+        "Argumente dafür",
+        "Argumente dagegen bzw. Probleme bei der Umsetzung",
+        "Deine begründete Position"
+      ],
+      "redemittel": ["w_these", "w_begr", "w_gegen", "w_fazit"],
+      "grammarFocus": "Nominalstil, Konnektoren (folglich, dennoch, vielmehr), trennbare/untrennbare Verben",
+      "minWords": 180,
+      "model": "Die Forderung nach einem Recht auf Unerreichbarkeit spricht ein Problem an, das viele Beschäftigte kennen: Durch Smartphone und Laptop verschwimmt die Grenze zwischen Arbeit und Freizeit. Wer abends noch schnell Mails überprüft, kommt nie wirklich zur Ruhe. Studien belegen, dass ständige Erreichbarkeit Stress und Schlafprobleme verursacht; folglich schadet sie langfristig auch den Unternehmen. Dennoch wäre ein striktes Verbot schwer umzusetzen. In international arbeitenden Teams oder bei Notfällen ist Flexibilität unverzichtbar, und manche schätzen es gerade, ihre Arbeitszeit frei einzuteilen. Vielmehr als ein Gesetz brauchen wir daher klare Vereinbarungen in jedem Betrieb: feste Zeiten, in denen niemand eine Antwort erwartet, und Führungskräfte, die mit gutem Beispiel vorangehen. Ein Recht auf Unerreichbarkeit ist sinnvoll, wenn es Spielraum für solche Lösungen lässt.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-1-wg",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-1",
+      "type": "dialog",
+      "title": "WG-Besprechung: Wer macht was?",
+      "situation": "In eurer WG gibt es Streit über Putzen, Lärm und Besuch. Ihr setzt euch zusammen, um Regeln festzulegen.",
+      "partnerRole": "Die Mitbewohnerin Svenja: arbeitet im Schichtdienst, braucht tagsüber Ruhe, findet den Putzplan unnötig („Jeder räumt einfach auf, wenn es dreckig ist“), ist aber zu Kompromissen bereit.",
+      "opening": "Okay, wir wollten ja mal über die Regeln reden. Also, ich finde, wir brauchen keinen Putzplan. Das ist so kindisch. Jeder macht halt, wenn es nötig ist, oder?",
+      "points": [
+        "Die Probleme sachlich benennen",
+        "Vorschläge machen und begründen",
+        "Auf ihre Bedürfnisse eingehen",
+        "Konkrete Vereinbarungen festhalten"
+      ],
+      "redemittel": ["s_plan", "s_kritik", "s_problem"],
+      "grammarFocus": "Konnektoren: sonst, andernfalls, folglich",
+      "minWords": 0,
+      "example": "Ich verstehe, dass du keinen Plan wie in der Schule willst. Aber genau das „wenn es nötig ist“ ist das Problem: Wir haben sehr unterschiedliche Vorstellungen davon, wann es nötig ist.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-1-mangel",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-1",
+      "type": "text",
+      "title": "Beschwerdebrief an die Hausverwaltung",
+      "situation": "In deiner Wohnung ist seit drei Wochen Schimmel im Bad, und das Fenster im Schlafzimmer schließt nicht richtig. Deine mündliche Meldung blieb ohne Reaktion. Schreib an die Hausverwaltung.",
+      "points": [
+        "Bezug auf deine erste Meldung",
+        "Genaue Beschreibung der Mängel und Folgen",
+        "Forderung mit Frist",
+        "Hinweis auf mögliche Konsequenzen (Mietminderung)"
+      ],
+      "redemittel": ["w_beschw", "w_brief_a", "w_brief_c"],
+      "grammarFocus": "formeller Stil, Passiv, Nominalisierung (die Behebung der Mängel)",
+      "minWords": 180,
+      "model": "Sehr geehrte Damen und Herren,\nbereits am 2. Oktober habe ich Ihren Hausmeister telefonisch darüber informiert, dass sich in meiner Wohnung (Bahnhofstraße 12, 2. OG links) Mängel befinden. Da ich bislang keine Rückmeldung erhalten habe, wende ich mich nun schriftlich an Sie.\nIm Badezimmer hat sich an der Decke und in den Fugen großflächig Schimmel gebildet, obwohl ich regelmäßig lüfte. Zudem schließt das Schlafzimmerfenster nicht mehr dicht, sodass kalte Luft eindringt und die Heizkosten steigen. Fotos der Schäden füge ich diesem Schreiben bei.\nIch bitte Sie daher, die Mängel bis spätestens zum 15. November fachgerecht beheben zu lassen. Sollte dies nicht geschehen, behalte ich mir vor, die Miete im gesetzlich zulässigen Umfang zu mindern.\nIch bitte um eine kurze Bestätigung des Eingangs dieses Schreibens.\nMit freundlichen Grüßen",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    }
+  ]
+}
