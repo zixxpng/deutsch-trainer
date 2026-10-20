@@ -29,7 +29,8 @@ function editJson(file: string, edit: (data: any) => void): void {
 }
 
 function cli(contentDir: string) {
-  return spawnSync(process.execPath, ["--import", "@dt/content/ts-hooks", "src/check.ts", "--content", contentDir], {
+  const args = ["--import", "@dt/content/ts-hooks", "src/check.ts", "--content", contentDir, "--no-write"];
+  return spawnSync(process.execPath, args, {
     cwd: packageDir,
     encoding: "utf8",
   });
@@ -87,5 +88,6 @@ describe("content:check", () => {
     );
     const ok = cli(join(repo, "content"));
     expect(ok.status, ok.stderr).toBe(0);
-  });
+    expect(ok.stdout).toMatch(/content QA: \d+ exercises, \d+ finding\(s\): \d+ reviewed, 0 open \(0 severe\)/);
+  }, 60_000);
 });
