@@ -4,12 +4,16 @@
 // the round, both requeues and the placement state. Runs end with both number streams aligned.
 
 import { createRng } from "@dt/core";
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import type { KasusSessionMode } from "../src/engine.js";
-import { type LearnerProfile, PORT_INPUT, Twin, loadChapters } from "./legacy/twin.js";
+import { type LearnerProfile, PORT_INPUT, TOTALS, Twin, loadChapters } from "./legacy/twin.js";
 import { DAY } from "./util.js";
 
 const chapters = loadChapters();
+
+afterAll(() => {
+  console.log(`parity: ${TOTALS.selections} selections and ${TOTALS.answers} answers compared`);
+});
 const generic = PORT_INPUT.topics.filter((t) => !t.special);
 
 function rounds(t: Twin, n: number, gapDays = 1): void {

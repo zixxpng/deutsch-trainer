@@ -62,6 +62,9 @@ export const DEFAULT_LEARNER: LearnerProfile = {
 
 const HUB: Readonly<Record<string, string>> = { G: "G", B2: "B2", C1: "C1" };
 
+/** Decisions compared over a test file (for the README numbers). */
+export const TOTALS = { selections: 0, answers: 0 };
+
 /** One legacy engine and one port, fed the same random numbers, clock and answers. */
 export class Twin {
   readonly legacy: LegacyEngine;
@@ -127,6 +130,7 @@ export class Twin {
     this.session = s.session;
     this.state = s.state;
     const at = `step ${this.steps}`;
+    TOTALS.selections++;
     if (s.type === "item") {
       const p = s.pick;
       this.pick = p;
@@ -194,6 +198,7 @@ export class Twin {
     this.events.push(a.event);
     this.pick = null;
     this.compareState(`answer ${this.steps}`);
+    TOTALS.answers++;
     this.steps++;
     return ok;
   }

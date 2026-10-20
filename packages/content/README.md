@@ -11,6 +11,7 @@ chunks, the runtime source that loads those chunks, and the one-off import of th
 | `@dt/content/compiler` | Node | `checkContent`, `buildChunks`, `packChunks`, `compileContentDir` (used by the build and by `pnpm content:check`) |
 | `@dt/content/bundle` | browser | generated: all chunks in one ES module, for the single-file build |
 | `@dt/content/ts-hooks` | Node | lets `node` run the workspace TypeScript directly (type stripping + `.js` → `.ts` resolution) |
+| `@dt/content/parity`, `@dt/content/legacy-runtime` | Node, tests | the parity harness and the legacy vm runtime (used by `@dt/engine`'s parity tests) |
 
 ## Commands
 

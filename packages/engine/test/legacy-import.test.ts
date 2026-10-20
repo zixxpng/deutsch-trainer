@@ -2,6 +2,7 @@
 // code writes its backup text and localStorage, and the import must reproduce mastery per topic within ±2 percentage
 // points of the legacy mastery computation (here: exactly). The owner's real backup is still pending (README).
 
+import { readFileSync } from "node:fs";
 import { LearningEventSchema, createRng } from "@dt/core";
 import { beforeAll, describe, expect, it } from "vitest";
 import { clockAt } from "../src/clock.js";
@@ -379,5 +380,25 @@ describe("malformed input is rejected with a German message", () => {
       }),
     );
     expect(Object.keys(r.values)).toEqual(["kt3-stats"]);
+  });
+});
+
+// The owner's real backup: never committed. Run locally with
+//   LEGACY_BACKUP=/path/to/backup.txt pnpm --filter @dt/engine exec vitest run test/legacy-import.test.ts
+const realBackup = process.env.LEGACY_BACKUP;
+describe.skipIf(!realBackup)("the owner's real backup (local only)", () => {
+  it("reproduces mastery per topic within ±2 percentage points", () => {
+    const text = readFileSync(realBackup as string, "utf8");
+    const keys = JSON.parse(text).keys as Record<string, string>;
+    const now = Date.now();
+    const legacy = loadLegacyEngine(keys, now);
+    legacy.setRandom(() => 0.5);
+    const r = importLegacyProgress(text, { topics, clock: clockAt(now) });
+    const off = legacy
+      .topics()
+      .map((id) => [id, legacy.mastery(id), mastery(r.engine, index, id)] as const)
+      .filter(([, a, b]) => Math.abs(a - b) > PP);
+    expect(off).toEqual([]);
+    expect(r.warnings).toEqual([]);
   });
 });
