@@ -1,9 +1,9 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "composite": true,
-    "rootDir": "src",
-    "outDir": "dist"
+    "outDir": "dist",
+    "types": ["node"],
+    "erasableSyntaxOnly": true
   },
-  "include": ["src/**/*"]
+  "include": ["src", "test"]
 }

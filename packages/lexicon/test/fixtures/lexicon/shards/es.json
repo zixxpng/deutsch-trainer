@@ -1,0 +1,26 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "es",
+  "entries": {
+    "Essen:noun": {
+      "lemma": "Essen",
+      "pos": "noun",
+      "gender": "n",
+      "plural": "Essen",
+      "genitive": "Essens",
+      "glosses": { "en": ["food; meal"] },
+      "frequencyRank": 19,
+      "level": "A1"
+    },
+    "essen:verb": {
+      "lemma": "essen",
+      "pos": "verb",
+      "verb": { "present3": "isst", "preterite": "aß", "participle": "gegessen", "aux": "haben" },
+      "glosses": { "en": ["to eat"] },
+      "frequencyRank": 13,
+      "level": "A1"
+    }
+  },
+  "forms": { "essen": ["Essen:noun", "essen:verb"], "essens": ["Essen:noun"] }
+}

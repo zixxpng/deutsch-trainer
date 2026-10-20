@@ -1,0 +1,24 @@
+{
+  "name": "@dt/lexicon-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lexicon:build": "node src/cli/build.ts",
+    "lexicon:evaluate": "node src/cli/evaluate.ts",
+    "lexicon:check-shards": "node src/cli/check-shards.ts",
+    "lexicon:coverage": "node src/cli/coverage.ts"
+  },
+  "dependencies": {
+    "@dt/lexicon": "workspace:*",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@dt/core": "workspace:*",
+    "@types/node": "^22.20.5",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

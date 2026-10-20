@@ -27,7 +27,7 @@ Each workstream edits only its own row and adds to "Blocked". The coordinator up
 | [WS-09](workstreams/ws-09-platform.md) | Device platform: storage, backup, AI setup, apps | 1 and 3 | 2 | in review | ws-09/storage-backup (9.1, 9.2), ws-09/ai-adapters (9.3, stacked) | G0 | 9a: Dexie store (100k events: Heute load ≈ 10 ms in Node), backup/restore (JSON or zip, keys opt-in), AI adapters (Gemini default, OpenAI-compatible, Ollama, Chrome Translator) with documentation-based fixtures; live provider check for Gate 1 pending; CCR-007/008 pending. Next: 9.4/9.5 Profil UI (needs WS-01); Pages deploy needs decision 3 |
 | [WS-10](workstreams/ws-10-learner-model.md) | Learner model, Heute, onboarding, exams | 3 | 3 | not started | | G2 | 10.1 may start in Wave 2 |
 | [WS-11](workstreams/ws-11-launch.md) | Quality, legal, release | 3 | 2 | not started | | G2 | 11.1 and 11.5 start in Wave 2 |
-| [WS-12](workstreams/ws-12-lexicon.md) | Lexicon and dictionary data | 1 | 2 | not started | | G0 | |
+| [WS-12](workstreams/ws-12-lexicon.md) | Lexicon and dictionary data | 1 | 2 | in review | ws-12/lexicon-build, ws-12/lookup-client | | 12.1–12.3 (gold list, build pipeline, inflection index, shards) and 12.4 (lookup client, IndexedDB cache, compounds, separable verbs); real-data numbers from the "Lexicon build" workflow, nothing generated committed |
 
 ## Owner decisions
 
@@ -70,3 +70,4 @@ _Add entries as `WS-NN: question (date)`._
   Sicherung erstellen → Kopieren, save the text as a file outside the repository, then run the opt-in check in
   `packages/engine/README.md` ("Legacy import"). The file is personal data and must never be committed. Not blocking.
   (2026-10-20)
+- WS-12: may the shipped lexicon use FrequencyWords (Hermit Dave, OpenSubtitles 2018) for frequency ranks and levels? Its README says "CC-by-sa-4.0 for content" (the LICENSE file is MIT for the code); that matches the CC BY-SA Wiktionary data. Leipzig and SUBTLEX-DE could not be verified or lack an open licence; evaluation in `pipelines/lexicon/SOURCES.md`. Until confirmed, ranks and levels are built for evaluation only; the pipeline can swap the list (2026-10-19)

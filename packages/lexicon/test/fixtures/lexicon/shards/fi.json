@@ -1,0 +1,7 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "fi",
+  "entries": {},
+  "forms": { "fing": ["fangen:verb", ["anfangen:verb", "an"]], "finge": [["anfangen:verb", "an"]] }
+}

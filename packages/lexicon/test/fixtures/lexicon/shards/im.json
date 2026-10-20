@@ -1,0 +1,15 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "im",
+  "entries": {
+    "im:other": {
+      "lemma": "im",
+      "pos": "other",
+      "glosses": { "en": ["in the (in + dem)"] },
+      "frequencyRank": 5,
+      "level": "A1"
+    }
+  },
+  "forms": { "im": ["im:other"] }
+}

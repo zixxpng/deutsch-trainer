@@ -1,0 +1,9 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "bz",
+  "entries": {
+    "bzw.:other": { "lemma": "bzw.", "pos": "other", "glosses": { "en": ["respectively (short for beziehungsweise)"] } }
+  },
+  "forms": { "bzw": ["bzw.:other"], "bzw.": ["bzw.:other"] }
+}

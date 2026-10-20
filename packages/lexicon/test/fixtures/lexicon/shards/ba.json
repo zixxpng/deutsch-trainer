@@ -1,0 +1,45 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "ba",
+  "entries": {
+    "Bahn:noun": {
+      "lemma": "Bahn",
+      "pos": "noun",
+      "gender": "f",
+      "plural": "Bahnen",
+      "genitive": "Bahn",
+      "glosses": { "en": ["railway; train", "a road or way"] },
+      "frequencyRank": 23,
+      "level": "A1"
+    },
+    "Band:noun": {
+      "lemma": "Band",
+      "pos": "noun",
+      "gender": "m",
+      "plural": "Bände",
+      "genitive": "Bandes",
+      "glosses": { "en": ["one book of a series; volume"] },
+      "frequencyRank": 16,
+      "level": "A1"
+    },
+    "Band:noun:1": {
+      "lemma": "Band",
+      "pos": "noun",
+      "gender": "n",
+      "plural": "Bänder",
+      "genitive": "Bandes",
+      "glosses": { "en": ["a strip of cloth; ribbon"] },
+      "frequencyRank": 16,
+      "level": "A1"
+    }
+  },
+  "forms": {
+    "bahn": ["Bahn:noun"],
+    "bahnen": ["Bahn:noun"],
+    "band": ["Band:noun", "Band:noun:1"],
+    "bandes": ["Band:noun", "Band:noun:1"],
+    "bände": ["Band:noun"],
+    "bänder": ["Band:noun:1"]
+  }
+}

@@ -1,0 +1,1140 @@
+{
+  "description": "Curated level overrides for the lexicon build (WS-12 12.1). Classroom vocabulary that frequency lists built from film subtitles under-rank (weekdays, months, family, food, body, school objects, colours). Chosen by topic from everyday knowledge, not copied from any published word list. An override replaces the level estimated from frequency rank for every entry with the same lemma and part of speech.",
+  "overrides": [
+    {
+      "lemma": "Montag",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Dienstag",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Mittwoch",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Donnerstag",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Freitag",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Samstag",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Sonntag",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Wochenende",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Januar",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Februar",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "März",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "April",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Mai",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Juni",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Juli",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "August",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "September",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Oktober",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "November",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Dezember",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Mutter",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Vater",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Eltern",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Bruder",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Schwester",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Kind",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Sohn",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Tochter",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Oma",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Opa",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Familie",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Baby",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Lehrer",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Lehrerin",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Schüler",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Schülerin",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Kurs",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Buch",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Heft",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Stift",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Kuli",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Bleistift",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Tafel",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Seite",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Übung",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Aufgabe",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Wort",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Satz",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Frage",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Antwort",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Wörterbuch",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Hausaufgabe",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Prüfung",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Test",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Brot",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Brötchen",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Butter",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Käse",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Wurst",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Ei",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Milch",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Kaffee",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Tee",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Wasser",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Saft",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Bier",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Wein",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Apfel",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Banane",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Orange",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Tomate",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Kartoffel",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Reis",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Nudel",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Fleisch",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Fisch",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Gemüse",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Obst",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Kuchen",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Suppe",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Salat",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Frühstück",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Mittagessen",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Abendessen",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Kopf",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Auge",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Ohr",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Nase",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Mund",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Hand",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Fuß",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Arm",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Bein",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Bauch",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Haar",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Uhr",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Stunde",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Minute",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Tag",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Woche",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Monat",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Jahr",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Morgen",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Vormittag",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Mittag",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Nachmittag",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Abend",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Nacht",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Haus",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Wohnung",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Zimmer",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Küche",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Bad",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Tisch",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Stuhl",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Bett",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Fenster",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Tür",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Schrank",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Sofa",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Lampe",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Stadt",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Straße",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Bahnhof",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Bus",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Zug",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Auto",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Fahrrad",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Taxi",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Ticket",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Fahrkarte",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Haltestelle",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Name",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Adresse",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Telefonnummer",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Land",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Sprache",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Beruf",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Arbeit",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Handy",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Computer",
+      "pos": "noun",
+      "level": "A1"
+    },
+    {
+      "lemma": "Frühling",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Sommer",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Herbst",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Winter",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Wetter",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Sonne",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Regen",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Schnee",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Wind",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Wolke",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Rücken",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Zahn",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Bauchschmerzen",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Kopfschmerzen",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Arzt",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Ärztin",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Apotheke",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Termin",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Kühlschrank",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Waschmaschine",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Balkon",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Garten",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Miete",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Nachbar",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "Nachbarin",
+      "pos": "noun",
+      "level": "A2"
+    },
+    {
+      "lemma": "heißen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "wohnen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "kommen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "sprechen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "lernen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "spielen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "kaufen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "essen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "trinken",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "schlafen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "lesen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "schreiben",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "hören",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "sehen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "gehen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "fahren",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "machen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "haben",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "sein",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "arbeiten",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "kochen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "fragen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "antworten",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "buchstabieren",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "zählen",
+      "pos": "verb",
+      "level": "A1"
+    },
+    {
+      "lemma": "rot",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "blau",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "grün",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "gelb",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "schwarz",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "weiß",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "braun",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "grau",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "groß",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "klein",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "alt",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "jung",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "neu",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "gut",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "schlecht",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "teuer",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "billig",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "warm",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "kalt",
+      "pos": "adj",
+      "level": "A1"
+    },
+    {
+      "lemma": "rosa",
+      "pos": "adj",
+      "level": "A2"
+    },
+    {
+      "lemma": "lila",
+      "pos": "adj",
+      "level": "A2"
+    },
+    {
+      "lemma": "orange",
+      "pos": "adj",
+      "level": "A2"
+    },
+    {
+      "lemma": "heiß",
+      "pos": "adj",
+      "level": "A2"
+    },
+    {
+      "lemma": "kühl",
+      "pos": "adj",
+      "level": "A2"
+    },
+    {
+      "lemma": "nass",
+      "pos": "adj",
+      "level": "A2"
+    },
+    {
+      "lemma": "trocken",
+      "pos": "adj",
+      "level": "A2"
+    },
+    {
+      "lemma": "heute",
+      "pos": "adv",
+      "level": "A1"
+    },
+    {
+      "lemma": "morgen",
+      "pos": "adv",
+      "level": "A1"
+    },
+    {
+      "lemma": "gestern",
+      "pos": "adv",
+      "level": "A1"
+    },
+    {
+      "lemma": "hier",
+      "pos": "adv",
+      "level": "A1"
+    },
+    {
+      "lemma": "dort",
+      "pos": "adv",
+      "level": "A1"
+    },
+    {
+      "lemma": "jetzt",
+      "pos": "adv",
+      "level": "A1"
+    },
+    {
+      "lemma": "bitte",
+      "pos": "adv",
+      "level": "A1"
+    },
+    {
+      "lemma": "hallo",
+      "pos": "other",
+      "level": "A1"
+    },
+    {
+      "lemma": "tschüss",
+      "pos": "other",
+      "level": "A1"
+    },
+    {
+      "lemma": "danke",
+      "pos": "other",
+      "level": "A1"
+    }
+  ]
+}

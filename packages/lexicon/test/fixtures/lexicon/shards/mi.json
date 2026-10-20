@@ -1,0 +1,16 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "mi",
+  "entries": {
+    "mit:prep": {
+      "lemma": "mit",
+      "pos": "prep",
+      "governs": ["+ D"],
+      "glosses": { "en": ["with", "by means of"] },
+      "frequencyRank": 3,
+      "level": "A1"
+    }
+  },
+  "forms": { "mit": ["mit:prep"] }
+}

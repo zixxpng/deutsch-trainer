@@ -1,0 +1,1347 @@
+{
+  "description": "WS-12 gold list: 200 German words with gender and plural (nouns), principal parts and auxiliary (verbs), and case government or inflected forms (prepositions, adjectives, adverbs). Written by hand from standard German grammar, not copied from any textbook or word list. Where standard German has two correct forms both are listed (Wörter/Worte, Themen/Themata, Jungen/Jungs, geworden/worden); aux \"both\" means the verb takes haben or sein depending on use (fahren). Each item is checked against the first lexicon entry with the same lemma and part of speech.",
+  "entries": [
+    {
+      "lemma": "Tisch",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Tische"]
+    },
+    {
+      "lemma": "Stuhl",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Stühle"]
+    },
+    {
+      "lemma": "Lampe",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Lampen"]
+    },
+    {
+      "lemma": "Fenster",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Fenster"]
+    },
+    {
+      "lemma": "Tür",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Türen"]
+    },
+    {
+      "lemma": "Haus",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Häuser"]
+    },
+    {
+      "lemma": "Wohnung",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Wohnungen"]
+    },
+    {
+      "lemma": "Zimmer",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Zimmer"]
+    },
+    {
+      "lemma": "Küche",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Küchen"]
+    },
+    {
+      "lemma": "Garten",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Gärten"]
+    },
+    {
+      "lemma": "Stadt",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Städte"]
+    },
+    {
+      "lemma": "Dorf",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Dörfer"]
+    },
+    {
+      "lemma": "Straße",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Straßen"]
+    },
+    {
+      "lemma": "Auto",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Autos"]
+    },
+    {
+      "lemma": "Bus",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Busse"]
+    },
+    {
+      "lemma": "Zug",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Züge"]
+    },
+    {
+      "lemma": "Fahrrad",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Fahrräder"]
+    },
+    {
+      "lemma": "Flughafen",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Flughäfen"]
+    },
+    {
+      "lemma": "Bahnhof",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Bahnhöfe"]
+    },
+    {
+      "lemma": "Schule",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Schulen"]
+    },
+    {
+      "lemma": "Lehrer",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Lehrer"]
+    },
+    {
+      "lemma": "Lehrerin",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Lehrerinnen"]
+    },
+    {
+      "lemma": "Schüler",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Schüler"]
+    },
+    {
+      "lemma": "Buch",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Bücher"]
+    },
+    {
+      "lemma": "Heft",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Hefte"]
+    },
+    {
+      "lemma": "Tasche",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Taschen"]
+    },
+    {
+      "lemma": "Brief",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Briefe"]
+    },
+    {
+      "lemma": "Zeitung",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Zeitungen"]
+    },
+    {
+      "lemma": "Frage",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Fragen"]
+    },
+    {
+      "lemma": "Antwort",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Antworten"]
+    },
+    {
+      "lemma": "Wort",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Wörter", "Worte"]
+    },
+    {
+      "lemma": "Satz",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Sätze"]
+    },
+    {
+      "lemma": "Sprache",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Sprachen"]
+    },
+    {
+      "lemma": "Kind",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Kinder"]
+    },
+    {
+      "lemma": "Mann",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Männer"]
+    },
+    {
+      "lemma": "Frau",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Frauen"]
+    },
+    {
+      "lemma": "Vater",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Väter"]
+    },
+    {
+      "lemma": "Bruder",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Brüder"]
+    },
+    {
+      "lemma": "Schwester",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Schwestern"]
+    },
+    {
+      "lemma": "Sohn",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Söhne"]
+    },
+    {
+      "lemma": "Tochter",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Töchter"]
+    },
+    {
+      "lemma": "Freund",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Freunde"]
+    },
+    {
+      "lemma": "Freundin",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Freundinnen"]
+    },
+    {
+      "lemma": "Nachbar",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Nachbarn"]
+    },
+    {
+      "lemma": "Familie",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Familien"]
+    },
+    {
+      "lemma": "Hund",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Hunde"]
+    },
+    {
+      "lemma": "Katze",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Katzen"]
+    },
+    {
+      "lemma": "Vogel",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Vögel"]
+    },
+    {
+      "lemma": "Pferd",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Pferde"]
+    },
+    {
+      "lemma": "Maus",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Mäuse"]
+    },
+    {
+      "lemma": "Baum",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Bäume"]
+    },
+    {
+      "lemma": "Blume",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Blumen"]
+    },
+    {
+      "lemma": "Wald",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Wälder"]
+    },
+    {
+      "lemma": "Berg",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Berge"]
+    },
+    {
+      "lemma": "Fluss",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Flüsse"]
+    },
+    {
+      "lemma": "Meer",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Meere"]
+    },
+    {
+      "lemma": "Insel",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Inseln"]
+    },
+    {
+      "lemma": "Land",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Länder"]
+    },
+    {
+      "lemma": "Welt",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Welten"]
+    },
+    {
+      "lemma": "Sonne",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Sonnen"]
+    },
+    {
+      "lemma": "Stern",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Sterne"]
+    },
+    {
+      "lemma": "Tag",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Tage"]
+    },
+    {
+      "lemma": "Woche",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Wochen"]
+    },
+    {
+      "lemma": "Monat",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Monate"]
+    },
+    {
+      "lemma": "Jahr",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Jahre"]
+    },
+    {
+      "lemma": "Stunde",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Stunden"]
+    },
+    {
+      "lemma": "Minute",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Minuten"]
+    },
+    {
+      "lemma": "Abend",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Abende"]
+    },
+    {
+      "lemma": "Nacht",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Nächte"]
+    },
+    {
+      "lemma": "Sommer",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Sommer"]
+    },
+    {
+      "lemma": "Winter",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Winter"]
+    },
+    {
+      "lemma": "Brot",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Brote"]
+    },
+    {
+      "lemma": "Apfel",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Äpfel"]
+    },
+    {
+      "lemma": "Kartoffel",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Kartoffeln"]
+    },
+    {
+      "lemma": "Ei",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Eier"]
+    },
+    {
+      "lemma": "Käse",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Käse"]
+    },
+    {
+      "lemma": "Suppe",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Suppen"]
+    },
+    {
+      "lemma": "Kuchen",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Kuchen"]
+    },
+    {
+      "lemma": "Flasche",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Flaschen"]
+    },
+    {
+      "lemma": "Glas",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Gläser"]
+    },
+    {
+      "lemma": "Tasse",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Tassen"]
+    },
+    {
+      "lemma": "Teller",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Teller"]
+    },
+    {
+      "lemma": "Löffel",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Löffel"]
+    },
+    {
+      "lemma": "Kopf",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Köpfe"]
+    },
+    {
+      "lemma": "Auge",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Augen"]
+    },
+    {
+      "lemma": "Hand",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Hände"]
+    },
+    {
+      "lemma": "Fuß",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Füße"]
+    },
+    {
+      "lemma": "Zahn",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Zähne"]
+    },
+    {
+      "lemma": "Arzt",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Ärzte"]
+    },
+    {
+      "lemma": "Ärztin",
+      "pos": "noun",
+      "gender": "f",
+      "plural": ["Ärztinnen"]
+    },
+    {
+      "lemma": "Krankenhaus",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Krankenhäuser"]
+    },
+    {
+      "lemma": "Name",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Namen"]
+    },
+    {
+      "lemma": "Herr",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Herren"]
+    },
+    {
+      "lemma": "Junge",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Jungen", "Jungs"]
+    },
+    {
+      "lemma": "Student",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Studenten"]
+    },
+    {
+      "lemma": "Mensch",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Menschen"]
+    },
+    {
+      "lemma": "Kollege",
+      "pos": "noun",
+      "gender": "m",
+      "plural": ["Kollegen"]
+    },
+    {
+      "lemma": "Museum",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Museen"]
+    },
+    {
+      "lemma": "Thema",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Themen", "Themata"]
+    },
+    {
+      "lemma": "Handy",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Handys"]
+    },
+    {
+      "lemma": "Mädchen",
+      "pos": "noun",
+      "gender": "n",
+      "plural": ["Mädchen"]
+    },
+    {
+      "lemma": "Obst",
+      "pos": "noun",
+      "gender": "n",
+      "plural": null
+    },
+    {
+      "lemma": "Hunger",
+      "pos": "noun",
+      "gender": "m",
+      "plural": null
+    },
+    {
+      "lemma": "Leute",
+      "pos": "noun",
+      "gender": null,
+      "plural": ["Leute"]
+    },
+    {
+      "lemma": "machen",
+      "pos": "verb",
+      "present3": ["macht"],
+      "preterite": ["machte"],
+      "participle": ["gemacht"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "sagen",
+      "pos": "verb",
+      "present3": ["sagt"],
+      "preterite": ["sagte"],
+      "participle": ["gesagt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "kaufen",
+      "pos": "verb",
+      "present3": ["kauft"],
+      "preterite": ["kaufte"],
+      "participle": ["gekauft"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "spielen",
+      "pos": "verb",
+      "present3": ["spielt"],
+      "preterite": ["spielte"],
+      "participle": ["gespielt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "lernen",
+      "pos": "verb",
+      "present3": ["lernt"],
+      "preterite": ["lernte"],
+      "participle": ["gelernt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "wohnen",
+      "pos": "verb",
+      "present3": ["wohnt"],
+      "preterite": ["wohnte"],
+      "participle": ["gewohnt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "arbeiten",
+      "pos": "verb",
+      "present3": ["arbeitet"],
+      "preterite": ["arbeitete"],
+      "participle": ["gearbeitet"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "warten",
+      "pos": "verb",
+      "present3": ["wartet"],
+      "preterite": ["wartete"],
+      "participle": ["gewartet"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "fragen",
+      "pos": "verb",
+      "present3": ["fragt"],
+      "preterite": ["fragte"],
+      "participle": ["gefragt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "hören",
+      "pos": "verb",
+      "present3": ["hört"],
+      "preterite": ["hörte"],
+      "participle": ["gehört"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "kochen",
+      "pos": "verb",
+      "present3": ["kocht"],
+      "preterite": ["kochte"],
+      "participle": ["gekocht"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "lieben",
+      "pos": "verb",
+      "present3": ["liebt"],
+      "preterite": ["liebte"],
+      "participle": ["geliebt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "brauchen",
+      "pos": "verb",
+      "present3": ["braucht"],
+      "preterite": ["brauchte"],
+      "participle": ["gebraucht"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "glauben",
+      "pos": "verb",
+      "present3": ["glaubt"],
+      "preterite": ["glaubte"],
+      "participle": ["geglaubt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "zeigen",
+      "pos": "verb",
+      "present3": ["zeigt"],
+      "preterite": ["zeigte"],
+      "participle": ["gezeigt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "suchen",
+      "pos": "verb",
+      "present3": ["sucht"],
+      "preterite": ["suchte"],
+      "participle": ["gesucht"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "reisen",
+      "pos": "verb",
+      "present3": ["reist"],
+      "preterite": ["reiste"],
+      "participle": ["gereist"],
+      "aux": ["sein"]
+    },
+    {
+      "lemma": "studieren",
+      "pos": "verb",
+      "present3": ["studiert"],
+      "preterite": ["studierte"],
+      "participle": ["studiert"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "telefonieren",
+      "pos": "verb",
+      "present3": ["telefoniert"],
+      "preterite": ["telefonierte"],
+      "participle": ["telefoniert"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "besuchen",
+      "pos": "verb",
+      "present3": ["besucht"],
+      "preterite": ["besuchte"],
+      "participle": ["besucht"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "erzählen",
+      "pos": "verb",
+      "present3": ["erzählt"],
+      "preterite": ["erzählte"],
+      "participle": ["erzählt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "bezahlen",
+      "pos": "verb",
+      "present3": ["bezahlt"],
+      "preterite": ["bezahlte"],
+      "participle": ["bezahlt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "haben",
+      "pos": "verb",
+      "present3": ["hat"],
+      "preterite": ["hatte"],
+      "participle": ["gehabt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "sein",
+      "pos": "verb",
+      "present3": ["ist"],
+      "preterite": ["war"],
+      "participle": ["gewesen"],
+      "aux": ["sein"]
+    },
+    {
+      "lemma": "werden",
+      "pos": "verb",
+      "present3": ["wird"],
+      "preterite": ["wurde"],
+      "participle": ["geworden", "worden"],
+      "aux": ["sein"]
+    },
+    {
+      "lemma": "gehen",
+      "pos": "verb",
+      "present3": ["geht"],
+      "preterite": ["ging"],
+      "participle": ["gegangen"],
+      "aux": ["sein"]
+    },
+    {
+      "lemma": "kommen",
+      "pos": "verb",
+      "present3": ["kommt"],
+      "preterite": ["kam"],
+      "participle": ["gekommen"],
+      "aux": ["sein"]
+    },
+    {
+      "lemma": "bleiben",
+      "pos": "verb",
+      "present3": ["bleibt"],
+      "preterite": ["blieb"],
+      "participle": ["geblieben"],
+      "aux": ["sein"]
+    },
+    {
+      "lemma": "fahren",
+      "pos": "verb",
+      "present3": ["fährt"],
+      "preterite": ["fuhr"],
+      "participle": ["gefahren"],
+      "aux": ["both"]
+    },
+    {
+      "lemma": "sterben",
+      "pos": "verb",
+      "present3": ["stirbt"],
+      "preterite": ["starb"],
+      "participle": ["gestorben"],
+      "aux": ["sein"]
+    },
+    {
+      "lemma": "fallen",
+      "pos": "verb",
+      "present3": ["fällt"],
+      "preterite": ["fiel"],
+      "participle": ["gefallen"],
+      "aux": ["sein"]
+    },
+    {
+      "lemma": "wachsen",
+      "pos": "verb",
+      "present3": ["wächst"],
+      "preterite": ["wuchs"],
+      "participle": ["gewachsen"],
+      "aux": ["sein"]
+    },
+    {
+      "lemma": "steigen",
+      "pos": "verb",
+      "present3": ["steigt"],
+      "preterite": ["stieg"],
+      "participle": ["gestiegen"],
+      "aux": ["sein"]
+    },
+    {
+      "lemma": "sehen",
+      "pos": "verb",
+      "present3": ["sieht"],
+      "preterite": ["sah"],
+      "participle": ["gesehen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "lesen",
+      "pos": "verb",
+      "present3": ["liest"],
+      "preterite": ["las"],
+      "participle": ["gelesen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "sprechen",
+      "pos": "verb",
+      "present3": ["spricht"],
+      "preterite": ["sprach"],
+      "participle": ["gesprochen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "essen",
+      "pos": "verb",
+      "present3": ["isst"],
+      "preterite": ["aß"],
+      "participle": ["gegessen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "trinken",
+      "pos": "verb",
+      "present3": ["trinkt"],
+      "preterite": ["trank"],
+      "participle": ["getrunken"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "geben",
+      "pos": "verb",
+      "present3": ["gibt"],
+      "preterite": ["gab"],
+      "participle": ["gegeben"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "nehmen",
+      "pos": "verb",
+      "present3": ["nimmt"],
+      "preterite": ["nahm"],
+      "participle": ["genommen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "helfen",
+      "pos": "verb",
+      "present3": ["hilft"],
+      "preterite": ["half"],
+      "participle": ["geholfen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "treffen",
+      "pos": "verb",
+      "present3": ["trifft"],
+      "preterite": ["traf"],
+      "participle": ["getroffen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "schreiben",
+      "pos": "verb",
+      "present3": ["schreibt"],
+      "preterite": ["schrieb"],
+      "participle": ["geschrieben"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "finden",
+      "pos": "verb",
+      "present3": ["findet"],
+      "preterite": ["fand"],
+      "participle": ["gefunden"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "singen",
+      "pos": "verb",
+      "present3": ["singt"],
+      "preterite": ["sang"],
+      "participle": ["gesungen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "schlafen",
+      "pos": "verb",
+      "present3": ["schläft"],
+      "preterite": ["schlief"],
+      "participle": ["geschlafen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "tragen",
+      "pos": "verb",
+      "present3": ["trägt"],
+      "preterite": ["trug"],
+      "participle": ["getragen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "waschen",
+      "pos": "verb",
+      "present3": ["wäscht"],
+      "preterite": ["wusch"],
+      "participle": ["gewaschen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "halten",
+      "pos": "verb",
+      "present3": ["hält"],
+      "preterite": ["hielt"],
+      "participle": ["gehalten"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "lassen",
+      "pos": "verb",
+      "present3": ["lässt"],
+      "preterite": ["ließ"],
+      "participle": ["gelassen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "vergessen",
+      "pos": "verb",
+      "present3": ["vergisst"],
+      "preterite": ["vergaß"],
+      "participle": ["vergessen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "verstehen",
+      "pos": "verb",
+      "present3": ["versteht"],
+      "preterite": ["verstand"],
+      "participle": ["verstanden"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "beginnen",
+      "pos": "verb",
+      "present3": ["beginnt"],
+      "preterite": ["begann"],
+      "participle": ["begonnen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "gewinnen",
+      "pos": "verb",
+      "present3": ["gewinnt"],
+      "preterite": ["gewann"],
+      "participle": ["gewonnen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "bringen",
+      "pos": "verb",
+      "present3": ["bringt"],
+      "preterite": ["brachte"],
+      "participle": ["gebracht"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "denken",
+      "pos": "verb",
+      "present3": ["denkt"],
+      "preterite": ["dachte"],
+      "participle": ["gedacht"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "kennen",
+      "pos": "verb",
+      "present3": ["kennt"],
+      "preterite": ["kannte"],
+      "participle": ["gekannt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "wissen",
+      "pos": "verb",
+      "present3": ["weiß"],
+      "preterite": ["wusste"],
+      "participle": ["gewusst"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "können",
+      "pos": "verb",
+      "present3": ["kann"],
+      "preterite": ["konnte"],
+      "participle": ["gekonnt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "müssen",
+      "pos": "verb",
+      "present3": ["muss"],
+      "preterite": ["musste"],
+      "participle": ["gemusst"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "dürfen",
+      "pos": "verb",
+      "present3": ["darf"],
+      "preterite": ["durfte"],
+      "participle": ["gedurft"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "wollen",
+      "pos": "verb",
+      "present3": ["will"],
+      "preterite": ["wollte"],
+      "participle": ["gewollt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "mögen",
+      "pos": "verb",
+      "present3": ["mag"],
+      "preterite": ["mochte"],
+      "participle": ["gemocht"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "anfangen",
+      "pos": "verb",
+      "present3": ["fängt an"],
+      "preterite": ["fing an"],
+      "participle": ["angefangen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "aufwachen",
+      "pos": "verb",
+      "present3": ["wacht auf"],
+      "preterite": ["wachte auf"],
+      "participle": ["aufgewacht"],
+      "aux": ["sein"]
+    },
+    {
+      "lemma": "einkaufen",
+      "pos": "verb",
+      "present3": ["kauft ein"],
+      "preterite": ["kaufte ein"],
+      "participle": ["eingekauft"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "ankommen",
+      "pos": "verb",
+      "present3": ["kommt an"],
+      "preterite": ["kam an"],
+      "participle": ["angekommen"],
+      "aux": ["sein"]
+    },
+    {
+      "lemma": "aufmachen",
+      "pos": "verb",
+      "present3": ["macht auf"],
+      "preterite": ["machte auf"],
+      "participle": ["aufgemacht"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "zumachen",
+      "pos": "verb",
+      "present3": ["macht zu"],
+      "preterite": ["machte zu"],
+      "participle": ["zugemacht"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "fernsehen",
+      "pos": "verb",
+      "present3": ["sieht fern"],
+      "preterite": ["sah fern"],
+      "participle": ["ferngesehen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "mitnehmen",
+      "pos": "verb",
+      "present3": ["nimmt mit"],
+      "preterite": ["nahm mit"],
+      "participle": ["mitgenommen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "anrufen",
+      "pos": "verb",
+      "present3": ["ruft an"],
+      "preterite": ["rief an"],
+      "participle": ["angerufen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "einladen",
+      "pos": "verb",
+      "present3": ["lädt ein"],
+      "preterite": ["lud ein"],
+      "participle": ["eingeladen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "aussteigen",
+      "pos": "verb",
+      "present3": ["steigt aus"],
+      "preterite": ["stieg aus"],
+      "participle": ["ausgestiegen"],
+      "aux": ["sein"]
+    },
+    {
+      "lemma": "einsteigen",
+      "pos": "verb",
+      "present3": ["steigt ein"],
+      "preterite": ["stieg ein"],
+      "participle": ["eingestiegen"],
+      "aux": ["sein"]
+    },
+    {
+      "lemma": "zurückkommen",
+      "pos": "verb",
+      "present3": ["kommt zurück"],
+      "preterite": ["kam zurück"],
+      "participle": ["zurückgekommen"],
+      "aux": ["sein"]
+    },
+    {
+      "lemma": "vorstellen",
+      "pos": "verb",
+      "present3": ["stellt vor"],
+      "preterite": ["stellte vor"],
+      "participle": ["vorgestellt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "erklären",
+      "pos": "verb",
+      "present3": ["erklärt"],
+      "preterite": ["erklärte"],
+      "participle": ["erklärt"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "verkaufen",
+      "pos": "verb",
+      "present3": ["verkauft"],
+      "preterite": ["verkaufte"],
+      "participle": ["verkauft"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "heißen",
+      "pos": "verb",
+      "present3": ["heißt"],
+      "preterite": ["hieß"],
+      "participle": ["geheißen"],
+      "aux": ["haben"]
+    },
+    {
+      "lemma": "mit",
+      "pos": "prep",
+      "governs": ["+ D"]
+    },
+    {
+      "lemma": "nach",
+      "pos": "prep",
+      "governs": ["+ D"]
+    },
+    {
+      "lemma": "bei",
+      "pos": "prep",
+      "governs": ["+ D"]
+    },
+    {
+      "lemma": "von",
+      "pos": "prep",
+      "governs": ["+ D"]
+    },
+    {
+      "lemma": "zu",
+      "pos": "prep",
+      "governs": ["+ D"]
+    },
+    {
+      "lemma": "für",
+      "pos": "prep",
+      "governs": ["+ A"]
+    },
+    {
+      "lemma": "ohne",
+      "pos": "prep",
+      "governs": ["+ A"]
+    },
+    {
+      "lemma": "durch",
+      "pos": "prep",
+      "governs": ["+ A"]
+    },
+    {
+      "lemma": "in",
+      "pos": "prep",
+      "governs": ["+ A", "+ D"]
+    },
+    {
+      "lemma": "auf",
+      "pos": "prep",
+      "governs": ["+ A", "+ D"]
+    },
+    {
+      "lemma": "wegen",
+      "pos": "prep",
+      "governs": ["+ G"]
+    },
+    {
+      "lemma": "groß",
+      "pos": "adj",
+      "forms": ["größer", "größten"]
+    },
+    {
+      "lemma": "gut",
+      "pos": "adj",
+      "forms": ["besser", "besten"]
+    },
+    {
+      "lemma": "alt",
+      "pos": "adj",
+      "forms": ["älter", "ältesten"]
+    },
+    {
+      "lemma": "gestern",
+      "pos": "adv"
+    },
+    {
+      "lemma": "oft",
+      "pos": "adv"
+    }
+  ]
+}
