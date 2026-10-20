@@ -1,0 +1,17 @@
+{
+  "id": "chatcmpl-fixture-4",
+  "object": "chat.completion",
+  "created": 1760870000,
+  "model": "mistral-small-latest",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"corrections\": [], \"naturalAlternative\": \"Könnten Sie das bitte wiederholen?\", \"goalsDone\": [\"g1\"], \"hints\": [\"Frag nach dem Preis.\", \"Sag, wann du Zeit hast.\", \"Bedank dich.\"]}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": { "prompt_tokens": 140, "completion_tokens": 48, "total_tokens": 188 }
+}

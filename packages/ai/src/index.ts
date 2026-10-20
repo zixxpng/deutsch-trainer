@@ -5,4 +5,97 @@ export {
   MockAIClient,
   type MockAIClientOptions,
 } from "./client.js";
-export { AIError, isAIError } from "./errors.js";
+export { AIError, isAIError, type AIErrorDetails } from "./errors.js";
+export {
+  AI_MESSAGES,
+  LOCAL_NETWORK_MESSAGE,
+  MODEL_NOT_FOUND_MESSAGE,
+  REGION_MESSAGE,
+  BLOCKED_MESSAGE,
+  rateLimitMessage,
+} from "./messages.js";
+
+// Plumbing (9.3)
+export {
+  type AIHttp,
+  type AIHttpInit,
+  type AIHttpResponse,
+  httpFromBridge,
+  readLines,
+  readSse,
+  redact,
+  retryAfterFromHeaders,
+  parseDuration,
+} from "./http.js";
+export {
+  extractJson,
+  repairJson,
+  parseJsonOutput,
+  jsonWithRetry,
+  toJsonSchema,
+  type JsonOutcome,
+} from "./json.js";
+export {
+  BaseChatClient,
+  RateLimitGate,
+  errorForStatus,
+  type CallOptions,
+  type ChatClientDeps,
+  type ProviderErrorInfo,
+} from "./base.js";
+
+// Adapters
+export { GeminiClient, GEMINI_BASE_URL, geminiErrorInfo } from "./adapters/gemini.js";
+export {
+  OpenAICompatibleClient,
+  openAIErrorInfo,
+  type JsonMode,
+  type OpenAICompatibleOptions,
+} from "./adapters/openai-compatible.js";
+export { OllamaClient, OLLAMA_BASE_URL, type OllamaModel } from "./adapters/ollama.js";
+export {
+  ChromeTranslatorClient,
+  detectChromeTranslator,
+  type TranslatorAvailability,
+  type TranslatorFactoryLike,
+  type TranslatorLike,
+} from "./adapters/chrome-translator.js";
+
+// Presets and settings
+export {
+  PROVIDER_PRESETS,
+  configFromPreset,
+  keyRefFor,
+  presetOf,
+  presetsFor,
+  type PresetId,
+  type ProviderPreset,
+} from "./presets.js";
+export {
+  AIProviderConfigSchema,
+  AISettingsSchema,
+  AI_SETTINGS_KEY,
+  DEFAULT_AI_SETTINGS,
+  createAIClient,
+  createActiveClient,
+  createTranslatorClient,
+  parseAISettings,
+  type AISettings,
+  type CreateClientDeps,
+} from "./settings.js";
+
+// OpenRouter one-click connect (OAuth PKCE)
+export {
+  OPENROUTER_AUTH_URL,
+  OPENROUTER_KEYS_URL,
+  PKCE_STORAGE_KEY,
+  beginOpenRouterConnect,
+  completeOpenRouterConnect,
+  codeChallengeS256,
+  createCodeVerifier,
+  readAuthCode,
+  stripAuthCode,
+  type ConnectResult,
+  type CryptoLike,
+  type SessionStorageLike,
+} from "./oauth/openrouter.js";

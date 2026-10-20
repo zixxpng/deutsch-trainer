@@ -1,13 +1,28 @@
 import type { AIErrorCode } from "@dt/core";
 
+export interface AIErrorDetails {
+  /** HTTP status of the provider's answer, when there was one. */
+  status?: number | undefined;
+  /** How long the provider asked us to wait (rate limits). */
+  retryAfterMs?: number | undefined;
+  /** Provider's own message with keys redacted; for bug reports, never the main UI text. */
+  detail?: string | undefined;
+}
+
 /** Error thrown by AIClient methods; `code` tells features which no-AI fallback or message to show. */
 export class AIError extends Error {
   readonly code: AIErrorCode;
+  readonly status: number | undefined;
+  readonly retryAfterMs: number | undefined;
+  readonly detail: string | undefined;
 
-  constructor(code: AIErrorCode, message: string) {
+  constructor(code: AIErrorCode, message: string, details: AIErrorDetails = {}) {
     super(message);
     this.name = "AIError";
     this.code = code;
+    this.status = details.status;
+    this.retryAfterMs = details.retryAfterMs;
+    this.detail = details.detail;
   }
 }
 
