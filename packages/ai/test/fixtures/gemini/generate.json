@@ -1,0 +1,19 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [{ "text": "Gern! Am Wochenende fahre ich mit dem Fahrrad an den See." }],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 12,
+    "candidatesTokenCount": 15,
+    "totalTokenCount": 27
+  },
+  "modelVersion": "gemini-3.8-flash",
+  "responseId": "fixture-generate-1"
+}
