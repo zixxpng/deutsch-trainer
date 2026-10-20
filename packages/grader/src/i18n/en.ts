@@ -43,6 +43,7 @@ export const MESSAGES_EN: MessageTable = {
     plain: "Check the noun ending.",
   },
   "VERB.KONJUGATION": {
+    lemma: "This is another form of “{reason}”. You need “{suggestion}” here.",
     default: "The verb form does not match the subject: “{suggestion}”.",
     infinitive: "You wrote the infinitive. You need “{suggestion}” here.",
     stem: "This verb changes its vowel: “{suggestion}”.",
@@ -50,6 +51,7 @@ export const MESSAGES_EN: MessageTable = {
     plain: "The verb form does not match the subject.",
   },
   "VERB.TEMPUS": {
+    "strong-verb": "“{reason}” is irregular: “{suggestion}”.",
     default: "You need a different tense here: “{suggestion}”.",
     strong: "This verb is irregular: “{suggestion}”.",
     "aux-missing": "The auxiliary “{suggestion}” is missing.",
@@ -58,10 +60,12 @@ export const MESSAGES_EN: MessageTable = {
     plain: "You need a different tense here.",
   },
   "VERB.HILFSVERB": {
+    verb: "“{reason}” forms the perfect with “{word}”: “{suggestion}”.",
     default: "You need the auxiliary “{suggestion}” here.",
     plain: "You need a different auxiliary (haben or sein).",
   },
   "VERB.PARTIZIP": {
+    lemma: "The past participle of “{reason}” is “{suggestion}”.",
     default: "The past participle is “{suggestion}”.",
     form: "You need “{suggestion}” here, not the participle.",
     plain: "Check the participle form.",

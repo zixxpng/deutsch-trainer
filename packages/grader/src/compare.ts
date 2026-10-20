@@ -29,6 +29,8 @@ export interface Comparison {
   total: number;
   /** Learner and expected text are identical after trimming. */
   identical: boolean;
+  /** The expected sentence the findings refer to (absent for a fast exact match). */
+  expected?: Expected | undefined;
 }
 
 const STOP = new Set([".", "!", "?", ";", ":"]);
@@ -339,6 +341,7 @@ export function compare(answer: string, candidate: string, opts: CompareOptions)
     matched,
     total: x.answer.length,
     identical: answer.trim() === candidate.trim(),
+    expected: x,
   };
 }
 
