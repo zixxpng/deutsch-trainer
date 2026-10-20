@@ -1,0 +1,518 @@
+{
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  },
+  "categories": [
+    {
+      "id": "s_vermut",
+      "side": "S",
+      "title": "Vermutungen äußern",
+      "description": "Du bist nicht sicher und sagst, was wahrscheinlich ist."
+    },
+    {
+      "id": "s_rat",
+      "side": "S",
+      "title": "Ratschläge geben",
+      "description": "Du gibst jemandem einen Tipp oder eine Empfehlung."
+    },
+    {
+      "id": "s_kritik",
+      "side": "S",
+      "title": "Kritik üben und reagieren",
+      "description": "Du sagst klar, was dich stört, oder reagierst auf einen Vorwurf."
+    },
+    {
+      "id": "s_erfahr",
+      "side": "S",
+      "title": "Über Erfahrungen berichten",
+      "description": "Du erzählst, was du erlebt hast, und vergleichst."
+    },
+    {
+      "id": "s_zweifel",
+      "side": "S",
+      "title": "Zweifel ausdrücken",
+      "description": "Du bist skeptisch und zeigst das höflich."
+    },
+    {
+      "id": "s_ueberz",
+      "side": "S",
+      "title": "Jemanden überzeugen",
+      "description": "Du willst jemanden für eine Idee oder Aktivität gewinnen."
+    },
+    {
+      "id": "s_vortragreag",
+      "side": "S",
+      "title": "Auf einen Vortrag reagieren",
+      "description": "Nachfragen und Einwände nach einer Präsentation."
+    },
+    {
+      "id": "s_begriff",
+      "side": "S",
+      "title": "Einen Begriff erklären",
+      "description": "Du definierst ein Wort oder Konzept."
+    },
+    {
+      "id": "s_histor",
+      "side": "S",
+      "title": "Historisches präsentieren",
+      "description": "Über Ereignisse und Daten aus der Geschichte berichten."
+    },
+    {
+      "id": "s_bild",
+      "side": "S",
+      "title": "Ein Bild beschreiben",
+      "description": "Was ist wo zu sehen und wie wirkt es?"
+    },
+    {
+      "id": "w_zusammen",
+      "side": "W",
+      "title": "Einen Text zusammenfassen",
+      "description": "Thema, Kernaussagen und Ergebnis in eigenen Worten wiedergeben."
+    },
+    {
+      "id": "w_leser",
+      "side": "W",
+      "title": "Leserbrief und Kommentar",
+      "description": "Auf einen Artikel reagieren und Stellung nehmen."
+    },
+    {
+      "id": "w_bewerb",
+      "side": "W",
+      "title": "Bewerbung schreiben",
+      "description": "Einleitung, Erfahrung, Erwartungen und Schluss einer Bewerbung."
+    },
+    {
+      "id": "w_forum",
+      "side": "W",
+      "title": "Forumsbeitrag",
+      "description": "Verständnis zeigen, auf andere Bezug nehmen, etwas erklären."
+    },
+    {
+      "id": "w_spannung",
+      "side": "W",
+      "title": "Spannend erzählen",
+      "description": "Eine Geschichte lebendig und spannend machen."
+    },
+    {
+      "id": "w_erinner",
+      "side": "W",
+      "title": "Von Erinnerungen berichten",
+      "description": "Über Vergangenes erzählen, das einem wichtig ist."
+    }
+  ],
+  "items": [
+    {
+      "categoryId": "s_vermut",
+      "text": "Ich könnte mir [gut|viel|sehr] vorstellen, dass er einfach verschlafen hat."
+    },
+    {
+      "categoryId": "s_vermut",
+      "text": "Es kann gut sein, dass der Zug Verspätung hat."
+    },
+    {
+      "categoryId": "s_vermut",
+      "text": "Vermutlich ist sie schon unterwegs."
+    },
+    {
+      "categoryId": "s_vermut",
+      "text": "Ich nehme [an|auf|vor], dass das Paket morgen kommt."
+    },
+    {
+      "categoryId": "s_vermut",
+      "text": "Es ist durchaus denkbar, dass sich die Preise ändern."
+    },
+    {
+      "categoryId": "s_vermut",
+      "text": "Er dürfte inzwischen zu Hause sein."
+    },
+    {
+      "categoryId": "s_vermut",
+      "text": "Alles deutet darauf hin, dass es klappt."
+    },
+    {
+      "categoryId": "s_rat",
+      "text": "An deiner Stelle [würde|wurde|werde] ich zuerst mit der Vermieterin sprechen."
+    },
+    {
+      "categoryId": "s_rat",
+      "text": "Ich würde dir raten, früher anzufangen."
+    },
+    {
+      "categoryId": "s_rat",
+      "text": "Hast du schon mal [darüber|davon|daran] nachgedacht, einen Sprachkurs zu machen?"
+    },
+    {
+      "categoryId": "s_rat",
+      "text": "Am besten wäre es, wenn du alles schriftlich festhältst."
+    },
+    {
+      "categoryId": "s_rat",
+      "text": "Auf keinen Fall solltest du die Frist verpassen."
+    },
+    {
+      "categoryId": "s_rat",
+      "text": "Mir hat es sehr geholfen, jeden Tag ein bisschen zu lesen."
+    },
+    {
+      "categoryId": "s_rat",
+      "text": "Wenn ich du wäre, würde ich das Angebot annehmen."
+    },
+    {
+      "categoryId": "s_kritik",
+      "text": "Es stört mich, [dass|ob|wenn dass] du nie Bescheid sagst."
+    },
+    {
+      "categoryId": "s_kritik",
+      "text": "Ich verstehe nicht, wieso das schon wieder passiert ist."
+    },
+    {
+      "categoryId": "s_kritik",
+      "text": "Für mich wäre es leichter, wenn wir uns die Arbeit teilen."
+    },
+    {
+      "categoryId": "s_kritik",
+      "text": "Du könntest wenigstens kurz anrufen."
+    },
+    {
+      "categoryId": "s_kritik",
+      "text": "Tut mir leid, das ist mir gar nicht aufgefallen."
+    },
+    {
+      "categoryId": "s_kritik",
+      "text": "Ich kann dich schon verstehen, aber so war das nicht gemeint."
+    },
+    {
+      "categoryId": "s_kritik",
+      "text": "Du hast ja recht, das nächste Mal mache ich es anders."
+    },
+    {
+      "categoryId": "s_erfahr",
+      "text": "Ich habe die Erfahrung [gemacht|getan|gehabt], dass Geduld am meisten hilft."
+    },
+    {
+      "categoryId": "s_erfahr",
+      "text": "Mir ging es ganz ähnlich, als ich nach Deutschland kam."
+    },
+    {
+      "categoryId": "s_erfahr",
+      "text": "Bei mir war das damals so: Ich kannte niemanden."
+    },
+    {
+      "categoryId": "s_erfahr",
+      "text": "Im Umgang mit Behörden habe ich erlebt, dass alles schriftlich laufen muss."
+    },
+    {
+      "categoryId": "s_erfahr",
+      "text": "In meinem Land ist die Situation ganz anders, denn …"
+    },
+    {
+      "categoryId": "s_erfahr",
+      "text": "Im Gegensatz [zu|von|mit] meiner Heimat isst man hier sehr früh zu Abend."
+    },
+    {
+      "categoryId": "s_erfahr",
+      "text": "Meine Erfahrungen haben mir gezeigt, dass man fragen sollte."
+    },
+    {
+      "categoryId": "s_zweifel",
+      "text": "Ich habe da so meine Zweifel, denn …"
+    },
+    {
+      "categoryId": "s_zweifel",
+      "text": "Ich bezweifle, dass das so einfach funktioniert."
+    },
+    {
+      "categoryId": "s_zweifel",
+      "text": "Ob das wirklich so ist?"
+    },
+    {
+      "categoryId": "s_zweifel",
+      "text": "Es bleibt [abzuwarten|zu abwarten|abwartend], ob die Maßnahme wirkt."
+    },
+    {
+      "categoryId": "s_zweifel",
+      "text": "Versteh mich nicht falsch, aber ich sehe das anders."
+    },
+    {
+      "categoryId": "s_zweifel",
+      "text": "Ich glaube kaum, dass alle damit einverstanden sind."
+    },
+    {
+      "categoryId": "s_ueberz",
+      "text": "Spring doch einfach über deinen Schatten und komm mit!"
+    },
+    {
+      "categoryId": "s_ueberz",
+      "text": "Das Besondere [daran|darauf|davon] ist, dass man viele neue Leute kennenlernt."
+    },
+    {
+      "categoryId": "s_ueberz",
+      "text": "Wie wäre es, wenn du einfach mal mitkommst?"
+    },
+    {
+      "categoryId": "s_ueberz",
+      "text": "Hättest du nicht Lust, es einmal auszuprobieren?"
+    },
+    {
+      "categoryId": "s_ueberz",
+      "text": "Im Gegensatz zu anderen Vereinen kannst du hier ohne Vorkenntnisse anfangen."
+    },
+    {
+      "categoryId": "s_ueberz",
+      "text": "Für uns spricht vor allem die gute Atmosphäre."
+    },
+    {
+      "categoryId": "s_vortragreag",
+      "text": "Eine Sache ist mir nicht ganz klar geworden: …"
+    },
+    {
+      "categoryId": "s_vortragreag",
+      "text": "Könnten Sie bitte noch einmal erklären, wie Sie zu diesem Ergebnis kommen?"
+    },
+    {
+      "categoryId": "s_vortragreag",
+      "text": "Mich würde noch [interessieren|interessiert|interessant], ob es dazu neuere Zahlen gibt."
+    },
+    {
+      "categoryId": "s_vortragreag",
+      "text": "Ich bin nicht sicher, ob man das so verallgemeinern kann."
+    },
+    {
+      "categoryId": "s_vortragreag",
+      "text": "Haben Sie bei Ihrer Recherche auch bedacht, dass …?"
+    },
+    {
+      "categoryId": "s_vortragreag",
+      "text": "Ich finde es wichtig, auch zu bedenken, dass …"
+    },
+    {
+      "categoryId": "s_begriff",
+      "text": "Unter Nachhaltigkeit [versteht|meint|bedeutet] man, dass Ressourcen langfristig erhalten bleiben."
+    },
+    {
+      "categoryId": "s_begriff",
+      "text": "Mit dem Begriff „Work-Life-Balance“ bezeichnet man das Gleichgewicht zwischen Arbeit und Freizeit."
+    },
+    {
+      "categoryId": "s_begriff",
+      "text": "„Globalisierung“ wird definiert als …"
+    },
+    {
+      "categoryId": "s_begriff",
+      "text": "Von Strukturwandel spricht man, wenn …"
+    },
+    {
+      "categoryId": "s_begriff",
+      "text": "Ich möchte kurz erklären, was es bedeutet, wenn man „schlagfertig“ sagt."
+    },
+    {
+      "categoryId": "s_histor",
+      "text": "Ich werde heute von einem wichtigen Ereignis berichten."
+    },
+    {
+      "categoryId": "s_histor",
+      "text": "Damals war es so, dass man nicht frei reisen durfte."
+    },
+    {
+      "categoryId": "s_histor",
+      "text": "Anders als heute gab es kein Internet."
+    },
+    {
+      "categoryId": "s_histor",
+      "text": "Es begann [damit|davon|dafür], dass Tausende auf die Straße gingen."
+    },
+    {
+      "categoryId": "s_histor",
+      "text": "Die Ereignisse führten dazu, dass die Grenze geöffnet wurde."
+    },
+    {
+      "categoryId": "s_histor",
+      "text": "Zwanzig Jahre später sah die Welt ganz anders aus."
+    },
+    {
+      "categoryId": "s_bild",
+      "text": "Im Vordergrund sieht man eine ältere Frau mit einem Hund."
+    },
+    {
+      "categoryId": "s_bild",
+      "text": "Am linken Bildrand steht ein Fahrrad."
+    },
+    {
+      "categoryId": "s_bild",
+      "text": "Im Hintergrund erkennt man eine Kirche."
+    },
+    {
+      "categoryId": "s_bild",
+      "text": "Das Bild [wirkt|wirken|gewirkt] auf mich eher traurig."
+    },
+    {
+      "categoryId": "s_bild",
+      "text": "Die Farben erinnern mich an einen Herbsttag."
+    },
+    {
+      "categoryId": "s_bild",
+      "text": "Das Foto könnte man als Momentaufnahme des Alltags beschreiben."
+    },
+    {
+      "categoryId": "w_zusammen",
+      "text": "In dem Text [geht|handelt|behandelt] es um die Frage, wie wir in Zukunft arbeiten."
+    },
+    {
+      "categoryId": "w_zusammen",
+      "text": "Der Artikel handelt von den Folgen der Digitalisierung."
+    },
+    {
+      "categoryId": "w_zusammen",
+      "text": "Die Hauptaussage des Textes ist, dass …"
+    },
+    {
+      "categoryId": "w_zusammen",
+      "text": "Im ersten Abschnitt wird beschrieben, wie …"
+    },
+    {
+      "categoryId": "w_zusammen",
+      "text": "Anschließend geht der Autor darauf ein, dass …"
+    },
+    {
+      "categoryId": "w_zusammen",
+      "text": "Als Hauptaussage lässt sich [festhalten|festhält|festgehalten], dass …"
+    },
+    {
+      "categoryId": "w_zusammen",
+      "text": "Der Text nennt folgende Beispiele: …"
+    },
+    {
+      "categoryId": "w_leser",
+      "text": "Mit großem Interesse habe ich Ihren Artikel „…“ gelesen."
+    },
+    {
+      "categoryId": "w_leser",
+      "text": "Ihr Artikel spricht ein wichtiges Thema an."
+    },
+    {
+      "categoryId": "w_leser",
+      "text": "Ich vertrete die Ansicht, dass …"
+    },
+    {
+      "categoryId": "w_leser",
+      "text": "Ein wichtiges Argument gegen diese Idee ist die Tatsache, dass …"
+    },
+    {
+      "categoryId": "w_leser",
+      "text": "Mein Kommentar bezieht sich [auf|an|über] die Meldung vom 3. Mai."
+    },
+    {
+      "categoryId": "w_leser",
+      "text": "In der Meldung wird zwar gesagt, dass …, aber …"
+    },
+    {
+      "categoryId": "w_leser",
+      "text": "Meine persönliche Schlussfolgerung ist, dass …"
+    },
+    {
+      "categoryId": "w_leser",
+      "text": "Abschließend möchte ich nochmals betonen, dass …"
+    },
+    {
+      "categoryId": "w_bewerb",
+      "text": "Mit großem Interesse habe ich Ihre Anzeige auf Ihrer Website gelesen."
+    },
+    {
+      "categoryId": "w_bewerb",
+      "text": "Nach erfolgreichem Abschluss meines Studiums [sammelte|sammle|gesammelt] ich Erfahrung im Hotelfach."
+    },
+    {
+      "categoryId": "w_bewerb",
+      "text": "In meiner jetzigen Tätigkeit als Rezeptionistin bin ich für die Gästebetreuung zuständig."
+    },
+    {
+      "categoryId": "w_bewerb",
+      "text": "Durch meine Arbeit im Hotel weiß ich, wie wichtig Freundlichkeit ist."
+    },
+    {
+      "categoryId": "w_bewerb",
+      "text": "Von einem Wechsel zu Ihrem Unternehmen erhoffe ich mir neue Herausforderungen."
+    },
+    {
+      "categoryId": "w_bewerb",
+      "text": "Ich könnte zum 1. Oktober bei Ihnen beginnen."
+    },
+    {
+      "categoryId": "w_bewerb",
+      "text": "Über die Einladung zu einem persönlichen Gespräch würde ich mich sehr freuen."
+    },
+    {
+      "categoryId": "w_forum",
+      "text": "Ich habe auch schon mal erlebt, dass man sich in einer neuen Stadt einsam fühlt."
+    },
+    {
+      "categoryId": "w_forum",
+      "text": "Es ist gar nicht ungewöhnlich, wenn man am Anfang Heimweh hat."
+    },
+    {
+      "categoryId": "w_forum",
+      "text": "Mach dir bloß keine Sorgen, das wird schon!"
+    },
+    {
+      "categoryId": "w_forum",
+      "text": "Laut den neuesten Forschungen [vom|von|zum] Max-Planck-Institut …"
+    },
+    {
+      "categoryId": "w_forum",
+      "text": "Das liegt vermutlich daran, dass …"
+    },
+    {
+      "categoryId": "w_forum",
+      "text": "Ein Grund dafür könnte sein, dass …"
+    },
+    {
+      "categoryId": "w_spannung",
+      "text": "Plötzlich wurde ihr klar, dass sie nicht allein war."
+    },
+    {
+      "categoryId": "w_spannung",
+      "text": "Ihm schlug das Herz bis zum Hals."
+    },
+    {
+      "categoryId": "w_spannung",
+      "text": "Wie aus dem Nichts stand ein Mann vor der Tür."
+    },
+    {
+      "categoryId": "w_spannung",
+      "text": "Damit hatte sie nicht im Traum [gerechnet|gerecht|rechnete]."
+    },
+    {
+      "categoryId": "w_spannung",
+      "text": "Eigentlich wollte er gerade gehen, als aus heiterem Himmel das Licht ausging."
+    },
+    {
+      "categoryId": "w_spannung",
+      "text": "Was sollte sie jetzt nur machen?"
+    },
+    {
+      "categoryId": "w_erinner",
+      "text": "Ich erinnere mich noch genau, wie ich zum ersten Mal Schnee gesehen habe."
+    },
+    {
+      "categoryId": "w_erinner",
+      "text": "Es kommt mir vor, als [wäre|ist|sei] es gestern gewesen."
+    },
+    {
+      "categoryId": "w_erinner",
+      "text": "Damals war ich oft bei meinen Großeltern."
+    },
+    {
+      "categoryId": "w_erinner",
+      "text": "Mir wird immer in Erinnerung bleiben, wie herzlich alle waren."
+    },
+    {
+      "categoryId": "w_erinner",
+      "text": "Als ich das Lied zum ersten Mal hörte, war ich sechzehn."
+    },
+    {
+      "categoryId": "w_erinner",
+      "text": "Ich war damals noch so jung, dass ich mir nicht vorstellen konnte, wegzugehen."
+    }
+  ]
+}

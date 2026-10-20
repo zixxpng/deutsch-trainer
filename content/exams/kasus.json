@@ -1,0 +1,1943 @@
+{
+  "id": "k",
+  "kind": "kasus",
+  "title": "Kasus-Prüfung",
+  "description": "33 Aufgaben zu Artikeln, Adjektiven, Nomen und Pronomen",
+  "legacyHistoryKey": "kt-exam-hist",
+  "quota": {
+    "kasus": 6,
+    "art": 4,
+    "fill": 5,
+    "sig": 6,
+    "nom": 5,
+    "adjn": 2,
+    "pron": 5
+  },
+  "skills": {
+    "kasus": {
+      "title": "Kasus erkennen",
+      "tip": "Suche zuerst den Auslöser: Verb, Präposition, wo? oder wohin?. Nach sein/bleiben/werden steht immer der Nominativ, nach es gibt der Akkusativ.",
+      "train": "Trainer: „Kasus zeigen“ ausschalten.",
+      "ref": "Spickzettel Teil 3"
+    },
+    "art": {
+      "title": "Artikel & Possessiv (Genus)",
+      "tip": "Lerne jedes Nomen mit Artikel. Auf -ung, -heit, -keit, -ion endet immer ein die-Wort, und bei Komposita zählt das letzte Wort. Die Endung von mein/sein/ihr ist die gleiche wie bei ein.",
+      "train": "Trainer: nur „ein-Wörter & Possessiv“.",
+      "ref": "Spickzettel Teil 0 B und Teil 5"
+    },
+    "fill": {
+      "title": "Adjektiv: Füller -e / -en",
+      "tip": "Trägt der Artikel das Signal, gilt die Karte: -e nur im Nom. Sg. und im Akk. von die/das, sonst immer -en. Nach einem Artikel auf -n oder -m steht immer -en, im Plural mit Artikel auch.",
+      "train": "Trainer: nur „der-Wörter“.",
+      "ref": "Spickzettel Teil 1"
+    },
+    "sig": {
+      "title": "Adjektiv: Signal tragen",
+      "tip": "Gibt es keinen Träger (kein Artikel, viele/zwei/einige oder ein nacktes ein), kopiert das Adjektiv die Endung von der/die/das/dem/den. Ausnahme: Gen. m/n ohne Artikel bekommt -en.",
+      "train": "Trainer: nur „ohne Artikel“.",
+      "ref": "Spickzettel Teil 0 C"
+    },
+    "nom": {
+      "title": "Nomen-Endungen",
+      "tip": "Drei Fälle: Dativ Plural bekommt +n, Genitiv m/n bekommt +(e)s, und die n-Deklination (Kollege, Student, Herr, Nachbar …) bekommt außer im Nom. Sg. immer -(e)n. Nach um/für + Zeit steht kein Dativ-n.",
+      "train": "Trainer: „Fallen-Fokus“ einschalten.",
+      "ref": "Spickzettel Teil 4"
+    },
+    "adjn": {
+      "title": "Adjektiv-Nomen",
+      "tip": "Deutsche, Bekannte, Angestellte, Jugendliche, etwas Neues: Sie bekommen genau die Endung, die ein Adjektiv an dieser Stelle hätte.",
+      "train": "Trainer: Thema „Wohnen“ und „Uni“.",
+      "ref": "Spickzettel Teil 4"
+    },
+    "pron": {
+      "title": "Pronomen (ihr · ihnen · Ihnen …)",
+      "tip": "Steht ein Nomen danach, ist es ein Possessiv (ihr + Endung des Nomens). Steht kein Nomen danach, ist es ein Pronomen: ihr (Dat. von sie), ihnen (sie Pl.), Ihnen (Sie).",
+      "train": "„Meine Sätze“ wiederholen.",
+      "ref": "Spickzettel Teil 2"
+    }
+  },
+  "items": [
+    {
+      "id": "kasus0",
+      "part": "kasus",
+      "text": "Nächsten Monat ziehe ich in ___.",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["eine"],
+          "skill": "kasus"
+        },
+        {
+          "base": "klein",
+          "answers": ["kleine"],
+          "skill": "fill"
+        },
+        {
+          "base": "Stadt",
+          "answers": ["Stadt"]
+        }
+      ],
+      "explanation": "in + wohin? → Akk. · eine trägt das Signal → kleine",
+      "group": "stadt"
+    },
+    {
+      "id": "kasus1",
+      "part": "kasus",
+      "text": "Seit Juli wohne ich in ___.",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["einer"],
+          "skill": "kasus"
+        },
+        {
+          "base": "klein",
+          "answers": ["kleinen"],
+          "skill": "fill"
+        },
+        {
+          "base": "Stadt",
+          "answers": ["Stadt"]
+        }
+      ],
+      "explanation": "in + wo? → Dat. · einer trägt das Signal → kleinen",
+      "group": "stadt"
+    },
+    {
+      "id": "kasus2",
+      "part": "kasus",
+      "text": "Das ist ___.",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["ein"],
+          "skill": "kasus"
+        },
+        {
+          "base": "wichtig",
+          "answers": ["wichtiger"],
+          "skill": "sig"
+        },
+        {
+          "base": "Unterschied",
+          "answers": ["Unterschied"]
+        }
+      ],
+      "explanation": "nach sein → Nom. · ein ist nackt → wichtiger"
+    },
+    {
+      "id": "kasus3",
+      "part": "kasus",
+      "text": "In der Altstadt gibt es ___.",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["einen"],
+          "skill": "kasus"
+        },
+        {
+          "base": "gut",
+          "answers": ["guten"],
+          "skill": "fill"
+        },
+        {
+          "base": "Bäcker",
+          "answers": ["Bäcker"]
+        }
+      ],
+      "explanation": "es gibt + Akk. · einen → guten"
+    },
+    {
+      "id": "kasus4",
+      "part": "kasus",
+      "text": "Ich meinte eigentlich ___.",
+      "tokens": [
+        {
+          "base": "der",
+          "answers": ["den"],
+          "skill": "kasus"
+        },
+        {
+          "base": "befristet",
+          "answers": ["befristeten"],
+          "skill": "fill"
+        },
+        {
+          "base": "Aufenthaltstitel",
+          "answers": ["Aufenthaltstitel"]
+        }
+      ],
+      "explanation": "meinen + Akk. · den → -en"
+    },
+    {
+      "id": "kasus5",
+      "part": "kasus",
+      "text": "Die Wohnung gefällt ___ sehr.",
+      "tokens": [
+        {
+          "base": "mein",
+          "answers": ["meiner"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Mitbewohnerin",
+          "answers": ["Mitbewohnerin"]
+        }
+      ],
+      "explanation": "gefallen + Dat. · die Mitbewohnerin → meiner"
+    },
+    {
+      "id": "kasus6",
+      "part": "kasus",
+      "text": "Leg den Schlüssel bitte auf ___.",
+      "tokens": [
+        {
+          "base": "der",
+          "answers": ["den"],
+          "skill": "kasus"
+        },
+        {
+          "base": "klein",
+          "answers": ["kleinen"],
+          "skill": "fill"
+        },
+        {
+          "base": "Tisch",
+          "answers": ["Tisch"]
+        }
+      ],
+      "explanation": "auf + wohin? → Akk.",
+      "group": "tisch"
+    },
+    {
+      "id": "kasus7",
+      "part": "kasus",
+      "text": "Der Schlüssel liegt auf ___.",
+      "tokens": [
+        {
+          "base": "der",
+          "answers": ["dem"],
+          "skill": "kasus"
+        },
+        {
+          "base": "klein",
+          "answers": ["kleinen"],
+          "skill": "fill"
+        },
+        {
+          "base": "Tisch",
+          "answers": ["Tisch"]
+        }
+      ],
+      "explanation": "auf + wo? → Dat.",
+      "group": "tisch"
+    },
+    {
+      "id": "kasus8",
+      "part": "kasus",
+      "text": "Er bleibt für mich immer ___.",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["ein"],
+          "skill": "kasus"
+        },
+        {
+          "base": "gut",
+          "answers": ["guter"],
+          "skill": "sig"
+        },
+        {
+          "base": "Freund",
+          "answers": ["Freund"]
+        }
+      ],
+      "explanation": "nach bleiben → Nom. · ein ist nackt → guter"
+    },
+    {
+      "id": "kasus9",
+      "part": "kasus",
+      "text": "Er wird bestimmt ___.",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["ein"],
+          "skill": "kasus"
+        },
+        {
+          "base": "gut",
+          "answers": ["guter"],
+          "skill": "sig"
+        },
+        {
+          "base": "Arzt",
+          "answers": ["Arzt"]
+        }
+      ],
+      "explanation": "nach werden → Nom. · ein ist nackt → guter"
+    },
+    {
+      "id": "kasus10",
+      "part": "kasus",
+      "text": "Ich gehe ___ joggen.",
+      "tokens": [
+        {
+          "base": "jed",
+          "answers": ["jeden"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Morgen",
+          "answers": ["Morgen"]
+        }
+      ],
+      "explanation": "Zeitangabe ohne Präposition → Akk."
+    },
+    {
+      "id": "kasus11",
+      "part": "kasus",
+      "text": "Ich gehöre ___ an.",
+      "tokens": [
+        {
+          "base": "kein",
+          "answers": ["keiner"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Religionsgemeinschaft",
+          "answers": ["Religionsgemeinschaft"]
+        }
+      ],
+      "explanation": "angehören + Dat. · die Gemeinschaft → keiner"
+    },
+    {
+      "id": "kasus12",
+      "part": "kasus",
+      "text": "Ich habe ___ eine Nachricht geschickt.",
+      "tokens": [
+        {
+          "base": "mein",
+          "answers": ["meiner"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Vermieterin",
+          "answers": ["Vermieterin"]
+        }
+      ],
+      "explanation": "schicken: Person im Dat. → meiner"
+    },
+    {
+      "id": "kasus13",
+      "part": "kasus",
+      "text": "Wir hängen das Bild an ___.",
+      "tokens": [
+        {
+          "base": "der",
+          "answers": ["die"],
+          "skill": "kasus"
+        },
+        {
+          "base": "groß",
+          "answers": ["große"],
+          "skill": "fill"
+        },
+        {
+          "base": "Wand",
+          "answers": ["Wand"]
+        }
+      ],
+      "explanation": "an + wohin? → Akk. f · die → große",
+      "group": "wand"
+    },
+    {
+      "id": "kasus14",
+      "part": "kasus",
+      "text": "Das Bild hängt schon an ___.",
+      "tokens": [
+        {
+          "base": "der",
+          "answers": ["der"],
+          "skill": "kasus"
+        },
+        {
+          "base": "groß",
+          "answers": ["großen"],
+          "skill": "fill"
+        },
+        {
+          "base": "Wand",
+          "answers": ["Wand"]
+        }
+      ],
+      "explanation": "an + wo? → Dat. f · der → großen",
+      "group": "wand"
+    },
+    {
+      "id": "kasus15",
+      "part": "kasus",
+      "text": "Kannst du ___ kurz helfen?",
+      "tokens": [
+        {
+          "base": "mein",
+          "answers": ["meinem"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Nachbar",
+          "answers": ["Nachbarn"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "helfen + Dat. · n-Deklination → Nachbarn"
+    },
+    {
+      "id": "kasus16",
+      "part": "kasus",
+      "text": "Ich brauche dringend ___.",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["einen"],
+          "skill": "kasus"
+        },
+        {
+          "base": "neu",
+          "answers": ["neuen"],
+          "skill": "fill"
+        },
+        {
+          "base": "Laptop",
+          "answers": ["Laptop"]
+        }
+      ],
+      "explanation": "brauchen + Akk. m → einen neuen"
+    },
+    {
+      "id": "kasus17",
+      "part": "kasus",
+      "text": "Am Wochenende fahren wir in ___.",
+      "tokens": [
+        {
+          "base": "der",
+          "answers": ["die"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Berge",
+          "answers": ["Berge"]
+        }
+      ],
+      "explanation": "in + wohin? → Akk. Pl. → die Berge",
+      "group": "berge",
+      "note": "Plural"
+    },
+    {
+      "id": "kasus18",
+      "part": "kasus",
+      "text": "Am liebsten wandere ich in ___.",
+      "tokens": [
+        {
+          "base": "der",
+          "answers": ["den"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Berge",
+          "answers": ["Bergen"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "in + wo? → Dat. Pl. → den Bergen",
+      "group": "berge",
+      "note": "Plural"
+    },
+    {
+      "id": "kasus19",
+      "part": "kasus",
+      "text": "Ich warte schon seit einer Stunde auf ___.",
+      "tokens": [
+        {
+          "base": "der",
+          "answers": ["den"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Bus",
+          "answers": ["Bus"]
+        }
+      ],
+      "explanation": "warten auf + Akk. → den Bus"
+    },
+    {
+      "id": "kasus20",
+      "part": "kasus",
+      "text": "Ich erinnere mich gern an ___ in Freiberg.",
+      "tokens": [
+        {
+          "base": "der",
+          "answers": ["den"],
+          "skill": "kasus"
+        },
+        {
+          "base": "erst",
+          "answers": ["ersten"],
+          "skill": "fill"
+        },
+        {
+          "base": "Tag",
+          "answers": ["Tag"]
+        }
+      ],
+      "explanation": "sich erinnern an + Akk. → den ersten Tag"
+    },
+    {
+      "id": "kasus21",
+      "part": "kasus",
+      "text": "Ich nehme ab Montag an ___ teil.",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["einem"],
+          "skill": "kasus"
+        },
+        {
+          "base": "kostenlos",
+          "answers": ["kostenlosen"],
+          "skill": "fill"
+        },
+        {
+          "base": "Sprachkurs",
+          "answers": ["Sprachkurs"]
+        }
+      ],
+      "explanation": "teilnehmen an + Dat. → einem kostenlosen"
+    },
+    {
+      "id": "art22",
+      "part": "art",
+      "text": "Vielen Dank für ___.",
+      "tokens": [
+        {
+          "base": "Ihr",
+          "answers": ["Ihre"],
+          "skill": "art"
+        },
+        {
+          "base": "schnell",
+          "answers": ["schnelle"],
+          "skill": "fill"
+        },
+        {
+          "base": "Antwort",
+          "answers": ["Antwort"]
+        }
+      ],
+      "explanation": "die Antwort · für + Akk. → Ihre schnelle"
+    },
+    {
+      "id": "art23",
+      "part": "art",
+      "text": "Guten Tag, es geht um ___.",
+      "tokens": [
+        {
+          "base": "mein",
+          "answers": ["meine"],
+          "skill": "art"
+        },
+        {
+          "base": "Anmeldung",
+          "answers": ["Anmeldung"]
+        }
+      ],
+      "explanation": "-ung = die · um + Akk. → meine"
+    },
+    {
+      "id": "art24",
+      "part": "art",
+      "text": "Ich habe letztes Jahr ___ gewechselt.",
+      "tokens": [
+        {
+          "base": "mein",
+          "answers": ["meinen"],
+          "skill": "art"
+        },
+        {
+          "base": "Studiengang",
+          "answers": ["Studiengang"]
+        }
+      ],
+      "explanation": "der Gang → der Studiengang · Akk. → meinen"
+    },
+    {
+      "id": "art25",
+      "part": "art",
+      "text": "Hier ist ___.",
+      "tokens": [
+        {
+          "base": "mein",
+          "answers": ["meine"],
+          "skill": "art"
+        },
+        {
+          "base": "Terminnummer",
+          "answers": ["Terminnummer"]
+        }
+      ],
+      "explanation": "Kompositum: das letzte Wort zählt → die Nummer → meine"
+    },
+    {
+      "id": "art26",
+      "part": "art",
+      "text": "Mein Bruder und ___ kommen am Samstag.",
+      "tokens": [
+        {
+          "base": "sein",
+          "answers": ["seine"],
+          "skill": "art"
+        },
+        {
+          "base": "Frau",
+          "answers": ["Frau"]
+        }
+      ],
+      "explanation": "Besitzer = er → sein- · die Frau → seine"
+    },
+    {
+      "id": "art27",
+      "part": "art",
+      "text": "Die Firma hat ___ in München.",
+      "tokens": [
+        {
+          "base": "ihr",
+          "answers": ["ihren"],
+          "skill": "art"
+        },
+        {
+          "base": "Sitz",
+          "answers": ["Sitz"]
+        }
+      ],
+      "explanation": "der Sitz, Akk. → ihren",
+      "note": "ihr = der Firma"
+    },
+    {
+      "id": "art28",
+      "part": "art",
+      "text": "Hast du ___ schon angemeldet?",
+      "tokens": [
+        {
+          "base": "dein",
+          "answers": ["deinen"],
+          "skill": "art"
+        },
+        {
+          "base": "Wohnsitz",
+          "answers": ["Wohnsitz"]
+        }
+      ],
+      "explanation": "der Sitz → der Wohnsitz · Akk. → deinen"
+    },
+    {
+      "id": "art29",
+      "part": "art",
+      "text": "Ich habe ___ zu Hause vergessen.",
+      "tokens": [
+        {
+          "base": "mein",
+          "answers": ["meinen"],
+          "skill": "art"
+        },
+        {
+          "base": "Reisepass",
+          "answers": ["Reisepass"]
+        }
+      ],
+      "explanation": "der Pass · Akk. → meinen"
+    },
+    {
+      "id": "art30",
+      "part": "art",
+      "text": "___ ist leider abgelaufen.",
+      "tokens": [
+        {
+          "base": "mein",
+          "answers": ["Mein"],
+          "skill": "art"
+        },
+        {
+          "base": "Visum",
+          "answers": ["Visum"]
+        }
+      ],
+      "explanation": "das Visum, Nom. → mein (ohne Endung)"
+    },
+    {
+      "id": "art31",
+      "part": "art",
+      "text": "Ich muss noch ___ ausdrucken.",
+      "tokens": [
+        {
+          "base": "mein",
+          "answers": ["meine"],
+          "skill": "art"
+        },
+        {
+          "base": "Wohnungsgeberbestätigung",
+          "answers": ["Wohnungsgeberbestätigung"]
+        }
+      ],
+      "explanation": "-ung = die → meine"
+    },
+    {
+      "id": "art32",
+      "part": "art",
+      "text": "Könnten Sie mir bitte ___ geben?",
+      "tokens": [
+        {
+          "base": "Ihr",
+          "answers": ["Ihre"],
+          "skill": "art"
+        },
+        {
+          "base": "Telefonnummer",
+          "answers": ["Telefonnummer"]
+        }
+      ],
+      "explanation": "die Nummer → Ihre"
+    },
+    {
+      "id": "art33",
+      "part": "art",
+      "text": "Das Land und ___ faszinieren mich.",
+      "tokens": [
+        {
+          "base": "sein",
+          "answers": ["seine"],
+          "skill": "art"
+        },
+        {
+          "base": "Kultur",
+          "answers": ["Kultur"]
+        }
+      ],
+      "explanation": "das Land → sein- · die Kultur → seine",
+      "note": "Besitzer: das Land"
+    },
+    {
+      "id": "fill34",
+      "part": "fill",
+      "text": "Wir haben gestern ___ unterschrieben.",
+      "tokens": [
+        {
+          "base": "der",
+          "answers": ["den"],
+          "skill": "art"
+        },
+        {
+          "base": "neu",
+          "answers": ["neuen"],
+          "skill": "fill"
+        },
+        {
+          "base": "Mietvertrag",
+          "answers": ["Mietvertrag"]
+        }
+      ],
+      "explanation": "Akk. m · den → -en"
+    },
+    {
+      "id": "fill35",
+      "part": "fill",
+      "text": "Ich kaufe ___ lieber nicht.",
+      "tokens": [
+        {
+          "base": "das",
+          "answers": ["das"],
+          "skill": "art"
+        },
+        {
+          "base": "teuer",
+          "answers": ["teure"],
+          "skill": "fill"
+        },
+        {
+          "base": "Wörterbuch",
+          "answers": ["Wörterbuch"]
+        }
+      ],
+      "explanation": "Akk. n = wie Nom. → -e · teuer → teur-"
+    },
+    {
+      "id": "fill36",
+      "part": "fill",
+      "text": "Mit ___ verstehe ich mich gut.",
+      "tokens": [
+        {
+          "base": "mein",
+          "answers": ["meiner"],
+          "skill": "art"
+        },
+        {
+          "base": "neu",
+          "answers": ["neuen"],
+          "skill": "fill"
+        },
+        {
+          "base": "Kollegin",
+          "answers": ["Kollegin"]
+        }
+      ],
+      "explanation": "mit + Dat. f · meiner → -en"
+    },
+    {
+      "id": "fill37",
+      "part": "fill",
+      "text": "Über ___ habe ich lange nachgedacht.",
+      "tokens": [
+        {
+          "base": "dies",
+          "answers": ["diese"],
+          "skill": "art"
+        },
+        {
+          "base": "schwierig",
+          "answers": ["schwierige"],
+          "skill": "fill"
+        },
+        {
+          "base": "Entscheidung",
+          "answers": ["Entscheidung"]
+        }
+      ],
+      "explanation": "über + Akk. f · diese → -e"
+    },
+    {
+      "id": "fill38",
+      "part": "fill",
+      "text": "Die Ergebnisse ___ sind überraschend.",
+      "tokens": [
+        {
+          "base": "die",
+          "answers": ["der"],
+          "skill": "kasus"
+        },
+        {
+          "base": "letzt",
+          "answers": ["letzten"],
+          "skill": "fill"
+        },
+        {
+          "base": "Studie",
+          "answers": ["Studie"]
+        }
+      ],
+      "explanation": "wessen Ergebnisse? → Gen. f · der → -en"
+    },
+    {
+      "id": "fill39",
+      "part": "fill",
+      "text": "Ich danke ___ für die Unterstützung.",
+      "tokens": [
+        {
+          "base": "all",
+          "answers": ["allen"],
+          "skill": "kasus"
+        },
+        {
+          "base": "freundlich",
+          "answers": ["freundlichen"],
+          "skill": "fill"
+        },
+        {
+          "base": "Kollegen",
+          "answers": ["Kollegen"]
+        }
+      ],
+      "explanation": "danken + Dat. Pl. · allen → -en",
+      "note": "Plural"
+    },
+    {
+      "id": "fill40",
+      "part": "fill",
+      "text": "___ sind schon ausgebucht.",
+      "tokens": [
+        {
+          "base": "die",
+          "answers": ["Die"],
+          "skill": "art"
+        },
+        {
+          "base": "günstig",
+          "answers": ["günstigen"],
+          "skill": "fill"
+        },
+        {
+          "base": "Zimmer",
+          "answers": ["Zimmer"]
+        }
+      ],
+      "explanation": "Plural mit Artikel → -en",
+      "note": "Plural"
+    },
+    {
+      "id": "fill41",
+      "part": "fill",
+      "text": "___ beginnt um acht Uhr.",
+      "tokens": [
+        {
+          "base": "die",
+          "answers": ["Die"],
+          "skill": "art"
+        },
+        {
+          "base": "erst",
+          "answers": ["erste"],
+          "skill": "fill"
+        },
+        {
+          "base": "Vorlesung",
+          "answers": ["Vorlesung"]
+        }
+      ],
+      "explanation": "Nom. f · die → -e"
+    },
+    {
+      "id": "fill42",
+      "part": "fill",
+      "text": "Hast du ___ schon gelesen?",
+      "tokens": [
+        {
+          "base": "das",
+          "answers": ["das"],
+          "skill": "art"
+        },
+        {
+          "base": "neu",
+          "answers": ["neue"],
+          "skill": "fill"
+        },
+        {
+          "base": "Buch",
+          "answers": ["Buch"]
+        }
+      ],
+      "explanation": "Akk. n = wie Nom. → -e"
+    },
+    {
+      "id": "fill43",
+      "part": "fill",
+      "text": "Kennst du ___ aus Spanien?",
+      "tokens": [
+        {
+          "base": "die",
+          "answers": ["die"],
+          "skill": "art"
+        },
+        {
+          "base": "neu",
+          "answers": ["neuen"],
+          "skill": "fill"
+        },
+        {
+          "base": "Studenten",
+          "answers": ["Studenten"]
+        }
+      ],
+      "explanation": "Plural mit Artikel → -en",
+      "note": "Plural"
+    },
+    {
+      "id": "fill44",
+      "part": "fill",
+      "text": "Wir wohnen in ___.",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["einem"],
+          "skill": "kasus"
+        },
+        {
+          "base": "alt",
+          "answers": ["alten"],
+          "skill": "fill"
+        },
+        {
+          "base": "Haus",
+          "answers": ["Haus"]
+        }
+      ],
+      "explanation": "in + wo? → Dat. n · einem → -en"
+    },
+    {
+      "id": "fill45",
+      "part": "fill",
+      "text": "Wo ist ___?",
+      "tokens": [
+        {
+          "base": "der",
+          "answers": ["der"],
+          "skill": "art"
+        },
+        {
+          "base": "nächst",
+          "answers": ["nächste"],
+          "skill": "fill"
+        },
+        {
+          "base": "Supermarkt",
+          "answers": ["Supermarkt"]
+        }
+      ],
+      "explanation": "Nom. m · der → -e"
+    },
+    {
+      "id": "fill46",
+      "part": "fill",
+      "text": "Ich habe ___ angerufen.",
+      "tokens": [
+        {
+          "base": "mein",
+          "answers": ["meine"],
+          "skill": "art"
+        },
+        {
+          "base": "alt",
+          "answers": ["alten"],
+          "skill": "fill"
+        },
+        {
+          "base": "Freundinnen",
+          "answers": ["Freundinnen"]
+        }
+      ],
+      "explanation": "Plural mit Artikel → -en",
+      "note": "Plural"
+    },
+    {
+      "id": "fill47",
+      "part": "fill",
+      "text": "Seit Februar arbeite ich bei ___.",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["einer"],
+          "skill": "kasus"
+        },
+        {
+          "base": "international",
+          "answers": ["internationalen"],
+          "skill": "fill"
+        },
+        {
+          "base": "Hotelkette",
+          "answers": ["Hotelkette"]
+        }
+      ],
+      "explanation": "bei + Dat. f · einer → -en"
+    },
+    {
+      "id": "fill48",
+      "part": "fill",
+      "text": "Ich wünsche Ihnen ___!",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["einen"],
+          "skill": "kasus"
+        },
+        {
+          "base": "schön",
+          "answers": ["schönen"],
+          "skill": "fill"
+        },
+        {
+          "base": "Tag",
+          "answers": ["Tag"]
+        }
+      ],
+      "explanation": "wünschen + Akk. m · einen → -en"
+    },
+    {
+      "id": "sig49",
+      "part": "sig",
+      "text": "___ ziehen in die Großstadt.",
+      "tokens": [
+        {
+          "base": "viele",
+          "answers": ["Viele"]
+        },
+        {
+          "base": "jung",
+          "answers": ["junge"],
+          "skill": "sig"
+        },
+        {
+          "base": "Menschen",
+          "answers": ["Menschen"]
+        }
+      ],
+      "explanation": "viele = kein Träger → Signal von die → junge",
+      "note": "Plural"
+    },
+    {
+      "id": "sig50",
+      "part": "sig",
+      "text": "Bei ___ bleibe ich zu Hause.",
+      "tokens": [
+        {
+          "base": "schlecht",
+          "answers": ["schlechtem"],
+          "skill": "sig"
+        },
+        {
+          "base": "Wetter",
+          "answers": ["Wetter"]
+        }
+      ],
+      "explanation": "bei + Dat. n ohne Artikel → wie dem → -em",
+      "note": "ohne Artikel"
+    },
+    {
+      "id": "sig51",
+      "part": "sig",
+      "text": "Morgens trinke ich nur ___.",
+      "tokens": [
+        {
+          "base": "stark",
+          "answers": ["starken"],
+          "skill": "sig"
+        },
+        {
+          "base": "Kaffee",
+          "answers": ["Kaffee"]
+        }
+      ],
+      "explanation": "Akk. m ohne Artikel → wie den → -en",
+      "note": "ohne Artikel"
+    },
+    {
+      "id": "sig52",
+      "part": "sig",
+      "text": "Ich habe mir ___ gekauft.",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["ein"],
+          "skill": "art"
+        },
+        {
+          "base": "neu",
+          "answers": ["neues"],
+          "skill": "sig"
+        },
+        {
+          "base": "Handy",
+          "answers": ["Handy"]
+        }
+      ],
+      "explanation": "Akk. n · ein ist nackt → neues"
+    },
+    {
+      "id": "sig53",
+      "part": "sig",
+      "text": "Trotz ___ hat es nicht geklappt.",
+      "tokens": [
+        {
+          "base": "groß",
+          "answers": ["großer"],
+          "skill": "sig"
+        },
+        {
+          "base": "Mühe",
+          "answers": ["Mühe"]
+        }
+      ],
+      "explanation": "trotz + Gen. f ohne Artikel → wie der → -er",
+      "note": "ohne Artikel"
+    },
+    {
+      "id": "sig54",
+      "part": "sig",
+      "text": "Wegen ___ fällt das Spiel aus.",
+      "tokens": [
+        {
+          "base": "stark",
+          "answers": ["starken"],
+          "skill": "sig"
+        },
+        {
+          "base": "Regen",
+          "answers": ["Regens"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "Gen. m ohne Artikel → Ausnahme -en, Nomen +s",
+      "note": "ohne Artikel"
+    },
+    {
+      "id": "sig55",
+      "part": "sig",
+      "text": "Dafür gibt es ___.",
+      "tokens": [
+        {
+          "base": "zwei",
+          "answers": ["zwei"]
+        },
+        {
+          "base": "gut",
+          "answers": ["gute"],
+          "skill": "sig"
+        },
+        {
+          "base": "Gründe",
+          "answers": ["Gründe"]
+        }
+      ],
+      "explanation": "zwei = kein Träger → gute",
+      "note": "Plural"
+    },
+    {
+      "id": "sig56",
+      "part": "sig",
+      "text": "Sie hat ___ gemacht.",
+      "tokens": [
+        {
+          "base": "einige",
+          "answers": ["einige"]
+        },
+        {
+          "base": "interessant",
+          "answers": ["interessante"],
+          "skill": "sig"
+        },
+        {
+          "base": "Vorschläge",
+          "answers": ["Vorschläge"]
+        }
+      ],
+      "explanation": "einige = kein Träger → interessante",
+      "note": "Plural"
+    },
+    {
+      "id": "sig57",
+      "part": "sig",
+      "text": "___ ist mir sehr wichtig.",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["Ein"],
+          "skill": "art"
+        },
+        {
+          "base": "ruhig",
+          "answers": ["ruhiger"],
+          "skill": "sig"
+        },
+        {
+          "base": "Arbeitsplatz",
+          "answers": ["Arbeitsplatz"]
+        }
+      ],
+      "explanation": "Nom. m · ein ist nackt → ruhiger"
+    },
+    {
+      "id": "sig58",
+      "part": "sig",
+      "text": "Ich suche ___ in der Nähe der Uni.",
+      "tokens": [
+        {
+          "base": "günstig",
+          "answers": ["günstige"],
+          "skill": "sig"
+        },
+        {
+          "base": "Wohnungen",
+          "answers": ["Wohnungen"]
+        }
+      ],
+      "explanation": "Akk. Pl. ohne Artikel → wie die → -e",
+      "note": "Plural, ohne Artikel"
+    },
+    {
+      "id": "sig59",
+      "part": "sig",
+      "text": "Mit ___ kann man viel erreichen.",
+      "tokens": [
+        {
+          "base": "groß",
+          "answers": ["großer"],
+          "skill": "sig"
+        },
+        {
+          "base": "Geduld",
+          "answers": ["Geduld"]
+        }
+      ],
+      "explanation": "mit + Dat. f ohne Artikel → wie der → -er",
+      "note": "ohne Artikel"
+    },
+    {
+      "id": "sig60",
+      "part": "sig",
+      "text": "Das ist ___!",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["ein"],
+          "skill": "art"
+        },
+        {
+          "base": "toll",
+          "answers": ["tolles"],
+          "skill": "sig"
+        },
+        {
+          "base": "Angebot",
+          "answers": ["Angebot"]
+        }
+      ],
+      "explanation": "Nom. n · ein ist nackt → tolles"
+    },
+    {
+      "id": "sig61",
+      "part": "sig",
+      "text": "Im Urlaub haben wir ___ gesehen.",
+      "tokens": [
+        {
+          "base": "viele",
+          "answers": ["viele"]
+        },
+        {
+          "base": "schön",
+          "answers": ["schöne"],
+          "skill": "sig"
+        },
+        {
+          "base": "Orte",
+          "answers": ["Orte"]
+        }
+      ],
+      "explanation": "viele = kein Träger → schöne",
+      "group": "viele",
+      "note": "Plural"
+    },
+    {
+      "id": "sig62",
+      "part": "sig",
+      "text": "In Freiberg gibt es ___.",
+      "tokens": [
+        {
+          "base": "viele",
+          "answers": ["viele"]
+        },
+        {
+          "base": "alt",
+          "answers": ["alte"],
+          "skill": "sig"
+        },
+        {
+          "base": "Häuser",
+          "answers": ["Häuser"]
+        }
+      ],
+      "explanation": "viele = kein Träger → alte",
+      "group": "viele",
+      "note": "Plural"
+    },
+    {
+      "id": "sig63",
+      "part": "sig",
+      "text": "Im Hotel arbeite ich mit ___.",
+      "tokens": [
+        {
+          "base": "international",
+          "answers": ["internationalen"],
+          "skill": "sig"
+        },
+        {
+          "base": "Kollegen",
+          "answers": ["Kollegen"]
+        }
+      ],
+      "explanation": "Dat. Pl. ohne Artikel → wie den → -en",
+      "note": "Plural, ohne Artikel"
+    },
+    {
+      "id": "sig64",
+      "part": "sig",
+      "text": "Wir trinken lieber ___.",
+      "tokens": [
+        {
+          "base": "kalt",
+          "answers": ["kaltes"],
+          "skill": "sig"
+        },
+        {
+          "base": "Wasser",
+          "answers": ["Wasser"]
+        }
+      ],
+      "explanation": "Akk. n ohne Artikel → wie das → -es",
+      "note": "ohne Artikel"
+    },
+    {
+      "id": "nom65",
+      "part": "nom",
+      "text": "Ich habe heute ___ kennengelernt.",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["einen"],
+          "skill": "art"
+        },
+        {
+          "base": "nett",
+          "answers": ["netten"],
+          "skill": "fill"
+        },
+        {
+          "base": "Kommilitone",
+          "answers": ["Kommilitonen"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "n-Deklination → Kommilitonen"
+    },
+    {
+      "id": "nom66",
+      "part": "nom",
+      "text": "Haben Sie schon mit ___ Becker gesprochen?",
+      "tokens": [
+        {
+          "base": "Herr",
+          "answers": ["Herrn"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "Herr → Herrn (außer im Nom.)"
+    },
+    {
+      "id": "nom67",
+      "part": "nom",
+      "text": "Ich lerne seit drei ___ Deutsch.",
+      "tokens": [
+        {
+          "base": "Jahre",
+          "answers": ["Jahren"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "seit + Dat. Pl. → +n",
+      "note": "Plural"
+    },
+    {
+      "id": "nom68",
+      "part": "nom",
+      "text": "Mein Visum hat sich um zwei ___ verzögert.",
+      "tokens": [
+        {
+          "base": "Monate",
+          "answers": ["Monate"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "um + Akk. → kein Dativ-n",
+      "note": "Plural"
+    },
+    {
+      "id": "nom69",
+      "part": "nom",
+      "text": "Das war die Rede ___.",
+      "tokens": [
+        {
+          "base": "der",
+          "answers": ["des"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Präsident",
+          "answers": ["Präsidenten"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "Gen. · n-Deklination → Präsidenten"
+    },
+    {
+      "id": "nom70",
+      "part": "nom",
+      "text": "Am Ende ___ schreiben wir die Klausuren.",
+      "tokens": [
+        {
+          "base": "das",
+          "answers": ["des"],
+          "skill": "kasus"
+        },
+        {
+          "base": "erst",
+          "answers": ["ersten"],
+          "skill": "fill"
+        },
+        {
+          "base": "Semester",
+          "answers": ["Semesters"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "Gen. n → des + -s"
+    },
+    {
+      "id": "nom71",
+      "part": "nom",
+      "text": "Am Wochenende spiele ich mit ___ meiner Schwester.",
+      "tokens": [
+        {
+          "base": "die",
+          "answers": ["den"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Kinder",
+          "answers": ["Kindern"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "mit + Dat. Pl. → den Kindern",
+      "note": "Plural"
+    },
+    {
+      "id": "nom72",
+      "part": "nom",
+      "text": "Ich habe eine Frage an ___.",
+      "tokens": [
+        {
+          "base": "der",
+          "answers": ["den"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Kunde",
+          "answers": ["Kunden"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "an + Akk. · n-Deklination → Kunden"
+    },
+    {
+      "id": "nom73",
+      "part": "nom",
+      "text": "Das Auto ___ steht vor unserer Tür.",
+      "tokens": [
+        {
+          "base": "mein",
+          "answers": ["meines"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Nachbar",
+          "answers": ["Nachbarn"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "Gen. · n-Deklination → Nachbarn (kein -s)"
+    },
+    {
+      "id": "nom74",
+      "part": "nom",
+      "text": "Vor drei ___ habe ich angefangen.",
+      "tokens": [
+        {
+          "base": "Tage",
+          "answers": ["Tagen"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "vor + Zeit → Dat. Pl. → +n",
+      "note": "Plural"
+    },
+    {
+      "id": "nom75",
+      "part": "nom",
+      "text": "Die Adresse ___ habe ich vergessen.",
+      "tokens": [
+        {
+          "base": "das",
+          "answers": ["des"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Hotel",
+          "answers": ["Hotels"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "Gen. n → des Hotels"
+    },
+    {
+      "id": "nom76",
+      "part": "nom",
+      "text": "Ich habe lange mit ___ telefoniert.",
+      "tokens": [
+        {
+          "base": "der",
+          "answers": ["dem"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Student",
+          "answers": ["Studenten"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "mit + Dat. · n-Deklination → Studenten"
+    },
+    {
+      "id": "nom77",
+      "part": "nom",
+      "text": "Ich verbringe viel Zeit mit ___.",
+      "tokens": [
+        {
+          "base": "mein",
+          "answers": ["meinen"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Freunde",
+          "answers": ["Freunden"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "mit + Dat. Pl. → meinen Freunden",
+      "note": "Plural"
+    },
+    {
+      "id": "adjn78",
+      "part": "adjn",
+      "text": "Er ist ___, seine Frau ist Marokkanerin.",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["ein"]
+        },
+        {
+          "base": "Deutsche",
+          "answers": ["Deutscher"],
+          "skill": "adjn"
+        }
+      ],
+      "explanation": "ein ist nackt → Deutscher",
+      "note": "ein Mann"
+    },
+    {
+      "id": "adjn79",
+      "part": "adjn",
+      "text": "Ich wohne vorerst bei ___.",
+      "tokens": [
+        {
+          "base": "ein",
+          "answers": ["einer"],
+          "skill": "kasus"
+        },
+        {
+          "base": "nett",
+          "answers": ["netten"],
+          "skill": "fill"
+        },
+        {
+          "base": "Bekannte",
+          "answers": ["Bekannten"],
+          "skill": "adjn"
+        }
+      ],
+      "explanation": "bei + Dat. f · alle Adjektive gleich → netten Bekannten",
+      "note": "eine Frau"
+    },
+    {
+      "id": "adjn80",
+      "part": "adjn",
+      "text": "Kennst du schon ___?",
+      "tokens": [
+        {
+          "base": "der",
+          "answers": ["den"],
+          "skill": "kasus"
+        },
+        {
+          "base": "neu",
+          "answers": ["neuen"],
+          "skill": "fill"
+        },
+        {
+          "base": "Angestellte",
+          "answers": ["Angestellten"],
+          "skill": "adjn"
+        }
+      ],
+      "explanation": "Akk. m → den neuen Angestellten",
+      "note": "ein Mann"
+    },
+    {
+      "id": "adjn81",
+      "part": "adjn",
+      "text": "Herzlichen Glückwunsch und alles ___!",
+      "tokens": [
+        {
+          "base": "gut",
+          "answers": ["Gute"],
+          "skill": "adjn"
+        }
+      ],
+      "explanation": "alles + Adjektiv-Nomen → schwach: Gute"
+    },
+    {
+      "id": "adjn82",
+      "part": "adjn",
+      "text": "Gibt es etwas ___?",
+      "tokens": [
+        {
+          "base": "neu",
+          "answers": ["Neues"],
+          "skill": "adjn"
+        }
+      ],
+      "explanation": "etwas + Adjektiv-Nomen → stark, groß: Neues"
+    },
+    {
+      "id": "adjn83",
+      "part": "adjn",
+      "text": "Mein Onkel ist ___ bei der Bank.",
+      "tokens": [
+        {
+          "base": "Angestellte",
+          "answers": ["Angestellter"],
+          "skill": "adjn"
+        }
+      ],
+      "explanation": "ohne Artikel → Signal am Adjektiv-Nomen → Angestellter",
+      "note": "ohne Artikel, ein Mann"
+    },
+    {
+      "id": "adjn84",
+      "part": "adjn",
+      "text": "Die Rechte ___ müssen geschützt werden.",
+      "tokens": [
+        {
+          "base": "die",
+          "answers": ["der"],
+          "skill": "kasus"
+        },
+        {
+          "base": "Jugendliche",
+          "answers": ["Jugendlichen"],
+          "skill": "adjn"
+        }
+      ],
+      "explanation": "Gen. Pl. · der → Jugendlichen",
+      "note": "Plural"
+    },
+    {
+      "id": "pron85",
+      "part": "pron",
+      "text": "Ich habe Imane angerufen und ___ alles erzählt.",
+      "tokens": [
+        {
+          "base": "sie",
+          "answers": ["ihr"],
+          "skill": "pron"
+        }
+      ],
+      "explanation": "erzählen: Person im Dat. · sie → ihr"
+    },
+    {
+      "id": "pron86",
+      "part": "pron",
+      "text": "Meine Eltern? Ich telefoniere jeden Sonntag mit ___.",
+      "tokens": [
+        {
+          "base": "sie",
+          "answers": ["ihnen"],
+          "skill": "pron"
+        }
+      ],
+      "explanation": "mit + Dat. · sie (Pl.) → ihnen"
+    },
+    {
+      "id": "pron87",
+      "part": "pron",
+      "text": "Frau Becker, ich danke ___ herzlich.",
+      "tokens": [
+        {
+          "base": "Sie",
+          "answers": ["Ihnen"],
+          "skill": "pron"
+        }
+      ],
+      "explanation": "danken + Dat. · Sie → Ihnen (groß)"
+    },
+    {
+      "id": "pron88",
+      "part": "pron",
+      "text": "Imane wohnt mit ___ in Freiberg.",
+      "tokens": [
+        {
+          "base": "ihr",
+          "answers": ["ihrem"],
+          "skill": "pron"
+        },
+        {
+          "base": "Mann",
+          "answers": ["Mann"]
+        }
+      ],
+      "explanation": "Nomen danach → Possessiv · mit + Dat. m → ihrem",
+      "note": "ihr = Imanes"
+    },
+    {
+      "id": "pron89",
+      "part": "pron",
+      "text": "Ich helfe ___ beim Umzug.",
+      "tokens": [
+        {
+          "base": "ihr",
+          "answers": ["ihrer"],
+          "skill": "pron"
+        },
+        {
+          "base": "Schwester",
+          "answers": ["Schwester"]
+        }
+      ],
+      "explanation": "Possessiv · helfen + Dat. f → ihrer",
+      "note": "ihr = Imanes"
+    },
+    {
+      "id": "pron90",
+      "part": "pron",
+      "text": "Die Kinder spielen mit ___.",
+      "tokens": [
+        {
+          "base": "ihr",
+          "answers": ["ihren"],
+          "skill": "pron"
+        },
+        {
+          "base": "Freunde",
+          "answers": ["Freunden"],
+          "skill": "nom"
+        }
+      ],
+      "explanation": "Possessiv Dat. Pl. → ihren Freunden",
+      "note": "Plural · ihr = der Kinder"
+    },
+    {
+      "id": "pron91",
+      "part": "pron",
+      "text": "Kennst du Lisa? Ich arbeite mit ___ zusammen.",
+      "tokens": [
+        {
+          "base": "sie",
+          "answers": ["ihr"],
+          "skill": "pron"
+        }
+      ],
+      "explanation": "kein Nomen danach → Pronomen · mit + Dat. → ihr"
+    },
+    {
+      "id": "pron92",
+      "part": "pron",
+      "text": "Mein Bruder hat Geburtstag. Ich schenke ___ ein Buch.",
+      "tokens": [
+        {
+          "base": "er",
+          "answers": ["ihm"],
+          "skill": "pron"
+        }
+      ],
+      "explanation": "schenken: Person im Dat. · er → ihm"
+    },
+    {
+      "id": "pron93",
+      "part": "pron",
+      "text": "Herr Becker, wie geht es ___?",
+      "tokens": [
+        {
+          "base": "Sie",
+          "answers": ["Ihnen"],
+          "skill": "pron"
+        }
+      ],
+      "explanation": "es geht + Dat. · Sie → Ihnen"
+    },
+    {
+      "id": "pron94",
+      "part": "pron",
+      "text": "Die Gäste waren zufrieden. Wir haben ___ ein Upgrade gegeben.",
+      "tokens": [
+        {
+          "base": "sie",
+          "answers": ["ihnen"],
+          "skill": "pron"
+        }
+      ],
+      "explanation": "geben: Person im Dat. · sie (Pl.) → ihnen"
+    },
+    {
+      "id": "pron95",
+      "part": "pron",
+      "text": "Imane? Ich habe ___ gestern in der Stadt gesehen.",
+      "tokens": [
+        {
+          "base": "sie",
+          "answers": ["sie"],
+          "skill": "pron"
+        }
+      ],
+      "explanation": "sehen + Akk. · sie bleibt sie"
+    },
+    {
+      "id": "pron96",
+      "part": "pron",
+      "text": "Meine Nachbarn sind nett. Ich kenne auch ___ Kinder.",
+      "tokens": [
+        {
+          "base": "ihr",
+          "answers": ["ihre"],
+          "skill": "pron"
+        },
+        {
+          "base": "Kinder",
+          "answers": ["Kinder"]
+        }
+      ],
+      "explanation": "Possessiv · Akk. Pl. → ihre",
+      "note": "ihr = der Nachbarn"
+    },
+    {
+      "id": "pron97",
+      "part": "pron",
+      "text": "Frau Becker, ist das ___?",
+      "tokens": [
+        {
+          "base": "Ihr",
+          "answers": ["Ihre"],
+          "skill": "pron"
+        },
+        {
+          "base": "Tasche",
+          "answers": ["Tasche"]
+        }
+      ],
+      "explanation": "Possessiv (Sie) · die Tasche → Ihre"
+    }
+  ],
+  "pass": {
+    "minScore": 85,
+    "minArea": 70,
+    "areas": "skill"
+  },
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

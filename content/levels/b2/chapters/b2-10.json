@@ -1,0 +1,416 @@
+{
+  "id": "B2-10",
+  "level": "B2",
+  "number": 10,
+  "title": "Ein Blick in die Zukunft",
+  "themes": "Roboter, Telemedizin, Berufe der Zukunft, Zukunftsszenarien",
+  "intro": {
+    "summary": "Ein Hörspiel über einen Tag in der Zukunft: Was hat sich verändert, was ist gleich geblieben? Man spricht darüber, welche Erfindungen man sich wünscht und welche einem Angst machen.",
+    "words": [
+      {
+        "lemma": "die Zukunftsvision",
+        "kind": "N",
+        "article": "die",
+        "plural": "Zukunftsvisionen",
+        "definition": "Vorstellung davon, wie die Zukunft aussehen könnte"
+      },
+      {
+        "lemma": "die Technologie",
+        "kind": "N",
+        "article": "die",
+        "plural": "Technologien",
+        "definition": "technisches Wissen und seine Anwendung"
+      },
+      {
+        "lemma": "die Digitalisierung",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Umstellung auf digitale Technik"
+      },
+      {
+        "lemma": "voraussagen",
+        "kind": "V",
+        "definition": "sagen, was in der Zukunft passieren wird"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Roboterwelt",
+      "goal": "über Nutzen und Rolle von Robotern sprechen",
+      "skills": ["S", "L"],
+      "summary": "Roboterwelt: Roboter, die putzen, pflegen, operieren oder Auto fahren. Man spricht über Nutzen und Grenzen von Robotern im Alltag und in der Pflege. Dazu Partizipien als Adjektive (die selbstfahrenden Autos, ein schnell ausgelöster Notruf).",
+      "words": [
+        {
+          "lemma": "der Roboter",
+          "kind": "N",
+          "article": "der",
+          "plural": "Roboter",
+          "definition": "Maschine, die automatisch Aufgaben ausführt"
+        },
+        {
+          "lemma": "selbstfahrend",
+          "kind": "Adj",
+          "definition": "fährt ohne Fahrer"
+        },
+        {
+          "lemma": "der Pflegeroboter",
+          "kind": "N",
+          "article": "der",
+          "plural": "Pflegeroboter",
+          "definition": "Roboter, der bei der Pflege von Menschen hilft"
+        },
+        {
+          "lemma": "ersetzen",
+          "kind": "V",
+          "definition": "an die Stelle von jemandem oder etwas treten"
+        },
+        {
+          "lemma": "künstliche Intelligenz",
+          "kind": "A",
+          "definition": "Computerprogramme, die Aufgaben lösen, für die man sonst Denken braucht"
+        },
+        {
+          "lemma": "der Notruf",
+          "kind": "N",
+          "article": "der",
+          "plural": "Notrufe",
+          "definition": "Anruf in einer Notlage, z. B. bei der Feuerwehr"
+        }
+      ],
+      "redemittel": ["s_meinung", "s_vermut"],
+      "scenarioIds": ["b2-10-roboter"],
+      "reading": {
+        "title": "Paro, die Robbe",
+        "text": "In einem Pflegeheim in Bremen liegt auf dem Schoß einer alten Dame eine weiße Plüschrobbe, die mit den Augen klimpert und leise Geräusche macht, wenn man sie streichelt. Paro ist ein Roboter, entwickelt in Japan, und wird in vielen Heimen bei Menschen mit Demenz eingesetzt. Die Pflegekräfte berichten, dass unruhige Bewohnerinnen und Bewohner ruhiger werden und wieder mehr sprechen. Kritiker fragen jedoch, ob man alten Menschen damit nicht echte Zuwendung vorenthält. Die Heimleiterin sieht das anders: „Paro ersetzt keine Pflegekraft. Er ist ein Werkzeug, das uns hilft, Kontakt herzustellen.“ Klar ist: Bei dem herrschenden Personalmangel werden technische Helfer in der Pflege eine immer größere Rolle spielen.",
+        "questions": [
+          {
+            "q": "Was ist Paro?",
+            "answer": "ein Roboter in Form einer Robbe",
+            "distractors": ["eine echte Robbe", "ein Pfleger aus Japan", "ein Computerspiel"]
+          },
+          {
+            "q": "Wie reagieren Menschen mit Demenz auf Paro?",
+            "answer": "Sie werden ruhiger und sprechen mehr.",
+            "distractors": ["Sie haben Angst.", "Sie schlafen sofort ein.", "Sie zeigen keine Reaktion."]
+          },
+          {
+            "q": "Was fragen Kritiker?",
+            "answer": "ob alte Menschen dadurch weniger echte Zuwendung bekommen",
+            "distractors": ["ob Paro zu teuer ist", "ob Paro gefährlich ist", "ob Paro aus Deutschland stammen sollte"]
+          },
+          {
+            "q": "Wie sieht die Heimleiterin Paro?",
+            "answer": "als Werkzeug, das beim Kontakt hilft",
+            "distractors": ["als Ersatz für Pflegekräfte", "als Spielzeug für Kinder", "als Gefahr für die Bewohner"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Dr. Ich",
+      "goal": "einen Artikel über Zukunftsideen im Gesundheitsmarkt zusammenfassen",
+      "skills": ["L", "S"],
+      "summary": "Dr. Ich: Zukunftsideen für den Gesundheitsmarkt, von Fitness-Apps und Smartwatches über Telemedizin bis zur Diagnose per Algorithmus. Man fasst einen Artikel zusammen und nutzt Notizen dafür.",
+      "words": [
+        {
+          "lemma": "die Telemedizin",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "ärztliche Betreuung über Video oder digitale Geräte"
+        },
+        {
+          "lemma": "die Diagnose",
+          "kind": "N",
+          "article": "die",
+          "plural": "Diagnosen",
+          "definition": "Feststellung einer Krankheit"
+        },
+        {
+          "lemma": "die Gesundheitsdaten",
+          "kind": "N",
+          "article": "die",
+          "pluralOnly": true,
+          "definition": "Informationen über den Körper und die Gesundheit"
+        },
+        {
+          "lemma": "überwachen",
+          "kind": "V",
+          "definition": "ständig kontrollieren"
+        },
+        {
+          "lemma": "der Datenschutz",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "Schutz persönlicher Daten vor Missbrauch"
+        },
+        {
+          "lemma": "vorbeugen",
+          "kind": "V",
+          "definition": "etwas tun, damit etwas Negatives nicht passiert"
+        }
+      ],
+      "redemittel": ["w_zusammen"],
+      "scenarioIds": ["b2-10-gesundheit"],
+      "reading": {
+        "title": "Die Sprechstunde im Wohnzimmer",
+        "text": "Herr Albers ist 74 und lebt allein in einem Dorf in Mecklenburg. Der nächste Kardiologe ist eine Stunde entfernt. Seit einem Jahr misst ein kleines Gerät jeden Morgen seinen Blutdruck und seinen Puls und schickt die Werte automatisch an eine Klinik. Werden auffällige Werte gemessen, ruft ihn eine Ärztin per Video an. „Früher bin ich alle zwei Monate zur Kontrolle gefahren, heute nur noch, wenn wirklich etwas ist“, sagt er zufrieden. Fachleute sehen in der Telemedizin eine große Chance für ländliche Regionen, in denen Ärzte fehlen. Gleichzeitig mahnen sie, dass Gesundheitsdaten besonders gut geschützt werden müssen und dass nicht alle älteren Menschen mit der Technik zurechtkommen.",
+        "questions": [
+          {
+            "q": "Warum nutzt Herr Albers Telemedizin?",
+            "answer": "Der nächste Facharzt ist weit entfernt.",
+            "distractors": ["Er kann nicht mehr laufen.", "Er arbeitet in einer Klinik.", "Er mag keine Ärzte."]
+          },
+          {
+            "q": "Was passiert bei auffälligen Werten?",
+            "answer": "Eine Ärztin ruft ihn per Video an.",
+            "distractors": [
+              "Ein Krankenwagen kommt sofort.",
+              "Das Gerät schaltet sich ab.",
+              "Er muss in die Klinik ziehen."
+            ]
+          },
+          {
+            "q": "Was sehen Fachleute als Chance?",
+            "answer": "bessere Versorgung auf dem Land",
+            "distractors": ["billigere Medikamente", "mehr Ärzte in Städten", "weniger Datenschutz"]
+          },
+          {
+            "q": "Welche Bedenken nennen Fachleute?",
+            "answer": "Datenschutz und Probleme mancher Älterer mit der Technik",
+            "distractors": [
+              "zu viele Ärzte auf dem Land",
+              "zu hohe Kosten für Kliniken",
+              "dass Blutdruckmessen gefährlich ist"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Berufe der Zukunft",
+      "goal": "ein Interview analysieren",
+      "skills": ["H", "S"],
+      "summary": "Berufe der Zukunft: Ein Interview über neue Berufe, die es vor zwanzig Jahren noch nicht gab, und über Fähigkeiten, die man in Zukunft braucht. Dazu der Konnektor während und Präpositionen mit Genitiv.",
+      "words": [
+        {
+          "lemma": "der Arbeitsmarkt",
+          "kind": "N",
+          "article": "der",
+          "plural": "Arbeitsmärkte",
+          "definition": "Angebot und Nachfrage nach Arbeitskräften"
+        },
+        {
+          "lemma": "die Fachkraft",
+          "kind": "N",
+          "article": "die",
+          "plural": "Fachkräfte",
+          "definition": "gut ausgebildete Arbeitskraft"
+        },
+        {
+          "lemma": "lebenslanges Lernen",
+          "kind": "A",
+          "definition": "Weiterlernen während des ganzen Lebens"
+        },
+        {
+          "lemma": "die Kompetenz",
+          "kind": "N",
+          "article": "die",
+          "plural": "Kompetenzen",
+          "definition": "Fähigkeit, etwas gut zu können"
+        },
+        {
+          "lemma": "entstehen",
+          "kind": "V",
+          "definition": "neu anfangen zu existieren"
+        },
+        {
+          "lemma": "überflüssig",
+          "kind": "Adj",
+          "definition": "nicht mehr nötig"
+        }
+      ],
+      "redemittel": ["s_vermut", "s_meinung"],
+      "scenarioIds": ["b2-10-beruf"],
+      "reading": {
+        "title": "Jobs, die es noch nicht gibt",
+        "text": "Viele Kinder, die heute in die Grundschule gehen, werden später in Berufen arbeiten, die es noch gar nicht gibt. Das sagen Arbeitsmarktforscher seit Jahren. Während einige Tätigkeiten durch Automatisierung überflüssig werden, entstehen gleichzeitig neue: Vor zwanzig Jahren kannte niemand App-Entwickler oder Social-Media-Manager. Welche Berufe kommen als Nächstes? Genannt werden zum Beispiel Datenschutzberater, Klimaanpassungsplaner oder Spezialisten, die Roboter und Menschen zusammenarbeiten lassen. Wichtiger als ein bestimmter Beruf seien aber Fähigkeiten wie Kreativität, Teamfähigkeit und die Bereitschaft, ein Leben lang zu lernen. Aufgrund des schnellen Wandels reiche eine einzige Ausbildung für das ganze Berufsleben nicht mehr aus.",
+        "questions": [
+          {
+            "q": "Was sagen Arbeitsmarktforscher über heutige Grundschulkinder?",
+            "answer": "Viele werden in Berufen arbeiten, die es noch nicht gibt.",
+            "distractors": [
+              "Sie werden alle Programmierer.",
+              "Sie werden kaum Arbeit finden.",
+              "Sie werden die Berufe ihrer Eltern lernen."
+            ]
+          },
+          {
+            "q": "Welche Berufe kannte vor zwanzig Jahren niemand?",
+            "answer": "App-Entwickler und Social-Media-Manager",
+            "distractors": ["Lehrer und Ärzte", "Bäcker und Friseure", "Piloten und Ingenieure"]
+          },
+          {
+            "q": "Was ist laut Text wichtiger als ein bestimmter Beruf?",
+            "answer": "Fähigkeiten wie Kreativität und Lernbereitschaft",
+            "distractors": ["ein hohes Gehalt", "ein sicherer Arbeitsplatz", "ein Studium im Ausland"]
+          },
+          {
+            "q": "Warum reicht eine einzige Ausbildung nicht mehr?",
+            "answer": "wegen des schnellen Wandels",
+            "distractors": [
+              "weil Ausbildungen zu kurz sind",
+              "weil es zu wenige Schulen gibt",
+              "weil Firmen keine Fachkräfte suchen"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Meine Zukunft – deine Zukunft",
+      "goal": "einen Beschwerdebrief schreiben; über Zukunftsszenarien sprechen",
+      "skills": ["W", "S"],
+      "summary": "Meine Zukunft, deine Zukunft: Man schreibt einen Beschwerdebrief über ein Produkt, das nicht hält, was die Werbung verspricht, und spricht über Zukunftsszenarien in Büchern, Theater und Film.",
+      "words": [
+        {
+          "lemma": "der Beschwerdebrief",
+          "kind": "N",
+          "article": "der",
+          "plural": "Beschwerdebriefe",
+          "definition": "Brief, in dem man sich über etwas beschwert"
+        },
+        {
+          "lemma": "versprechen",
+          "kind": "V",
+          "definition": "sagen, dass etwas sicher passiert oder so ist"
+        },
+        {
+          "lemma": "die Erwartung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Erwartungen",
+          "definition": "das, was man sich vorstellt oder erhofft"
+        },
+        {
+          "lemma": "die Entschädigung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Entschädigungen",
+          "definition": "Geld oder Leistung als Ausgleich für einen Schaden"
+        },
+        {
+          "lemma": "die Science-Fiction",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Geschichten über die Zukunft und fremde Welten"
+        },
+        {
+          "lemma": "die Dystopie",
+          "kind": "N",
+          "article": "die",
+          "plural": "Dystopien",
+          "definition": "negative Vorstellung einer zukünftigen Gesellschaft"
+        }
+      ],
+      "redemittel": ["w_beschw", "w_brief_b"],
+      "scenarioIds": ["b2-10-beschwerde", "b2-10-2050"],
+      "reading": {
+        "title": "Der Kühlschrank, der zu viel wusste",
+        "text": "Im Werbefilm sah alles wunderbar aus: Der smarte Kühlschrank erkennt, welche Lebensmittel fehlen, bestellt sie automatisch und schlägt Rezepte vor. Familie Yilmaz aus Stuttgart war begeistert und kaufte ihn für 2400 Euro. Doch schon nach zwei Wochen kamen die Probleme. Die Kamera im Inneren verwechselte Joghurt mit Sahne, und eines Morgens standen zwölf Liter Milch vor der Tür. Als die App nach einem Update gar nicht mehr funktionierte, wurde die Familie wütend. Herr Yilmaz schrieb einen Beschwerdebrief und forderte, das Gerät zurückzunehmen. Der Hersteller bot zuerst nur einen Gutschein an. Erst als er mit einem Anwalt drohte, bekam er sein Geld zurück.",
+        "questions": [
+          {
+            "q": "Was versprach die Werbung?",
+            "answer": "dass der Kühlschrank Lebensmittel automatisch bestellt",
+            "distractors": ["dass er besonders günstig ist", "dass er keinen Strom braucht", "dass er selbst kocht"]
+          },
+          {
+            "q": "Welches Problem gab es mit der Kamera?",
+            "answer": "Sie verwechselte Lebensmittel.",
+            "distractors": ["Sie filmte die Familie.", "Sie war zu klein.", "Sie machte Geräusche."]
+          },
+          {
+            "q": "Was bot der Hersteller zuerst an?",
+            "answer": "einen Gutschein",
+            "distractors": ["das ganze Geld", "einen neuen Kühlschrank", "eine kostenlose Reparatur"]
+          },
+          {
+            "q": "Wann bekam Herr Yilmaz sein Geld zurück?",
+            "answer": "als er mit einem Anwalt drohte",
+            "distractors": ["sofort nach dem ersten Brief", "nach einem Jahr", "nie"]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Partizipien als Adjektive",
+      "refId": "r_pa",
+      "practice": [
+        {
+          "topicId": "pa"
+        }
+      ]
+    },
+    {
+      "title": "Konnektor während, Präpositionen mit Genitiv",
+      "refId": "r_gen",
+      "practice": [
+        {
+          "topicId": "gen"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Fraunhofer-Gesellschaft und Joseph von Fraunhofer",
+    "summary": "Joseph von Fraunhofer (1787–1826) war Optiker und Physiker; er entdeckte dunkle Linien im Sonnenspektrum, die nach ihm benannt sind. Die 1949 gegründete Fraunhofer-Gesellschaft ist heute die größte Organisation für angewandte Forschung in Europa, mit über 70 Instituten. Eine ihrer bekanntesten Entwicklungen ist das Audioformat MP3."
+  },
+  "film": {
+    "title": "Vogelflug",
+    "summary": "Ein Film über Forscher, die vom Flug der Vögel lernen: Wie können Vögel so effizient und sicher fliegen, und was können Ingenieure davon für Flugzeuge, Drohnen und Windräder übernehmen?",
+    "words": [
+      {
+        "lemma": "die Bionik",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Wissenschaft, die Lösungen aus der Natur auf die Technik überträgt"
+      },
+      {
+        "lemma": "effizient",
+        "kind": "Adj",
+        "definition": "mit wenig Aufwand viel erreichend"
+      },
+      {
+        "lemma": "der Flügel",
+        "kind": "N",
+        "article": "der",
+        "plural": "Flügel",
+        "definition": "Teil des Vogels oder Flugzeugs zum Fliegen"
+      },
+      {
+        "lemma": "die Drohne",
+        "kind": "N",
+        "article": "die",
+        "plural": "Drohnen",
+        "definition": "kleines Fluggerät ohne Pilot"
+      }
+    ]
+  },
+  "exam": "telc Schreiben: Beschwerdebrief (Modul 4) · Goethe Lesen: Zusammenfassen (Modul 2) · Goethe Hören Teil 2: Interview (Modul 3)",
+  "strategy": {
+    "title": "Notizen für Zusammenfassungen nutzen",
+    "tip": "Formuliere aus deinen Notizen zuerst die Kernaussage in einem einzigen Satz. Ordne dann die wichtigsten Punkte darunter, in eigenen Worten und im Präsens."
+  },
+  "redemittel": ["w_beschw", "s_vermut", "w_grafik"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

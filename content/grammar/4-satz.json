@@ -1,0 +1,268 @@
+{
+  "group": {
+    "id": "satz",
+    "title": "Satzbau und Konnektoren"
+  },
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  },
+  "pages": [
+    {
+      "id": "r_wortst",
+      "group": "satz",
+      "level": "B2",
+      "title": "Wortstellung im Satz",
+      "keywords": "Position 2 Mittelfeld tekamolo Dativ Akkusativ Pronomen Inversion",
+      "short": "Das konjugierte Verb steht auf Position 2. Im Mittelfeld gilt als Faustregel: temporal – kausal – modal – lokal (tekamolo).",
+      "examples": [
+        "Gestern habe ich <b class=\"e\">meiner Schwester</b> einen Brief geschrieben.",
+        "<b class=\"e\">Aus Heimweh</b> ruft sie jeden Abend ihre Mutter an."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Pos. 1</th><th>Verb</th><th>Mittelfeld</th><th>Ende</th></tr></thead><tbody><tr><th>Ich</th><td>bin</td><td>letztes Jahr · aus Neugier · ganz spontan · nach Kanada</td><td>ausgewandert.</td></tr><tr><th>Aus Neugier</th><td>bin</td><td>ich letztes Jahr ganz spontan nach Kanada</td><td>ausgewandert.</td></tr></tbody></table></div><ul class=\"rules\"><li>Was auf Position 1 steht, wird betont; das Subjekt folgt dann direkt nach dem Verb.</li><li>Dativ meist vor der Zeitangabe, Akkusativ nach den Angaben (temporal, kausal, modal) und vor oder nach der Ortsangabe.</li><li>Zwei Nomen: Dativ vor Akkusativ. Pronomen vor Nomen. Zwei Pronomen: Akkusativ vor Dativ (Ich gebe <b class=\"e\">es ihm</b>).</li><li>Präpositionalergänzungen stehen am Ende des Mittelfelds: Sie wartet seit Wochen <b class=\"e\">auf eine Antwort</b>.</li></ul>",
+      "topicIds": ["ws", "mf"],
+      "bookChapter": "B2 · Kapitel 1"
+    },
+    {
+      "id": "r_neg",
+      "group": "satz",
+      "level": "B2",
+      "title": "Negation",
+      "keywords": "nicht kein nie niemand nichts nirgends un- -los",
+      "short": "kein vor Nomen ohne Artikel oder mit ein, sonst nicht. Ganzer Satz verneint → nicht steht möglichst weit hinten.",
+      "examples": [
+        "Ich habe <b class=\"e\">keine</b> Zeit. Ich komme heute <b class=\"e\">nicht</b>.",
+        "Sie war <b class=\"e\">noch nie</b> in Wien. Er wohnt <b class=\"e\">nicht mehr</b> hier."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>positiv</th><th>negativ</th></tr></thead><tbody><tr><th>etwas</th><td>nichts</td></tr><tr><th>jemand / alle</th><td>niemand</td></tr><tr><th>irgendwo / überall</th><td>nirgendwo / nirgends</td></tr><tr><th>schon / bereits</th><td>noch nicht</td></tr><tr><th>schon (ein)mal</th><td>noch nie</td></tr><tr><th>immer</th><td>nie / niemals</td></tr><tr><th>(immer) noch</th><td>nicht mehr / nie mehr</td></tr></tbody></table></div><ul class=\"rules\"><li><strong>Position von nicht:</strong> am Satzende, aber vor dem zweiten Verbteil (Partizip, Infinitiv, Präfix), vor Adjektiven, vor Präpositionalergänzungen und Ortsangaben.</li><li>Verneint nicht nur einen Satzteil, steht es direkt davor: <b class=\"e\">Nicht</b> sie hat das gesagt, sondern ihr Bruder.</li><li><strong>Wortbildung:</strong> un- (unklar), in-/il-/ir- (intolerant, illegal, irreal), des-/dis- (das Desinteresse), miss- (missverstehen), -los / -frei / -leer (arbeitslos, alkoholfrei, inhaltsleer), Nicht- (der Nichtraucher).</li></ul>",
+      "topicIds": ["neg"],
+      "bookChapter": "B2 · Kapitel 1"
+    },
+    {
+      "id": "r_ns",
+      "group": "satz",
+      "level": "B1",
+      "basis": true,
+      "title": "Nebensätze und ihre Konnektoren",
+      "keywords": "weil obwohl wenn als nachdem bevor während damit sodass seit bis sobald ob",
+      "short": "Konnektor + Subjekt + … + konjugiertes Verb am Ende. Steht der Nebensatz vorn, folgt im Hauptsatz sofort das Verb.",
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Bedeutung</th><th>Konnektoren</th></tr></thead><tbody><tr><th>Grund</th><td>weil, da</td></tr><tr><th>Gegengrund</th><td>obwohl</td></tr><tr><th>Bedingung</th><td>wenn, falls, sofern</td></tr><tr><th>Zeit: gleichzeitig</th><td>als (einmal, Vergangenheit), wenn (wiederholt), während, solange</td></tr><tr><th>Zeit: vorher / nachher</th><td>nachdem (+ Plusquamperfekt), bevor</td></tr><tr><th>Zeit: Beginn / Ende</th><td>seit(dem), bis, sobald</td></tr><tr><th>Zweck</th><td>damit, um … zu</td></tr><tr><th>Folge</th><td>sodass, so …, dass</td></tr><tr><th>Art und Weise</th><td>indem, dadurch, dass</td></tr><tr><th>indirekte Ja/Nein-Frage</th><td>ob</td></tr></tbody></table></div><p>Zeitenwechsel bei nachdem: Präsens ↔ Perfekt, Präteritum ↔ Plusquamperfekt.</p>",
+      "topicIds": ["ns"]
+    },
+    {
+      "id": "r_ka",
+      "group": "satz",
+      "level": "B1",
+      "basis": true,
+      "title": "Konnektoren mit Inversion",
+      "keywords": "deshalb trotzdem außerdem stattdessen sonst denn aber Position 0",
+      "short": "deshalb, trotzdem, außerdem, sonst usw. stehen auf Position 1, das Verb folgt sofort. und, aber, oder, denn, sondern stehen auf Position 0.",
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Bedeutung</th><th>Inversion (Position 1)</th><th>Position 0 (keine Inversion)</th></tr></thead><tbody><tr><th>Folge</th><td>deshalb, deswegen, daher, darum, folglich</td><td>—</td></tr><tr><th>Gegengrund</th><td>trotzdem, dennoch</td><td>aber</td></tr><tr><th>Grund</th><td>—</td><td>denn</td></tr><tr><th>Ergänzung</th><td>außerdem, zudem</td><td>und</td></tr><tr><th>Alternative</th><td>sonst, stattdessen</td><td>oder, sondern</td></tr></tbody></table></div><ul class=\"exs\"><li>Ich war krank, <b class=\"e\">deshalb bin</b> ich zu Hause geblieben.</li><li>Ich war krank, <b class=\"e\">denn ich hatte</b> Fieber.</li></ul>",
+      "topicIds": ["ka"]
+    },
+    {
+      "id": "r_zw",
+      "group": "satz",
+      "level": "B2",
+      "title": "Zweiteilige Konnektoren",
+      "keywords": "sowohl als auch weder noch entweder oder nicht nur sondern auch zwar aber einerseits andererseits je desto",
+      "short": "Sie verbinden Sätze oder Satzteile und zeigen die Beziehung genau: Aufzählung, Alternative, Gegensatz, Vergleich.",
+      "examples": [
+        "Ich spreche <b class=\"e\">sowohl</b> Arabisch <b class=\"e\">als auch</b> Französisch.",
+        "Das Zimmer ist <b class=\"e\">zwar</b> klein, <b class=\"e\">aber</b> sehr hell."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Funktion</th><th>Konnektor</th><th>Beispiel</th></tr></thead><tbody><tr><th>Aufzählung</th><td>nicht nur …, sondern auch / sowohl … als auch</td><td>Sie spricht sowohl Arabisch als auch Französisch.</td></tr><tr><th>negative Aufzählung</th><td>weder … noch</td><td>Ich habe weder Zeit noch Geld.</td></tr><tr><th>Alternative</th><td>entweder … oder</td><td>Entweder wir fahren heute oder gar nicht.</td></tr><tr><th>Einschränkung</th><td>zwar …, aber</td><td>Das Zimmer ist zwar klein, aber hell.</td></tr><tr><th>Gegensatz</th><td>einerseits …, andererseits</td><td>Einerseits mag ich die Stadt, andererseits ist sie teuer.</td></tr><tr><th>Vergleich</th><td>je …, desto / umso</td><td>Je mehr ich übe, desto sicherer werde ich.</td></tr></tbody></table></div><p>Komma steht immer bei nicht nur …, sondern auch · zwar …, aber · einerseits …, andererseits · je …, desto.</p>",
+      "topicIds": ["zw"],
+      "bookChapter": "B2 · Kapitel 3"
+    },
+    {
+      "id": "r_inf",
+      "group": "satz",
+      "level": "B2",
+      "title": "Infinitiv mit zu, um … zu, ohne … zu, (an)statt … zu",
+      "keywords": "zu Infinitiv um zu damit ohne dass anstatt",
+      "short": "zu + Infinitiv nach vielen Verben und Ausdrücken. Nach Modalverben nie. Gleiches Subjekt → Infinitiv, verschiedene Subjekte → damit, ohne dass, (an)statt dass.",
+      "examples": [
+        "Ich lerne Deutsch, <b class=\"e\">um</b> in Deutschland <b class=\"e\">zu</b> studieren.",
+        "Er ging, <b class=\"e\">ohne</b> sich <b class=\"e\">zu</b> verabschieden."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Bedeutung</th><th>gleiches Subjekt</th><th>verschiedene Subjekte</th></tr></thead><tbody><tr><th>Zweck</th><td>Ich rufe an, um einen Termin zu vereinbaren.</td><td>Ich rufe an, damit die Firma ein Angebot schickt.</td></tr><tr><th>Einschränkung</th><td>Er ging, ohne sich zu verabschieden.</td><td>Er ging, ohne dass jemand es merkte.</td></tr><tr><th>Alternative</th><td>Statt zu telefonieren, schreibe ich eine Mail.</td><td>Statt dass wir telefonieren, schreibe ich.</td></tr></tbody></table></div><ul class=\"rules\"><li>Trennbare Verben: an<b class=\"e\">zu</b>rufen, ein<b class=\"e\">zu</b>kaufen.</li><li>Infinitiv Perfekt: gelöst zu haben, angekommen zu sein.</li><li>damit geht auch bei gleichem Subjekt: Ich rufe an, damit ich einen Termin bekomme.</li></ul>",
+      "topicIds": ["inf"],
+      "bookChapter": "B2 · Kapitel 3"
+    },
+    {
+      "id": "r_vergl",
+      "group": "satz",
+      "level": "B2",
+      "title": "Vergleichssätze: als, wie, je … desto, als ob",
+      "keywords": "als wie je desto umso als ob als wenn irreal",
+      "short": "Gleichheit mit wie, Ungleichheit mit als. je … desto verbindet zwei Komparative. Irreale Vergleiche stehen im Konjunktiv II.",
+      "examples": [
+        "Es ist teurer, <b class=\"e\">als</b> ich dachte. Es ist so teuer, <b class=\"e\">wie</b> ich dachte.",
+        "<b class=\"e\">Je</b> mehr ich lese, <b class=\"e\">desto</b> besser schreibe ich."
+      ],
+      "bodyHtml": "<ul class=\"rules\"><li><strong>Gleichheit:</strong> (genau)so + Grundform + wie: Es ist so teuer, <b class=\"e\">wie</b> ich dachte.</li><li><strong>Ungleichheit:</strong> Komparativ + als, anders als, nichts anderes als: Es ist teurer, <b class=\"e\">als</b> ich dachte.</li><li><strong>je … desto/umso:</strong> je + Komparativ (Nebensatz, Verb am Ende), desto/umso + Komparativ + Verb: <b class=\"e\">Je</b> länger ich warte, <b class=\"e\">desto</b> nervöser werde ich. Oft konditional: wenn …, dann …</li></ul><p><strong>Irrealer Vergleich</strong> nach Verben wie aussehen, sich fühlen, tun, sich verhalten, es kommt mir vor. Der Vergleichssatz steht immer nach dem Hauptsatz.</p><ul class=\"exs\"><li>Er tut so, <b class=\"e\">als ob</b> er alles <b class=\"e\">wüsste</b>.</li><li>Sie sieht aus, <b class=\"e\">als hätte</b> sie nicht geschlafen.</li><li>Es kommt mir vor, <b class=\"e\">als wenn</b> wir uns schon lange <b class=\"e\">kennen würden</b>.</li></ul>",
+      "topicIds": ["vergl", "komp"],
+      "bookChapter": "B2 · Kapitel 2 und 6"
+    },
+    {
+      "id": "r_rel",
+      "group": "satz",
+      "level": "B1",
+      "basis": true,
+      "title": "Relativsätze",
+      "keywords": "der die das den dem denen dessen deren wo was Relativpronomen",
+      "short": "Genus und Zahl vom Bezugswort, Kasus aus dem Relativsatz. Formen wie der Artikel, außer Dativ Plural denen und Genitiv dessen/deren.",
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th></th><th>mask.</th><th>fem.</th><th>neutr.</th><th>Plural</th></tr></thead><tbody><tr><th>Nom.</th><td>der</td><td>die</td><td>das</td><td>die</td></tr><tr><th>Akk.</th><td>den</td><td>die</td><td>das</td><td>die</td></tr><tr><th>Dat.</th><td>dem</td><td>der</td><td>dem</td><td><b>denen</b></td></tr><tr><th>Gen.</th><td><b>dessen</b></td><td><b>deren</b></td><td><b>dessen</b></td><td><b>deren</b></td></tr></tbody></table></div><ul class=\"rules\"><li>Präposition steht vor dem Relativpronomen: die Kollegin, <b class=\"e\">mit der</b> ich arbeite.</li><li>Orte: wo, wohin, woher; bei Städten und Ländern immer: Sie kommt aus Rabat, <b class=\"e\">wo</b> auch ihre Familie lebt.</li><li>was nach das, etwas, alles, nichts und nach einem ganzen Satz: Alles, <b class=\"e\">was</b> du sagst, stimmt.</li></ul>",
+      "topicIds": ["rel"]
+    },
+    {
+      "id": "r_wer",
+      "group": "satz",
+      "level": "B2",
+      "title": "Relativsätze mit wer",
+      "keywords": "wer wen wem der den dem unbestimmte Person Sprichwort",
+      "short": "wer beschreibt eine unbestimmte Person (= jeder, der …). Der Nebensatz steht vorn, der Hauptsatz beginnt mit der/den/dem.",
+      "examples": [
+        "<b class=\"e\">Wer</b> viel liest, (<b class=\"e\">der</b>) schreibt besser.",
+        "<b class=\"e\">Wem</b> du vertraust, <b class=\"e\">dem</b> erzählst du alles."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Nebensatz</th><th>Hauptsatz</th></tr></thead><tbody><tr><th>Wer viel liest (Nom.),</th><td>(der) weiß viel. (Nom.)</td></tr><tr><th>Wer zu spät kommt (Nom.),</th><td>den bestraft das Leben. (Akk.)</td></tr><tr><th>Wem du vertraust (Dat.),</th><td>dem erzählst du alles. (Dat.)</td></tr><tr><th>Wen das interessiert (Akk.),</th><td>der kann sich melden. (Nom.)</td></tr></tbody></table></div><p>Jedes Pronomen bekommt den Kasus von seinem eigenen Verb. Sind beide gleich, kann der/den/dem wegfallen.</p>",
+      "topicIds": ["wer"],
+      "bookChapter": "B2 · Kapitel 4"
+    },
+    {
+      "id": "r_modsatz",
+      "group": "satz",
+      "level": "B2",
+      "title": "Modalsätze: indem, dadurch, dass",
+      "keywords": "indem dadurch dass ohne dass Mittel Methode wie",
+      "short": "Modalsätze sagen, wie etwas geschieht. indem nennt das Mittel. dadurch, dass ist zweiteilig und oft auch kausal.",
+      "examples": [
+        "Man lernt, <b class=\"e\">indem</b> man übt.",
+        "Die Sprache verschwand <b class=\"e\">dadurch, dass</b> niemand sie weitergab.",
+        "<b class=\"e\">Dadurch, dass</b> er umzog, verlor er den Kontakt."
+      ],
+      "bodyHtml": "<p>indem wird immer zusammengeschrieben. Nicht verwechseln mit dem Relativsatz: das Buch, <b class=\"e\">in dem</b> alles steht. Die nominale Variante ist durch + Akkusativ: <b class=\"e\">durch</b> regelmäßiges Üben.</p>",
+      "topicIds": ["modsatz"],
+      "bookChapter": "B2 · Kapitel 7"
+    },
+    {
+      "id": "r_iq",
+      "group": "satz",
+      "level": "B1",
+      "basis": true,
+      "title": "Indirekte Fragen",
+      "keywords": "ob wann wo wie indirekte Frage höflich",
+      "short": "W-Frage → Fragewort + … + Verb am Ende. Ja/Nein-Frage → ob + … + Verb am Ende.",
+      "examples": [
+        "Können Sie mir sagen, <b class=\"e\">wann</b> der Kurs <b class=\"e\">beginnt</b>?",
+        "Ich weiß nicht, <b class=\"e\">ob</b> das Büro heute <b class=\"e\">geöffnet ist</b>."
+      ],
+      "bodyHtml": "",
+      "topicIds": ["iq"]
+    },
+    {
+      "id": "r_kon1",
+      "group": "satz",
+      "level": "C1",
+      "title": "Konnektoren: Bedingung und Folge",
+      "keywords": "außer wenn es sei denn folglich somit demnach infolgedessen sonst andernfalls dann",
+      "short": "außer wenn und es sei denn schränken eine Aussage ein. folglich, somit, demnach nennen eine Folge, sonst und andernfalls eine negative Folge.",
+      "examples": [
+        "Ich komme, <b class=\"e\">außer wenn</b> es regnet.",
+        "Beeil dich, <b class=\"e\">sonst</b> verpasst du den Zug."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Konnektor</th><th>leitet ein</th><th>Bedeutung</th><th>Beispiel</th></tr></thead><tbody><tr><th>wenn, falls</th><td>Nebensatz</td><td>Bedingung</td><td>Ich komme, wenn ich Zeit habe.</td></tr><tr><th>außer wenn</th><td>Nebensatz</td><td>Einschränkung (= wenn … nicht)</td><td>Ich komme, außer wenn es regnet.</td></tr><tr><th>es sei denn</th><td>Hauptsatz</td><td>Einschränkung</td><td>Ich komme, es sei denn, es regnet.</td></tr><tr><th>dann</th><td>Hauptsatz</td><td>meist positive Folge</td><td>Mach eine Pause, dann geht es besser.</td></tr><tr><th>folglich, somit, demnach, infolgedessen</th><td>Hauptsatz</td><td>Folge</td><td>Er hat gelogen, folglich vertraut ihm niemand.</td></tr><tr><th>sonst, andernfalls</th><td>Hauptsatz</td><td>negative Folge</td><td>Beeil dich, sonst kommst du zu spät.</td></tr></tbody></table></div>",
+      "topicIds": ["kon1"],
+      "bookChapter": "C1 · Kapitel 1"
+    },
+    {
+      "id": "r_kon2",
+      "group": "satz",
+      "level": "C1",
+      "title": "Konnektoren: allerdings, vielmehr, mittlerweile …",
+      "keywords": "allerdings dagegen demgegenüber stattdessen vielmehr bis dahin daraufhin gleichzeitig inzwischen mittlerweile währenddessen",
+      "short": "Diese Konnektoren leiten immer einen Hauptsatz ein und machen Texte flüssiger.",
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Bedeutung</th><th>Konnektor</th><th>Beispiel</th></tr></thead><tbody><tr><th>Einschränkung</th><td>allerdings</td><td>Die Wohnung ist schön. Allerdings ist sie laut.</td></tr><tr><th>Gegensatz</th><td>dagegen, demgegenüber</td><td>Er liebt die Stadt, ich dagegen das Land.</td></tr><tr><th>Alternative</th><td>stattdessen</td><td>Ich wollte fliegen. Stattdessen nahm ich den Zug.</td></tr><tr><th>Korrektur</th><td>vielmehr</td><td>Es ist kein Zufall. Vielmehr steckt Absicht dahinter.</td></tr><tr><th>Zeit</th><td>bis dahin, daraufhin, gleichzeitig, inzwischen, mittlerweile, währenddessen</td><td>Ich habe mich beschwert. Daraufhin bekam ich ein neues Zimmer.</td></tr></tbody></table></div>",
+      "topicIds": ["kon2"],
+      "bookChapter": "C1 · Kapitel 9"
+    },
+    {
+      "id": "r_subjobj",
+      "group": "satz",
+      "level": "C1",
+      "title": "Subjekt- und Objektsätze",
+      "keywords": "dass Satz Infinitivsatz Subjektsatz Objektsatz verbalisieren",
+      "short": "Ein Subjekt oder Akkusativobjekt kann als dass-Satz oder Infinitivsatz formuliert werden. Das macht Texte verbaler und leichter lesbar.",
+      "examples": [
+        "Die Angabe falscher Daten ist verboten. → Es ist verboten, falsche Daten <b class=\"e\">anzugeben</b>.",
+        "Er fürchtet Kritik. → Er fürchtet, <b class=\"e\">kritisiert zu werden</b>."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Nominal</th><th>Verbal</th></tr></thead><tbody><tr><th>Die Angabe falscher Daten ist verboten.</th><td>Es ist verboten, falsche Daten anzugeben.</td></tr><tr><th>Viele fürchten eine Absage.</th><td>Viele fürchten, eine Absage zu bekommen.</td></tr><tr><th>Sie befürchtet die Kritik der Chefin.</th><td>Sie befürchtet, dass die Chefin sie kritisiert. / … von der Chefin kritisiert zu werden.</td></tr></tbody></table></div><p>Infinitivsatz nur, wenn das Subjekt des Nebensatzes im Hauptsatz vorkommt oder man ist. Manchmal muss man dafür ins Passiv wechseln.</p>",
+      "topicIds": ["subjobj"],
+      "bookChapter": "C1 · Kapitel 3"
+    },
+    {
+      "id": "r_weiterf",
+      "group": "satz",
+      "level": "C1",
+      "title": "Weiterführende Nebensätze",
+      "keywords": "was worüber wofür weshalb weswegen kommentieren",
+      "short": "Sie beziehen sich auf die ganze Aussage des Hauptsatzes und kommentieren oder führen sie weiter. Sie stehen immer danach.",
+      "examples": [
+        "Er hat bestanden, <b class=\"e\">was</b> alle überrascht hat.",
+        "Ich werde oft unterbrochen, <b class=\"e\">worüber</b> ich mich ärgere.",
+        "Der Zug fiel aus, <b class=\"e\">weshalb</b> ich zu spät kam."
+      ],
+      "bodyHtml": "<p>Einleitung mit was, wo(r) + Präposition (je nach Verb: sich ärgern über → worüber) oder weshalb / weswegen. Bezieht sich das Pronomen nur auf ein Nomen, ist es ein normaler Relativsatz.</p>",
+      "topicIds": ["weiterf"],
+      "bookChapter": "C1 · Kapitel 3"
+    },
+    {
+      "id": "r_zuals",
+      "group": "satz",
+      "level": "C1",
+      "title": "Negative Konsekutivsätze",
+      "keywords": "zu um zu als dass so dass nicht Folge",
+      "short": "zu + Adjektiv im Hauptsatz drückt aus, dass etwas deshalb nicht passiert. Nebensatz mit um … zu (gleiches Subjekt) oder als dass + Konjunktiv II.",
+      "examples": [
+        "Das Wasser ist <b class=\"e\">zu</b> kalt, <b class=\"e\">um</b> darin <b class=\"e\">zu</b> schwimmen.",
+        "Er ist <b class=\"e\">zu</b> müde, <b class=\"e\">als dass</b> er fahren <b class=\"e\">könnte</b>."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>zu …, um zu / als dass</th><th>so …, dass … nicht</th></tr></thead><tbody><tr><th>Das Wasser ist zu kalt, um zu schwimmen.</th><td>Das Wasser ist so kalt, dass man nicht schwimmen kann.</td></tr><tr><th>Er ist zu müde, als dass er fahren könnte.</th><td>Er ist so müde, dass er nicht fahren kann.</td></tr></tbody></table></div><p>Im Satz mit als dass steht kein nicht: Die Verneinung steckt schon im zu.</p>",
+      "topicIds": ["zuals"],
+      "bookChapter": "C1 · Kapitel 5"
+    },
+    {
+      "id": "r_infz",
+      "group": "satz",
+      "level": "C1",
+      "title": "Infinitivsätze in Gegenwart und Vergangenheit",
+      "keywords": "zu haben zu sein worden zu sein zu werden Infinitiv Perfekt Passiv",
+      "short": "Gleichzeitig: Infinitiv Präsens. Vorher: Infinitiv Perfekt. Beides gibt es aktiv und passiv.",
+      "examples": [
+        "Ich bin froh, die Prüfung <b class=\"e\">bestanden zu haben</b>.",
+        "Er hofft, bald <b class=\"e\">befördert zu werden</b>."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th></th><th>Aktiv</th><th>Passiv</th></tr></thead><tbody><tr><th>Präsens</th><td>zu fragen</td><td>gefragt zu werden</td></tr><tr><th>Perfekt</th><td>gefragt zu haben / gekommen zu sein</td><td>gefragt worden zu sein</td></tr></tbody></table></div><ul class=\"exs\"><li>Sie ist froh, die Prüfung <b class=\"e\">bestanden zu haben</b>.</li><li>Er hofft, bald <b class=\"e\">befördert zu werden</b>.</li><li>Sie erinnert sich, oft <b class=\"e\">getröstet worden zu sein</b>.</li></ul><p>Mit Modalverb im Präsens: Er glaubt, helfen <b class=\"e\">zu können</b>. In der Vergangenheit nimmt man mit Modalverb meist einen dass-Satz.</p>",
+      "topicIds": ["infz", "inf"],
+      "bookChapter": "C1 · Kapitel 6"
+    },
+    {
+      "id": "r_kondc1",
+      "group": "satz",
+      "level": "C1",
+      "title": "Konditionalsätze ohne wenn, Partizipialgruppen",
+      "keywords": "uneingeleitet Verb Position 1 hätte genau betrachtet kurz gesagt abgesehen verglichen angenommen",
+      "short": "Ohne wenn steht das Verb auf Position 1. Partizipialgruppen sind feste, verkürzte Bedingungen.",
+      "examples": [
+        "<b class=\"e\">Hast</b> du Zeit, (dann) komm vorbei.",
+        "<b class=\"e\">Genau betrachtet</b> ist das Problem klein."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>mit wenn</th><th>ohne wenn</th></tr></thead><tbody><tr><th>Wenn du Zeit hast, komm vorbei.</th><td>Hast du Zeit, (dann) komm vorbei.</td></tr><tr><th>Wenn ich das gewusst hätte, …</th><td>Hätte ich das gewusst, …</td></tr><tr><th>Wenn Sie Fragen haben sollten, …</th><td>Sollten Sie Fragen haben, …</td></tr></tbody></table></div><p><strong>Partizipialgruppen:</strong> genau betrachtet, kurz gesagt, anders formuliert, grob geschätzt, im Grunde genommen, streng genommen. Mit Ergänzung: abgesehen von + D, verglichen mit + D, ausgehend von + D, angenommen, dass …</p>",
+      "topicIds": ["kondc1"],
+      "bookChapter": "C1 · Kapitel 10"
+    }
+  ]
+}

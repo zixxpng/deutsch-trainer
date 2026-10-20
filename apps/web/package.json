@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@dt/ai": "workspace:*",
+    "@dt/content": "workspace:*",
     "@dt/core": "workspace:*",
     "@dt/platform": "workspace:*",
     "@dt/ui": "workspace:*",
