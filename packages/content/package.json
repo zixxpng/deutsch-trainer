@@ -12,7 +12,9 @@
       "types": "./dist/bundle.d.ts",
       "default": "./dist/bundle.js"
     },
-    "./ts-hooks": "./scripts/ts-hooks.mjs"
+    "./ts-hooks": "./scripts/ts-hooks.mjs",
+    "./parity": "./src/parity/parity.ts",
+    "./legacy-runtime": "./src/parity/legacy-runtime.ts"
   },
   "scripts": {
     "build": "node --import ./scripts/ts-hooks.mjs src/compiler/cli.ts",

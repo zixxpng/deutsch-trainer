@@ -121,3 +121,18 @@ Template:
 - Affected workstreams: WS-02 (lanes 2c, 2d)
 - Additive or breaking: breaking only for the placeholder type (no released data uses it)
 - Decision: pending
+
+## CCR-022: Where the engine's item memory, recent items and placement ratings live
+- Requested by: WS-02 (lane 2c), 2026-10-20
+- Change: additive optional field `LearnerState.engine?: { items: Record<string, ItemMemory>; seen: Record<string,
+  string[]>; placementRatings?: Partial<Record<"G" | "B2" | "C1", number>> }` (types from `@dt/engine`: per-item
+  answers, mistakes, difficulty adjustment, review state, bank row or snapshot of a generated item), or the decision
+  that `ProgressStore` keeps the engine state as a second derived cache next to `LearnerState`. Zod to match if added.
+- Why: the adaptive engine needs per-item memory (difficulty adjustment `adj`, bank row, the copy of a wrongly answered
+  generated item, the review state until FSRS takes over), the recently drawn keys and the placement's start ratings
+  per tier. `LearnerState.ratings` fits the topic ratings exactly, but `srs: Record<string, CardState>` cannot hold the
+  rest, and `placement` holds a level, not ratings. All of it is derived from the event log (`replay(events)`), except
+  `seen` (a recency filter, not logged). Until decided, `@dt/engine` keeps it in its own `EngineState`.
+- Affected workstreams: WS-02 (lanes 2c, 2d), WS-07 (FSRS state per item), WS-09 (ProgressStore, backup), WS-10
+- Additive or breaking: additive
+- Decision: pending
