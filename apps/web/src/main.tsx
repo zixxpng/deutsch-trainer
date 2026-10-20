@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { startComfort } from "./app/ComfortSettings.js";
 import { createAppRouter } from "./features/registry.js";
 import "@dt/ui/fonts.css";
 import "./styles/index.css";
@@ -27,3 +28,6 @@ if (rootElement) {
     </React.StrictMode>,
   );
 }
+
+// Comfort settings from the device's settings table (the pre-paint script already applied the mirrored values).
+startComfort();

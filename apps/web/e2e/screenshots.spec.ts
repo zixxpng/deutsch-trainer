@@ -74,3 +74,31 @@ test("capture shell screenshots at five widths", async ({ page }, testInfo) => {
     await page.screenshot({ path: `${outDir}/shell-profil-${width}.png`, animations: "disabled" });
   }
 });
+
+test("capture comfort settings screenshots", async ({ browser, baseURL }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "captured once; sizes are set per shot");
+  const variants: { name: string; prefs: Record<string, string> }[] = [
+    { name: "standard", prefs: {} },
+    { name: "high-contrast", prefs: { contrast: "high" } },
+    { name: "xl-wide", prefs: { fontSize: "xl", spacing: "wide" } },
+  ];
+  for (const size of [{ name: "360", width: 360, height: 780 }, ...sizes]) {
+    for (const scheme of ["light", "dark"] as const) {
+      for (const v of variants) {
+        // A fresh context per variant: the device settings table would otherwise carry the previous variant.
+        const context = await browser.newContext({
+          ...(baseURL ? { baseURL } : {}),
+          serviceWorkers: "block",
+          viewport: { width: size.width, height: size.height },
+        });
+        await context.addInitScript((prefs) => localStorage.setItem("dt-comfort", prefs), JSON.stringify(v.prefs));
+        const page = await context.newPage();
+        await page.emulateMedia({ colorScheme: scheme });
+        await page.goto("/dev/comfort");
+        await page.getByRole("heading", { level: 1 }).waitFor();
+        await fullPage(page, `${outDir}/comfort-${v.name}-${size.name}-${scheme}.png`, size.width, size.height);
+        await context.close();
+      }
+    }
+  }
+});

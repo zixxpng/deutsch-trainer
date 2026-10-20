@@ -5,6 +5,8 @@ import { rootRoute } from "../routes/__root.js";
 export const DEV_GALLERY_PATH = "/dev/ui";
 /** SessionLayout inside the real shell (chrome hidden), for the e2e tests and design reviews. */
 export const DEV_SESSION_PATH = "/dev/session";
+/** Comfort settings above a component sample (task 1.6). */
+export const DEV_COMFORT_PATH = "/dev/comfort";
 
 /**
  * The component gallery (WS-01). Not a feature: it has no FeatureManifest, never appears in the nav, and its code
@@ -21,6 +23,11 @@ export const devRoutes: AnyRoute[] = flags.devGallery
         getParentRoute: () => rootRoute,
         path: DEV_SESSION_PATH,
         component: lazyRouteComponent(() => import("./SessionDemoPage.js"), "SessionDemoPage"),
+      }),
+      createRoute({
+        getParentRoute: () => rootRoute,
+        path: DEV_COMFORT_PATH,
+        component: lazyRouteComponent(() => import("./ComfortDemoPage.js"), "ComfortDemoPage"),
       }),
     ]
   : [];
