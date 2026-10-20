@@ -25,16 +25,25 @@ export async function expectNoSeriousA11yViolations(page: Page): Promise<void> {
             .some(
               (a) => a.playState === "running" && a.effect?.getComputedTiming().iterations !== Number.POSITIVE_INFINITY,
             );
-          quiet = busy ? 0 : quiet + 1;
+          // React Aria marks overlays with data-entering/data-exiting until their transition has finished.
+          // An open dialog counts as settled only once it and every ancestor are fully opaque.
+          const dialog = document.querySelector('[role="dialog"], [role="alertdialog"]');
+          let faded = false;
+          for (let e = dialog; e; e = e.parentElement) if (getComputedStyle(e).opacity !== "1") faded = true;
+          const settling = faded || document.querySelector("[data-entering], [data-exiting]") !== null;
+          quiet = busy || settling ? 0 : quiet + 1;
           if (quiet >= 5) done();
           else requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
       }),
   );
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-    .analyze();
+  // While a modal dialog is open, the page behind it is inert and deliberately dimmed by the scrim; on phones part of
+  // it shows below the dialog, and axe would measure that dimmed text. Scan the dialog alone in that case.
+  const modalOpen = (await page.locator('[role="dialog"][aria-modal="true"], [role="alertdialog"]').count()) > 0;
+  const builder = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]);
+  if (modalOpen) builder.include('[role="dialog"], [role="alertdialog"]');
+  const results = await builder.analyze();
   const serious = results.violations
     .filter((v) => v.impact === "serious" || v.impact === "critical")
     .map(
