@@ -1,0 +1,432 @@
+{
+  "id": "B2-5",
+  "level": "B2",
+  "number": 5,
+  "title": "Wer Wissen schafft, macht Wissenschaft",
+  "themes": "Kinder und Wissenschaft, Lügen, Zukunftsvisionen, Schlaf",
+  "intro": {
+    "summary": "Ein Wissensquiz zu Natur, Technik und dem menschlichen Körper: Wie viel Wasser hat die Erde? Warum ist der Himmel blau? Danach überlegt man, wie Wissenschaft unseren Alltag verändert.",
+    "words": [
+      {
+        "lemma": "das Allgemeinwissen",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "Wissen über viele Themen, das man haben sollte"
+      },
+      {
+        "lemma": "die Naturwissenschaft",
+        "kind": "N",
+        "article": "die",
+        "plural": "Naturwissenschaften",
+        "definition": "Wissenschaft wie Physik, Chemie oder Biologie"
+      },
+      {
+        "lemma": "die Forschung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Forschungen",
+        "definition": "systematische Suche nach neuem Wissen"
+      },
+      {
+        "lemma": "die Erfindung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Erfindungen",
+        "definition": "etwas Neues, das jemand entwickelt hat"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Wissenschaft für Kinder",
+      "goal": "einen Text über Experimente für Kinder verstehen",
+      "skills": ["L"],
+      "summary": "Kinder als kleine Forscher: Ein Text über Projekte, in denen schon Kindergartenkinder Experimente machen, Fragen stellen und Phänomene beobachten, damit Begeisterung für Naturwissenschaft früh geweckt wird.",
+      "words": [
+        {
+          "lemma": "das Experiment",
+          "kind": "N",
+          "article": "das",
+          "plural": "Experimente",
+          "definition": "Versuch, mit dem man eine Annahme überprüft"
+        },
+        {
+          "lemma": "das Phänomen",
+          "kind": "N",
+          "article": "das",
+          "plural": "Phänomene",
+          "definition": "auffällige Erscheinung, die man beobachten kann"
+        },
+        {
+          "lemma": "die Begeisterung wecken",
+          "kind": "A",
+          "definition": "jemanden für etwas begeistern"
+        },
+        {
+          "lemma": "durchführen",
+          "kind": "V",
+          "definition": "praktisch machen, z. B. ein Experiment"
+        },
+        {
+          "lemma": "nachvollziehbar",
+          "kind": "Adj",
+          "definition": "so, dass man es verstehen kann"
+        },
+        {
+          "lemma": "die Neugier",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Wunsch, Neues zu erfahren"
+        }
+      ],
+      "redemittel": ["s_erfahr"],
+      "scenarioIds": ["b2-5-experiment"],
+      "reading": {
+        "title": "Warum schwimmt das Ei?",
+        "text": "Im Kindergarten „Sonnenblume“ in Kassel ist dienstags Forschertag. Heute wird untersucht, warum ein Ei in Leitungswasser untergeht, in Salzwasser aber schwimmt. Zuerst werden Vermutungen gesammelt, dann wird ausprobiert: Ein Löffel Salz nach dem anderen wird ins Glas gegeben, bis das Ei langsam nach oben steigt. Die Kinder jubeln. Die Erzieherin erklärt die Sache nicht sofort. „Die Kinder sollen selbst Erklärungen finden“, sagt sie. „Richtig oder falsch ist erst mal nicht so wichtig.“ Wissenschaftler unterstützen solche Projekte, weil Kinder dabei lernen, genau zu beobachten und Fragen zu stellen. Kritiker wenden ein, dass Kinder auch einfach Zeit zum freien Spielen brauchen.",
+        "questions": [
+          {
+            "q": "Was wird am Forschertag untersucht?",
+            "answer": "warum ein Ei in Salzwasser schwimmt",
+            "distractors": ["wie Salz hergestellt wird", "warum Wasser kocht", "wie viel ein Ei wiegt"]
+          },
+          {
+            "q": "Wie wird das Experiment durchgeführt?",
+            "answer": "Salz wird nach und nach ins Wasser gegeben.",
+            "distractors": ["Das Ei wird gekocht.", "Das Wasser wird erhitzt.", "Die Erzieherin macht alles allein."]
+          },
+          {
+            "q": "Warum erklärt die Erzieherin nicht sofort?",
+            "answer": "Die Kinder sollen selbst Erklärungen finden.",
+            "distractors": ["Sie weiß die Antwort nicht.", "Es ist zu schwer für Kinder.", "Die Zeit reicht nicht."]
+          },
+          {
+            "q": "Was wenden Kritiker ein?",
+            "answer": "Kinder brauchen auch Zeit zum freien Spielen.",
+            "distractors": [
+              "Experimente sind zu gefährlich.",
+              "Salz ist ungesund.",
+              "Kinder verstehen keine Naturwissenschaft."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Wer einmal lügt, …",
+      "goal": "ein Radiofeature über Lügen verstehen; eine kurze Geschichte schreiben",
+      "skills": ["H", "W"],
+      "summary": "Ein Radiofeature über das Lügen: Wie oft lügen wir am Tag? Warum lügen Kinder, ab wann können sie es, und sind Notlügen manchmal sogar sozial notwendig? Danach schreibt man eine kurze Geschichte.",
+      "words": [
+        {
+          "lemma": "die Notlüge",
+          "kind": "N",
+          "article": "die",
+          "plural": "Notlügen",
+          "definition": "kleine Lüge, mit der man jemanden schonen will"
+        },
+        {
+          "lemma": "flunkern",
+          "kind": "V",
+          "definition": "nicht ganz die Wahrheit sagen (umgangssprachlich)"
+        },
+        {
+          "lemma": "jemanden täuschen",
+          "kind": "V",
+          "definition": "jemanden absichtlich etwas Falsches glauben lassen"
+        },
+        {
+          "lemma": "ertappen",
+          "kind": "V",
+          "definition": "jemanden bei etwas Verbotenem überraschen"
+        },
+        {
+          "lemma": "das schlechte Gewissen",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "Gefühl, etwas falsch gemacht zu haben"
+        },
+        {
+          "lemma": "ehrlich",
+          "kind": "Adj",
+          "definition": "so, dass man die Wahrheit sagt"
+        }
+      ],
+      "redemittel": ["w_spannung", "s_meinung"],
+      "scenarioIds": ["b2-5-geschichte", "b2-5-notluege"],
+      "reading": {
+        "title": "Die kleine Lüge am Montag",
+        "text": "Studien zufolge lügt ein Erwachsener durchschnittlich zweimal am Tag, meistens ohne böse Absicht. Wer der Kollegin sagt, ihr neuer Haarschnitt sehe toll aus, obwohl er ihm nicht gefällt, will niemanden verletzen. Psychologen nennen solche Notlügen „sozialen Klebstoff“: Sie helfen, Konflikte zu vermeiden. Kinder beginnen etwa mit drei Jahren zu lügen. Das ist kein Grund zur Sorge, sondern ein Zeichen geistiger Entwicklung, denn wer lügt, muss verstehen, dass andere nicht wissen, was man selbst weiß. Problematisch wird es, wenn Lügen zur Gewohnheit werden oder anderen schaden. Dann geht Vertrauen verloren, und das ist schwer zurückzugewinnen.",
+        "questions": [
+          {
+            "q": "Wie oft lügt ein Erwachsener laut Studien?",
+            "answer": "etwa zweimal am Tag",
+            "distractors": ["nie", "zehnmal am Tag", "einmal pro Woche"]
+          },
+          {
+            "q": "Warum nennen Psychologen Notlügen „sozialen Klebstoff“?",
+            "answer": "weil sie helfen, Konflikte zu vermeiden",
+            "distractors": [
+              "weil sie Freundschaften zerstören",
+              "weil nur Kinder sie benutzen",
+              "weil sie verboten sind"
+            ]
+          },
+          {
+            "q": "Was zeigt es, wenn Kinder mit drei Jahren lügen?",
+            "answer": "dass sie sich geistig entwickeln",
+            "distractors": ["dass sie schlecht erzogen sind", "dass sie krank sind", "dass sie zu viel fernsehen"]
+          },
+          {
+            "q": "Wann werden Lügen problematisch?",
+            "answer": "wenn sie zur Gewohnheit werden oder schaden",
+            "distractors": [
+              "wenn sie Kollegen betreffen",
+              "wenn man sie am Montag erzählt",
+              "wenn sie freundlich gemeint sind"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ist da jemand?",
+      "goal": "einen Artikel über eine Zukunftsvision verstehen; eigene Szenarien entwickeln",
+      "skills": ["L", "S"],
+      "summary": "Ein Artikel über eine Zukunftsvision: Was wäre, wenn wir Kontakt zu außerirdischem Leben bekämen? Wie würden Wissenschaft, Politik und Religion reagieren? Man entwickelt eigene Szenarien. Dazu Indefinitpronomen.",
+      "words": [
+        {
+          "lemma": "außerirdisch",
+          "kind": "Adj",
+          "definition": "nicht von der Erde stammend"
+        },
+        {
+          "lemma": "das Szenario",
+          "kind": "N",
+          "article": "das",
+          "plural": "Szenarien",
+          "definition": "mögliche Entwicklung in der Zukunft"
+        },
+        {
+          "lemma": "das Universum",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "das Weltall mit allen Sternen und Planeten"
+        },
+        {
+          "lemma": "die Spekulation",
+          "kind": "N",
+          "article": "die",
+          "plural": "Spekulationen",
+          "definition": "Vermutung ohne sichere Grundlage"
+        },
+        {
+          "lemma": "nachweisen",
+          "kind": "V",
+          "definition": "beweisen, dass etwas existiert oder stimmt"
+        },
+        {
+          "lemma": "die Wahrscheinlichkeit",
+          "kind": "N",
+          "article": "die",
+          "plural": "Wahrscheinlichkeiten",
+          "definition": "wie sicher es ist, dass etwas passiert"
+        }
+      ],
+      "redemittel": ["s_vermut"],
+      "scenarioIds": ["b2-5-szenario"],
+      "reading": {
+        "title": "Hört uns irgendwer?",
+        "text": "Seit über sechzig Jahren suchen Astronomen nach Signalen aus dem All. Bisher hat niemand eine Nachricht empfangen, die eindeutig von Außerirdischen stammt. Trotzdem halten viele Forscher es für wahrscheinlich, dass es irgendwo im Universum Leben gibt, denn allein unsere Galaxie hat Milliarden von Planeten. Ob dieses Leben intelligent ist, weiß aber keiner. Und selbst wenn irgendwann jemand antworten sollte: Eine Nachricht wäre wegen der riesigen Entfernungen vielleicht Hunderte von Jahren unterwegs. Ein Gespräch, wie wir es kennen, wäre also nicht möglich. Manche Wissenschaftler warnen sogar davor, selbst Signale ins All zu senden, weil man nicht wissen kann, wer sie empfängt.",
+        "questions": [
+          {
+            "q": "Wie lange suchen Astronomen schon nach Signalen?",
+            "answer": "seit über sechzig Jahren",
+            "distractors": ["seit zehn Jahren", "seit dem Mittelalter", "seit letztem Jahr"]
+          },
+          {
+            "q": "Warum halten Forscher Leben im All für wahrscheinlich?",
+            "answer": "weil es Milliarden von Planeten gibt",
+            "distractors": [
+              "weil sie schon Signale empfangen haben",
+              "weil Außerirdische die Erde besucht haben",
+              "weil es auf dem Mond Wasser gibt"
+            ]
+          },
+          {
+            "q": "Warum wäre ein normales Gespräch nicht möglich?",
+            "answer": "Nachrichten wären sehr lange unterwegs.",
+            "distractors": [
+              "Außerirdische hätten keine Sprache.",
+              "Die Technik ist verboten.",
+              "Niemand würde zuhören."
+            ]
+          },
+          {
+            "q": "Wovor warnen manche Wissenschaftler?",
+            "answer": "selbst Signale ins All zu senden",
+            "distractors": ["weiter zu forschen", "Teleskope zu bauen", "über Außerirdische zu sprechen"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Gute Nacht!",
+      "goal": "ein Interview zum Thema Büroschlaf verstehen; einen Leserbrief schreiben",
+      "skills": ["H", "W"],
+      "summary": "Ein Interview zum Thema Büroschlaf: Ein kurzer Mittagsschlaf steigert die Leistungsfähigkeit, trotzdem ist er in vielen Firmen tabu. Man schreibt einen Leserbrief dazu.",
+      "words": [
+        {
+          "lemma": "das Nickerchen",
+          "kind": "N",
+          "article": "das",
+          "plural": "Nickerchen",
+          "definition": "kurzer Schlaf am Tag"
+        },
+        {
+          "lemma": "die Leistungsfähigkeit",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "wie viel man körperlich oder geistig leisten kann"
+        },
+        {
+          "lemma": "der Biorhythmus",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "innere Uhr des Körpers"
+        },
+        {
+          "lemma": "das Leistungstief",
+          "kind": "N",
+          "article": "das",
+          "plural": "Leistungstiefs",
+          "definition": "Zeit, in der man weniger leisten kann"
+        },
+        {
+          "lemma": "ausgeschlafen",
+          "kind": "Adj",
+          "definition": "nach genug Schlaf wach und erholt"
+        },
+        {
+          "lemma": "der Ruheraum",
+          "kind": "N",
+          "article": "der",
+          "plural": "Ruheräume",
+          "definition": "Raum zum Ausruhen"
+        }
+      ],
+      "redemittel": ["w_leser", "s_meinung"],
+      "scenarioIds": ["b2-5-leserbrief"],
+      "reading": {
+        "title": "Zwanzig Minuten Pause",
+        "text": "In einer Hamburger Werbeagentur gibt es seit einem Jahr einen Ruheraum mit zwei Liegen und Ohrstöpseln. Wer möchte, darf sich nach dem Mittagessen zwanzig Minuten hinlegen. Am Anfang wurde das Angebot kaum genutzt, weil niemand als faul gelten wollte. Erst als der Chef selbst regelmäßig einen Mittagsschlaf machte, änderte sich das. Heute ist der Raum mittags oft besetzt. Schlafforscher bestätigen den Nutzen: Nach dem Mittagessen hat der Körper ein natürliches Leistungstief, und ein kurzes Nickerchen kann Konzentration und Stimmung verbessern. Wichtig ist allerdings, nicht länger als etwa zwanzig Minuten zu schlafen, sonst fühlt man sich danach müder als vorher.",
+        "questions": [
+          {
+            "q": "Warum wurde der Ruheraum am Anfang kaum genutzt?",
+            "answer": "Niemand wollte als faul gelten.",
+            "distractors": ["Die Liegen waren unbequem.", "Er war zu weit weg.", "Der Chef hatte es verboten."]
+          },
+          {
+            "q": "Was änderte die Situation?",
+            "answer": "Der Chef machte selbst Mittagsschlaf.",
+            "distractors": [
+              "Es gab neue Regeln.",
+              "Die Mitarbeiter bekamen Geld dafür.",
+              "Ein Arzt hielt einen Vortrag."
+            ]
+          },
+          {
+            "q": "Warum ist man nach dem Mittagessen müde?",
+            "answer": "Der Körper hat ein natürliches Leistungstief.",
+            "distractors": [
+              "Man hat zu viel gegessen.",
+              "Die Büros sind zu warm.",
+              "Man hat nachts zu wenig geschlafen."
+            ]
+          },
+          {
+            "q": "Was passiert bei zu langem Schlaf?",
+            "answer": "Man fühlt sich danach müder.",
+            "distractors": ["Man kann nachts besser schlafen.", "Man arbeitet schneller.", "Man bekommt Kopfschmerzen."]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Passiv und Passiversatzformen",
+      "refId": "r_passiv",
+      "practice": [
+        {
+          "topicId": "passiv",
+          "generatorIdx": [0, 1, 2]
+        },
+        {
+          "topicId": "passersatz"
+        }
+      ]
+    },
+    {
+      "title": "Indefinitpronomen",
+      "refId": "r_indef",
+      "practice": [
+        {
+          "topicId": "indef"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Albert Einstein",
+    "summary": "Physiker (1879 in Ulm geboren, 1955 in Princeton gestorben), der mit der Relativitätstheorie unser Verständnis von Raum, Zeit und Energie veränderte (E = mc²). 1921 bekam er den Nobelpreis für Physik. Als Jude verließ er Deutschland 1933 und lebte in den USA. Er setzte sich für Frieden und gegen Atomwaffen ein."
+  },
+  "film": {
+    "title": "An der Nase herumgeführt",
+    "summary": "Ein Film darüber, wie leicht sich unser Gehirn täuschen lässt: optische Täuschungen, Zaubertricks und falsche Erinnerungen zeigen, dass wir nicht immer wahrnehmen, was wirklich da ist.",
+    "words": [
+      {
+        "lemma": "jemanden an der Nase herumführen",
+        "kind": "A",
+        "definition": "jemanden absichtlich täuschen"
+      },
+      {
+        "lemma": "die Täuschung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Täuschungen",
+        "definition": "etwas, das falsch wahrgenommen wird"
+      },
+      {
+        "lemma": "die Wahrnehmung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Wahrnehmungen",
+        "definition": "das, was wir mit den Sinnen aufnehmen"
+      },
+      {
+        "lemma": "der Zaubertrick",
+        "kind": "N",
+        "article": "der",
+        "plural": "Zaubertricks",
+        "definition": "Kunststück, das wie Magie aussieht"
+      }
+    ]
+  },
+  "exam": "Goethe Schreiben Teil 1 (Forumsbeitrag) und telc Leserbrief: Modul 4 · Goethe Lesen: Modul 1 und 3",
+  "strategy": {
+    "title": "Überschriften schaffen Orientierung",
+    "tip": "Gib jedem Absatz vor dem Schreiben eine Überschrift im Kopf. Wenn ein Absatz zwei Überschriften braucht, teile ihn. So bleibt der Text logisch und der Leser findet sich zurecht."
+  },
+  "redemittel": ["w_leser", "w_spannung", "s_vermut"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

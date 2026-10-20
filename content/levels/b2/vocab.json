@@ -1,0 +1,895 @@
+{
+  "level": "B2",
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  },
+  "chapters": {
+    "B2-1": [
+      {
+        "lemma": "die Heimat",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Ort oder Land, wo man sich zu Hause und verwurzelt fühlt"
+      },
+      {
+        "lemma": "auswandern",
+        "kind": "V",
+        "definition": "sein Land verlassen, um dauerhaft in einem anderen Land zu leben"
+      },
+      {
+        "lemma": "der Auswanderer",
+        "kind": "N",
+        "article": "der",
+        "plural": "Auswanderer",
+        "definition": "Person, die ihr Herkunftsland für immer verlassen hat"
+      },
+      {
+        "lemma": "das Heimweh",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "Sehnsucht nach dem Zuhause, wenn man weit weg ist"
+      },
+      {
+        "lemma": "die Muttersprache",
+        "kind": "N",
+        "article": "die",
+        "plural": "Muttersprachen",
+        "definition": "erste Sprache, die man als Kind lernt"
+      },
+      {
+        "lemma": "die Mehrsprachigkeit",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Fähigkeit oder Situation, mehrere Sprachen zu sprechen"
+      },
+      {
+        "lemma": "die Integration",
+        "kind": "N",
+        "article": "die",
+        "plural": "Integrationen",
+        "definition": "Aufnahme von Zugewanderten in die Gesellschaft, mit gleichen Chancen"
+      },
+      {
+        "lemma": "das Missverständnis",
+        "kind": "N",
+        "article": "das",
+        "plural": "Missverständnisse",
+        "definition": "Situation, in der jemand etwas falsch versteht"
+      },
+      {
+        "lemma": "die Herkunft",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Land, Ort oder Familie, aus der jemand stammt"
+      },
+      {
+        "lemma": "sich einleben",
+        "kind": "V",
+        "definition": "sich langsam an eine neue Umgebung gewöhnen"
+      },
+      {
+        "lemma": "die Landessprache",
+        "kind": "N",
+        "article": "die",
+        "plural": "Landessprachen",
+        "definition": "offizielle Sprache eines Landes"
+      },
+      {
+        "lemma": "die Sehnsucht",
+        "kind": "N",
+        "article": "die",
+        "plural": "Sehnsüchte",
+        "definition": "starker Wunsch nach jemandem oder etwas, das fehlt"
+      },
+      {
+        "lemma": "fremd",
+        "kind": "Adj",
+        "definition": "unbekannt, nicht vertraut"
+      }
+    ],
+    "B2-2": [
+      {
+        "lemma": "die Körpersprache",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Mitteilung durch Haltung, Mimik und Gesten"
+      },
+      {
+        "lemma": "die Geste",
+        "kind": "N",
+        "article": "die",
+        "plural": "Gesten",
+        "definition": "Bewegung der Hände oder des Kopfes, die etwas ausdrückt"
+      },
+      {
+        "lemma": "die Mimik",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Ausdruck des Gesichts"
+      },
+      {
+        "lemma": "der Blickkontakt",
+        "kind": "N",
+        "article": "der",
+        "plural": "Blickkontakte",
+        "definition": "wenn sich zwei Menschen in die Augen sehen"
+      },
+      {
+        "lemma": "der Smalltalk",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "lockeres, kurzes Gespräch über einfache Themen"
+      },
+      {
+        "lemma": "das Gegenüber",
+        "kind": "N",
+        "article": "das",
+        "plural": "Gegenüber",
+        "definition": "Person, mit der man gerade spricht"
+      },
+      {
+        "lemma": "die Kritik",
+        "kind": "N",
+        "article": "die",
+        "plural": "Kritiken",
+        "definition": "Beurteilung, die auf Fehler oder Schwächen hinweist"
+      },
+      {
+        "lemma": "konstruktiv",
+        "kind": "Adj",
+        "definition": "hilfreich, weil es zu einer Verbesserung führt"
+      },
+      {
+        "lemma": "der Streit",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "heftige Auseinandersetzung mit Worten"
+      },
+      {
+        "lemma": "sich versöhnen",
+        "kind": "V",
+        "definition": "nach einem Streit wieder Frieden schließen"
+      },
+      {
+        "lemma": "die Fremdsprache",
+        "kind": "N",
+        "article": "die",
+        "plural": "Fremdsprachen",
+        "definition": "Sprache, die nicht die eigene Muttersprache ist"
+      },
+      {
+        "lemma": "der Gesprächspartner",
+        "kind": "N",
+        "article": "der",
+        "plural": "Gesprächspartner",
+        "definition": "Person, mit der man ein Gespräch führt"
+      },
+      {
+        "lemma": "missverstehen",
+        "kind": "V",
+        "definition": "etwas anders verstehen, als es gemeint war"
+      }
+    ],
+    "B2-3": [
+      {
+        "lemma": "die Stellenanzeige",
+        "kind": "N",
+        "article": "die",
+        "plural": "Stellenanzeigen",
+        "definition": "Anzeige, mit der eine Firma eine freie Stelle anbietet"
+      },
+      {
+        "lemma": "die Bewerbung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Bewerbungen",
+        "definition": "Anfrage um eine Stelle mit Anschreiben und Lebenslauf"
+      },
+      {
+        "lemma": "der Lebenslauf",
+        "kind": "N",
+        "article": "der",
+        "plural": "Lebensläufe",
+        "definition": "tabellarische Übersicht über Ausbildung und Berufserfahrung"
+      },
+      {
+        "lemma": "das Vorstellungsgespräch",
+        "kind": "N",
+        "article": "das",
+        "plural": "Vorstellungsgespräche",
+        "definition": "Gespräch, in dem sich Bewerber und Firma kennenlernen"
+      },
+      {
+        "lemma": "die Berufserfahrung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Berufserfahrungen",
+        "definition": "Wissen und Können aus der bisherigen Arbeit"
+      },
+      {
+        "lemma": "das Praktikum",
+        "kind": "N",
+        "article": "das",
+        "plural": "Praktika",
+        "definition": "zeitlich begrenzte Arbeit, um einen Beruf kennenzulernen"
+      },
+      {
+        "lemma": "der Teamgeist",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "Bereitschaft, gut mit anderen zusammenzuarbeiten"
+      },
+      {
+        "lemma": "die Tätigkeit",
+        "kind": "N",
+        "article": "die",
+        "plural": "Tätigkeiten",
+        "definition": "Arbeit, die man regelmäßig ausübt"
+      },
+      {
+        "lemma": "die Absage",
+        "kind": "N",
+        "article": "die",
+        "plural": "Absagen",
+        "definition": "negative Antwort, zum Beispiel auf eine Bewerbung"
+      },
+      {
+        "lemma": "die Zusage",
+        "kind": "N",
+        "article": "die",
+        "plural": "Zusagen",
+        "definition": "positive Antwort, Bestätigung"
+      },
+      {
+        "lemma": "kündigen",
+        "kind": "V",
+        "definition": "einen Arbeits- oder Mietvertrag beenden"
+      },
+      {
+        "lemma": "die Weiterbildung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Weiterbildungen",
+        "definition": "Lernen nach der Ausbildung, um beruflich voranzukommen"
+      },
+      {
+        "lemma": "das Gehalt",
+        "kind": "N",
+        "article": "das",
+        "plural": "Gehälter",
+        "definition": "monatliches Geld, das Angestellte für ihre Arbeit bekommen"
+      }
+    ],
+    "B2-4": [
+      {
+        "lemma": "die Gewalt",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Einsatz von körperlicher Kraft gegen andere"
+      },
+      {
+        "lemma": "die Armut",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Zustand, in dem jemand zu wenig Geld zum Leben hat"
+      },
+      {
+        "lemma": "bedürftig",
+        "kind": "Adj",
+        "definition": "arm und auf Hilfe angewiesen"
+      },
+      {
+        "lemma": "die Sucht",
+        "kind": "N",
+        "article": "die",
+        "plural": "Süchte",
+        "definition": "starke Abhängigkeit, zum Beispiel von Alkohol oder dem Internet"
+      },
+      {
+        "lemma": "abhängig",
+        "kind": "Adj",
+        "definition": "nicht ohne jemanden oder etwas leben oder handeln können"
+      },
+      {
+        "lemma": "die Gesellschaft",
+        "kind": "N",
+        "article": "die",
+        "plural": "Gesellschaften",
+        "definition": "alle Menschen, die zusammen in einem Land leben"
+      },
+      {
+        "lemma": "das Ehrenamt",
+        "kind": "N",
+        "article": "das",
+        "plural": "Ehrenämter",
+        "definition": "Tätigkeit, die man freiwillig und ohne Bezahlung macht"
+      },
+      {
+        "lemma": "die Gleichberechtigung",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "gleiche Rechte für alle, zum Beispiel für Frauen und Männer"
+      },
+      {
+        "lemma": "das Vorurteil",
+        "kind": "N",
+        "article": "das",
+        "plural": "Vorurteile",
+        "definition": "feste Meinung über eine Gruppe, ohne sie wirklich zu kennen"
+      },
+      {
+        "lemma": "der Respekt",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "Achtung vor anderen Menschen"
+      },
+      {
+        "lemma": "die Lebensmittel",
+        "kind": "N",
+        "article": "die",
+        "pluralOnly": true,
+        "definition": "Dinge, die man isst und trinkt"
+      },
+      {
+        "lemma": "spenden",
+        "kind": "V",
+        "definition": "Geld oder Dinge schenken, um anderen zu helfen"
+      },
+      {
+        "lemma": "benachteiligt",
+        "kind": "Adj",
+        "definition": "schlechter behandelt oder gestellt als andere"
+      }
+    ],
+    "B2-5": [
+      {
+        "lemma": "die Wissenschaft",
+        "kind": "N",
+        "article": "die",
+        "plural": "Wissenschaften",
+        "definition": "systematische Forschung, um neues Wissen zu gewinnen"
+      },
+      {
+        "lemma": "der Forscher",
+        "kind": "N",
+        "article": "der",
+        "plural": "Forscher",
+        "definition": "Person, die wissenschaftlich arbeitet"
+      },
+      {
+        "lemma": "das Experiment",
+        "kind": "N",
+        "article": "das",
+        "plural": "Experimente",
+        "definition": "Versuch, mit dem man eine Annahme überprüft"
+      },
+      {
+        "lemma": "das Phänomen",
+        "kind": "N",
+        "article": "das",
+        "plural": "Phänomene",
+        "definition": "auffällige Erscheinung, die man beobachten kann"
+      },
+      {
+        "lemma": "die Lüge",
+        "kind": "N",
+        "article": "die",
+        "plural": "Lügen",
+        "definition": "Aussage, von der man weiß, dass sie nicht wahr ist"
+      },
+      {
+        "lemma": "die Wahrheit",
+        "kind": "N",
+        "article": "die",
+        "plural": "Wahrheiten",
+        "definition": "das, was tatsächlich stimmt"
+      },
+      {
+        "lemma": "die Erkenntnis",
+        "kind": "N",
+        "article": "die",
+        "plural": "Erkenntnisse",
+        "definition": "neues Wissen, das man durch Nachdenken oder Forschung gewinnt"
+      },
+      {
+        "lemma": "beweisen",
+        "kind": "V",
+        "definition": "zeigen, dass etwas wahr ist"
+      },
+      {
+        "lemma": "die Hypothese",
+        "kind": "N",
+        "article": "die",
+        "plural": "Hypothesen",
+        "definition": "Annahme, die noch überprüft werden muss"
+      },
+      {
+        "lemma": "der Mittagsschlaf",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "kurzer Schlaf am frühen Nachmittag"
+      },
+      {
+        "lemma": "die Leistungsfähigkeit",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "wie viel man körperlich oder geistig leisten kann"
+      },
+      {
+        "lemma": "erforschen",
+        "kind": "V",
+        "definition": "etwas genau wissenschaftlich untersuchen"
+      },
+      {
+        "lemma": "die Neugier",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Wunsch, Neues zu wissen und zu entdecken"
+      }
+    ],
+    "B2-6": [
+      {
+        "lemma": "der Onlinehandel",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "Verkauf von Waren über das Internet"
+      },
+      {
+        "lemma": "die Ware",
+        "kind": "N",
+        "article": "die",
+        "plural": "Waren",
+        "definition": "Produkt, das verkauft wird"
+      },
+      {
+        "lemma": "die Lieferung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Lieferungen",
+        "definition": "das Bringen einer bestellten Ware"
+      },
+      {
+        "lemma": "das Widerrufsrecht",
+        "kind": "N",
+        "article": "das",
+        "plural": "Widerrufsrechte",
+        "definition": "Recht, einen Kauf innerhalb einer Frist rückgängig zu machen"
+      },
+      {
+        "lemma": "die Rücksendung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Rücksendungen",
+        "definition": "das Zurückschicken einer Ware"
+      },
+      {
+        "lemma": "die Durchwahl",
+        "kind": "N",
+        "article": "die",
+        "plural": "Durchwahlen",
+        "definition": "direkte Telefonnummer einer Person in einer Firma"
+      },
+      {
+        "lemma": "das Arbeitsklima",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "Stimmung und Umgang unter Kollegen"
+      },
+      {
+        "lemma": "der Umgang",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "Art, wie man mit Menschen oder Dingen umgeht"
+      },
+      {
+        "lemma": "die Prüfungsangst",
+        "kind": "N",
+        "article": "die",
+        "plural": "Prüfungsängste",
+        "definition": "starke Nervosität vor oder in einer Prüfung"
+      },
+      {
+        "lemma": "die Vorbereitung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Vorbereitungen",
+        "definition": "alles, was man vorher tut, um bereit zu sein"
+      },
+      {
+        "lemma": "sich beschweren",
+        "kind": "V",
+        "definition": "sagen oder schreiben, dass man mit etwas unzufrieden ist"
+      },
+      {
+        "lemma": "ausrichten",
+        "kind": "V",
+        "definition": "eine Nachricht an jemanden weitergeben"
+      },
+      {
+        "lemma": "die Rechnung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Rechnungen",
+        "definition": "Dokument, auf dem steht, wie viel man bezahlen muss"
+      }
+    ],
+    "B2-7": [
+      {
+        "lemma": "das Weltkulturerbe",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "von der UNESCO geschützte Kultur- oder Naturstätte"
+      },
+      {
+        "lemma": "die Sehenswürdigkeit",
+        "kind": "N",
+        "article": "die",
+        "plural": "Sehenswürdigkeiten",
+        "definition": "bekannter Ort, den man besichtigen sollte"
+      },
+      {
+        "lemma": "der Kunstraub",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "Diebstahl von Kunstwerken"
+      },
+      {
+        "lemma": "der Täter",
+        "kind": "N",
+        "article": "der",
+        "plural": "Täter",
+        "definition": "Person, die eine Straftat begangen hat"
+      },
+      {
+        "lemma": "das Gemälde",
+        "kind": "N",
+        "article": "das",
+        "plural": "Gemälde",
+        "definition": "mit Farben gemaltes Bild"
+      },
+      {
+        "lemma": "das Sprachensterben",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "Verschwinden von Sprachen, weil niemand sie mehr spricht"
+      },
+      {
+        "lemma": "aussterben",
+        "kind": "V",
+        "definition": "ganz verschwinden, weil es keine Nachkommen mehr gibt"
+      },
+      {
+        "lemma": "die Rezension",
+        "kind": "N",
+        "article": "die",
+        "plural": "Rezensionen",
+        "definition": "kritische Besprechung eines Buches oder Films"
+      },
+      {
+        "lemma": "der Roman",
+        "kind": "N",
+        "article": "der",
+        "plural": "Romane",
+        "definition": "längere erzählende Geschichte in Buchform"
+      },
+      {
+        "lemma": "die Handlung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Handlungen",
+        "definition": "das, was in einer Geschichte passiert"
+      },
+      {
+        "lemma": "die Ausstellung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Ausstellungen",
+        "definition": "öffentliche Präsentation von Kunst oder Objekten"
+      },
+      {
+        "lemma": "besichtigen",
+        "kind": "V",
+        "definition": "etwas ansehen, um es kennenzulernen"
+      },
+      {
+        "lemma": "das Kunstwerk",
+        "kind": "N",
+        "article": "das",
+        "plural": "Kunstwerke",
+        "definition": "Werk eines Künstlers, zum Beispiel ein Bild oder eine Skulptur"
+      }
+    ],
+    "B2-8": [
+      {
+        "lemma": "das Ereignis",
+        "kind": "N",
+        "article": "das",
+        "plural": "Ereignisse",
+        "definition": "wichtiges Geschehen"
+      },
+      {
+        "lemma": "das Mittelalter",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "Epoche in Europa, etwa von 500 bis 1500"
+      },
+      {
+        "lemma": "die Teilung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Teilungen",
+        "definition": "Trennung in mehrere Teile, zum Beispiel eines Landes"
+      },
+      {
+        "lemma": "die Mauer",
+        "kind": "N",
+        "article": "die",
+        "plural": "Mauern",
+        "definition": "Wand aus Stein; in Berlin die Grenze zwischen Ost und West (1961–1989)"
+      },
+      {
+        "lemma": "der Mauerfall",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "Öffnung der Berliner Mauer am 9. November 1989"
+      },
+      {
+        "lemma": "die Wiedervereinigung",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "erneute Vereinigung von Bundesrepublik und DDR im Jahr 1990"
+      },
+      {
+        "lemma": "der Zeitzeuge",
+        "kind": "N",
+        "article": "der",
+        "plural": "Zeitzeugen",
+        "definition": "Person, die ein historisches Ereignis selbst erlebt hat"
+      },
+      {
+        "lemma": "der Irrtum",
+        "kind": "N",
+        "article": "der",
+        "plural": "Irrtümer",
+        "definition": "falsche Annahme oder Meinung"
+      },
+      {
+        "lemma": "die Grenze",
+        "kind": "N",
+        "article": "die",
+        "plural": "Grenzen",
+        "definition": "Linie, die zwei Länder oder Gebiete trennt"
+      },
+      {
+        "lemma": "die Epoche",
+        "kind": "N",
+        "article": "die",
+        "plural": "Epochen",
+        "definition": "längerer Zeitabschnitt in der Geschichte"
+      },
+      {
+        "lemma": "erfinden",
+        "kind": "V",
+        "definition": "etwas Neues entwickeln, das es vorher nicht gab"
+      },
+      {
+        "lemma": "die Chronik",
+        "kind": "N",
+        "article": "die",
+        "plural": "Chroniken",
+        "definition": "Aufzeichnung von Ereignissen in zeitlicher Reihenfolge"
+      },
+      {
+        "lemma": "die Flucht",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "das Fliehen vor einer Gefahr oder aus einem Land"
+      }
+    ],
+    "B2-9": [
+      {
+        "lemma": "das Gefühl",
+        "kind": "N",
+        "article": "das",
+        "plural": "Gefühle",
+        "definition": "innere Empfindung wie Freude, Angst oder Wut"
+      },
+      {
+        "lemma": "die Wirkung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Wirkungen",
+        "definition": "Effekt, den etwas auf jemanden hat"
+      },
+      {
+        "lemma": "die Stimmung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Stimmungen",
+        "definition": "Gefühlslage einer Person oder Gruppe"
+      },
+      {
+        "lemma": "die Angst",
+        "kind": "N",
+        "article": "die",
+        "plural": "Ängste",
+        "definition": "Gefühl, bedroht zu sein"
+      },
+      {
+        "lemma": "die Entscheidung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Entscheidungen",
+        "definition": "Wahl zwischen mehreren Möglichkeiten"
+      },
+      {
+        "lemma": "sich entscheiden",
+        "kind": "V",
+        "definition": "eine Wahl treffen"
+      },
+      {
+        "lemma": "die Empörung",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "starker Ärger über etwas Ungerechtes"
+      },
+      {
+        "lemma": "die Erleichterung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Erleichterungen",
+        "definition": "angenehmes Gefühl, wenn eine Sorge vorbei ist"
+      },
+      {
+        "lemma": "das Gedicht",
+        "kind": "N",
+        "article": "das",
+        "plural": "Gedichte",
+        "definition": "kurzer Text in Versen, oft mit Reimen"
+      },
+      {
+        "lemma": "der Blutdruck",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "Druck des Blutes in den Adern"
+      },
+      {
+        "lemma": "beruhigen",
+        "kind": "V",
+        "definition": "jemanden ruhig machen"
+      },
+      {
+        "lemma": "die Gänsehaut",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Haut mit kleinen Punkten, zum Beispiel bei Kälte oder starken Gefühlen"
+      },
+      {
+        "lemma": "das Bauchgefühl",
+        "kind": "N",
+        "article": "das",
+        "plural": "Bauchgefühle",
+        "definition": "spontane Ahnung, ohne lange nachzudenken"
+      }
+    ],
+    "B2-10": [
+      {
+        "lemma": "der Roboter",
+        "kind": "N",
+        "article": "der",
+        "plural": "Roboter",
+        "definition": "Maschine, die automatisch Aufgaben ausführt"
+      },
+      {
+        "lemma": "die künstliche Intelligenz",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Computerprogramme, die Aufgaben lösen, für die man sonst Denken braucht"
+      },
+      {
+        "lemma": "die Telemedizin",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "ärztliche Betreuung über Video oder digitale Geräte"
+      },
+      {
+        "lemma": "der Patient",
+        "kind": "N",
+        "article": "der",
+        "plural": "Patienten",
+        "definition": "Person, die ärztlich behandelt wird"
+      },
+      {
+        "lemma": "die Entwicklung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Entwicklungen",
+        "definition": "Veränderung, Fortschritt"
+      },
+      {
+        "lemma": "der Arbeitsmarkt",
+        "kind": "N",
+        "article": "der",
+        "plural": "Arbeitsmärkte",
+        "definition": "Angebot und Nachfrage nach Arbeitskräften"
+      },
+      {
+        "lemma": "die Prognose",
+        "kind": "N",
+        "article": "die",
+        "plural": "Prognosen",
+        "definition": "Vorhersage über die Zukunft"
+      },
+      {
+        "lemma": "der Fortschritt",
+        "kind": "N",
+        "article": "der",
+        "plural": "Fortschritte",
+        "definition": "Entwicklung zu etwas Besserem"
+      },
+      {
+        "lemma": "selbstfahrend",
+        "kind": "Adj",
+        "definition": "fährt ohne Fahrer, zum Beispiel ein Auto"
+      },
+      {
+        "lemma": "ersetzen",
+        "kind": "V",
+        "definition": "an die Stelle von jemandem oder etwas treten"
+      },
+      {
+        "lemma": "die Herausforderung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Herausforderungen",
+        "definition": "schwierige Aufgabe"
+      },
+      {
+        "lemma": "das Szenario",
+        "kind": "N",
+        "article": "das",
+        "plural": "Szenarien",
+        "definition": "mögliche Entwicklung in der Zukunft"
+      },
+      {
+        "lemma": "die Erfindung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Erfindungen",
+        "definition": "etwas Neues, das jemand entwickelt hat"
+      }
+    ]
+  }
+}

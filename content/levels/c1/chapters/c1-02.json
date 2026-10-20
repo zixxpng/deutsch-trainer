@@ -1,0 +1,436 @@
+{
+  "id": "C1-2",
+  "level": "C1",
+  "number": 2,
+  "title": "Hast du Worte?",
+  "themes": "Erreichbarkeit, Schlagfertigkeit, Sprachen lernen, Dialekte",
+  "intro": {
+    "summary": "Witze und Cartoons: Warum lachen wir? Worüber lacht man in verschiedenen Ländern, und welche Rolle spielen Wortspiele, Ironie und Timing? Man erklärt einen Witz, ohne die Pointe zu zerstören.",
+    "words": [
+      {
+        "lemma": "die Pointe",
+        "kind": "N",
+        "article": "die",
+        "plural": "Pointen",
+        "definition": "überraschender, witziger Schluss eines Witzes"
+      },
+      {
+        "lemma": "die Ironie",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Ausdrucksweise, bei der man das Gegenteil von dem meint, was man sagt"
+      },
+      {
+        "lemma": "das Wortspiel",
+        "kind": "N",
+        "article": "das",
+        "plural": "Wortspiele",
+        "definition": "witziges Spiel mit der Bedeutung oder dem Klang von Wörtern"
+      },
+      {
+        "lemma": "schwarzer Humor",
+        "kind": "A",
+        "definition": "Humor über ernste oder traurige Themen"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Immer erreichbar",
+      "goal": "Vor- und Nachteile moderner Medien herausarbeiten; Meinungen wiedergeben",
+      "skills": ["S", "L"],
+      "summary": "Immer erreichbar: Ein Artikel mit Stimmen von Fachleuten über Vor- und Nachteile moderner Kommunikationsmittel. Man arbeitet die Positionen heraus und gibt Meinungen anderer mit laut, zufolge, nach, wie-Sätzen und Konjunktiv I wieder.",
+      "words": [
+        {
+          "lemma": "die Reizüberflutung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Reizüberflutungen",
+          "definition": "zu viele Eindrücke auf einmal"
+        },
+        {
+          "lemma": "der Zugriff",
+          "kind": "N",
+          "article": "der",
+          "plural": "Zugriffe",
+          "definition": "Möglichkeit, an Daten oder Informationen zu kommen"
+        },
+        {
+          "lemma": "die Auszeit",
+          "kind": "N",
+          "article": "die",
+          "plural": "Auszeiten",
+          "definition": "bewusste Pause"
+        },
+        {
+          "lemma": "jemandem zufolge",
+          "kind": "A",
+          "definition": "nach der Aussage von jemandem"
+        },
+        {
+          "lemma": "laut",
+          "kind": "A",
+          "definition": "nach Angaben von (laut der Studie)"
+        },
+        {
+          "lemma": "wiedergeben",
+          "kind": "V",
+          "definition": "mit eigenen Worten berichten, was jemand gesagt hat"
+        }
+      ],
+      "redemittel": ["w_zusammen", "s_meinung"],
+      "scenarioIds": ["c1-2-medien"],
+      "reading": {
+        "title": "Vernetzt, aber nicht verbunden?",
+        "text": "Kaum eine Erfindung hat unseren Alltag so grundlegend verändert wie das Smartphone. Laut einer aktuellen Umfrage fühlen sich zwei Drittel der Befragten durch die permanente Erreichbarkeit unter Druck gesetzt. Der Medienpsychologe Tobias Vogt gibt jedoch zu bedenken, dass dieselben Geräte für viele Menschen eine wichtige Brücke zu Familie und Freunden darstellten, insbesondere für jene, die weit entfernt von ihren Angehörigen lebten. Wie Vogt betont, liege das Problem nicht in der Technik selbst, sondern im fehlenden Umgang mit ihr. Einer Studie der Universität Mannheim zufolge sind Menschen, die feste handyfreie Zeiten einplanen, zufriedener als jene, die das Gerät ständig griffbereit haben. Vogt plädiert daher für digitale Mündigkeit statt Verzicht.",
+        "questions": [
+          {
+            "q": "Was gibt die Umfrage an?",
+            "answer": "Zwei Drittel fühlen sich durch Erreichbarkeit unter Druck gesetzt.",
+            "distractors": [
+              "Zwei Drittel besitzen kein Smartphone.",
+              "Die meisten wollen ganz verzichten.",
+              "Niemand fühlt sich gestresst."
+            ]
+          },
+          {
+            "q": "Welchen Vorteil nennt Vogt?",
+            "answer": "Smartphones verbinden Menschen mit weit entfernten Angehörigen.",
+            "distractors": [
+              "Smartphones sparen Geld.",
+              "Smartphones verbessern den Schlaf.",
+              "Smartphones ersetzen Bücher."
+            ]
+          },
+          {
+            "q": "Wo liegt laut Vogt das eigentliche Problem?",
+            "answer": "im fehlenden Umgang mit der Technik",
+            "distractors": ["in der Technik selbst", "in den hohen Preisen", "in der schlechten Netzabdeckung"]
+          },
+          {
+            "q": "Wofür plädiert Vogt?",
+            "answer": "für digitale Mündigkeit statt Verzicht",
+            "distractors": ["für ein Handyverbot", "für mehr Smartphones in Schulen", "für staatliche Kontrolle"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Gib Contra!",
+      "goal": "Strategien zur Schlagfertigkeit zusammenfassen",
+      "skills": ["H", "S"],
+      "summary": "Gib Contra!: Ein Interview mit einem Kommunikationstrainer über Schlagfertigkeit: wie man auf unfaire Bemerkungen reagiert, ohne aggressiv zu werden, und welche Strategien man trainieren kann.",
+      "words": [
+        {
+          "lemma": "schlagfertig",
+          "kind": "Adj",
+          "definition": "reagiert schnell und treffend mit Worten"
+        },
+        {
+          "lemma": "die Bemerkung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Bemerkungen",
+          "definition": "kurze Äußerung, oft ein Kommentar"
+        },
+        {
+          "lemma": "kontern",
+          "kind": "V",
+          "definition": "schnell und treffend auf einen Angriff antworten"
+        },
+        {
+          "lemma": "sprachlos sein",
+          "kind": "A",
+          "definition": "so überrascht sein, dass man nichts sagen kann"
+        },
+        {
+          "lemma": "die Gelassenheit",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Ruhe in schwierigen Situationen"
+        },
+        {
+          "lemma": "jemanden bloßstellen",
+          "kind": "V",
+          "definition": "jemanden vor anderen lächerlich machen"
+        }
+      ],
+      "redemittel": ["s_disk", "s_kritik"],
+      "scenarioIds": ["c1-2-contra"],
+      "reading": {
+        "title": "Die beste Antwort kommt zu spät",
+        "text": "Fast jeder kennt das: Jemand macht eine spitze Bemerkung, man ist sprachlos, und die perfekte Antwort fällt einem erst Stunden später unter der Dusche ein. Der Kommunikationstrainer Lars Heider beruhigt: Schlagfertigkeit sei keine angeborene Gabe, sondern lasse sich trainieren. Sein wichtigster Rat lautet, sich nicht unter Druck zu setzen, sofort eine geistreiche Antwort zu finden. Oft genüge es, freundlich nachzufragen: „Wie meinen Sie das genau?“ Dadurch müsse der andere seine Bemerkung erklären, was ihm häufig unangenehm sei. Eine weitere Technik sei die Übertreibung: Wer die Kritik mit einem Lächeln noch steigert, nimmt ihr die Schärfe. Vermeiden solle man hingegen Gegenangriffe, die den anderen bloßstellen, denn diese eskalierten fast immer.",
+        "questions": [
+          {
+            "q": "Was sagt Heider über Schlagfertigkeit?",
+            "answer": "Man kann sie trainieren.",
+            "distractors": [
+              "Sie ist angeboren.",
+              "Nur Schauspieler beherrschen sie.",
+              "Man braucht sie im Beruf nicht."
+            ]
+          },
+          {
+            "q": "Was ist sein wichtigster Rat?",
+            "answer": "sich nicht unter Druck zu setzen, sofort eine perfekte Antwort zu finden",
+            "distractors": ["immer sofort zu kontern", "nie zu reagieren", "sich Antworten aufzuschreiben"]
+          },
+          {
+            "q": "Was bewirkt die Nachfrage „Wie meinen Sie das genau?“?",
+            "answer": "Der andere muss seine Bemerkung erklären.",
+            "distractors": [
+              "Das Gespräch wird sofort beendet.",
+              "Man gewinnt die Sympathie aller.",
+              "Der andere entschuldigt sich immer."
+            ]
+          },
+          {
+            "q": "Was sollte man vermeiden?",
+            "answer": "Gegenangriffe, die den anderen bloßstellen",
+            "distractors": ["freundliches Nachfragen", "Übertreibungen mit Humor", "ein Lächeln"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Sprachen lernen",
+      "goal": "einen Fachtext über Sprachenlernen und Spracherwerb kommentieren",
+      "skills": ["L", "W"],
+      "summary": "Sprachen lernen: Ein Fachtext über den Unterschied zwischen ungesteuertem Spracherwerb und gesteuertem Lernen, über Fehler und Korrektur. Man kommentiert den Text. Dazu Nominal- und Verbalstil.",
+      "words": [
+        {
+          "lemma": "der Spracherwerb",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "natürliches Aneignen einer Sprache ohne Unterricht"
+        },
+        {
+          "lemma": "gesteuert",
+          "kind": "Adj",
+          "definition": "durch Unterricht oder Anleitung gelenkt"
+        },
+        {
+          "lemma": "die Fehlerkorrektur",
+          "kind": "N",
+          "article": "die",
+          "plural": "Fehlerkorrekturen",
+          "definition": "das Verbessern von Fehlern"
+        },
+        {
+          "lemma": "die Abweichung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Abweichungen",
+          "definition": "Unterschied zu einer Norm"
+        },
+        {
+          "lemma": "die Sprachkompetenz",
+          "kind": "N",
+          "article": "die",
+          "plural": "Sprachkompetenzen",
+          "definition": "Fähigkeit, eine Sprache zu verwenden"
+        },
+        {
+          "lemma": "implizit",
+          "kind": "Adj",
+          "definition": "nicht direkt ausgesprochen, unbewusst"
+        }
+      ],
+      "redemittel": ["w_these", "w_begr", "w_bsp"],
+      "scenarioIds": ["c1-2-lernen"],
+      "reading": {
+        "title": "Erwerben oder lernen?",
+        "text": "In der Sprachwissenschaft unterscheidet man zwischen dem Erwerb einer Sprache und ihrem Erlernen. Der Erwerb vollzieht sich ungesteuert, etwa wenn Kinder ihre Muttersprache aufnehmen oder Erwachsene im Ausland durch alltäglichen Kontakt Sprachkenntnisse sammeln. Das Lernen hingegen erfolgt gesteuert, zumeist im Unterricht, mit expliziten Regeln und systematischer Übung. Lange galt die Annahme, Fehler müssten möglichst sofort korrigiert werden. Neuere Untersuchungen weisen jedoch darauf hin, dass Fehler ein natürlicher Bestandteil des Lernprozesses sind und Rückschlüsse auf die zugrunde liegenden Hypothesen der Lernenden zulassen. Entscheidend für den Lernerfolg sei weniger die unmittelbare Korrektur als eine große Menge verständlichen sprachlichen Inputs sowie zahlreiche Gelegenheiten zur eigenen Sprachproduktion.",
+        "questions": [
+          {
+            "q": "Wie vollzieht sich der Spracherwerb?",
+            "answer": "ungesteuert, durch Kontakt im Alltag",
+            "distractors": ["nur im Unterricht", "durch das Auswendiglernen von Regeln", "mit Lehrbüchern und Tests"]
+          },
+          {
+            "q": "Was galt lange als richtig?",
+            "answer": "Fehler sofort zu korrigieren",
+            "distractors": ["Fehler zu ignorieren", "Regeln nicht zu erklären", "nur Grammatik zu üben"]
+          },
+          {
+            "q": "Wie sehen neuere Untersuchungen Fehler?",
+            "answer": "als natürlichen Teil des Lernens",
+            "distractors": [
+              "als Zeichen mangelnder Begabung",
+              "als Hindernis, das man vermeiden muss",
+              "als Folge schlechten Unterrichts"
+            ]
+          },
+          {
+            "q": "Was ist laut Text entscheidend für den Lernerfolg?",
+            "answer": "viel verständlicher Input und viele Gelegenheiten zum Sprechen und Schreiben",
+            "distractors": [
+              "möglichst viele Korrekturen",
+              "frühes Lernen vor dem dritten Lebensjahr",
+              "ausschließlich gesteuerter Unterricht"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Sag mal was!",
+      "goal": "Aussagen mit dialektaler Färbung verstehen; einen Leserbrief zum Dialekt schreiben",
+      "skills": ["H", "L", "S", "W"],
+      "summary": "Sag mal was!: Menschen mit dialektaler Färbung erzählen, wann sie Dialekt sprechen und welche Vorurteile es gibt. Man spricht über den Gebrauch von Dialekten, fasst ein Prüfungsgespräch zusammen und schreibt einen Leserbrief zum Thema Dialekt.",
+      "words": [
+        {
+          "lemma": "der Dialekt",
+          "kind": "N",
+          "article": "der",
+          "plural": "Dialekte",
+          "definition": "regionale Form einer Sprache"
+        },
+        {
+          "lemma": "die Mundart",
+          "kind": "N",
+          "article": "die",
+          "plural": "Mundarten",
+          "definition": "anderes Wort für Dialekt"
+        },
+        {
+          "lemma": "das Hochdeutsch",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "Standardsprache ohne regionale Färbung"
+        },
+        {
+          "lemma": "die Färbung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Färbungen",
+          "definition": "hier: leichter regionaler Klang in der Aussprache"
+        },
+        {
+          "lemma": "verpönt",
+          "kind": "Adj",
+          "definition": "nicht gern gesehen, abgelehnt"
+        },
+        {
+          "lemma": "die Zugehörigkeit",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "das Gefühl, zu einer Gruppe zu gehören"
+        }
+      ],
+      "redemittel": ["w_leser", "s_meinung", "w_zusammen"],
+      "scenarioIds": ["c1-2-dialekt"],
+      "reading": {
+        "title": "Dialekt im Büro?",
+        "text": "Wer in Stuttgart, München oder Wien aufwächst, spricht oft zwei Varietäten des Deutschen: den Dialekt der Region und die Standardsprache. Lange galt Dialekt als Zeichen mangelnder Bildung und war in Schulen und Büros verpönt. Inzwischen hat sich das Bild gewandelt. Sprachforscher betonen, dass Dialektsprecher von klein auf zwischen Sprachformen wechseln und dadurch ein besonderes Sprachgefühl entwickeln. Zudem stiften Dialekte Identität und Zugehörigkeit: Im Gespräch mit Kunden aus der Region kann eine vertraute Färbung Vertrauen schaffen. Dennoch berichten viele, dass sie in Bewerbungsgesprächen bewusst Hochdeutsch sprechen, aus Sorge, als weniger kompetent wahrgenommen zu werden.",
+        "questions": [
+          {
+            "q": "Wie galt Dialekt lange Zeit?",
+            "answer": "als Zeichen mangelnder Bildung",
+            "distractors": ["als besonders elegant", "als Voraussetzung für Karriere", "als Fremdsprache"]
+          },
+          {
+            "q": "Welchen Vorteil haben Dialektsprecher laut Forschern?",
+            "answer": "Sie entwickeln ein besonderes Sprachgefühl.",
+            "distractors": [
+              "Sie lernen schneller Englisch.",
+              "Sie verdienen mehr Geld.",
+              "Sie brauchen keinen Deutschunterricht."
+            ]
+          },
+          {
+            "q": "Wann kann Dialekt Vertrauen schaffen?",
+            "answer": "im Gespräch mit Kunden aus der Region",
+            "distractors": ["in internationalen Konferenzen", "in schriftlichen Berichten", "in Bewerbungsgesprächen"]
+          },
+          {
+            "q": "Warum sprechen viele im Bewerbungsgespräch Hochdeutsch?",
+            "answer": "aus Sorge, weniger kompetent zu wirken",
+            "distractors": [
+              "weil Dialekt verboten ist",
+              "weil sie keinen Dialekt können",
+              "weil die Firmen es verlangen"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Möglichkeiten der Redewiedergabe",
+      "refId": "r_rede",
+      "practice": [
+        {
+          "topicId": "rede"
+        },
+        {
+          "topicId": "konj1"
+        }
+      ]
+    },
+    {
+      "title": "Nominal- und Verbalstil",
+      "refId": "r_nvc1",
+      "practice": [
+        {
+          "topicId": "nom"
+        },
+        {
+          "topicId": "nvtk"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "LaBrassBanda",
+    "summary": "Eine Band aus Bayern, die traditionelle Blasmusik mit Techno, Reggae und Punk verbindet und auf Bairisch singt, oft barfuß auf der Bühne. 2013 nahm sie am deutschen Vorentscheid zum Eurovision Song Contest teil. Die Band zeigt, dass Dialekt und Tradition modern und international klingen können."
+  },
+  "film": {
+    "title": "Mit den Händen sprechen",
+    "summary": "Ein Film über die Deutsche Gebärdensprache: Gehörlose Menschen erzählen, wie sie kommunizieren, welche Barrieren sie im Alltag erleben und warum Gebärdensprache eine vollwertige Sprache mit eigener Grammatik ist.",
+    "words": [
+      {
+        "lemma": "die Gebärdensprache",
+        "kind": "N",
+        "article": "die",
+        "plural": "Gebärdensprachen",
+        "definition": "Sprache aus Handzeichen, Mimik und Körperhaltung"
+      },
+      {
+        "lemma": "gehörlos",
+        "kind": "Adj",
+        "definition": "nicht hören könnend"
+      },
+      {
+        "lemma": "der Dolmetscher",
+        "kind": "N",
+        "article": "der",
+        "plural": "Dolmetscher",
+        "definition": "Person, die mündlich übersetzt"
+      },
+      {
+        "lemma": "die Barriere",
+        "kind": "N",
+        "article": "die",
+        "plural": "Barrieren",
+        "definition": "Hindernis, das den Zugang erschwert"
+      }
+    ]
+  },
+  "exam": "Goethe C1 Sprechen Teil 2 (Diskussion): Modul 1 · Goethe C1 Schreiben: Leserbrief/Forum (Modul 4) · Goethe C1 Lesen: Fachtext (Modul 3)",
+  "strategy": {
+    "title": "Ein Prüfungsgespräch zusammenfassen",
+    "tip": "Gib nur die Hauptpositionen und das Ergebnis wieder. Nutze Redewiedergabe: Laut …, … zufolge, Konjunktiv I. Keine eigene Meinung in der Zusammenfassung."
+  },
+  "redemittel": ["w_leser", "w_zusammen", "s_zweifel"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

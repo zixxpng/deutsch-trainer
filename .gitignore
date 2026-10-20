@@ -15,6 +15,7 @@ node_modules/
 apps/*/dist/
 apps/*/dist-single/
 apps/web/dev-dist/
+apps/web/public/content/
 packages/*/dist/
 pipelines/*/dist/
 *.tsbuildinfo

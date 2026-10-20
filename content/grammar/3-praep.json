@@ -1,0 +1,68 @@
+{
+  "group": {
+    "id": "praep",
+    "title": "Präpositionen"
+  },
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  },
+  "pages": [
+    {
+      "id": "r_vpraep",
+      "group": "praep",
+      "level": "B2",
+      "title": "Verben, Nomen und Adjektive mit Präposition",
+      "keywords": "warten auf sich freuen über stolz auf Angst vor Präposition Kasus",
+      "short": "Viele Verben, Nomen und Adjektive verlangen eine feste Präposition mit festem Kasus. Verwandte Wörter haben oft dieselbe.",
+      "examples": [
+        "Ich freue mich schon <b class=\"e\">auf</b> den Urlaub.",
+        "Sie ist sehr stolz <b class=\"e\">auf</b> ihre Tochter."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Verb</th><th>Nomen</th><th>Adjektiv</th><th>Präposition</th></tr></thead><tbody><tr><th>abhängen</th><td>die Abhängigkeit</td><td>abhängig</td><td>von + D</td></tr><tr><th>sich freuen</th><td>die Freude</td><td>erfreut</td><td>über + A</td></tr><tr><th>helfen</th><td>die Hilfe</td><td>hilfreich</td><td>bei + D</td></tr><tr><th>sich sorgen</th><td>die Sorge</td><td>besorgt</td><td>um + A</td></tr><tr><th>sich interessieren</th><td>das Interesse</td><td>interessiert</td><td>für + A / an + D</td></tr><tr><th>teilnehmen</th><td>die Teilnahme</td><td>—</td><td>an + D</td></tr><tr><th>sich erinnern</th><td>die Erinnerung</td><td>—</td><td>an + A</td></tr><tr><th>—</th><td>der Stolz</td><td>stolz</td><td>auf + A</td></tr><tr><th>—</th><td>die Wut</td><td>wütend</td><td>auf + A</td></tr><tr><th>—</th><td>die Verwandtschaft</td><td>verwandt</td><td>mit + D</td></tr></tbody></table></div><p>Bei auf und über in festen Verbindungen steht fast immer der Akkusativ. Lerne die Verbindungen als Block: sich freuen <b class=\"e\">auf</b> (Zukunft) / <b class=\"e\">über</b> (Gegenwart, Vergangenheit).</p>",
+      "topicIds": ["vpraep", "adjp"],
+      "bookChapter": "B2 · Kapitel 8"
+    },
+    {
+      "id": "r_dawo",
+      "group": "praep",
+      "level": "B2",
+      "title": "Präpositionaladverbien: darauf, worüber",
+      "keywords": "da wo darauf worauf daran woran Sache Person",
+      "short": "Bei Sachen: da(r) + Präposition und wo(r) + Präposition. Bei Personen: Präposition + Pronomen oder Fragewort.",
+      "examples": [
+        "<b class=\"e\">Worauf</b> wartest du? – Ich warte <b class=\"e\">darauf</b>.",
+        "<b class=\"e\">Auf wen</b> wartest du? – <b class=\"e\">Auf</b> Lisa."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th></th><th>Sache</th><th>Person</th></tr></thead><tbody><tr><th>Frage</th><td>Worauf wartest du? – Auf den Bus.</td><td>Auf wen wartest du? – Auf Lisa.</td></tr><tr><th>Antwort</th><td>Ich warte schon lange darauf.</td><td>Ich warte schon lange auf sie.</td></tr></tbody></table></div><p>Vor einem Vokal steht ein r: dar<b class=\"e\">auf</b>, wor<b class=\"e\">über</b>. da(r)- kündigt auch einen dass-Satz oder Infinitiv an: Ich freue mich <b class=\"e\">darauf</b>, dich zu sehen.</p>",
+      "topicIds": ["dawo"],
+      "bookChapter": "B2 · Kapitel 8"
+    },
+    {
+      "id": "r_gen",
+      "group": "praep",
+      "level": "B2",
+      "title": "Präpositionen mit Genitiv und während",
+      "keywords": "während trotz wegen innerhalb außerhalb aufgrund dank infolge angesichts anlässlich jenseits",
+      "short": "Diese Präpositionen verlangen den Genitiv. In der gesprochenen Sprache hört man bei wegen, trotz, während und dank oft den Dativ.",
+      "examples": [
+        "<b class=\"e\">Wegen des</b> Streiks fallen Züge aus.",
+        "<b class=\"e\">Während</b> ich koche, höre ich Radio."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Bedeutung</th><th>Präpositionen</th><th>Beispiel</th></tr></thead><tbody><tr><th>Zeit</th><td>während, innerhalb, außerhalb</td><td>innerhalb einer Woche</td></tr><tr><th>Ort</th><td>innerhalb, außerhalb, jenseits, unweit, inmitten</td><td>außerhalb der Stadt</td></tr><tr><th>Grund</th><td>wegen, aufgrund, dank, infolge, angesichts, anlässlich</td><td>aufgrund des Streiks</td></tr><tr><th>Gegengrund</th><td>trotz</td><td>trotz der Kälte</td></tr></tbody></table></div><p><strong>Konnektor während:</strong> zeitlich (<b class=\"e\">Während</b> ich koche, höre ich Radio) oder als Gegensatz (<b class=\"e\">Während</b> sie gern kocht, bestelle ich lieber).</p>",
+      "topicIds": ["gen"],
+      "bookChapter": "B2 · Kapitel 10"
+    },
+    {
+      "id": "r_wechsel",
+      "group": "praep",
+      "level": "B1",
+      "basis": true,
+      "title": "Wechselpräpositionen: legen oder liegen?",
+      "keywords": "wohin wo legen liegen stellen stehen setzen sitzen hängen",
+      "short": "an, auf, hinter, in, neben, über, unter, vor, zwischen: Wohin? → Akkusativ. Wo? → Dativ.",
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Bewegung (wohin? + Akk.)</th><th>Position (wo? + Dat.)</th></tr></thead><tbody><tr><th>legen: Ich lege das Buch auf den Tisch.</th><td>liegen: Das Buch liegt auf dem Tisch.</td></tr><tr><th>stellen: Ich stelle die Vase ins Regal.</th><td>stehen: Die Vase steht im Regal.</td></tr><tr><th>setzen: Ich setze mich auf den Stuhl.</th><td>sitzen: Ich sitze auf dem Stuhl.</td></tr><tr><th>hängen: Ich hänge das Bild an die Wand.</th><td>hängen: Das Bild hängt an der Wand.</td></tr></tbody></table></div>",
+      "topicIds": ["wechsel"]
+    }
+  ]
+}

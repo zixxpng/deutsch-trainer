@@ -1,0 +1,120 @@
+{
+  "scenarios": [
+    {
+      "id": "b2-6-onlinekauf",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-6",
+      "type": "monolog",
+      "title": "Online oder im Geschäft einkaufen?",
+      "situation": "In einer Diskussion über die Zukunft der Innenstädte wirst du gefragt, wo du lieber einkaufst und warum.",
+      "points": [
+        "Wo kaufst du was am liebsten?",
+        "Vorteile des Onlinekaufs",
+        "Nachteile und Risiken",
+        "Was bedeutet das für die Innenstädte?"
+      ],
+      "redemittel": ["s_meinung", "w_vergl"],
+      "grammarFocus": "Passiv mit sein: Die Ware ist schon bezahlt. Der Laden ist geschlossen.",
+      "minWords": 100,
+      "model": "Kleidung kaufe ich lieber im Geschäft, weil ich sie anprobieren möchte. Bücher und Elektronik bestelle ich dagegen fast immer online. Ein großer Vorteil ist, dass man Preise in Ruhe vergleichen kann und die Ware nach Hause geliefert wird. Allerdings gibt es auch Risiken: Manche Shops sind unseriös, und wenn die Ware beschädigt ist, ist die Reklamation oft mühsam. Außerdem macht mir Sorgen, dass in vielen Innenstädten Geschäfte schließen. Wenn die Läden geschlossen sind, verliert die Stadt Leben. Deshalb versuche ich, wenigstens manchmal bewusst in kleinen Geschäften zu kaufen.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-6-termin",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-6",
+      "type": "dialog",
+      "title": "Telefonat: einen Termin verschieben",
+      "situation": "Du hast morgen um 10 Uhr einen Termin bei der Ausländerbehörde, kannst aber wegen einer Prüfung nicht kommen. Du rufst an.",
+      "partnerRole": "Die Sachbearbeiterin Frau Weiß: freundlich, aber sehr beschäftigt. Sie fragt nach Name, Aktenzeichen und Grund, bietet zuerst einen ungünstigen Termin an und erwartet, dass man höflich verhandelt.",
+      "opening": "Ausländerbehörde Freiberg, Weiß, guten Tag.",
+      "points": [
+        "Dich vorstellen und das Anliegen nennen",
+        "Den Grund erklären",
+        "Über einen neuen Termin verhandeln",
+        "Den Termin zusammenfassen und dich verabschieden"
+      ],
+      "redemittel": ["s_tel", "s_bitte"],
+      "grammarFocus": "höfliche Bitten im Konjunktiv II: Wäre es möglich, …? Könnten Sie …?",
+      "minWords": 0,
+      "example": "Guten Tag, Frau Weiß. Mein Name ist Lina Haddad. Ich habe morgen um zehn Uhr einen Termin bei Ihnen und rufe an, weil ich ihn leider verschieben muss.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-6-reklamation",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-6",
+      "type": "dialog",
+      "title": "Telefonat: eine beschädigte Lieferung reklamieren",
+      "situation": "Du hast online einen Wasserkocher bestellt. Er kam mit einem Riss an. Du rufst den Kundenservice an.",
+      "partnerRole": "Ein Mitarbeiter im Kundenservice: zuerst routiniert und ein bisschen ausweichend (fragt nach Bestellnummer, verweist auf Formulare), lenkt aber ein, wenn man klar und höflich auf seinem Recht besteht.",
+      "opening": "Kundenservice Haushaltswelt, mein Name ist Krüger. Was kann ich für Sie tun?",
+      "points": [
+        "Das Problem genau beschreiben",
+        "Bestellnummer und Datum nennen",
+        "Eine Lösung fordern (Ersatz oder Geld zurück)",
+        "Die Vereinbarung zusammenfassen"
+      ],
+      "redemittel": ["s_tel", "s_problem", "w_beschw"],
+      "grammarFocus": "Passiv mit sein: Das Gerät ist beschädigt. Der Karton war schon geöffnet.",
+      "minWords": 0,
+      "example": "Guten Tag, Herr Krüger. Ich habe letzte Woche einen Wasserkocher bei Ihnen bestellt, und leider ist er beschädigt angekommen: Am Boden ist ein Riss.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-6-kollege",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-6",
+      "type": "dialog",
+      "title": "Gespräch mit einem schwierigen Kollegen",
+      "situation": "Ein Kollege gibt dir ständig seine Aufgaben, wenn er früher gehen will, und tut so, als wäre das selbstverständlich. Heute sprichst du es an.",
+      "partnerRole": "Der Kollege Herr Bauer: charmant, aber bequem. Er spielt das Problem herunter („Ist doch nur eine Kleinigkeit“) und braucht klare, freundliche Grenzen.",
+      "opening": "Du, könntest du heute noch schnell die Abrechnung für mich machen? Ich muss leider früher weg. Danke, bist ein Schatz!",
+      "points": [
+        "Freundlich, aber klar Nein sagen",
+        "Erklären, warum dich das stört",
+        "Auf seine Reaktion eingehen",
+        "Eine faire Regel vorschlagen"
+      ],
+      "redemittel": ["s_kritik", "s_gefuehl"],
+      "grammarFocus": "irreale Vergleiche: Du tust so, als ob das selbstverständlich wäre.",
+      "minWords": 0,
+      "example": "Moment, bevor du gehst: Heute geht das leider nicht. Und ehrlich gesagt habe ich das Gefühl, dass du das in letzter Zeit ziemlich oft machst, als ob das selbstverständlich wäre.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-6-brief",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-6",
+      "type": "text",
+      "title": "Persönlicher Brief: Tipps gegen Prüfungsangst",
+      "situation": "Dein Freund Samir hat in drei Wochen seine B2-Prüfung und schreibt dir, dass er schlecht schläft und Angst vor einem Blackout hat. Antworte ihm.",
+      "points": ["Verständnis zeigen", "Tipps zur Vorbereitung", "Was tun bei einem Blackout?", "Ermutigung und Gruß"],
+      "redemittel": ["s_rat", "w_brief_a", "w_brief_c"],
+      "grammarFocus": "Ratschläge: Du solltest …, An deiner Stelle würde ich …, Versuch doch mal …",
+      "minWords": 130,
+      "model": "Lieber Samir,\nvielen Dank für deine Nachricht. Ich kann gut verstehen, dass du nervös bist, mir ging es vor meiner Prüfung genauso. Aber du hast so viel gelernt, das schaffst du!\nAn deiner Stelle würde ich jetzt einen festen Lernplan machen: jeden Tag ein bisschen, mit Pausen, und am Wochenende eine ganze Probeprüfung mit Uhr. So gewöhnst du dich an die Situation. Abends solltest du nicht mehr lernen, sondern lieber spazieren gehen oder Sport machen, dann schläfst du auch besser.\nFalls du in der Prüfung ein Blackout hast: Keine Panik! Atme tief durch, lies die nächste Aufgabe und komm später zurück. Meistens fällt einem die Antwort dann wieder ein.\nIch drücke dir ganz fest die Daumen. Melde dich nach der Prüfung, dann gehen wir feiern!\nLiebe Grüße\nLina",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    }
+  ]
+}
