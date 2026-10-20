@@ -484,7 +484,7 @@ export function createEngine<R = LeitnerReview>(options: EngineOptions<R>): Engi
       message,
       masteryBefore: m0,
       masteryAfter: m1,
-      masteryDelta: m0 != null && m1 != null ? Math.round(100 * (m1 - m0)) : 0,
+      masteryDelta: m0 != null && m1 != null ? Math.round(100 * (m1 - m0)) || 0 : 0,
       missed: r.missed,
       suggestRule: !!tp && percent < 70 && !!topics.get(tp)?.refId,
     };
@@ -559,7 +559,8 @@ export function createEngine<R = LeitnerReview>(options: EngineOptions<R>): Engi
     const pool = list.filter((t) => topics.has(t) && !p.used.includes(t));
     const tp = rng.pick(pool.length ? pool : list);
     const g = genItem(state, tp, null, rng, clock);
-    const next = { ...session, placement: { ...p, used: [...p.used, tp] } };
+    const used = p.used.includes(tp) ? p.used : [...p.used, tp];
+    const next = { ...session, placement: { ...p, used } };
     const pick = itemPick(next, g.state, g.exercise, tp, "new", false, rng, { placement: true });
     return { type: "item", session: next, state: g.state, pick };
   };
