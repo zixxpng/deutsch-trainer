@@ -1,0 +1,23 @@
+{
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  },
+  "groups": [
+    {
+      "id": "alltag",
+      "title": "Alltag und Behörden",
+      "description": "Situationen, die im Leben in Deutschland wirklich vorkommen."
+    },
+    {
+      "id": "pruefung",
+      "title": "Prüfungstraining",
+      "description": "Formate wie in Goethe- und telc-Prüfungen B2 und C1."
+    },
+    {
+      "id": "kapitel",
+      "title": "Aus den Kapiteln",
+      "description": "Aufgaben zu den Themen der zwanzig Kurskapitel."
+    }
+  ]
+}

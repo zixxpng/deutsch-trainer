@@ -1,0 +1,432 @@
+{
+  "id": "B2-4",
+  "level": "B2",
+  "number": 4,
+  "title": "Zusammen leben",
+  "themes": "Sport gegen Gewalt, Armut, Onlinesucht, Männer und Frauen, Ehrenamt",
+  "intro": {
+    "summary": "Cartoons über das Zusammenleben: Nachbarn, Familie, Generationen, Arm und Reich. Was ist lustig, was ist eigentlich traurig, und was sagt der Cartoon über unsere Gesellschaft?",
+    "words": [
+      {
+        "lemma": "der Cartoon",
+        "kind": "N",
+        "article": "der",
+        "plural": "Cartoons",
+        "definition": "witzige Zeichnung, oft mit Kritik an der Gesellschaft"
+      },
+      {
+        "lemma": "das Zusammenleben",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "wie Menschen miteinander leben"
+      },
+      {
+        "lemma": "die Generation",
+        "kind": "N",
+        "article": "die",
+        "plural": "Generationen",
+        "definition": "alle Menschen, die ungefähr gleich alt sind"
+      },
+      {
+        "lemma": "die Toleranz",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Bereitschaft, andere Meinungen und Lebensweisen zu akzeptieren"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Sport gegen Gewalt",
+      "goal": "einen Text über ein Sportprojekt für Jugendliche verstehen",
+      "skills": ["L"],
+      "summary": "Ein Projekt, in dem Jugendliche aus einem schwierigen Stadtteil Kampfsport trainieren. Der Trainer setzt auf Regeln, Respekt und Fairness, und wer mitmacht, bekommt eine zweite Chance statt einer Anzeige.",
+      "words": [
+        {
+          "lemma": "die Gewalt",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Einsatz von körperlicher Kraft gegen andere"
+        },
+        {
+          "lemma": "die Gewaltprävention",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Maßnahmen, damit Gewalt gar nicht erst entsteht"
+        },
+        {
+          "lemma": "der Kampfsport",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "Sportart, bei der man kämpft, z. B. Judo oder Taekwondo"
+        },
+        {
+          "lemma": "jemandem eine zweite Chance geben",
+          "kind": "A",
+          "definition": "jemandem nach einem Fehler noch einmal vertrauen"
+        },
+        {
+          "lemma": "die Fairness",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "gerechtes, anständiges Verhalten"
+        },
+        {
+          "lemma": "sich die Zukunft verbauen",
+          "kind": "A",
+          "definition": "durch eigenes Verhalten spätere Chancen zerstören"
+        }
+      ],
+      "redemittel": ["s_meinung"],
+      "scenarioIds": ["b2-4-sport"],
+      "reading": {
+        "title": "Boxen gegen Langeweile",
+        "text": "Im Boxclub „Faust & Kopf“ in Duisburg trainieren jeden Nachmittag rund vierzig Jugendliche. Viele von ihnen hatten schon Ärger mit der Polizei oder in der Schule. Trainer Mehmet Aydın ist streng: Wer zu spät kommt, macht Liegestütze, wer jemanden beleidigt, darf eine Woche nicht in den Ring. „Wer bei mir trainiert, der lernt zuerst Respekt, dann Boxen“, sagt er. Eine Studie der Universität hat das Projekt zwei Jahre lang begleitet. Das Ergebnis: Die Teilnehmenden fehlten seltener in der Schule und waren deutlich weniger an Schlägereien beteiligt. Für Aydın ist das keine Überraschung. „Wem man etwas zutraut, der gibt sich auch Mühe.“",
+        "questions": [
+          {
+            "q": "Wer trainiert im Boxclub?",
+            "answer": "Jugendliche, die oft schon Probleme hatten",
+            "distractors": ["nur Profisportler", "Polizisten und Lehrer", "Kinder unter zehn Jahren"]
+          },
+          {
+            "q": "Was passiert, wenn jemand einen anderen beleidigt?",
+            "answer": "Er darf eine Woche nicht in den Ring.",
+            "distractors": ["Er muss den Club verlassen.", "Er bekommt eine Anzeige.", "Er muss Liegestütze machen."]
+          },
+          {
+            "q": "Was hat die Studie gezeigt?",
+            "answer": "Die Jugendlichen fehlten seltener und prügelten sich weniger.",
+            "distractors": [
+              "Die Jugendlichen wurden Profiboxer.",
+              "Das Projekt hatte keine Wirkung.",
+              "Die Schulen wollten das Projekt beenden."
+            ]
+          },
+          {
+            "q": "Was meint Aydın mit „Wem man etwas zutraut, der gibt sich auch Mühe“?",
+            "answer": "Vertrauen motiviert die Jugendlichen.",
+            "distractors": [
+              "Nur talentierte Jugendliche sollten trainieren.",
+              "Jugendliche brauchen mehr Strafen.",
+              "Boxen ist leichter als Schule."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Armut",
+      "goal": "über Armut in einem reichen Land sprechen",
+      "skills": ["S"],
+      "summary": "Armut in einem reichen Land: Was bedeutet es, arm zu sein, wenn das Geld für Miete und Essen reicht, aber nicht für Klassenfahrt, Sportverein oder Kino? Man diskutiert Ursachen und Folgen.",
+      "words": [
+        {
+          "lemma": "die Armut",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Zustand, in dem jemand zu wenig Geld zum Leben hat"
+        },
+        {
+          "lemma": "armutsgefährdet",
+          "kind": "Adj",
+          "definition": "in Gefahr, arm zu werden"
+        },
+        {
+          "lemma": "bedürftig",
+          "kind": "Adj",
+          "definition": "arm und auf Hilfe angewiesen"
+        },
+        {
+          "lemma": "die Teilhabe",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Möglichkeit, am gesellschaftlichen Leben teilzunehmen"
+        },
+        {
+          "lemma": "das Existenzminimum",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "das Geld, das man mindestens zum Leben braucht"
+        },
+        {
+          "lemma": "die Ausgrenzung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Ausgrenzungen",
+          "definition": "wenn jemand aus einer Gruppe ausgeschlossen wird"
+        }
+      ],
+      "redemittel": ["s_meinung", "w_folge"],
+      "scenarioIds": ["b2-4-armut"],
+      "reading": {
+        "title": "Wenn die Klassenfahrt zu teuer ist",
+        "text": "Leonie ist zwölf und lebt mit ihrer Mutter und zwei Geschwistern in einer Zweizimmerwohnung in Bremen. Hunger muss sie nicht leiden, aber für vieles, was für ihre Freundinnen selbstverständlich ist, reicht das Geld nicht. Den Schwimmverein musste sie aufgeben, und bei der Klassenfahrt nach Berlin war sie nur dabei, weil ein Förderverein die Kosten übernommen hat. „Am schlimmsten ist es, wenn alle über einen Film reden, den ich nicht gesehen habe“, sagt sie. Fachleute sprechen von relativer Armut: Wer deutlich weniger hat als der Durchschnitt, kann oft nicht am normalen Leben teilnehmen. Für Kinder hat das Folgen, die lange bleiben: weniger Freunde, weniger Selbstvertrauen und oft schlechtere Chancen in der Schule.",
+        "questions": [
+          {
+            "q": "Was trifft auf Leonie zu?",
+            "answer": "Sie muss nicht hungern, kann aber vieles nicht mitmachen.",
+            "distractors": [
+              "Sie hat oft nichts zu essen.",
+              "Sie wohnt allein mit ihrer Mutter.",
+              "Sie hat die Klassenfahrt verpasst."
+            ]
+          },
+          {
+            "q": "Wer bezahlte ihre Klassenfahrt?",
+            "answer": "ein Förderverein",
+            "distractors": ["ihre Mutter", "die Stadt Bremen", "ihre Freundinnen"]
+          },
+          {
+            "q": "Was bedeutet relative Armut laut Text?",
+            "answer": "deutlich weniger zu haben als der Durchschnitt",
+            "distractors": ["kein Dach über dem Kopf zu haben", "im Ausland arm zu sein", "keine Arbeit zu haben"]
+          },
+          {
+            "q": "Welche Folge nennen Fachleute?",
+            "answer": "weniger Selbstvertrauen",
+            "distractors": ["bessere Noten", "mehr Freizeit", "stärkere Familien"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Im Netz",
+      "goal": "eine Radiosendung über Internetverhalten und Onlinesucht verstehen",
+      "skills": ["H"],
+      "summary": "Eine Radiosendung über Internetverhalten und Onlinesucht: Wann wird aus viel Zeit online eine Sucht? Warnsignale, Folgen für Schule, Arbeit und Beziehungen und Wege aus der Abhängigkeit.",
+      "words": [
+        {
+          "lemma": "die Onlinesucht",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "krankhaftes, unkontrolliertes Verhalten im Internet"
+        },
+        {
+          "lemma": "abhängig sein von",
+          "kind": "A",
+          "definition": "ohne etwas nicht mehr auskommen"
+        },
+        {
+          "lemma": "die Entzugserscheinung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Entzugserscheinungen",
+          "definition": "körperliche oder seelische Beschwerden, wenn eine Sucht nicht befriedigt wird"
+        },
+        {
+          "lemma": "die Bildschirmzeit",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Zeit, die man vor Handy, Computer oder Fernseher verbringt"
+        },
+        {
+          "lemma": "vernachlässigen",
+          "kind": "V",
+          "definition": "sich zu wenig um etwas kümmern"
+        },
+        {
+          "lemma": "die Beratungsstelle",
+          "kind": "N",
+          "article": "die",
+          "plural": "Beratungsstellen",
+          "definition": "Ort, an dem Fachleute bei Problemen helfen"
+        }
+      ],
+      "redemittel": ["s_rat", "s_problem"],
+      "scenarioIds": ["b2-4-online"],
+      "reading": {
+        "title": "Offline-Wochenende",
+        "text": "Vierzig Stunden ohne Handy: Das war das Experiment einer zehnten Klasse aus Erfurt. Am Freitagabend gaben alle Schülerinnen und Schüler ihr Smartphone bei der Lehrerin ab und bekamen es erst am Sonntag zurück. Die Erfahrungen waren sehr unterschiedlich. Jonas war am Samstagmorgen unruhig und griff ständig in die leere Hosentasche. „Ich hatte das Gefühl, etwas Wichtiges zu verpassen.“ Selin dagegen fand das Wochenende erholsam: Sie las ein ganzes Buch und traf Freundinnen, ohne dass jemand nebenbei aufs Display schaute. Eine Psychologin, die das Projekt begleitete, erklärt: Unruhe allein bedeute noch keine Sucht. Problematisch werde es, wenn jemand Schule, Schlaf und Freunde dauerhaft vernachlässige.",
+        "questions": [
+          {
+            "q": "Wie lange dauerte das Experiment?",
+            "answer": "vierzig Stunden",
+            "distractors": ["eine Woche", "einen Schultag", "zwei Wochen"]
+          },
+          {
+            "q": "Wie fühlte sich Jonas am Samstagmorgen?",
+            "answer": "unruhig",
+            "distractors": ["erholt", "gelangweilt, aber glücklich", "krank"]
+          },
+          {
+            "q": "Was machte Selin am Wochenende?",
+            "answer": "Sie las ein Buch und traf Freundinnen.",
+            "distractors": [
+              "Sie lieh sich ein anderes Handy.",
+              "Sie schlief das ganze Wochenende.",
+              "Sie lernte für eine Prüfung."
+            ]
+          },
+          {
+            "q": "Wann ist es laut Psychologin problematisch?",
+            "answer": "wenn man Schule, Schlaf und Freunde dauerhaft vernachlässigt",
+            "distractors": [
+              "wenn man am Wochenende unruhig ist",
+              "wenn man ein Smartphone besitzt",
+              "wenn man gern Bücher liest"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Der kleine Unterschied",
+      "goal": "über Zukunftswünsche schreiben; im Rollenspiel sagen, was einen stört",
+      "skills": ["W", "S"],
+      "summary": "„Der kleine Unterschied“: Sind Männer und Frauen wirklich so verschieden? Man schreibt einen Text über Zukunftswünsche und spielt im Rollenspiel Situationen, in denen einen das Verhalten des anderen stört.",
+      "words": [
+        {
+          "lemma": "das Rollenbild",
+          "kind": "N",
+          "article": "das",
+          "plural": "Rollenbilder",
+          "definition": "Vorstellung, wie sich Männer oder Frauen verhalten sollen"
+        },
+        {
+          "lemma": "die Gleichberechtigung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "gleiche Rechte für alle"
+        },
+        {
+          "lemma": "das Klischee",
+          "kind": "N",
+          "article": "das",
+          "plural": "Klischees",
+          "definition": "stark vereinfachte, verbreitete Vorstellung"
+        },
+        {
+          "lemma": "die Aufgabenteilung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "wie Aufgaben zwischen Personen aufgeteilt werden"
+        },
+        {
+          "lemma": "sich durchsetzen",
+          "kind": "V",
+          "definition": "erreichen, dass der eigene Wille gilt"
+        },
+        {
+          "lemma": "jemandem auf die Nerven gehen",
+          "kind": "A",
+          "definition": "jemanden stören, ärgern"
+        }
+      ],
+      "redemittel": ["s_kritik", "s_gefuehl"],
+      "scenarioIds": ["b2-4-zukunft", "b2-4-stoeren"],
+      "reading": {
+        "title": "Wer bleibt zu Hause?",
+        "text": "Als ihr Sohn geboren wurde, nahmen Nina und Paul aus Hannover beide sieben Monate Elternzeit, nacheinander. Bei ihren Freunden war das eher die Ausnahme: Meistens blieb die Mutter ein Jahr oder länger zu Hause, der Vater nur zwei Monate. „Für mich war klar, dass ich meinen Sohn nicht nur am Wochenende sehen will“, sagt Paul. Sein Chef reagierte zuerst skeptisch, doch inzwischen haben zwei Kollegen das Gleiche gemacht. Statistiken zeigen, dass immer mehr Väter Elternzeit nehmen, aber noch immer deutlich kürzer als Mütter. Nina sieht den größten Vorteil darin, dass beide jetzt wissen, wie anstrengend der Alltag mit einem Baby ist. „Seitdem streiten wir viel weniger darüber, wer mehr im Haushalt macht.“",
+        "questions": [
+          {
+            "q": "Wie haben Nina und Paul die Elternzeit aufgeteilt?",
+            "answer": "Beide nahmen sieben Monate.",
+            "distractors": [
+              "Nina nahm ein Jahr, Paul zwei Monate.",
+              "Nur Paul nahm Elternzeit.",
+              "Beide arbeiteten weiter."
+            ]
+          },
+          {
+            "q": "Wie reagierte Pauls Chef zuerst?",
+            "answer": "skeptisch",
+            "distractors": ["begeistert", "wütend", "gleichgültig"]
+          },
+          {
+            "q": "Was zeigen Statistiken?",
+            "answer": "Mehr Väter nehmen Elternzeit, aber kürzer als Mütter.",
+            "distractors": [
+              "Väter nehmen genauso lange Elternzeit wie Mütter.",
+              "Immer weniger Väter nehmen Elternzeit.",
+              "Mütter nehmen kaum noch Elternzeit."
+            ]
+          },
+          {
+            "q": "Welchen Vorteil sieht Nina?",
+            "answer": "Sie streiten weniger über den Haushalt.",
+            "distractors": ["Sie verdienen mehr Geld.", "Ihr Sohn spricht früher.", "Sie haben mehr Urlaub."]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Relativsätze mit wer",
+      "refId": "r_wer",
+      "practice": [
+        {
+          "topicId": "wer"
+        }
+      ]
+    },
+    {
+      "title": "Nomen-Verb-Verbindungen",
+      "refId": "r_nvv",
+      "practice": [
+        {
+          "topicId": "nvv"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Die Tafeln",
+    "summary": "Gemeinnützige Organisationen, die Lebensmittel, die im Handel nicht mehr verkauft werden, aber noch gut sind, einsammeln und an bedürftige Menschen weitergeben. Die erste Tafel entstand 1993 in Berlin; heute gibt es in Deutschland fast tausend Tafeln, die überwiegend von Ehrenamtlichen getragen werden. Sie helfen gegen Armut und gegen Lebensmittelverschwendung."
+  },
+  "film": {
+    "title": "Blind geboren",
+    "summary": "Ein Porträt eines Menschen, der von Geburt an blind ist: wie er sich im Alltag orientiert, welche Hilfsmittel er nutzt, wie andere auf ihn reagieren und was „Sehen“ für ihn bedeutet.",
+    "words": [
+      {
+        "lemma": "die Sehbehinderung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Sehbehinderungen",
+        "definition": "Einschränkung der Fähigkeit zu sehen"
+      },
+      {
+        "lemma": "sich orientieren",
+        "kind": "V",
+        "definition": "herausfinden, wo man ist und wohin man geht"
+      },
+      {
+        "lemma": "der Blindenstock",
+        "kind": "N",
+        "article": "der",
+        "plural": "Blindenstöcke",
+        "definition": "weißer Stock, mit dem blinde Menschen den Weg ertasten"
+      },
+      {
+        "lemma": "die Barrierefreiheit",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "wenn alle Menschen etwas ohne Hindernisse nutzen können"
+      }
+    ]
+  },
+  "exam": "Goethe Lesen (Überschriften zuordnen): Modul 1 · telc Sprechen Teil 2 (Diskussion): Modul 4",
+  "strategy": {
+    "title": "Überschriften zuordnen",
+    "tip": "Lies zuerst alle Überschriften, dann die Abschnitte. Achte auf Synonyme und Umschreibungen, nicht auf gleiche Wörter: Diese sind oft eine Falle. Mindestens eine Überschrift passt zu keinem Abschnitt."
+  },
+  "redemittel": ["s_kritik", "s_problem", "s_meinung"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "id": "C1-6",
+  "level": "C1",
+  "number": 6,
+  "title": "Gesund und munter",
+  "themes": "Placebo, Gesundheit von Männern und Frauen, Lebensmittelsicherheit, Wellness",
+  "intro": {
+    "summary": "Ein Gesundheitstest mit Fragen zu Ernährung, Bewegung, Schlaf und Stress. Man spricht über die Ergebnisse und darüber, wie aussagekräftig solche Tests überhaupt sind.",
+    "words": [
+      {
+        "lemma": "die Ernährung",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "was und wie man isst"
+      },
+      {
+        "lemma": "der Bewegungsmangel",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "zu wenig körperliche Aktivität"
+      },
+      {
+        "lemma": "die Vorsorgeuntersuchung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Vorsorgeuntersuchungen",
+        "definition": "Untersuchung, um Krankheiten früh zu erkennen"
+      },
+      {
+        "lemma": "aussagekräftig",
+        "kind": "Adj",
+        "definition": "mit einer klaren, zuverlässigen Aussage"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Zu Risiken und Nebenwirkungen …",
+      "goal": "Notizen zu einer Radiosendung über Placebos",
+      "skills": ["H", "S"],
+      "summary": "Zu Risiken und Nebenwirkungen …: Eine Radiosendung über den Placeboeffekt: Warum wirken Scheinmedikamente, welche Rolle spielen Erwartung und Arzt-Patienten-Gespräch, und ist es ethisch, Placebos zu geben? Dazu Infinitivsätze in Gegenwart und Vergangenheit.",
+      "words": [
+        {
+          "lemma": "der Placeboeffekt",
+          "kind": "N",
+          "article": "der",
+          "plural": "Placeboeffekte",
+          "definition": "Wirkung eines Mittels ohne Wirkstoff, weil man an es glaubt"
+        },
+        {
+          "lemma": "der Wirkstoff",
+          "kind": "N",
+          "article": "der",
+          "plural": "Wirkstoffe",
+          "definition": "Stoff, der in einem Medikament wirkt"
+        },
+        {
+          "lemma": "die Nebenwirkung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Nebenwirkungen",
+          "definition": "unerwünschte zusätzliche Wirkung eines Medikaments"
+        },
+        {
+          "lemma": "der Noceboeffekt",
+          "kind": "N",
+          "article": "der",
+          "plural": "Noceboeffekte",
+          "definition": "negative Wirkung, weil man Schaden erwartet"
+        },
+        {
+          "lemma": "die Selbstheilungskräfte",
+          "kind": "N",
+          "article": "die",
+          "pluralOnly": true,
+          "definition": "Fähigkeit des Körpers, sich selbst zu heilen"
+        },
+        {
+          "lemma": "verabreichen",
+          "kind": "V",
+          "definition": "ein Medikament geben"
+        }
+      ],
+      "redemittel": ["w_zusammen", "s_meinung"],
+      "scenarioIds": ["c1-6-placebo"],
+      "reading": {
+        "title": "Die Pille ohne Wirkstoff",
+        "text": "In zahlreichen Studien berichten Patientinnen und Patienten, nach der Einnahme einer Tablette ohne jeden Wirkstoff weniger Schmerzen zu haben. Dieser Placeboeffekt beruht keineswegs auf Einbildung: Hirnscans zeigen, dass die Erwartung einer Linderung körpereigene Schmerzhemmer freisetzt. Erstaunlicherweise wirken Placebos sogar dann, wenn die Betroffenen wissen, ein Scheinmedikament erhalten zu haben, sofern man ihnen den Mechanismus erklärt hat. Umgekehrt gibt es den Noceboeffekt: Wer auf dem Beipackzettel lange Listen möglicher Nebenwirkungen liest, berichtet häufiger, genau diese erlebt zu haben. Mediziner folgern daraus, wie wichtig ein einfühlsames Gespräch ist. Die Art, wie eine Therapie erklärt wird, beeinflusst ihren Erfolg messbar.",
+        "questions": [
+          {
+            "q": "Worauf beruht der Placeboeffekt laut Text?",
+            "answer": "auf körpereigenen Schmerzhemmern, die durch Erwartung freigesetzt werden",
+            "distractors": ["auf reiner Einbildung", "auf versteckten Wirkstoffen", "auf dem Zufall"]
+          },
+          {
+            "q": "Wann wirken Placebos sogar trotz Wissen der Patienten?",
+            "answer": "wenn man ihnen den Mechanismus erklärt hat",
+            "distractors": ["nur bei Kindern", "nur bei sehr teuren Tabletten", "nie"]
+          },
+          {
+            "q": "Was ist der Noceboeffekt?",
+            "answer": "Man erlebt Nebenwirkungen, weil man sie erwartet.",
+            "distractors": [
+              "Man wird durch Placebos gesund.",
+              "Ein Medikament wirkt doppelt.",
+              "Man vergisst, ein Medikament zu nehmen."
+            ]
+          },
+          {
+            "q": "Welche Schlussfolgerung ziehen Mediziner?",
+            "answer": "Ein einfühlsames Gespräch beeinflusst den Therapieerfolg.",
+            "distractors": [
+              "Beipackzettel sollten verboten werden.",
+              "Alle Medikamente sind Placebos.",
+              "Patienten sollten nichts erfahren."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Gesünder leben",
+      "goal": "einen Zeitungsartikel über Gesundheit verstehen",
+      "skills": ["L", "W"],
+      "summary": "Gesünder leben: Ein Zeitungsartikel über Unterschiede in der Gesundheit von Männern und Frauen, etwa Lebenserwartung, Arztbesuche, Risikoverhalten und Vorsorge, und mögliche Gründe dafür.",
+      "words": [
+        {
+          "lemma": "die Lebenserwartung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Lebenserwartungen",
+          "definition": "Zahl der Jahre, die ein Mensch durchschnittlich lebt"
+        },
+        {
+          "lemma": "das Risikoverhalten",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "Verhalten, das die Gesundheit gefährdet"
+        },
+        {
+          "lemma": "die Vorsorge",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Maßnahmen, um Krankheiten zu verhindern"
+        },
+        {
+          "lemma": "geschlechtsspezifisch",
+          "kind": "Adj",
+          "definition": "abhängig vom Geschlecht"
+        },
+        {
+          "lemma": "die Lebensweise",
+          "kind": "N",
+          "article": "die",
+          "plural": "Lebensweisen",
+          "definition": "wie man lebt (Ernährung, Bewegung usw.)"
+        },
+        {
+          "lemma": "biologisch bedingt",
+          "kind": "A",
+          "definition": "durch die Biologie verursacht"
+        }
+      ],
+      "redemittel": ["w_zusammen", "w_vergl"],
+      "scenarioIds": ["c1-6-maenner"],
+      "reading": {
+        "title": "Warum Frauen länger leben",
+        "text": "In Deutschland leben Frauen im Durchschnitt fast fünf Jahre länger als Männer. Lange wurde dieser Unterschied vor allem biologisch erklärt, etwa mit hormonellen Faktoren. Eine viel beachtete Studie an Ordensleuten in Klöstern kam jedoch zu einem überraschenden Ergebnis: Mönche, die unter ähnlichen Bedingungen lebten wie Nonnen, wurden nahezu ebenso alt wie diese. Forschende folgern daraus, dass der größere Teil des Unterschieds auf die Lebensweise zurückzuführen ist. Männer rauchen häufiger, trinken mehr Alkohol, verunglücken öfter und gehen seltener zur Vorsorge. Gesundheitsexperten fordern daher Präventionsangebote, die Männer gezielter ansprechen, ohne in Klischees zu verfallen.",
+        "questions": [
+          {
+            "q": "Wie viel länger leben Frauen in Deutschland durchschnittlich?",
+            "answer": "fast fünf Jahre",
+            "distractors": ["zehn Jahre", "ein Jahr", "gar nicht"]
+          },
+          {
+            "q": "Was zeigte die Klosterstudie?",
+            "answer": "Mönche wurden fast so alt wie Nonnen.",
+            "distractors": [
+              "Nonnen lebten zehn Jahre länger.",
+              "Mönche lebten länger als Nonnen.",
+              "Im Kloster lebt man kürzer."
+            ]
+          },
+          {
+            "q": "Worauf ist der Unterschied laut Forschenden größtenteils zurückzuführen?",
+            "answer": "auf die Lebensweise",
+            "distractors": ["auf die Gene", "auf das Klima", "auf das Einkommen"]
+          },
+          {
+            "q": "Was fordern Gesundheitsexperten?",
+            "answer": "Prävention, die Männer gezielter anspricht",
+            "distractors": ["mehr Klöster", "höhere Steuern auf Alkohol für Frauen", "weniger Vorsorgeuntersuchungen"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Schmeckt's noch?",
+      "goal": "Informationen über Lebensmittelsicherheit vergleichen",
+      "skills": ["L", "S"],
+      "summary": "Schmeckt’s noch?: Informationen über Lebensmittelsicherheit, Schadstoffe und Grenzwerte, etwa Pestizide, Mikroplastik oder Lebensmittelskandale, und ein Vergleich mit der Situation im eigenen Land. Dazu Nominalisierung und Verbalisierung von Konditionalsätzen.",
+      "words": [
+        {
+          "lemma": "die Lebensmittelsicherheit",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Schutz vor gesundheitsschädlichen Lebensmitteln"
+        },
+        {
+          "lemma": "der Schadstoff",
+          "kind": "N",
+          "article": "der",
+          "plural": "Schadstoffe",
+          "definition": "Stoff, der Gesundheit oder Umwelt schadet"
+        },
+        {
+          "lemma": "der Grenzwert",
+          "kind": "N",
+          "article": "der",
+          "plural": "Grenzwerte",
+          "definition": "höchste erlaubte Menge eines Stoffes"
+        },
+        {
+          "lemma": "das Pestizid",
+          "kind": "N",
+          "article": "das",
+          "plural": "Pestizide",
+          "definition": "Mittel gegen Schädlinge in der Landwirtschaft"
+        },
+        {
+          "lemma": "das Mindesthaltbarkeitsdatum",
+          "kind": "N",
+          "article": "das",
+          "plural": "Mindesthaltbarkeitsdaten",
+          "definition": "Datum, bis zu dem ein Lebensmittel mindestens gut bleibt"
+        },
+        {
+          "lemma": "die Lebensmittelverschwendung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "das Wegwerfen von noch essbaren Lebensmitteln"
+        }
+      ],
+      "redemittel": ["w_vergl", "s_meinung"],
+      "scenarioIds": ["c1-6-lebensmittel"],
+      "reading": {
+        "title": "Abgelaufen heißt nicht verdorben",
+        "text": "Jedes Jahr landen in Deutschland Millionen Tonnen Lebensmittel im Müll, ein erheblicher Teil davon in Privathaushalten. Ein Grund ist ein verbreitetes Missverständnis: Viele halten das Mindesthaltbarkeitsdatum für ein Verfallsdatum. Tatsächlich garantiert der Hersteller lediglich, dass ein Produkt bei richtiger Lagerung bis zu diesem Datum Geschmack und Konsistenz behält. Bei Joghurt, Nudeln oder Konserven kann man sich daher meist auf die eigenen Sinne verlassen: Sieht, riecht und schmeckt das Produkt normal, ist es in der Regel unbedenklich. Anders verhält es sich beim Verbrauchsdatum auf leicht verderblichen Waren wie Hackfleisch. Bei Überschreitung dieses Datums sollte man das Lebensmittel nicht mehr essen.",
+        "questions": [
+          {
+            "q": "Wo landet ein erheblicher Teil der weggeworfenen Lebensmittel?",
+            "answer": "in Privathaushalten",
+            "distractors": ["nur in Supermärkten", "in Restaurants", "in Fabriken"]
+          },
+          {
+            "q": "Was garantiert das Mindesthaltbarkeitsdatum?",
+            "answer": "Geschmack und Konsistenz bis zu diesem Datum",
+            "distractors": [
+              "dass das Produkt danach giftig ist",
+              "dass das Produkt gekühlt wurde",
+              "dass das Produkt bio ist"
+            ]
+          },
+          {
+            "q": "Wie kann man bei Joghurt oder Nudeln nach dem Datum vorgehen?",
+            "answer": "sich auf Sehen, Riechen und Schmecken verlassen",
+            "distractors": ["sie sofort wegwerfen", "sie nur gekocht essen", "sie zurück in den Laden bringen"]
+          },
+          {
+            "q": "Was gilt für das Verbrauchsdatum, z. B. bei Hackfleisch?",
+            "answer": "Nach Überschreitung sollte man es nicht mehr essen.",
+            "distractors": [
+              "Es ist nur eine Empfehlung.",
+              "Es gilt nur im Sommer.",
+              "Man kann es einfrieren und nachdatieren."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Rundum gesund",
+      "goal": "einen Kommentar zu Wellness schreiben; ein Referat halten",
+      "skills": ["H", "L", "S", "W"],
+      "summary": "Rundum gesund: Texte über Wellness, Selbstoptimierung und Schönheitswahn; man schreibt einen Kommentar. Außerdem analysiert man ein Handout für ein Referat, hält selbst ein Referat und übt aktives Zuhören.",
+      "words": [
+        {
+          "lemma": "die Selbstoptimierung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Versuch, sich ständig zu verbessern"
+        },
+        {
+          "lemma": "der Schönheitswahn",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "übertriebener Wunsch, schön auszusehen"
+        },
+        {
+          "lemma": "das Schönheitsideal",
+          "kind": "N",
+          "article": "das",
+          "plural": "Schönheitsideale",
+          "definition": "Vorstellung, was als schön gilt"
+        },
+        {
+          "lemma": "das Handout",
+          "kind": "N",
+          "article": "das",
+          "plural": "Handouts",
+          "definition": "schriftliche Zusammenfassung zu einem Referat"
+        },
+        {
+          "lemma": "das Referat",
+          "kind": "N",
+          "article": "das",
+          "plural": "Referate",
+          "definition": "Vortrag über ein Thema, z. B. im Studium"
+        },
+        {
+          "lemma": "aktives Zuhören",
+          "kind": "A",
+          "definition": "Zuhören mit Nachfragen und Rückmeldungen"
+        }
+      ],
+      "redemittel": ["w_leser", "s_praes", "s_vortragreag"],
+      "scenarioIds": ["c1-6-wellness", "c1-6-referat"],
+      "reading": {
+        "title": "Gesund um jeden Preis?",
+        "text": "Schrittzähler, Kalorien-Apps, Detox-Kuren: Nie zuvor haben Menschen so viel Zeit und Geld in ihre Gesundheit investiert. Was als Fürsorge für den eigenen Körper beginnt, kann allerdings in Druck umschlagen. Psychologen beobachten, dass manche Menschen sich schuldig fühlen, wenn sie ihr Tagesziel von zehntausend Schritten verpassen oder ein Stück Kuchen essen. Besonders junge Frauen und zunehmend auch junge Männer leiden unter Schönheitsidealen, die in sozialen Medien verbreitet und häufig digital bearbeitet sind. Fachleute plädieren für mehr Gelassenheit: Gesundheit sei kein Projekt, das man perfekt abschließen könne, sondern ein Gleichgewicht, zu dem auch Genuss und Ruhe gehörten.",
+        "questions": [
+          {
+            "q": "Was beobachten Psychologen?",
+            "answer": "Manche fühlen sich schuldig, wenn sie Gesundheitsziele verpassen.",
+            "distractors": [
+              "Niemand nutzt Gesundheits-Apps.",
+              "Alle werden durch Apps gesünder.",
+              "Menschen investieren weniger in Gesundheit."
+            ]
+          },
+          {
+            "q": "Wer leidet besonders unter Schönheitsidealen?",
+            "answer": "junge Frauen und zunehmend junge Männer",
+            "distractors": ["nur ältere Menschen", "nur Profisportler", "nur Kinder"]
+          },
+          {
+            "q": "Was ist an vielen Bildern in sozialen Medien problematisch?",
+            "answer": "Sie sind häufig digital bearbeitet.",
+            "distractors": ["Sie sind zu dunkel.", "Sie zeigen keine Menschen.", "Sie sind zu alt."]
+          },
+          {
+            "q": "Wie verstehen Fachleute Gesundheit?",
+            "answer": "als Gleichgewicht, zu dem auch Genuss gehört",
+            "distractors": [
+              "als Projekt, das man perfekt abschließt",
+              "als Frage des Geldes",
+              "als reine Frage der Gene"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Infinitivsätze in Gegenwart und Vergangenheit",
+      "refId": "r_infz",
+      "practice": [
+        {
+          "topicId": "infz"
+        },
+        {
+          "topicId": "inf",
+          "generatorIdx": [1]
+        }
+      ]
+    },
+    {
+      "title": "Nominalisierung und Verbalisierung: Konditionalsätze",
+      "refId": "r_nvc1",
+      "practice": [
+        {
+          "topicId": "nvkf"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Dr. Eckart von Hirschhausen",
+    "summary": "Arzt, Kabarettist, Autor und Fernsehmoderator (geboren 1967), der medizinisches Wissen mit Humor vermittelt. Er gründete die Stiftung „Humor hilft heilen“, die unter anderem Clowns in Krankenhäuser schickt, und setzt sich heute besonders für den Zusammenhang von Klimaschutz und Gesundheit ein."
+  },
+  "film": {
+    "title": "Lernen, richtig zu essen",
+    "summary": "Ein Film über Ernährungsbildung: Kinder und Erwachsene lernen in Kochkursen und Schulprojekten, gesunde Lebensmittel zu erkennen und selbst zuzubereiten, und entdecken dabei, dass gesund und lecker kein Widerspruch ist.",
+    "words": [
+      {
+        "lemma": "die Ernährungsbildung",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Unterricht über gesundes Essen"
+      },
+      {
+        "lemma": "zubereiten",
+        "kind": "V",
+        "definition": "Essen kochen oder herrichten"
+      },
+      {
+        "lemma": "ausgewogen",
+        "kind": "Adj",
+        "definition": "in einem guten Gleichgewicht (z. B. Ernährung)"
+      },
+      {
+        "lemma": "das Fertiggericht",
+        "kind": "N",
+        "article": "das",
+        "plural": "Fertiggerichte",
+        "definition": "industriell vorbereitetes Essen"
+      }
+    ]
+  },
+  "exam": "Goethe C1 Sprechen Teil 1 (Referat mit Handout): Modul 4 · Goethe C1 Hören: Radiosendung (Modul 1)",
+  "strategy": {
+    "title": "Aktiv zuhören",
+    "tip": "Nicken, nachfragen, mit eigenen Worten wiederholen: „Habe ich Sie richtig verstanden, dass …?“ So zeigst du Interesse und gewinnst Zeit zum Nachdenken."
+  },
+  "redemittel": ["w_leser", "s_vortragreag", "s_praes"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

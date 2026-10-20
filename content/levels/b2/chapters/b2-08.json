@@ -1,0 +1,434 @@
+{
+  "id": "B2-8",
+  "level": "B2",
+  "number": 8,
+  "title": "Das macht(e) Geschichte",
+  "themes": "Gelebte Geschichte, historische Daten, Irrtümer, Teilung Deutschlands",
+  "intro": {
+    "summary": "Historische Fotos und ein Radiofeature über Ereignisse, die die Welt verändert haben. Man ordnet Fotos zu und spricht darüber, welche Ereignisse für die eigene Familie wichtig waren.",
+    "words": [
+      {
+        "lemma": "das Ereignis",
+        "kind": "N",
+        "article": "das",
+        "plural": "Ereignisse",
+        "definition": "wichtiges Geschehen"
+      },
+      {
+        "lemma": "der Wendepunkt",
+        "kind": "N",
+        "article": "der",
+        "plural": "Wendepunkte",
+        "definition": "Moment, ab dem sich etwas grundlegend ändert"
+      },
+      {
+        "lemma": "die Zeitgeschichte",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Geschichte der jüngeren Vergangenheit"
+      },
+      {
+        "lemma": "prägen",
+        "kind": "V",
+        "definition": "stark beeinflussen"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Geschichte erleben",
+      "goal": "einen Text über gelebte Geschichte verstehen",
+      "skills": ["L"],
+      "summary": "Gelebte Geschichte: Menschen, die in ihrer Freizeit historische Epochen nachspielen, etwa auf Mittelalterfesten, mit selbst genähter Kleidung und alten Handwerkstechniken. Was fasziniert sie daran? Dazu Nomen, Verben und Adjektive mit Präpositionen.",
+      "words": [
+        {
+          "lemma": "das Mittelalter",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "Epoche in Europa, etwa von 500 bis 1500"
+        },
+        {
+          "lemma": "das Handwerk",
+          "kind": "N",
+          "article": "das",
+          "plural": "Handwerke",
+          "definition": "Beruf, in dem man mit den Händen etwas herstellt"
+        },
+        {
+          "lemma": "nachstellen",
+          "kind": "V",
+          "definition": "eine Szene oder Situation nachspielen"
+        },
+        {
+          "lemma": "authentisch",
+          "kind": "Adj",
+          "definition": "echt, so wie es wirklich war"
+        },
+        {
+          "lemma": "sich begeistern für",
+          "kind": "A",
+          "definition": "großes Interesse an etwas haben"
+        },
+        {
+          "lemma": "der Ritter",
+          "kind": "N",
+          "article": "der",
+          "plural": "Ritter",
+          "definition": "Krieger zu Pferd im Mittelalter"
+        }
+      ],
+      "redemittel": ["s_erfahr", "s_histor"],
+      "scenarioIds": ["b2-8-hobby"],
+      "reading": {
+        "title": "Wochenende im 13. Jahrhundert",
+        "text": "Wenn Anke Lorenz am Freitag ihr Büro in Magdeburg verlässt, ist sie zwei Tage später eine Wollweberin aus dem Mittelalter. Zusammen mit vierzig Gleichgesinnten zieht sie im Sommer von Fest zu Fest, schläft in Zelten und kocht über offenem Feuer. Ihre Kleidung hat sie selbst gewebt und genäht, nach Vorbildern aus Museen. „Mich interessiert, wie die Menschen damals wirklich gelebt haben“, erzählt sie. „Wenn man selbst einen Tag lang Wolle spinnt, versteht man, wie wertvoll Kleidung war.“ Historiker sehen das Hobby zwiespältig. Einerseits wecken solche Feste bei vielen Besuchern Interesse an Geschichte, andererseits sind sie oft romantischer als das echte Mittelalter, das von Krankheiten und Armut geprägt war.",
+        "questions": [
+          {
+            "q": "Was macht Anke Lorenz am Wochenende?",
+            "answer": "Sie lebt auf Festen wie im Mittelalter.",
+            "distractors": [
+              "Sie arbeitet in einem Museum.",
+              "Sie unterrichtet Geschichte.",
+              "Sie verkauft Wolle auf dem Markt."
+            ]
+          },
+          {
+            "q": "Woher hat sie ihre Kleidung?",
+            "answer": "Sie hat sie selbst gewebt und genäht.",
+            "distractors": [
+              "Sie hat sie im Internet gekauft.",
+              "Sie hat sie von einem Museum geliehen.",
+              "Sie hat sie geerbt."
+            ]
+          },
+          {
+            "q": "Was versteht man laut Anke, wenn man selbst Wolle spinnt?",
+            "answer": "wie wertvoll Kleidung damals war",
+            "distractors": ["warum Ritter Rüstungen trugen", "wie man Zelte baut", "wie schwer Kochen war"]
+          },
+          {
+            "q": "Was kritisieren Historiker?",
+            "answer": "Die Feste sind oft romantischer als die Wirklichkeit.",
+            "distractors": [
+              "Die Feste sind zu teuer.",
+              "Die Teilnehmer wissen nichts über Geschichte.",
+              "Die Feste finden zu selten statt."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ein Tag in der Geschichte",
+      "goal": "Informationen aus mehreren Quellen in einer Kurzpräsentation zusammenfassen",
+      "skills": ["H", "S"],
+      "summary": "Ein Tag in der Geschichte: Was ist an einem bestimmten Datum passiert? Informationen aus verschiedenen Quellen werden in einer Kurzpräsentation zusammengefasst, mit Daten, Zusammenhängen und eigener Bewertung.",
+      "words": [
+        {
+          "lemma": "die Quelle",
+          "kind": "N",
+          "article": "die",
+          "plural": "Quellen",
+          "definition": "Text, Bild oder Person, aus der Informationen stammen"
+        },
+        {
+          "lemma": "die Kurzpräsentation",
+          "kind": "N",
+          "article": "die",
+          "plural": "Kurzpräsentationen",
+          "definition": "kurzer Vortrag"
+        },
+        {
+          "lemma": "sich ereignen",
+          "kind": "V",
+          "definition": "passieren, geschehen"
+        },
+        {
+          "lemma": "die Neutralität",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "wenn ein Staat sich in Konflikten auf keine Seite stellt"
+        },
+        {
+          "lemma": "der Staatsvertrag",
+          "kind": "N",
+          "article": "der",
+          "plural": "Staatsverträge",
+          "definition": "Vertrag zwischen Staaten"
+        },
+        {
+          "lemma": "der Nationalfeiertag",
+          "kind": "N",
+          "article": "der",
+          "plural": "Nationalfeiertage",
+          "definition": "staatlicher Feiertag zur Erinnerung an ein wichtiges Ereignis"
+        }
+      ],
+      "redemittel": ["s_histor", "s_praes"],
+      "scenarioIds": ["b2-8-ereignis"],
+      "reading": {
+        "title": "Der 26. Oktober in Österreich",
+        "text": "Am 26. Oktober feiert Österreich seinen Nationalfeiertag. Er erinnert an das Jahr 1955: Zehn Jahre nach dem Zweiten Weltkrieg verließen die letzten Soldaten der Siegermächte das Land, nachdem im Mai der Staatsvertrag unterzeichnet worden war. Am 26. Oktober beschloss das Parlament, dass Österreich für immer neutral sein würde. Dieses Gesetz prägt die Politik des Landes bis heute: Österreich ist zum Beispiel kein Mitglied der NATO. Am Nationalfeiertag öffnen viele Ministerien ihre Türen, und auf dem Heldenplatz in Wien präsentiert sich das Bundesheer. Für viele Familien ist der Tag aber vor allem eines: ein freier Tag im Herbst, den man gern für einen Ausflug nutzt.",
+        "questions": [
+          {
+            "q": "Woran erinnert der Nationalfeiertag?",
+            "answer": "an die Neutralität Österreichs 1955",
+            "distractors": [
+              "an das Ende des Ersten Weltkriegs",
+              "an die Gründung der EU",
+              "an den Fall der Berliner Mauer"
+            ]
+          },
+          {
+            "q": "Was geschah im Mai 1955?",
+            "answer": "Der Staatsvertrag wurde unterzeichnet.",
+            "distractors": [
+              "Das Parlament wurde gewählt.",
+              "Die Soldaten kamen nach Österreich.",
+              "Österreich trat der NATO bei."
+            ]
+          },
+          {
+            "q": "Welche Folge hat die Neutralität bis heute?",
+            "answer": "Österreich ist kein NATO-Mitglied.",
+            "distractors": [
+              "Österreich hat kein Militär.",
+              "Österreich hat keinen Kontakt zu anderen Staaten.",
+              "Österreich ist nicht in der EU."
+            ]
+          },
+          {
+            "q": "Was bedeutet der Tag für viele Familien?",
+            "answer": "einen freien Tag für Ausflüge",
+            "distractors": ["einen Arbeitstag wie jeder andere", "einen Tag zum Fasten", "einen Tag mit Feuerwerk"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Irrtümer der Geschichte",
+      "goal": "historische Irrtümer kennenlernen und darüber berichten",
+      "skills": ["L", "S"],
+      "summary": "Irrtümer der Geschichte: Verbreitete Mythen, die nicht stimmen, etwa dass man im Mittelalter glaubte, die Erde sei eine Scheibe. Man berichtet darüber und gibt Aussagen anderer in indirekter Rede mit Konjunktiv I wieder.",
+      "words": [
+        {
+          "lemma": "der Irrtum",
+          "kind": "N",
+          "article": "der",
+          "plural": "Irrtümer",
+          "definition": "falsche Annahme oder Meinung"
+        },
+        {
+          "lemma": "der Mythos",
+          "kind": "N",
+          "article": "der",
+          "plural": "Mythen",
+          "definition": "verbreitete Geschichte, die nicht stimmt"
+        },
+        {
+          "lemma": "widerlegen",
+          "kind": "V",
+          "definition": "beweisen, dass etwas falsch ist"
+        },
+        {
+          "lemma": "sich hartnäckig halten",
+          "kind": "A",
+          "definition": "lange nicht verschwinden (z. B. ein Gerücht)"
+        },
+        {
+          "lemma": "überliefert",
+          "kind": "Adj",
+          "definition": "von früheren Generationen weitergegeben"
+        },
+        {
+          "lemma": "angeblich",
+          "kind": "Adj",
+          "definition": "wie behauptet wird, aber nicht sicher"
+        }
+      ],
+      "redemittel": ["s_histor", "s_zweifel"],
+      "scenarioIds": ["b2-8-irrtum"],
+      "reading": {
+        "title": "Hörner, die es nie gab",
+        "text": "In Filmen und auf Faschingsfesten tragen Wikinger fast immer Helme mit Hörnern. Historiker sagen jedoch, dass das ein Irrtum sei. Bei Ausgrabungen habe man bisher keinen einzigen Wikingerhelm mit Hörnern gefunden. Im Kampf wären solche Helme auch unpraktisch gewesen. Woher kommt also das Bild? Forscher erklären, dass es erst im 19. Jahrhundert entstanden sei, als Maler und Opernausstatter die nordische Vergangenheit möglichst dramatisch darstellen wollten. Besonders eine berühmte Inszenierung von Richard Wagners Opern habe das Bild verbreitet. Ähnlich hartnäckig hält sich der Mythos, Napoleon sei sehr klein gewesen. Tatsächlich war er für seine Zeit durchschnittlich groß.",
+        "questions": [
+          {
+            "q": "Was sagen Historiker über Wikingerhelme mit Hörnern?",
+            "answer": "Es hat sie nie gegeben.",
+            "distractors": ["Sie wurden nur im Winter getragen.", "Nur Könige trugen sie.", "Sie waren aus Gold."]
+          },
+          {
+            "q": "Wann ist das Bild der Hörnerhelme entstanden?",
+            "answer": "im 19. Jahrhundert",
+            "distractors": ["im Mittelalter", "in der Antike", "im 20. Jahrhundert"]
+          },
+          {
+            "q": "Wer hat das Bild verbreitet?",
+            "answer": "Maler und Opernausstatter",
+            "distractors": ["die Wikinger selbst", "Archäologen", "Schulbücher aus dem Mittelalter"]
+          },
+          {
+            "q": "Was stimmt über Napoleon?",
+            "answer": "Er war für seine Zeit durchschnittlich groß.",
+            "distractors": ["Er war sehr klein.", "Er war größer als alle anderen.", "Er trug immer einen Helm."]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Grenzen überwinden",
+      "goal": "die Teilung Deutschlands und den Mauerfall verstehen; kommentiert zusammenfassen",
+      "skills": ["H", "L", "S", "W"],
+      "summary": "Grenzen überwinden: die Teilung Deutschlands, der Bau der Mauer 1961 und ihr Fall am 9. November 1989. Zeitzeugen erzählen, eine Chronik ordnet die Ereignisse, und man fasst die Informationen kommentiert zusammen.",
+      "words": [
+        {
+          "lemma": "die Teilung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Teilungen",
+          "definition": "Trennung in mehrere Teile, z. B. eines Landes"
+        },
+        {
+          "lemma": "der Mauerfall",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "Öffnung der Berliner Mauer am 9. November 1989"
+        },
+        {
+          "lemma": "der Zeitzeuge",
+          "kind": "N",
+          "article": "der",
+          "plural": "Zeitzeugen",
+          "definition": "Person, die ein historisches Ereignis selbst erlebt hat"
+        },
+        {
+          "lemma": "der Grenzübergang",
+          "kind": "N",
+          "article": "der",
+          "plural": "Grenzübergänge",
+          "definition": "Stelle, an der man eine Grenze passieren darf"
+        },
+        {
+          "lemma": "die Wiedervereinigung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "erneute Vereinigung von Bundesrepublik und DDR 1990"
+        },
+        {
+          "lemma": "die Reisefreiheit",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Recht, frei ins Ausland zu reisen"
+        }
+      ],
+      "redemittel": ["s_histor", "w_zusammen"],
+      "scenarioIds": ["b2-8-zeitzeuge", "b2-8-bericht"],
+      "reading": {
+        "title": "Eine Nacht im November",
+        "text": "Am Abend des 9. November 1989 verkündete das SED-Politbüromitglied Günter Schabowski auf einer Pressekonferenz eine neue Reiseregelung für DDR-Bürger. Auf die Frage, ab wann sie gelte, antwortete er nach einem Blick in seine Notizen: „Sofort, unverzüglich.“ Eigentlich hätte die Regelung erst am nächsten Tag in Kraft treten sollen. Doch die Nachricht verbreitete sich in Windeseile. Tausende Ostberliner strömten zu den Grenzübergängen. Die Grenzsoldaten hatten keine Befehle, und gegen 23.30 Uhr öffnete der Leiter am Übergang Bornholmer Straße die Schranken. In dieser Nacht feierten Menschen aus Ost und West gemeinsam auf der Mauer. Elf Monate später, am 3. Oktober 1990, war Deutschland wiedervereinigt.",
+        "questions": [
+          {
+            "q": "Was verkündete Schabowski auf der Pressekonferenz?",
+            "answer": "eine neue Reiseregelung",
+            "distractors": ["den Rücktritt der Regierung", "die Wiedervereinigung", "den Bau einer neuen Grenze"]
+          },
+          {
+            "q": "Was war an seiner Antwort „sofort, unverzüglich“ falsch?",
+            "answer": "Die Regelung sollte erst am nächsten Tag gelten.",
+            "distractors": ["Sie sollte nie gelten.", "Sie galt nur für Westberliner.", "Sie galt nur für Rentner."]
+          },
+          {
+            "q": "Warum öffnete der Leiter an der Bornholmer Straße die Schranken?",
+            "answer": "Tausende Menschen standen dort, und es gab keine Befehle.",
+            "distractors": [
+              "Er hatte einen Befehl aus Moskau.",
+              "Die Mauer war schon abgerissen.",
+              "Er wollte selbst in den Westen fliehen."
+            ]
+          },
+          {
+            "q": "Wann wurde Deutschland wiedervereinigt?",
+            "answer": "am 3. Oktober 1990",
+            "distractors": ["am 9. November 1989", "am 1. Januar 1990", "am 13. August 1961"]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Nomen, Verben und Adjektive mit Präpositionen",
+      "refId": "r_vpraep",
+      "practice": [
+        {
+          "topicId": "vpraep"
+        },
+        {
+          "topicId": "adjp"
+        },
+        {
+          "topicId": "dawo"
+        }
+      ]
+    },
+    {
+      "title": "Indirekte Rede mit Konjunktiv I",
+      "refId": "r_konj1",
+      "practice": [
+        {
+          "topicId": "konj1"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Angela Merkel",
+    "summary": "Politikerin (geboren 1954 in Hamburg), aufgewachsen in der DDR, wo sie Physik studierte und in Quantenchemie promovierte. Nach dem Mauerfall ging sie in die Politik. Von 2005 bis 2021 war sie als erste Frau Bundeskanzlerin der Bundesrepublik Deutschland und prägte die europäische Politik in vielen Krisen."
+  },
+  "film": {
+    "title": "Ein Traum wird wahr",
+    "summary": "Ein Film über Menschen, für die sich mit einem historischen Ereignis ein lang gehegter Traum erfüllt: Was haben sie erwartet, wie haben sie den Moment erlebt, und was ist aus ihren Hoffnungen geworden?",
+    "words": [
+      {
+        "lemma": "einen Traum verwirklichen",
+        "kind": "A",
+        "definition": "etwas Erträumtes Wirklichkeit werden lassen"
+      },
+      {
+        "lemma": "die Hoffnung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Hoffnungen",
+        "definition": "Wunsch, dass etwas Gutes passiert"
+      },
+      {
+        "lemma": "die Enttäuschung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Enttäuschungen",
+        "definition": "Gefühl, wenn eine Hoffnung nicht erfüllt wird"
+      },
+      {
+        "lemma": "sich etwas erfüllen",
+        "kind": "A",
+        "definition": "einen Wunsch Wirklichkeit werden lassen"
+      }
+    ]
+  },
+  "exam": "Goethe Sprechen Teil 1 (Vortrag mit Quellen): Modul 2 · Goethe Hören: Zeitzeugen (Modul 4)",
+  "strategy": {
+    "title": "Informationen aus mehreren Texten zusammentragen",
+    "tip": "Lege eine Tabelle an: Spalten für die Texte, Zeilen für die Fragen (wer, wann, was, warum). So siehst du sofort Gemeinsamkeiten und Widersprüche."
+  },
+  "redemittel": ["s_histor", "w_zusammen", "s_praes"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

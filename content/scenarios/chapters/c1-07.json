@@ -1,0 +1,118 @@
+{
+  "scenarios": [
+    {
+      "id": "c1-7-meldung",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-7",
+      "type": "text",
+      "title": "Eine Zeitungsmeldung über ein missglücktes Verbrechen",
+      "situation": "Schreib eine kurze, humorvolle Zeitungsmeldung über ein (erfundenes) missglücktes Verbrechen im Stil einer Lokalzeitung.",
+      "points": ["Was, wann, wo?", "Wie gingen die Täter vor?", "Was ging schief?", "Wie endete die Geschichte?"],
+      "redemittel": ["w_spannung"],
+      "grammarFocus": "Passiv: unpersönliches Passiv (Es wurde eingebrochen), Passiv mit Modalverb, Passiv Perfekt",
+      "minWords": 120,
+      "model": "Freiberg. In der Nacht zum Mittwoch wurde in eine Bäckerei in der Altstadt eingebrochen. Der Täter hatte offenbar vor, die Tageskasse zu stehlen, konnte den Tresor jedoch nicht öffnen. Statt aufzugeben, bediente er sich an Kuchen und Kaffee und schlief anschließend auf einem Mehlsack ein. Dort wurde er am frühen Morgen von der Bäckerin entdeckt, die die Polizei verständigte. Der 31-Jährige konnte widerstandslos festgenommen werden. Ihm wird nun nicht nur versuchter Diebstahl, sondern auch Hausfriedensbruch vorgeworfen. Die Bäckerin nahm es mit Humor: „Wenigstens hat ihm unser Käsekuchen geschmeckt.“",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-7-jugend",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-7",
+      "type": "dialog",
+      "title": "Diskussion: Härtere Strafen für Jugendliche?",
+      "situation": "In einer Talkshow für junge Leute diskutierst du mit einem Gast, der härtere Strafen für jugendliche Straftäter fordert.",
+      "partnerRole": "Der Lokalpolitiker Herr Merz: fordert konsequente Strafen und mehr Abschreckung, verweist auf Opfer und das Sicherheitsgefühl der Bürger. Er argumentiert pointiert und unterbricht gelegentlich.",
+      "opening": "Wir müssen endlich ehrlich sein: Viele Jugendliche lachen über Sozialstunden. Wer andere bedroht oder ausraubt, gehört bestraft, und zwar so, dass es wehtut. Alles andere ist Kuschelpädagogik.",
+      "points": [
+        "Das Wort ergreifen und widersprechen",
+        "Mit Fakten argumentieren (Rückfall, Erziehung)",
+        "Die Perspektive der Opfer ernst nehmen",
+        "Sich nicht unterbrechen lassen und einen Kompromiss formulieren"
+      ],
+      "redemittel": ["s_disk", "s_wider", "w_grafik"],
+      "grammarFocus": "Passiv mit Modalverb: Straftaten müssen verhindert werden; modales Partizip",
+      "minWords": 0,
+      "example": "Darf ich da kurz einhaken? Niemand bestreitet, dass Taten Konsequenzen haben müssen. Aber die Zahlen zeigen, dass harte Strafen Rückfälle eher fördern als verhindern.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-7-vorschrift",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-7",
+      "type": "monolog",
+      "title": "Eine Regel, die du absurd (oder sinnvoll) findest",
+      "situation": "In einer lockeren Runde erzählt jeder von einer Vorschrift oder Regel (in Deutschland oder anderswo), die er absurd oder überraschend sinnvoll findet.",
+      "points": [
+        "Welche Regel ist es?",
+        "Wie hast du davon erfahren?",
+        "Warum gibt es sie vermutlich?",
+        "Deine Bewertung"
+      ],
+      "redemittel": ["s_erfahr", "s_meinung"],
+      "grammarFocus": "modales Partizip: die einzuhaltenden Ruhezeiten, die zu trennenden Abfälle",
+      "minWords": 110,
+      "model": "Als ich nach Deutschland gezogen bin, hat mich die Mülltrennung zunächst völlig überfordert. Es gibt eine gelbe, eine blaue, eine braune und eine graue Tonne, dazu Container für Glas, nach Farben sortiert. Die zu trennenden Abfälle sind auf einem Plan im Treppenhaus aufgelistet, und eine Nachbarin hat mich einmal freundlich, aber bestimmt darauf hingewiesen, dass Joghurtbecher ausgespült gehören. Anfangs fand ich das absurd. Inzwischen verstehe ich aber, dass so viel mehr recycelt werden kann. Ich finde die Regel heute sinnvoll, auch wenn die Details manchmal kurios sind.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-7-zusammenfassung",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-7",
+      "type": "text",
+      "title": "Zusammenfassung: Warum wir Krimis lieben",
+      "situation": "Fasse den Artikel „Warum wir Mord und Totschlag lieben“ (Modul 4) in einem sachlichen Absatz zusammen, ohne eigene Meinung.",
+      "points": [
+        "Einleitungssatz mit Thema",
+        "Hauptaussagen in logischer Reihenfolge",
+        "Erklärungen der Fachleute",
+        "Abschlusssatz"
+      ],
+      "redemittel": ["w_zusammen"],
+      "grammarFocus": "Präsens, Redewiedergabe, Nominalstil; keine Zitate",
+      "minWords": 120,
+      "model": "Der Artikel geht der Frage nach, weshalb Kriminalgeschichten in Deutschland so beliebt sind. Einleitend wird festgestellt, dass etwa jeder vierte verkaufte Roman ein Krimi ist und der „Tatort“ regelmäßig ein Millionenpublikum erreicht. Literaturwissenschaftlern zufolge liegt der Reiz in der klaren Struktur: Eine gestörte Ordnung wird am Ende wiederhergestellt, was in einer unübersichtlichen Welt beruhigend wirke. Psychologen betonen darüber hinaus, dass man Angst und Spannung aus sicherer Distanz erleben und beim Mitraten selbst aktiv werden könne. Abschließend erklärt der Artikel den besonderen Erfolg von Regionalkrimis mit der Verbindung von Spannung und Lokalkolorit.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-7-entscheidung",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-7",
+      "type": "dialog",
+      "title": "Eine Entscheidung aushandeln: Krimiabend planen",
+      "situation": "Dein Kurs plant einen deutschsprachigen Krimiabend. Ihr müsst euch auf einen Film oder ein Format, einen Ort und das Programm einigen.",
+      "partnerRole": "Die Kursteilnehmerin Milena: möchte unbedingt einen Klassiker im Kino zeigen, lehnt manche Vorschläge mit Begründung ab und macht Gegenvorschläge, will aber zu einer Lösung kommen.",
+      "opening": "Also, ich wäre ganz klar für einen klassischen Krimi im Kino der Uni. Großleinwand, Popcorn, alle sitzen zusammen. Was meinst du?",
+      "points": [
+        "Eigene Vorschläge machen und begründen",
+        "Auf Gegenvorschläge eingehen",
+        "Abwägen und Kompromisse anbieten",
+        "Das Ergebnis zusammenfassen"
+      ],
+      "redemittel": ["s_plan", "s_disk"],
+      "grammarFocus": "Konjunktiv II, Konnektoren (allerdings, stattdessen)",
+      "minWords": 0,
+      "example": "Die Idee mit der Großleinwand gefällt mir. Allerdings ist das Unikino ziemlich teuer. Stattdessen könnten wir einen aktuellen Tatort in einem Seminarraum zeigen und danach gemeinsam rätseln, wer der Täter ist.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    }
+  ]
+}
