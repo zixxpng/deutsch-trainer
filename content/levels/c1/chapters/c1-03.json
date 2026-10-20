@@ -1,0 +1,440 @@
+{
+  "id": "C1-3",
+  "level": "C1",
+  "number": 3,
+  "title": "An die Arbeit!",
+  "themes": "Bunter Lebenslauf, Studium oder Ausbildung, Multitasking, Soft Skills",
+  "intro": {
+    "summary": "Qualifikationen für Berufe notieren: Was braucht eine Pilotin, eine Hebamme, ein UX-Designer? Fachwissen, Abschlüsse, Persönlichkeit? Man unterscheidet zwischen harten und weichen Faktoren.",
+    "words": [
+      {
+        "lemma": "die Qualifikation",
+        "kind": "N",
+        "article": "die",
+        "plural": "Qualifikationen",
+        "definition": "Fähigkeiten und Abschlüsse für eine bestimmte Tätigkeit"
+      },
+      {
+        "lemma": "die Fachkenntnis",
+        "kind": "N",
+        "article": "die",
+        "plural": "Fachkenntnisse",
+        "definition": "spezielles Wissen in einem Fachgebiet"
+      },
+      {
+        "lemma": "das Anforderungsprofil",
+        "kind": "N",
+        "article": "das",
+        "plural": "Anforderungsprofile",
+        "definition": "Beschreibung, was jemand für eine Stelle können muss"
+      },
+      {
+        "lemma": "die Eignung",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "das Geeignetsein für eine Aufgabe"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Ein bunter Lebenslauf",
+      "goal": "Ratschläge zur Bewerbung aus einem Artikel entnehmen",
+      "skills": ["L", "W"],
+      "summary": "Ein bunter Lebenslauf: Ein Artikel mit Ratschlägen für Bewerberinnen und Bewerber, deren Werdegang Brüche, Umwege oder Lücken hat, und wie man diese im Anschreiben positiv darstellt. Dazu Subjekt- und Objektsätze.",
+      "words": [
+        {
+          "lemma": "der Werdegang",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "beruflicher und schulischer Weg einer Person"
+        },
+        {
+          "lemma": "die Lücke im Lebenslauf",
+          "kind": "A",
+          "definition": "Zeitraum ohne Ausbildung oder Arbeit"
+        },
+        {
+          "lemma": "der Umweg",
+          "kind": "N",
+          "article": "der",
+          "plural": "Umwege",
+          "definition": "Weg, der nicht direkt zum Ziel führt"
+        },
+        {
+          "lemma": "der Quereinsteiger",
+          "kind": "N",
+          "article": "der",
+          "plural": "Quereinsteiger",
+          "definition": "Person, die ohne passende Ausbildung in einen Beruf wechselt"
+        },
+        {
+          "lemma": "die Personalabteilung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Personalabteilungen",
+          "definition": "Abteilung, die für Mitarbeitende und Einstellungen zuständig ist"
+        },
+        {
+          "lemma": "ratsam",
+          "kind": "Adj",
+          "definition": "empfehlenswert"
+        }
+      ],
+      "redemittel": ["w_bewerb"],
+      "scenarioIds": ["c1-3-luecke"],
+      "reading": {
+        "title": "Brüche sind keine Schwäche",
+        "text": "Ein abgebrochenes Studium, ein Jahr Reisen, ein Wechsel von der Pflege in die IT: Lebensläufe verlaufen heute selten geradlinig. Personalverantwortliche sehen das zunehmend gelassen. „Entscheidend ist nicht, dass es Umwege gab, sondern dass jemand erklären kann, was er daraus gelernt hat“, sagt die Karriereberaterin Ulrike Sander. Es sei nicht ratsam, Lücken zu verschweigen oder Daten zu beschönigen; die Wahrscheinlichkeit, dass Unstimmigkeiten im Gespräch auffielen, sei hoch. Vielmehr empfehle es sich, Brüche selbstbewusst zu benennen und mit konkreten Kompetenzen zu verbinden. Wer etwa während einer Familienphase einen Verein organisiert hat, kann Organisationstalent und Belastbarkeit glaubhaft belegen.",
+        "questions": [
+          {
+            "q": "Wie sehen Personalverantwortliche Umwege heute?",
+            "answer": "zunehmend gelassen",
+            "distractors": ["sehr kritisch", "als Ausschlusskriterium", "gleichgültig"]
+          },
+          {
+            "q": "Was ist laut Sander entscheidend?",
+            "answer": "dass man erklären kann, was man aus Umwegen gelernt hat",
+            "distractors": [
+              "dass es keine Lücken gibt",
+              "dass man immer in derselben Branche war",
+              "dass man ein Studium abgeschlossen hat"
+            ]
+          },
+          {
+            "q": "Warum sollte man Lücken nicht verschweigen?",
+            "answer": "weil Unstimmigkeiten wahrscheinlich auffallen",
+            "distractors": [
+              "weil es gesetzlich verboten ist",
+              "weil Lücken immer positiv sind",
+              "weil Arbeitgeber Lebensläufe nicht lesen"
+            ]
+          },
+          {
+            "q": "Was kann man mit der Organisation eines Vereins belegen?",
+            "answer": "Organisationstalent und Belastbarkeit",
+            "distractors": ["Fremdsprachenkenntnisse", "technisches Fachwissen", "einen Hochschulabschluss"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Probieren geht über Studieren?",
+      "goal": "über Studium und Ausbildung sprechen; ein Beratungsgespräch notieren",
+      "skills": ["H", "S"],
+      "summary": "Probieren geht über Studieren?: Junge Menschen sprechen über die Entscheidung zwischen Studium und Ausbildung. Man notiert Stichworte aus einem Beratungsgespräch und diskutiert Vor- und Nachteile beider Wege.",
+      "words": [
+        {
+          "lemma": "die duale Ausbildung",
+          "kind": "A",
+          "definition": "Ausbildung mit Praxis im Betrieb und Theorie in der Berufsschule"
+        },
+        {
+          "lemma": "das duale Studium",
+          "kind": "A",
+          "definition": "Studium mit festen Praxisphasen in einem Unternehmen"
+        },
+        {
+          "lemma": "der Abschluss",
+          "kind": "N",
+          "article": "der",
+          "plural": "Abschlüsse",
+          "definition": "offizielles Ende einer Ausbildung mit Zeugnis"
+        },
+        {
+          "lemma": "die Studienberatung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Studienberatungen",
+          "definition": "Stelle, die bei der Wahl des Studiums berät"
+        },
+        {
+          "lemma": "praxisnah",
+          "kind": "Adj",
+          "definition": "eng mit der praktischen Arbeit verbunden"
+        },
+        {
+          "lemma": "die Aufstiegsmöglichkeit",
+          "kind": "N",
+          "article": "die",
+          "plural": "Aufstiegsmöglichkeiten",
+          "definition": "Chance, beruflich voranzukommen"
+        }
+      ],
+      "redemittel": ["s_meinung", "s_rat", "s_nachfr"],
+      "scenarioIds": ["c1-3-beratung"],
+      "reading": {
+        "title": "Mit dem Meister zum Master",
+        "text": "Jahrzehntelang galt in Deutschland das Abitur mit anschließendem Studium als Königsweg. Inzwischen beginnen mehr junge Menschen ein Studium als eine Berufsausbildung, während im Handwerk Zehntausende Ausbildungsplätze unbesetzt bleiben. Dabei bietet die duale Ausbildung beachtliche Perspektiven: Wer nach der Lehre die Meisterprüfung ablegt, darf einen eigenen Betrieb führen, und der Meistertitel ist im Deutschen Qualifikationsrahmen einem Bachelorabschluss gleichgestellt. Zudem verdienen Auszubildende vom ersten Tag an Geld. Bildungsforscher warnen allerdings davor, beide Wege gegeneinander auszuspielen. Entscheidend sei, dass junge Menschen ihre Wahl nach Neigung und nicht nach Prestige treffen, was eine gute Berufsorientierung bereits in der Schule voraussetze.",
+        "questions": [
+          {
+            "q": "Was galt lange als Königsweg?",
+            "answer": "Abitur und Studium",
+            "distractors": ["eine Ausbildung im Handwerk", "ein Jahr im Ausland", "eine Meisterprüfung"]
+          },
+          {
+            "q": "Welches Problem gibt es im Handwerk?",
+            "answer": "Viele Ausbildungsplätze bleiben unbesetzt.",
+            "distractors": [
+              "Es gibt zu viele Bewerber.",
+              "Die Löhne sind gesetzlich begrenzt.",
+              "Meister dürfen keine Betriebe führen."
+            ]
+          },
+          {
+            "q": "Womit ist der Meistertitel gleichgestellt?",
+            "answer": "mit einem Bachelorabschluss",
+            "distractors": ["mit dem Abitur", "mit einem Doktortitel", "mit einem Masterabschluss"]
+          },
+          {
+            "q": "Was halten Bildungsforscher für entscheidend?",
+            "answer": "dass junge Menschen nach Neigung statt nach Prestige wählen",
+            "distractors": [
+              "dass alle studieren",
+              "dass alle eine Ausbildung machen",
+              "dass Eltern die Entscheidung treffen"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Multitasking",
+      "goal": "einen Artikel zusammenfassen und diskutieren",
+      "skills": ["L", "S"],
+      "summary": "Multitasking: Ein Artikel darüber, warum das Gehirn eigentlich nicht mehrere anspruchsvolle Aufgaben gleichzeitig erledigen kann und was das für Arbeit und Lernen bedeutet. Man fasst ihn zusammen und diskutiert. Dazu weiterführende Nebensätze.",
+      "words": [
+        {
+          "lemma": "das Multitasking",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "mehrere Aufgaben gleichzeitig erledigen"
+        },
+        {
+          "lemma": "die Aufmerksamkeit",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Konzentration auf etwas"
+        },
+        {
+          "lemma": "umschalten",
+          "kind": "V",
+          "definition": "von einer Sache zur anderen wechseln"
+        },
+        {
+          "lemma": "fehleranfällig",
+          "kind": "Adj",
+          "definition": "so, dass leicht Fehler passieren"
+        },
+        {
+          "lemma": "die Produktivität",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "wie viel man in einer bestimmten Zeit schafft"
+        },
+        {
+          "lemma": "sich verzetteln",
+          "kind": "V",
+          "definition": "zu viele Dinge gleichzeitig anfangen und keine richtig machen"
+        }
+      ],
+      "redemittel": ["w_zusammen", "s_meinung"],
+      "scenarioIds": ["c1-3-multitasking"],
+      "reading": {
+        "title": "Der Mythos vom Multitasking",
+        "text": "In Stellenanzeigen wird Multitasking-Fähigkeit oft als Stärke gefordert, was Hirnforscher mit Skepsis betrachten. Ihren Untersuchungen zufolge kann das Gehirn anspruchsvolle Aufgaben nicht parallel bearbeiten, sondern schaltet lediglich sehr schnell zwischen ihnen hin und her. Jeder Wechsel kostet Zeit und Konzentration, weshalb Menschen, die ständig mehrere Dinge gleichzeitig tun, insgesamt langsamer arbeiten und mehr Fehler machen. Lediglich automatisierte Tätigkeiten wie Gehen lassen sich problemlos mit einer anspruchsvollen Aufgabe kombinieren. Bemerkenswert ist zudem, dass gerade jene, die sich für besonders gute Multitasker halten, in Tests oft am schlechtesten abschneiden, worüber sich viele Teilnehmer wundern.",
+        "questions": [
+          {
+            "q": "Wie sehen Hirnforscher Multitasking?",
+            "answer": "skeptisch",
+            "distractors": ["begeistert", "als angeborene Fähigkeit", "als Zeichen von Intelligenz"]
+          },
+          {
+            "q": "Was macht das Gehirn bei mehreren anspruchsvollen Aufgaben?",
+            "answer": "Es wechselt schnell zwischen ihnen hin und her.",
+            "distractors": [
+              "Es bearbeitet sie gleichzeitig.",
+              "Es schaltet ab.",
+              "Es konzentriert sich auf die leichteste."
+            ]
+          },
+          {
+            "q": "Welche Tätigkeiten lassen sich gut kombinieren?",
+            "answer": "automatisierte Tätigkeiten wie Gehen mit einer anspruchsvollen Aufgabe",
+            "distractors": ["zwei Telefonate", "Schreiben und Lesen", "zwei Prüfungen"]
+          },
+          {
+            "q": "Was fällt in Tests auf?",
+            "answer": "Wer sich für einen guten Multitasker hält, schneidet oft schlecht ab.",
+            "distractors": [
+              "Frauen sind immer besser.",
+              "Junge Menschen machen keine Fehler.",
+              "Alle Teilnehmer sind gleich gut."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Soft Skills",
+      "goal": "Notizen zu einem Radiointerview; kurze Vorträge halten",
+      "skills": ["H", "L", "S", "W"],
+      "summary": "Soft Skills: Ein Radiointerview über Teamfähigkeit, Empathie und Konfliktfähigkeit als Schlüsselkompetenzen. Man macht Notizen, arbeitet mit einem Schreibplan und hält kurze Vorträge zu flexiblen Arbeitsplätzen oder einem Sabbatical.",
+      "words": [
+        {
+          "lemma": "die Soft Skills",
+          "kind": "N",
+          "article": "die",
+          "pluralOnly": true,
+          "definition": "persönliche und soziale Fähigkeiten"
+        },
+        {
+          "lemma": "die Empathie",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Fähigkeit, sich in andere hineinzuversetzen"
+        },
+        {
+          "lemma": "die Konfliktfähigkeit",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Fähigkeit, mit Konflikten konstruktiv umzugehen"
+        },
+        {
+          "lemma": "das Sabbatical",
+          "kind": "N",
+          "article": "das",
+          "plural": "Sabbaticals",
+          "definition": "längere berufliche Auszeit"
+        },
+        {
+          "lemma": "der flexible Arbeitsplatz",
+          "kind": "A",
+          "definition": "Arbeitsplatz, der nicht fest einer Person gehört (Desk-Sharing)"
+        },
+        {
+          "lemma": "die Eigenverantwortung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Verantwortung für das eigene Handeln"
+        }
+      ],
+      "redemittel": ["s_praes", "w_ueber"],
+      "scenarioIds": ["c1-3-vortrag", "c1-3-softskills"],
+      "reading": {
+        "title": "Ein Jahr Pause vom Job",
+        "text": "Immer mehr Beschäftigte wünschen sich eine längere Auszeit vom Beruf, ein sogenanntes Sabbatical. Viele Arbeitgeber bieten dafür Modelle an, bei denen Mitarbeitende einige Jahre auf einen Teil ihres Gehalts verzichten und dafür später mehrere Monate bezahlt freigestellt werden. Die Gründe sind vielfältig: eine Weltreise, die Pflege von Angehörigen, eine Weiterbildung oder schlicht Erholung. Unternehmen profitieren ebenfalls, denn Rückkehrer sind häufig motivierter und bringen neue Ideen mit. Kritisch wird es allerdings, wenn Kolleginnen und Kollegen die Arbeit während der Abwesenheit ohne Ausgleich übernehmen müssen. Fachleute raten daher, eine Vertretung frühzeitig und verbindlich zu regeln.",
+        "questions": [
+          {
+            "q": "Wie funktionieren viele Sabbatical-Modelle?",
+            "answer": "Man verzichtet einige Jahre auf Gehalt und wird später bezahlt freigestellt.",
+            "distractors": [
+              "Man kündigt und wird später wieder eingestellt.",
+              "Der Staat bezahlt die Auszeit.",
+              "Man arbeitet im Urlaub weiter."
+            ]
+          },
+          {
+            "q": "Welche Gründe werden genannt?",
+            "answer": "Reisen, Pflege, Weiterbildung, Erholung",
+            "distractors": ["nur gesundheitliche Gründe", "nur Studium", "nur Familienplanung"]
+          },
+          {
+            "q": "Wie profitieren Unternehmen?",
+            "answer": "Rückkehrer sind oft motivierter und haben neue Ideen.",
+            "distractors": [
+              "Sie sparen Steuern.",
+              "Sie können Stellen streichen.",
+              "Sie bekommen staatliche Förderung."
+            ]
+          },
+          {
+            "q": "Was raten Fachleute?",
+            "answer": "die Vertretung frühzeitig zu regeln",
+            "distractors": [
+              "Sabbaticals ganz zu verbieten",
+              "nur Führungskräften Auszeiten zu geben",
+              "die Abwesenheit geheim zu halten"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Subjekt- und Objektsätze",
+      "refId": "r_subjobj",
+      "practice": [
+        {
+          "topicId": "subjobj"
+        }
+      ]
+    },
+    {
+      "title": "Weiterführende Nebensätze",
+      "refId": "r_weiterf",
+      "practice": [
+        {
+          "topicId": "weiterf"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Junge Unternehmen",
+    "summary": "Porträts von Start-ups aus Deutschland, Österreich und der Schweiz: Gründerinnen und Gründer erzählen von ihrer Idee, der Suche nach Kapital, Rückschlägen und davon, was sie anders machen als etablierte Firmen."
+  },
+  "film": {
+    "title": "Wie wird man … und was macht eigentlich …?",
+    "summary": "Ein Film über ungewöhnliche Berufe: Menschen erklären, welchen Weg sie in ihren Beruf genommen haben, wie ihr Alltag aussieht und welche Fähigkeiten man dafür braucht.",
+    "words": [
+      {
+        "lemma": "der Berufsalltag",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "der normale Arbeitstag in einem Beruf"
+      },
+      {
+        "lemma": "der Werdegang",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "beruflicher und schulischer Weg"
+      },
+      {
+        "lemma": "die Voraussetzung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Voraussetzungen",
+        "definition": "was man mitbringen muss"
+      },
+      {
+        "lemma": "die Berufung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Berufungen",
+        "definition": "Beruf, den man mit großer innerer Überzeugung ausübt"
+      }
+    ]
+  },
+  "exam": "Goethe C1 Sprechen Teil 1 (Vortrag): Modul 4 · Goethe C1 Schreiben Teil 1 (Forumsbeitrag mit Schreibplan): Modul 4",
+  "strategy": {
+    "title": "Mit einem Schreibplan arbeiten",
+    "tip": "Vor dem Schreiben: Leitpunkte sammeln, Reihenfolge festlegen, pro Absatz ein Argument und ein Beispiel. Erst dann formulieren und am Ende gegen den Plan prüfen."
+  },
+  "redemittel": ["w_bewerb", "s_praes", "s_meinung"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

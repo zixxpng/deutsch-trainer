@@ -6,16 +6,27 @@
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./compiler": "./src/compiler/index.ts",
+    "./bundle": {
+      "types": "./dist/bundle.d.ts",
+      "default": "./dist/bundle.js"
+    },
+    "./ts-hooks": "./scripts/ts-hooks.mjs"
   },
   "scripts": {
-    "test": "echo 'No tests yet'",
+    "build": "node --import ./scripts/ts-hooks.mjs src/compiler/cli.ts",
+    "import:legacy": "node --import ./scripts/ts-hooks.mjs src/legacy-import/cli.ts && biome format --write ../../content",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@dt/core": "workspace:*"
+    "@dt/core": "workspace:*",
+    "zod": "^3.24.0"
   },
   "devDependencies": {
-    "typescript": "^5.7.0"
+    "@types/node": "^22.20.5",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.7"
   }
 }
