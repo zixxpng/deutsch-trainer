@@ -258,6 +258,28 @@ Features compose these instead of laying out pages themselves (`src/layouts/Layo
 The shell focuses the page's h1 after every change of path and sets the document title from it ("Kurs –
 Deutsch-Trainer"), so every page needs exactly one h1, which the templates provide.
 
+## Installable web app and offline (task 1.8)
+
+| Piece | Where | Notes |
+| --- | --- | --- |
+| Manifest | `apps/web/pwa.config.ts` | name, `lang: "de"`, standalone, relative `start_url`/`scope` (works under a GitHub Pages base path), theme and background colour = the `bg` token |
+| Icons | `apps/web/public/icons/` | the legacy "de" mark (ink tile, highlighter stroke, Literata Bold): 192 and 512 px, a maskable 512 px, the 180 px Apple touch icon and `favicon.svg`; regenerate with `pnpm --filter @dt/web icons` after a token or mark change (colours are read from `tokens.css`) |
+| Head tags | `headTags()` in `pwa.config.ts` | `theme-color` per colour scheme from the tokens, icons, iOS title; the single file gets the favicon inline |
+| Service worker | vite-plugin-pwa (Workbox `generateSW`) | precaches JS, CSS, HTML, the woff2 fonts, icons and the course content chunks in `public/content/**/*.json` (WS-02's compiler output); `navigateFallback` serves deep links offline; daily articles, videos and AI stay online-only |
+| Updates | `apps/web/src/app/PwaPrompts.tsx`, `update.ts` | prompt-based: "Neue Version verfügbar" with "Neu laden" (a toast `action`), never a silent reload; held back while a session screen is open. "Offline bereit" after the first install |
+| `OfflineBadge` | header and rail | "Offline" status while there is no network |
+| `InstallCard` + `useInstallPrompt()` | for Profil (WS-09, 9.5) | `apps/web/src/app/install.ts` keeps Chromium's `beforeinstallprompt` from boot on; on iOS the card explains "Teilen → Zum Home-Bildschirm" |
+
+Budgets: `apps/web/e2e/budgets.spec.ts` fails a PR when the initial JS (entry chunk and its static imports) passes
+180 KB gzip or any lazy chunk passes 100 KB gzip. Search, the update prompts and the gallery load lazily. Lighthouse
+(mobile performance ≥ 90, LCP ≤ 2.5 s, CLS < 0.1, total blocking time as the lab stand-in for INP) is an on-demand
+workflow (`.github/workflows/lighthouse.yml`, config `apps/web/lighthouserc.json`): three runs per page take minutes
+and simulated throttling varies between runners, so it is not a gate on every PR.
+
+Feature routes: lanes should load their page components lazily
+(`component: lazyRouteComponent(() => import("./Page.js"), "Page")`, as `src/dev-ui/routes.ts` does), so a feature's
+code is a route chunk instead of growing the initial bundle.
+
 ## Gallery
 
 `/dev/ui` (`apps/web/src/dev-ui`) shows every component and state, colour swatches with their current values, the

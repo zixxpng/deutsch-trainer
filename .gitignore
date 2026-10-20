@@ -23,6 +23,7 @@ pipelines/*/dist/
 apps/web/test-results/
 apps/web/playwright-report/
 apps/web/screenshots/
+apps/web/lighthouse-report/
 
 # Tauri
 apps/native/src-tauri/target/

@@ -17,6 +17,8 @@ export interface ToastData {
   description?: string;
   /** `ok` and `bad` only for the result of something the learner did ("Gespeichert", "Import fehlgeschlagen"). */
   tone?: "neutral" | "ok" | "bad";
+  /** One action the message offers ("Neu laden"); pressing it also closes the toast. */
+  action?: { label: string; onAction: () => void };
 }
 
 export type ToastQueue = AriaToastQueue<ToastData>;
@@ -73,6 +75,17 @@ export function ToastRegion({ queue = toastQueue, closeLabel = uiStrings.close }
               </Text>
             )}
           </AriaToastContent>
+          {toast.content.action && (
+            <Button
+              onPress={() => {
+                toast.content.action?.onAction();
+                queue.close(toast.key);
+              }}
+              className="min-h-touch shrink-0 self-center rounded-md bg-ink px-3 font-semibold text-on-ink outline-none transition-colors duration-fast data-hovered:bg-ink/85 data-focus-visible:focus-ring"
+            >
+              {toast.content.action.label}
+            </Button>
+          )}
           <Button
             slot="close"
             aria-label={closeLabel}

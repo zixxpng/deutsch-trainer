@@ -3,11 +3,13 @@ import {
   Card,
   DashboardCell,
   DashboardGrid,
+  InstallCard,
   Link,
   List,
   ListItem,
   ListPage,
   MasterDetail,
+  OfflineBadge,
   ProgressBar,
   ReaderLayout,
   SegmentedControl,
@@ -194,6 +196,17 @@ export function TemplatesDemo() {
             </DashboardGrid>
           </div>
         </Frame>
+      </Demo>
+      <Demo
+        title="InstallCard und OfflineBadge"
+        note="Für Profil (WS-09): die App installieren oder auf iOS zum Home-Bildschirm hinzufügen; Offline-Hinweis im Kopf."
+      >
+        <div className="grid gap-3 md:grid-cols-3">
+          <InstallCard state="available" onInstall={() => {}} level={3} />
+          <InstallCard state="ios" onInstall={() => {}} level={3} />
+          <InstallCard state="installed" onInstall={() => {}} level={3} />
+        </div>
+        <OfflineBadge offline className="self-start" />
       </Demo>
     </DemoGroup>
   );

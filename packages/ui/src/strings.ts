@@ -70,6 +70,23 @@ export const uiStrings = {
     n === 1
       ? "Ein Bereich konnte gerade nicht durchsucht werden."
       : `${n} Bereiche konnten gerade nicht durchsucht werden.`,
+  offline: "Offline",
+  offlineHint: "Du bist offline. Üben geht weiter; neue Artikel und Videos laden, sobald du wieder online bist.",
+  install: {
+    action: "Installieren",
+    available: {
+      title: "App installieren",
+      description: "Dann startet der Deutsch-Trainer wie eine App, im eigenen Fenster und auch ohne Internet.",
+    },
+    ios: {
+      title: "Zum Home-Bildschirm hinzufügen",
+      description: "Tippe in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“.",
+    },
+    installed: {
+      title: "Als App installiert",
+      description: "Du nutzt den Deutsch-Trainer als App. Er funktioniert auch ohne Internet.",
+    },
+  },
   /** The shortcut hint: "⌘ K" on Apple devices, "Strg K" elsewhere. */
   searchShortcut: (apple: boolean) => (apple ? "⌘ K" : "Strg K"),
 } as const;

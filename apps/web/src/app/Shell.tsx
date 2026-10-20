@@ -9,6 +9,7 @@ import {
   BrandLink,
   DailyStatus,
   NavRail,
+  OfflineBadge,
   ProfileMenu,
   SearchButton,
   type SearchResult,
@@ -35,13 +36,17 @@ import {
   tabHref,
 } from "./ia.js";
 import { iconFor } from "./icons.js";
+import { installStore } from "./install.js";
 import type { NavGroups } from "./nav.js";
+import { useOnline } from "./online.js";
 import type { SearchSource } from "./search.js";
 import { useDailyStatus } from "./status.js";
 import { DESKTOP_QUERY, useMediaQuery } from "./useMediaQuery.js";
 
 /** Loaded on the first search, so React Aria's autocomplete stays out of the initial bundle. */
 const GlobalSearch = lazy(() => import("./GlobalSearch.js"));
+/** Service worker registration and update prompts; only the hosted web app has a service worker. */
+const PwaPrompts = lazy(() => import("./PwaPrompts.js"));
 
 function Icon({ name }: { name: string }) {
   const C = iconFor(name);
@@ -75,7 +80,12 @@ export function Shell({ nav, search, children }: ShellProps) {
   const place = findCurrent(pathname, shellNav);
   const desktop = useMediaQuery(DESKTOP_QUERY);
   const status = useDailyStatus();
+  const online = useOnline();
   useRouteFocus();
+  // Catch the one-time install event early; the Profil screen (WS-09) offers it with useInstallPrompt().
+  useEffect(() => {
+    installStore();
+  }, []);
 
   // Tabs keep their place within a visit: Medien returns to Hören if that was open last.
   const lastVisited = useRef(new Map<SectionId, string>());
@@ -171,6 +181,7 @@ export function Shell({ nav, search, children }: ShellProps) {
               <>
                 <BrandLink />
                 <SearchButton variant="field" onPress={openSearch} apple={isApple()} />
+                <OfflineBadge offline={!online} className="self-start" />
               </>
             }
             footer={
@@ -187,6 +198,7 @@ export function Shell({ nav, search, children }: ShellProps) {
               start={<BrandLink name="sm" />}
               end={
                 <>
+                  <OfflineBadge offline={!online} className="mr-1" />
                   <SearchButton onPress={openSearch} />
                   <DailyStatus goal={status.goal} streakDays={status.streakDays} className="px-1" />
                   <ProfileMenu items={menuItems} />
@@ -210,6 +222,11 @@ export function Shell({ nav, search, children }: ShellProps) {
         </main>
         {!session && !desktop && <TabBar items={tabs} onReselect={(item) => item.href === pathname && scrollToTop()} />}
         <ToastRegion />
+        {buildTarget === "web" && (
+          <Suspense fallback={null}>
+            <PwaPrompts session={session} />
+          </Suspense>
+        )}
         {searchUsed && (
           <Suspense fallback={null}>
             <GlobalSearch
