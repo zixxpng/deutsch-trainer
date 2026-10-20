@@ -105,6 +105,18 @@ Template:
 - Additive or breaking: additive
 - Decision: pending
 
+## CCR-008: `"gemini"` as an `AIProviderConfig.kind`
+- Requested by: WS-09, 2026-10-19
+- Change: `AIProviderConfig.kind` gains `"gemini"` (and the id comment lists `"gemini"`).
+- Why: owner decision 1 makes Gemini the default provider, and `GeminiClient` uses Gemini's native API (streaming,
+  JSON Schema output), but the kind union only knows `"openai-compatible" | "ollama" | "claude-sample" | "chrome-translator"`.
+- Workaround until decided: `configFromPreset("gemini")` reports kind `"openai-compatible"` (Gemini also serves that API)
+  and `createAIClient` routes the reserved id `"gemini"` to `GeminiClient`. After the change, only the preset and the
+  router change in `@dt/ai`.
+- Affected workstreams: WS-09 (presets, setup screen), WS-04 and WS-03 only if they switch on `kind` (they shouldn't need to)
+- Additive or breaking: additive
+- Decision: pending
+
 ## CCR-020: Options on the rewrite exercise
 - Requested by: WS-02 (lane 2b), 2026-10-20
 - Change: additive optional field on `Exercise` kind `"rewrite"`: `options?: string[]` (choices for the choose

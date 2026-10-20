@@ -1,0 +1,17 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "Hier ist das Ergebnis:\n```json\n{\"corrections\": [], \"naturalAlternative\": \"Könnten Sie das bitte wiederholen?\", \"goalsDone\": [\"g1\",], \"hints\": [\"Frag nach dem Preis.\", \"Sag, wann du Zeit hast.\", \"Bedank dich.\",],}\n```"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "modelVersion": "gemini-3.8-flash"
+}

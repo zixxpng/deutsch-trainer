@@ -1,0 +1,8 @@
+data: {"id":"chatcmpl-fixture-2","object":"chat.completion.chunk","created":1760870000,"model":"openai/gpt-oss-120b","system_fingerprint":"fp_fixture","choices":[{"index":0,"delta":{"role":"assistant","content":""},"logprobs":null,"finish_reason":null}],"x_groq":{"id":"req_fixture"}}
+
+data: {"id":"chatcmpl-fixture-2","object":"chat.completion.chunk","created":1760870000,"model":"openai/gpt-oss-120b","system_fingerprint":"fp_fixture","choices":[{"index":0,"delta":{"content":"Hallo!"},"logprobs":null,"finish_reason":null}]}
+
+data: {"id":"chatcmpl-fixture-2","object":"chat.completion.chunk","created":1760870000,"model":"openai/gpt-oss-120b","system_fingerprint":"fp_fixture","choices":[{"index":0,"delta":{},"logprobs":null,"finish_reason":"stop"}],"x_groq":{"id":"req_fixture","usage":{"queue_time":0.01,"prompt_tokens":9,"prompt_time":0.002,"completion_tokens":3,"completion_time":0.004,"total_tokens":12,"total_time":0.006}}}
+
+data: [DONE]
+
