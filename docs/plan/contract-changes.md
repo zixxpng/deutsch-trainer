@@ -90,6 +90,21 @@ Template:
 - Additive or breaking: additive
 - Decision: pending
 
+## CCR-007: Abort signal, response headers and body stream for `NativeBridge.fetch`
+- Requested by: WS-09, 2026-10-19
+- Change: `NativeBridge.fetch` init gains `signal?: AbortSignal`; the response gains
+  `headers: { get(name: string): string | null }` and `body: ReadableStream<Uint8Array> | null` (null where the platform
+  can't stream).
+- Why: streamed AI replies (SSE, Ollama's NDJSON) need the body as a stream, rate-limit handling needs `retry-after`,
+  and "Stopp" in role-play needs abort. With v1 the adapters can only read the whole reply at once.
+- Workaround until decided: `@dt/platform` exports `WebNativeBridge` / `BridgeFetchInit` / `BridgeResponse` with these
+  fields (implemented by `createWebNativeBridge`); the `@dt/ai` adapters treat them as optional and fall back to
+  `text()` without incremental streaming.
+- Affected workstreams: WS-09 (the Tauri bridge in 9b implements the same fields), WS-04 (streaming, stop), WS-05 and
+  WS-06 (may read headers such as ETag)
+- Additive or breaking: additive
+- Decision: pending
+
 ## CCR-020: Options on the rewrite exercise
 - Requested by: WS-02 (lane 2b), 2026-10-20
 - Change: additive optional field on `Exercise` kind `"rewrite"`: `options?: string[]` (choices for the choose
