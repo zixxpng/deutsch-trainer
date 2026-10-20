@@ -1,5 +1,6 @@
 // @dt/grader — grading and correction engine (WS-03).
-// Lane 3a: deterministic layers L0 normaliser, L1 accepted answers, L2 German-aware diff; no AI needed.
+// Lane 3a: deterministic layers L0 normaliser, L1 accepted answers, L2 German-aware diff, L3 lexicon rules,
+// and the writing analysis for open tasks; no AI needed.
 
 export const GRADER_PACKAGE = "@dt/grader";
 
@@ -19,3 +20,15 @@ export type { MessageParams, MessageTable, TagInfo } from "./taxonomy.js";
 export { MESSAGES_EN } from "./i18n/en.js";
 export { detCells, detForm, adjectiveEnding, weakEnd, DER, EIN, SIG, STRONG } from "./german/kasus.js";
 export type { Finding, TaskInfo } from "./types.js";
+export { refineWithLexicon, PREP_CASES } from "./rules/index.js";
+export {
+  analyseOpen,
+  analyseWriting,
+  rubricChecklist,
+  writingTips,
+  RUBRICS,
+  RUBRIC_MIN_WORDS,
+  STRUCTURES,
+  wordCount,
+} from "./writing/index.js";
+export type { StructureId, WritingAnalysis, WritingOptions } from "./writing/index.js";

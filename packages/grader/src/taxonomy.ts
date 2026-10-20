@@ -97,6 +97,7 @@ export const MESSAGES_DE: MessageTable = {
     plain: "Achte auf die Endung am Nomen.",
   },
   "VERB.KONJUGATION": {
+    lemma: "Das ist eine andere Form von „{reason}“. Hier brauchst du „{suggestion}“.",
     default: "Die Verbform passt nicht zum Subjekt: „{suggestion}“.",
     infinitive: "Du hast die Grundform geschrieben. Hier brauchst du „{suggestion}“.",
     stem: "Bei diesem Verb ändert sich der Vokal: „{suggestion}“.",
@@ -104,6 +105,7 @@ export const MESSAGES_DE: MessageTable = {
     plain: "Die Verbform passt nicht zum Subjekt.",
   },
   "VERB.TEMPUS": {
+    "strong-verb": "„{reason}“ ist unregelmäßig: „{suggestion}“.",
     default: "Hier brauchst du eine andere Zeitform: „{suggestion}“.",
     strong: "Das Verb ist unregelmäßig: „{suggestion}“.",
     "aux-missing": "Hier fehlt das Hilfsverb „{suggestion}“.",
@@ -112,10 +114,12 @@ export const MESSAGES_DE: MessageTable = {
     plain: "Hier brauchst du eine andere Zeitform.",
   },
   "VERB.HILFSVERB": {
+    verb: "„{reason}“ bildet das Perfekt mit „{word}“: „{suggestion}“.",
     default: "Hier brauchst du das Hilfsverb „{suggestion}“.",
     plain: "Hier brauchst du ein anderes Hilfsverb (haben oder sein).",
   },
   "VERB.PARTIZIP": {
+    lemma: "Das Partizip II von „{reason}“ heißt „{suggestion}“.",
     default: "Das Partizip II heißt „{suggestion}“.",
     form: "Hier brauchst du „{suggestion}“, nicht das Partizip.",
     plain: "Achte auf die Form des Partizips.",

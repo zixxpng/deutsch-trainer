@@ -1,17 +1,21 @@
-// Deterministic grader (layers L0–L2) implementing the `Grader` contract from @dt/core.
-// exact, tiles, rewrite and dictation are graded without AI; open and chat-turn tasks get a neutral
-// self-assessment result here (writing analysis and the AI judge come in later task groups).
+// Deterministic grader (layers L0–L3) implementing the `Grader` contract from @dt/core.
+// exact, tiles, rewrite and dictation are graded without AI; open tasks get the writing analysis with a rubric
+// checklist for self-assessment; chat-turn tasks are not graded without AI (guided mode instead).
 
-import type { GradeError, GradeResult, GradeTask, Grader, HelperLang, PresentationMode } from "@dt/core";
+import type { GradeError, GradeResult, GradeTask, Grader, HelperLang, Lexicon, PresentationMode } from "@dt/core";
 import { type Comparison, compare } from "./compare.js";
 import { normaliseAnswer, tokenize, words } from "./normalise.js";
+import { refineWithLexicon } from "./rules/index.js";
 import { renderHelper, renderMessage, tagInfo } from "./taxonomy.js";
 import type { Finding, TaskInfo } from "./types.js";
 import { confidenceOf, scoreOf, srsRating, verdictOf, verdictRank } from "./verdict.js";
+import { analyseOpen } from "./writing/index.js";
 
 export interface GraderOptions {
   /** Accept Swiss spelling (ss for ß). A learner setting; the call context can override it. */
   swissSpelling?: boolean | undefined;
+  /** L3 lexicon rules (WS-12 lexicon). Without it the grader stops after L2. */
+  lexicon?: Lexicon | undefined;
 }
 
 /** Call context: the contract's context plus optional fields requested in CCR-030. */
@@ -48,8 +52,14 @@ export interface DeterministicGrader extends Grader {
 
 export function createGrader(options: GraderOptions = {}): DeterministicGrader {
   return {
-    grade: (task: GradeTask, answer: string, ctx: GradeContext) =>
-      Promise.resolve(gradeSync(task, answer, ctx, options)),
+    grade: async (task: GradeTask, answer: string, ctx: GradeContext) => {
+      const p = plan(task, answer, ctx, options);
+      if ("done" in p) return p.done;
+      let comps = compareAll(p);
+      const lexicon = options.lexicon;
+      if (lexicon) comps = await Promise.all(comps.map((c) => refineWithLexicon(c, p.answer, p.info, lexicon)));
+      return p.post(finish(p.answer, comps, ctx));
+    },
   };
 }
 
@@ -81,34 +91,50 @@ function baseTask(mode: TaskInfo["mode"], ctx: GradeContext, options: GraderOpti
   };
 }
 
-/** Synchronous core of the grader (L0–L2). */
-export function gradeSync(
+interface Plan {
+  answer: string;
+  candidates: string[];
+  info: TaskInfo;
+  extra: Extra;
+  post: (res: GradeResult) => GradeResult;
+}
+
+const same = (res: GradeResult) => res;
+
+/** Decides how a task is graded: an immediate result, or candidates to compare with. */
+function plan(
   task: GradeTask,
   answer: string,
   ctx: GradeContext,
-  options: GraderOptions = {},
-): GradeResult {
+  options: GraderOptions,
+): Plan | { done: GradeResult } {
   switch (task.type) {
     case "exact": {
       const context = (task as GradeTask & TaskExtras).context;
       const info: TaskInfo = { ...baseTask("exact", ctx, options), lemmaHint: task.lemmaHint, voc: task.voc ?? false };
-      return gradeAgainst(answer, task.accepted, info, ctx, {
-        context: typeof context === "string" ? context : undefined,
-      });
+      return checkEmpty(
+        {
+          answer,
+          candidates: task.accepted,
+          info,
+          extra: { context: typeof context === "string" ? context : undefined },
+          post: same,
+        },
+        ctx,
+      );
     }
     case "tiles": {
-      const info = baseTask("tiles", ctx, options);
       const extras = task as GradeTask & TaskExtras;
       const pre = typeof extras.pre === "string" && extras.pre.trim() ? `${extras.pre.trim()} ` : "";
       const post = typeof extras.post === "string" && extras.post.trim() ? ` ${extras.post.trim()}` : "";
-      const res = gradeAgainst(
-        pre + answer + post,
-        task.accepted.map((seq) => pre + seq.join(" ") + post),
-        info,
-        ctx,
-        {},
-      );
-      return pre || post ? shiftSpans(res, answer, pre.length) : res;
+      if (words(tokenize(answer)).length === 0) return { done: taskError(answer, "empty", ctx) };
+      return {
+        answer: pre + answer + post,
+        candidates: task.accepted.map((seq) => pre + seq.join(" ") + post),
+        info: baseTask("tiles", ctx, options),
+        extra: {},
+        post: (res) => (pre || post ? shiftSpans(res, answer, pre.length) : res),
+      };
     }
     case "rewrite": {
       const info: TaskInfo = {
@@ -117,26 +143,56 @@ export function gradeSync(
         sourceStems: sourceStems(task.source),
       };
       if (words(tokenize(answer)).length > 0 && unchanged(answer, task.source)) {
-        return taskError(answer, "unchanged", ctx, task.models[0]);
+        return { done: taskError(answer, "unchanged", ctx, task.models[0]) };
       }
-      const res = gradeAgainst(answer, task.models, info, ctx, { requiredStart: requiredStartOf(task.instruction) });
-      if (res.verdict === "partial" || res.verdict === "wrong") {
-        // model answers are never exhaustive: a different sentence may still be right
-        const off = res.errors.length;
-        if (off > 2 || res.errors.some((e) => e.tag === "WORTWAHL" || e.tag === "SONSTIGES")) {
-          res.confidence = Math.min(res.confidence, 0.55);
-          res.explanation =
-            "Deine Lösung weicht von der Musterlösung ab. Andere Formulierungen können auch richtig sein: Vergleiche selbst.";
-        }
-      }
-      return res;
+      return checkEmpty(
+        {
+          answer,
+          candidates: task.models,
+          info,
+          extra: { requiredStart: requiredStartOf(task.instruction) },
+          post: (res) => {
+            if (res.verdict === "partial" || res.verdict === "wrong") {
+              // model answers are never exhaustive: a different sentence may still be right
+              if (res.errors.length > 2 || res.errors.some((e) => e.tag === "WORTWAHL" || e.tag === "SONSTIGES")) {
+                res.confidence = Math.min(res.confidence, 0.55);
+                res.explanation =
+                  "Deine Lösung weicht von der Musterlösung ab. Andere Formulierungen können auch richtig sein: Vergleiche selbst.";
+              }
+            }
+            return res;
+          },
+        },
+        ctx,
+      );
     }
     case "dictation":
-      return gradeAgainst(answer, [task.transcript], baseTask("dictation", ctx, options), ctx, {});
+      return checkEmpty(
+        { answer, candidates: [task.transcript], info: baseTask("dictation", ctx, options), extra: {}, post: same },
+        ctx,
+      );
     case "open":
+      if (words(tokenize(answer)).length === 0) return { done: taskError(answer, "empty", ctx) };
+      return { done: analyseOpen(task, answer) };
     case "chat-turn":
-      return neutral(answer, ctx);
+      return { done: neutral(answer, ctx) };
   }
+}
+
+function checkEmpty(p: Plan, ctx: GradeContext): Plan | { done: GradeResult } {
+  return words(tokenize(p.answer)).length === 0 ? { done: taskError(p.answer, "empty", ctx, p.candidates[0]) } : p;
+}
+
+/** Synchronous core of the grader (L0–L2, no lexicon). */
+export function gradeSync(
+  task: GradeTask,
+  answer: string,
+  ctx: GradeContext,
+  options: GraderOptions = {},
+): GradeResult {
+  const p = plan(task, answer, ctx, options);
+  if ("done" in p) return p.done;
+  return p.post(finish(p.answer, compareAll(p), ctx));
 }
 
 /** The learner copied the source sentence (same words and the same sentence type). */
@@ -187,17 +243,10 @@ interface Extra {
   requiredStart?: string[] | undefined;
 }
 
-function gradeAgainst(
-  answer: string,
-  candidates: string[],
-  info: TaskInfo,
-  ctx: GradeContext,
-  extra: Extra,
-): GradeResult {
-  if (words(tokenize(answer)).length === 0) return taskError(answer, "empty", ctx, candidates[0]);
-  let best: { c: Comparison; verdict: GradeResult["verdict"]; score: number } | null = null;
-  for (const cand of candidates) {
-    const fast = info.mode !== "dictation" && normaliseAnswer(answer) === normaliseAnswer(cand);
+function compareAll(p: Plan): Comparison[] {
+  const out: Comparison[] = [];
+  for (const cand of p.candidates) {
+    const fast = p.info.mode !== "dictation" && normaliseAnswer(p.answer) === normaliseAnswer(cand);
     const c: Comparison = fast
       ? {
           candidate: cand,
@@ -206,9 +255,18 @@ function gradeAgainst(
           noteConfidence: 1,
           matched: 1,
           total: 1,
-          identical: answer.trim() === cand.trim(),
+          identical: p.answer.trim() === cand.trim(),
         }
-      : compare(answer, cand, { task: info, context: extra.context, requiredStart: extra.requiredStart });
+      : compare(p.answer, cand, { task: p.info, context: p.extra.context, requiredStart: p.extra.requiredStart });
+    out.push(c);
+    if (fast) break;
+  }
+  return out;
+}
+
+function finish(answer: string, comps: Comparison[], ctx: GradeContext): GradeResult {
+  let best: { c: Comparison; verdict: GradeResult["verdict"]; score: number } | null = null;
+  for (const c of comps) {
     const verdict = verdictOf(c.findings, c.notes.length);
     const score = scoreOf(verdict, c.findings, c.matched, c.total);
     if (
@@ -220,7 +278,6 @@ function gradeAgainst(
     ) {
       best = { c, verdict, score };
     }
-    if (verdict === "correct") break;
   }
   if (!best) return taskError(answer, "empty", ctx);
   const { c, verdict, score } = best;
