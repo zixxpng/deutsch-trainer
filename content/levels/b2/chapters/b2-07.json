@@ -1,0 +1,412 @@
+{
+  "id": "B2-7",
+  "level": "B2",
+  "number": 7,
+  "title": "Kulturwelten",
+  "themes": "Weltkulturerbe, Kunstraub, Sprachensterben, Bücher",
+  "intro": {
+    "summary": "Eine Geschichte zu einem Bild erfinden: Wer sind die Personen, was ist passiert, was passiert gleich? Kultur ist hier alles, was Menschen schaffen: Bauwerke, Bilder, Bücher und Sprachen.",
+    "words": [
+      {
+        "lemma": "das Gemälde",
+        "kind": "N",
+        "article": "das",
+        "plural": "Gemälde",
+        "definition": "mit Farben gemaltes Bild"
+      },
+      {
+        "lemma": "der Vordergrund",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "der vordere Teil eines Bildes"
+      },
+      {
+        "lemma": "der Hintergrund",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "der hintere Teil eines Bildes"
+      },
+      {
+        "lemma": "die Atmosphäre",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Stimmung, die ein Ort oder Bild ausstrahlt"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Weltkulturerbe",
+      "goal": "Informationen über eine UNESCO-Stätte zusammenfassen",
+      "skills": ["L"],
+      "summary": "Ein Text über eine Stätte des UNESCO-Weltkulturerbes mit ihrer Geschichte, berühmten Bewohnern und heutigen Besuchern. Man fasst die wichtigsten Informationen zusammen und achtet darauf, wie Texte durch Verweiswörter zusammenhängen.",
+      "words": [
+        {
+          "lemma": "das Weltkulturerbe",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "von der UNESCO geschützte Kultur- oder Naturstätte"
+        },
+        {
+          "lemma": "die Sehenswürdigkeit",
+          "kind": "N",
+          "article": "die",
+          "plural": "Sehenswürdigkeiten",
+          "definition": "bekannter Ort, den man besichtigen sollte"
+        },
+        {
+          "lemma": "die Epoche",
+          "kind": "N",
+          "article": "die",
+          "plural": "Epochen",
+          "definition": "längerer Zeitabschnitt in der Geschichte"
+        },
+        {
+          "lemma": "prachtvoll",
+          "kind": "Adj",
+          "definition": "sehr schön und reich geschmückt"
+        },
+        {
+          "lemma": "erhalten",
+          "kind": "V",
+          "definition": "etwas in gutem Zustand bewahren"
+        },
+        {
+          "lemma": "der Denkmalschutz",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "gesetzlicher Schutz alter Gebäude"
+        }
+      ],
+      "redemittel": ["w_zusammen", "s_praes"],
+      "scenarioIds": ["b2-7-erbe"],
+      "reading": {
+        "title": "Vom Bergwerk zum Welterbe",
+        "text": "Die Zeche Zollverein in Essen war einmal eines der größten Steinkohlebergwerke der Welt. Bis 1986 arbeiteten dort Tausende Bergleute unter Tage. Als die Zeche geschlossen wurde, wollten viele die Gebäude abreißen. Doch die Anlage, die in den 1930er-Jahren im Stil des Bauhauses gebaut worden war, galt Architekten als Meisterwerk der Industriekultur. 2001 wurde sie deshalb zum UNESCO-Welterbe erklärt. Heute befinden sich dort ein Museum, eine Designhochschule, Restaurants und im Winter sogar eine Eisbahn. Damit ist Zollverein ein Symbol für den Wandel des Ruhrgebiets: Wo früher Kohle gefördert wurde, entstehen heute Kultur und neue Arbeitsplätze.",
+        "questions": [
+          {
+            "q": "Was war die Zeche Zollverein früher?",
+            "answer": "ein großes Steinkohlebergwerk",
+            "distractors": ["ein Schloss", "ein Museum", "eine Universität"]
+          },
+          {
+            "q": "Warum wurden die Gebäude nicht abgerissen?",
+            "answer": "Sie galten als Meisterwerk der Architektur.",
+            "distractors": [
+              "Es fehlte das Geld dafür.",
+              "Die Bergleute protestierten.",
+              "Die Stadt wollte dort wohnen."
+            ]
+          },
+          {
+            "q": "Wann wurde Zollverein Welterbe?",
+            "answer": "2001",
+            "distractors": ["1986", "in den 1930er-Jahren", "2010"]
+          },
+          {
+            "q": "Wofür ist Zollverein heute ein Symbol?",
+            "answer": "für den Wandel des Ruhrgebiets",
+            "distractors": [
+              "für den Bergbau der Zukunft",
+              "für die Geschichte des Bauhauses in Berlin",
+              "für den Tourismus in den Alpen"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kunstraub",
+      "goal": "eine kurze Kriminalgeschichte schreiben",
+      "skills": ["L", "W"],
+      "summary": "Kunstraub: Berühmte Diebstähle aus Museen und wie Täter vorgehen. Man liest eine kurze Krimigeschichte und schreibt selbst eine, mit Spannung, Hinweisen und Auflösung.",
+      "words": [
+        {
+          "lemma": "der Kunstraub",
+          "kind": "N",
+          "article": "der",
+          "plural": "Kunstraube",
+          "definition": "Diebstahl von Kunstwerken"
+        },
+        {
+          "lemma": "der Täter",
+          "kind": "N",
+          "article": "der",
+          "plural": "Täter",
+          "definition": "Person, die eine Straftat begangen hat"
+        },
+        {
+          "lemma": "die Alarmanlage",
+          "kind": "N",
+          "article": "die",
+          "plural": "Alarmanlagen",
+          "definition": "Gerät, das bei Einbruch Alarm gibt"
+        },
+        {
+          "lemma": "die Spur",
+          "kind": "N",
+          "article": "die",
+          "plural": "Spuren",
+          "definition": "Zeichen, das jemand hinterlassen hat und das bei der Suche hilft"
+        },
+        {
+          "lemma": "der Kommissar",
+          "kind": "N",
+          "article": "der",
+          "plural": "Kommissare",
+          "definition": "Polizist, der Verbrechen aufklärt"
+        },
+        {
+          "lemma": "entwenden",
+          "kind": "V",
+          "definition": "stehlen (formell)"
+        }
+      ],
+      "redemittel": ["w_spannung"],
+      "scenarioIds": ["b2-7-krimi"],
+      "reading": {
+        "title": "Die Nacht im Museum",
+        "text": "Am Montagmorgen bemerkte der Wächter des kleinen Stadtmuseums in Gotha sofort, dass etwas fehlte: An der Wand hing nur noch ein leerer Rahmen. Das Gemälde, ein Porträt aus dem 17. Jahrhundert, war verschwunden. Die Alarmanlage hatte nicht reagiert, und es gab keine Einbruchsspuren. Kommissarin Brandt vermutete deshalb, dass der Täter das Museum gut kannte. Tatsächlich fand sie heraus, dass jemand am Freitag die Kamera im Saal abgeklebt hatte, und zwar während der Öffnungszeit. Auf dem Klebeband war ein Fingerabdruck, der zu einem ehemaligen Mitarbeiter passte. Drei Tage später wurde das Bild in einer Garage gefunden, unbeschädigt und in eine Decke gewickelt.",
+        "questions": [
+          {
+            "q": "Was bemerkte der Wächter am Montag?",
+            "answer": "Ein Gemälde fehlte.",
+            "distractors": ["Die Tür war aufgebrochen.", "Ein Fenster war kaputt.", "Die Alarmanlage war laut."]
+          },
+          {
+            "q": "Warum vermutete die Kommissarin, dass der Täter das Museum kannte?",
+            "answer": "Es gab keine Einbruchsspuren und keinen Alarm.",
+            "distractors": [
+              "Er hatte einen Brief hinterlassen.",
+              "Er hatte eine Eintrittskarte gekauft.",
+              "Ein Zeuge hatte ihn erkannt."
+            ]
+          },
+          {
+            "q": "Was hatte jemand am Freitag gemacht?",
+            "answer": "die Kamera im Saal abgeklebt",
+            "distractors": ["das Bild umgehängt", "die Alarmanlage repariert", "den Rahmen gestohlen"]
+          },
+          {
+            "q": "Wo wurde das Bild gefunden?",
+            "answer": "in einer Garage",
+            "distractors": ["im Keller des Museums", "auf einem Flohmarkt", "im Ausland"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Sprachensterben",
+      "goal": "Gründe für das Aussterben von Sprachen verstehen",
+      "skills": ["L"],
+      "summary": "Sprachensterben: Von rund 7000 Sprachen weltweit ist fast die Hälfte bedroht. Ein Artikel nennt Gründe, etwa wenn Eltern ihre Sprache nicht mehr an die Kinder weitergeben, und Projekte, die Sprachen retten wollen. Dazu Modalsätze mit indem und dadurch, dass.",
+      "words": [
+        {
+          "lemma": "bedroht",
+          "kind": "Adj",
+          "definition": "in Gefahr, zu verschwinden"
+        },
+        {
+          "lemma": "aussterben",
+          "kind": "V",
+          "definition": "ganz verschwinden"
+        },
+        {
+          "lemma": "weitergeben",
+          "kind": "V",
+          "definition": "an die nächste Generation geben"
+        },
+        {
+          "lemma": "der Sprecher",
+          "kind": "N",
+          "article": "der",
+          "plural": "Sprecher",
+          "definition": "hier: Person, die eine bestimmte Sprache spricht"
+        },
+        {
+          "lemma": "dokumentieren",
+          "kind": "V",
+          "definition": "schriftlich oder mit Aufnahmen festhalten"
+        },
+        {
+          "lemma": "die Minderheit",
+          "kind": "N",
+          "article": "die",
+          "plural": "Minderheiten",
+          "definition": "kleine Gruppe in einer Gesellschaft"
+        }
+      ],
+      "redemittel": ["s_meinung", "w_folge"],
+      "scenarioIds": ["b2-7-sprachen"],
+      "reading": {
+        "title": "Eine Sprache kommt zurück",
+        "text": "Noch vor fünfzig Jahren sprachen nur noch wenige ältere Menschen Manx, die alte Sprache der Isle of Man. 1974 starb der letzte Muttersprachler. Doch die Sprache verschwand nicht. Eine kleine Gruppe hatte sie dadurch gerettet, dass sie Gespräche mit den letzten Sprechern aufgenommen und Wörterbücher geschrieben hatte. Heute gibt es auf der Insel eine Grundschule, in der alle Fächer auf Manx unterrichtet werden. Einige Kinder wachsen sogar wieder zweisprachig auf. Sprachwissenschaftler zeigen an solchen Beispielen, dass man bedrohte Sprachen erhalten kann, indem man sie dokumentiert und vor allem Kindern beibringt. Ohne junge Sprecherinnen und Sprecher hat keine Sprache eine Zukunft.",
+        "questions": [
+          {
+            "q": "Was passierte 1974?",
+            "answer": "Der letzte Muttersprachler starb.",
+            "distractors": ["Manx wurde verboten.", "Die erste Manx-Schule öffnete.", "Ein Wörterbuch erschien."]
+          },
+          {
+            "q": "Wie wurde die Sprache gerettet?",
+            "answer": "durch Aufnahmen und Wörterbücher",
+            "distractors": ["durch ein Gesetz", "durch Fernsehsendungen", "durch Touristen"]
+          },
+          {
+            "q": "Was gibt es heute auf der Insel?",
+            "answer": "eine Grundschule, in der auf Manx unterrichtet wird",
+            "distractors": ["eine Universität für Sprachen", "keine Sprecher mehr", "nur Kurse für Erwachsene"]
+          },
+          {
+            "q": "Was ist laut Text am wichtigsten für eine Sprache?",
+            "answer": "junge Sprecherinnen und Sprecher",
+            "distractors": ["viele Bücher", "ein eigenes Land", "berühmte Schriftsteller"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Das Haus am Meer",
+      "goal": "Bewertungen in einer Buchrezension erkennen; ein Buch vorstellen",
+      "skills": ["L", "S"],
+      "summary": "Eine Buchrezension zu einem Roman: Man erkennt positive und negative Bewertungen und stellt danach selbst ein Buch, einen Film oder ein kulturelles Ereignis vor.",
+      "words": [
+        {
+          "lemma": "die Rezension",
+          "kind": "N",
+          "article": "die",
+          "plural": "Rezensionen",
+          "definition": "kritische Besprechung eines Buches oder Films"
+        },
+        {
+          "lemma": "die Handlung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Handlungen",
+          "definition": "das, was in einer Geschichte passiert"
+        },
+        {
+          "lemma": "die Hauptfigur",
+          "kind": "N",
+          "article": "die",
+          "plural": "Hauptfiguren",
+          "definition": "wichtigste Person in einer Geschichte"
+        },
+        {
+          "lemma": "fesselnd",
+          "kind": "Adj",
+          "definition": "so spannend, dass man nicht aufhören kann"
+        },
+        {
+          "lemma": "langatmig",
+          "kind": "Adj",
+          "definition": "zu lang und deshalb langweilig"
+        },
+        {
+          "lemma": "empfehlenswert",
+          "kind": "Adj",
+          "definition": "so gut, dass man es empfehlen kann"
+        }
+      ],
+      "redemittel": ["s_praes", "s_meinung"],
+      "scenarioIds": ["b2-7-buch"],
+      "reading": {
+        "title": "Ein Sommer am Fluss",
+        "text": "Der neue Roman von Clara Hofmann erzählt von drei Geschwistern, die nach dem Tod ihrer Mutter einen Sommer lang im alten Ferienhaus der Familie verbringen. Was als Erholung geplant ist, wird zur Abrechnung mit der Vergangenheit. Hofmann gelingt es, die Figuren lebendig und widersprüchlich zu zeichnen; besonders die jüngste Schwester bleibt im Gedächtnis. Die Sprache ist klar und an vielen Stellen poetisch. Allerdings zieht sich der Mittelteil: Seitenlange Beschreibungen der Landschaft bremsen die Handlung. Das Ende ist dafür umso überraschender. Trotz kleiner Schwächen ist „Ein Sommer am Fluss“ ein empfehlenswertes Buch für alle, die Familiengeschichten mögen.",
+        "questions": [
+          {
+            "q": "Worum geht es im Roman?",
+            "answer": "um drei Geschwister nach dem Tod ihrer Mutter",
+            "distractors": ["um eine Reise ans Meer", "um einen Kriminalfall", "um eine Liebesgeschichte in der Stadt"]
+          },
+          {
+            "q": "Was lobt die Rezension?",
+            "answer": "die lebendigen Figuren und die klare Sprache",
+            "distractors": ["die kurzen Kapitel", "den spannenden Mittelteil", "die vielen Bilder"]
+          },
+          {
+            "q": "Was wird kritisiert?",
+            "answer": "Der Mittelteil ist zu langatmig.",
+            "distractors": ["Das Ende ist vorhersehbar.", "Die Sprache ist zu einfach.", "Die Figuren sind langweilig."]
+          },
+          {
+            "q": "Wie lautet das Fazit?",
+            "answer": "trotz Schwächen empfehlenswert",
+            "distractors": ["nicht lesenswert", "nur für Kinder geeignet", "das beste Buch des Jahres"]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Textzusammenhang",
+      "refId": "r_textz",
+      "practice": [
+        {
+          "topicId": "textz"
+        }
+      ]
+    },
+    {
+      "title": "Modalsätze mit dadurch, dass und indem",
+      "refId": "r_modsatz",
+      "practice": [
+        {
+          "topicId": "modsatz"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Neo Rauch",
+    "summary": "Maler aus Leipzig (geboren 1960), einer der bekanntesten Vertreter der „Neuen Leipziger Schule“. Seine großformatigen Bilder verbinden realistische Figuren mit rätselhaften, traumartigen Szenen und erinnern an Comics und alte Werbeplakate. Seine Werke hängen in großen Museen in Europa und den USA."
+  },
+  "film": {
+    "title": "Kunstwerke auf ehemaligen Abraumhalden",
+    "summary": "Im Ruhrgebiet wurden auf den Hügeln aus Gestein, die der Bergbau hinterlassen hat, große Kunstwerke gebaut: begehbare Skulpturen und Aussichtspunkte. Aus Industrieresten wurden Ausflugsziele mit weitem Blick über die Region.",
+    "words": [
+      {
+        "lemma": "die Halde",
+        "kind": "N",
+        "article": "die",
+        "plural": "Halden",
+        "definition": "künstlicher Hügel aus Gestein oder Abfall"
+      },
+      {
+        "lemma": "der Bergbau",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "Gewinnung von Kohle oder Erz aus der Erde"
+      },
+      {
+        "lemma": "begehbar",
+        "kind": "Adj",
+        "definition": "so, dass man darauf gehen kann"
+      },
+      {
+        "lemma": "die Industriekultur",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Kultur und Bauwerke aus der Zeit der Industrie"
+      }
+    ]
+  },
+  "exam": "Goethe Lesen Teil 3 (Bewertungen erkennen): Modul 4 · Goethe Sprechen Teil 1 (Vortrag): Modul 4",
+  "strategy": {
+    "title": "Bewertungen verstehen",
+    "tip": "Achte auf wertende Adjektive (gelungen, enttäuschend), auf Modalpartikeln und auf Konnektoren wie allerdings und trotzdem: Danach folgt oft die eigentliche Meinung."
+  },
+  "redemittel": ["w_zusammen", "w_spannung", "s_praes"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

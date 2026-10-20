@@ -1,0 +1,425 @@
+{
+  "id": "B2-3",
+  "level": "B2",
+  "number": 3,
+  "title": "Arbeit ist das halbe Leben?",
+  "themes": "Stellensuche, Glück im Beruf, Teamgeist, Bewerbung",
+  "intro": {
+    "summary": "Berufe raten und raten lassen: Welche Tätigkeiten, Werkzeuge und Eigenschaften gehören zu welchem Beruf? Was ist dir bei der Arbeit wichtig: Geld, Sinn, Kollegen, Freiheit?",
+    "words": [
+      {
+        "lemma": "die Branche",
+        "kind": "N",
+        "article": "die",
+        "plural": "Branchen",
+        "definition": "Bereich der Wirtschaft, z. B. Gastronomie oder IT"
+      },
+      {
+        "lemma": "der Quereinstieg",
+        "kind": "N",
+        "article": "der",
+        "plural": "Quereinstiege",
+        "definition": "Wechsel in einen Beruf ohne passende Ausbildung"
+      },
+      {
+        "lemma": "die Work-Life-Balance",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Gleichgewicht zwischen Arbeit und Privatleben"
+      },
+      {
+        "lemma": "der Arbeitsalltag",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "wie ein normaler Arbeitstag aussieht"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Mein Weg zum Job",
+      "goal": "eine Umfrage zur Stellensuche verstehen",
+      "skills": ["H", "S"],
+      "summary": "Eine Umfrage zur Stellensuche: Menschen erzählen, wie sie ihre Stelle gefunden haben, über Anzeigen, Portale, Kontakte, Praktika oder Initiativbewerbungen, und was sie dabei frustriert hat.",
+      "words": [
+        {
+          "lemma": "die Initiativbewerbung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Initiativbewerbungen",
+          "definition": "Bewerbung bei einer Firma, die keine Stelle ausgeschrieben hat"
+        },
+        {
+          "lemma": "das Stellenportal",
+          "kind": "N",
+          "article": "das",
+          "plural": "Stellenportale",
+          "definition": "Internetseite mit Stellenangeboten"
+        },
+        {
+          "lemma": "die Absage",
+          "kind": "N",
+          "article": "die",
+          "plural": "Absagen",
+          "definition": "negative Antwort auf eine Bewerbung"
+        },
+        {
+          "lemma": "Beziehungen haben",
+          "kind": "A",
+          "definition": "nützliche Kontakte haben"
+        },
+        {
+          "lemma": "befristet",
+          "kind": "Adj",
+          "definition": "zeitlich begrenzt (z. B. ein Vertrag)"
+        },
+        {
+          "lemma": "sich durchkämpfen",
+          "kind": "V",
+          "definition": "mit viel Mühe eine schwierige Zeit überstehen"
+        }
+      ],
+      "redemittel": ["s_erfahr"],
+      "scenarioIds": ["b2-3-stellensuche"],
+      "reading": {
+        "title": "Nach 43 Bewerbungen",
+        "text": "Als Mira ihr Studium der Medienwissenschaft abgeschlossen hatte, dachte sie, die Stellensuche würde schnell gehen. Doch nach drei Monaten hatte sie 43 Bewerbungen geschrieben und fast nur Absagen bekommen. Viele Firmen boten ihr kein festes Gehalt, sondern nur ein unbezahltes Praktikum an. „Je mehr Absagen ich bekam, desto unsicherer wurde ich“, erzählt sie. Dann änderte sie ihre Strategie: Statt auf Anzeigen zu antworten, rief sie bei kleineren Agenturen an und fragte nach, ob sie sich vorstellen dürfe. Eine Agentur lud sie zu einem Probetag ein, und zwei Wochen später unterschrieb sie einen Vertrag, zwar befristet, aber gut bezahlt. Heute rät sie anderen Absolventen: „Schreibt nicht nur, sondern sprecht auch mit den Leuten.“",
+        "questions": [
+          {
+            "q": "Was boten viele Firmen Mira an?",
+            "answer": "unbezahlte Praktika",
+            "distractors": ["feste Stellen", "Stipendien", "Teilzeitjobs im Ausland"]
+          },
+          {
+            "q": "Wie veränderte sich Mira durch die Absagen?",
+            "answer": "Sie wurde unsicherer.",
+            "distractors": ["Sie wurde gelassener.", "Sie gab die Suche auf.", "Sie begann ein neues Studium."]
+          },
+          {
+            "q": "Was machte sie anders?",
+            "answer": "Sie rief direkt bei kleineren Agenturen an.",
+            "distractors": [
+              "Sie schrieb noch mehr Bewerbungen.",
+              "Sie zog in eine andere Stadt.",
+              "Sie bewarb sich nur bei großen Firmen."
+            ]
+          },
+          {
+            "q": "Was rät Mira anderen?",
+            "answer": "nicht nur zu schreiben, sondern auch mit Leuten zu sprechen",
+            "distractors": [
+              "nur befristete Verträge anzunehmen",
+              "nie unbezahlt zu arbeiten",
+              "lieber ein zweites Studium zu machen"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Glücklich im Job?",
+      "goal": "über Glück im Beruf sprechen",
+      "skills": ["L", "S"],
+      "summary": "Was macht Menschen im Beruf glücklich? Ein Text und eine Diskussion über Faktoren wie Sinn, Anerkennung, Gestaltungsfreiheit, Kollegen und Gehalt, und darüber, ob Glück im Job überhaupt das Ziel sein muss.",
+      "words": [
+        {
+          "lemma": "die Anerkennung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Lob und Wertschätzung für eine Leistung"
+        },
+        {
+          "lemma": "die Zufriedenheit",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Zustand, in dem man zufrieden ist"
+        },
+        {
+          "lemma": "sinnvoll",
+          "kind": "Adj",
+          "definition": "mit einem Sinn, nützlich"
+        },
+        {
+          "lemma": "die Herausforderung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Herausforderungen",
+          "definition": "schwierige, aber interessante Aufgabe"
+        },
+        {
+          "lemma": "eintönig",
+          "kind": "Adj",
+          "definition": "immer gleich, langweilig"
+        },
+        {
+          "lemma": "der Leistungsdruck",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "Druck, viel und gut arbeiten zu müssen"
+        }
+      ],
+      "redemittel": ["s_meinung", "w_begr"],
+      "scenarioIds": ["b2-3-glueck"],
+      "reading": {
+        "title": "Glück ist kein Gehalt",
+        "text": "Eine Studie unter 3000 Beschäftigten hat gefragt, was Menschen bei der Arbeit wirklich glücklich macht. Das Ergebnis überrascht viele: Das Gehalt steht nicht an erster Stelle. Wichtiger sind gute Beziehungen zu Kollegen, das Gefühl, etwas Sinnvolles zu tun, und die Freiheit, die eigene Arbeit selbst zu gestalten. Wer regelmäßig Anerkennung bekommt, ist sowohl zufriedener als auch seltener krank. Allerdings warnen die Forscher davor, Geld für unwichtig zu halten: Wer sich Sorgen um die Miete machen muss, kann sich kaum über eine sinnvolle Aufgabe freuen. Erst wenn das Einkommen zum Leben reicht, werden andere Faktoren entscheidend. Und noch etwas zeigt die Studie: Weder lange Arbeitszeiten noch ständige Erreichbarkeit machen glücklich.",
+        "questions": [
+          {
+            "q": "Was steht laut Studie nicht an erster Stelle?",
+            "answer": "das Gehalt",
+            "distractors": ["die Kollegen", "der Sinn der Arbeit", "die Gestaltungsfreiheit"]
+          },
+          {
+            "q": "Was gilt für Menschen, die oft Anerkennung bekommen?",
+            "answer": "Sie sind zufriedener und seltener krank.",
+            "distractors": ["Sie verdienen mehr Geld.", "Sie arbeiten länger.", "Sie wechseln öfter die Stelle."]
+          },
+          {
+            "q": "Wovor warnen die Forscher?",
+            "answer": "Geld für unwichtig zu halten",
+            "distractors": ["zu viel Lob zu verteilen", "Kollegen zu vertrauen", "zu oft Urlaub zu machen"]
+          },
+          {
+            "q": "Was macht laut Studie nicht glücklich?",
+            "answer": "lange Arbeitszeiten und ständige Erreichbarkeit",
+            "distractors": ["eine sinnvolle Aufgabe", "Gestaltungsfreiheit", "gute Beziehungen im Team"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Teamgeist",
+      "goal": "die eigene Meinung zu Teamevents wiedergeben",
+      "skills": ["L", "S"],
+      "summary": "Teambildungsevents von Kochkursen bis Kletterwand: Mitarbeitende erzählen, was sie davon halten. Man gibt Meinungen wieder, bewertet Events und schlägt andere vor.",
+      "words": [
+        {
+          "lemma": "das Teambuilding",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "Maßnahmen, die den Zusammenhalt in einem Team stärken"
+        },
+        {
+          "lemma": "der Zusammenhalt",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "das Gefühl, zusammenzugehören"
+        },
+        {
+          "lemma": "der Teamgeist",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "Bereitschaft, gut mit anderen zusammenzuarbeiten"
+        },
+        {
+          "lemma": "sich blamieren",
+          "kind": "V",
+          "definition": "sich lächerlich machen"
+        },
+        {
+          "lemma": "freiwillig",
+          "kind": "Adj",
+          "definition": "ohne Zwang"
+        },
+        {
+          "lemma": "die Zwangsveranstaltung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Zwangsveranstaltungen",
+          "definition": "Veranstaltung, an der man teilnehmen muss, ohne es zu wollen"
+        }
+      ],
+      "redemittel": ["s_meinung", "s_plan"],
+      "scenarioIds": ["b2-3-teamevent"],
+      "reading": {
+        "title": "Kochen statt Konferenz",
+        "text": "Einmal im Jahr verlässt das Team einer Leipziger Softwarefirma das Büro und kocht gemeinsam in einer Kochschule. Die Idee stammt von der Chefin: „Beim Kochen merkt man schnell, wer plant, wer improvisiert und wer lieber abwäscht.“ Die meisten Mitarbeitenden sind begeistert. Andreas, Programmierer seit acht Jahren, sieht das anders: „Ich verbringe meine Freizeit lieber mit meiner Familie, anstatt mit Kollegen Zwiebeln zu schneiden.“ Er würde sich wünschen, dass solche Events während der Arbeitszeit stattfinden und freiwillig sind. Eine Kollegin schlägt vor, statt eines Kochkurses lieber einen Tag ehrenamtlich zu arbeiten, zum Beispiel in einem Tierheim. „So tun wir nicht nur etwas für das Team, sondern auch für andere.“",
+        "questions": [
+          {
+            "q": "Warum findet die Chefin das Kochen gut?",
+            "answer": "Man sieht, wie die Leute zusammenarbeiten.",
+            "distractors": [
+              "Es ist billiger als eine Konferenz.",
+              "Alle können danach besser kochen.",
+              "Die Firma verkauft Kochsoftware."
+            ]
+          },
+          {
+            "q": "Was stört Andreas?",
+            "answer": "dass er Freizeit dafür opfern muss",
+            "distractors": [
+              "dass er nicht kochen kann",
+              "dass die Kochschule zu weit weg ist",
+              "dass seine Familie nicht mitkommen darf"
+            ]
+          },
+          {
+            "q": "Was wünscht sich Andreas?",
+            "answer": "Events während der Arbeitszeit und freiwillig",
+            "distractors": ["mehr Events pro Jahr", "Events nur für Programmierer", "einen Kochkurs mit seiner Familie"]
+          },
+          {
+            "q": "Was schlägt eine Kollegin vor?",
+            "answer": "einen Tag ehrenamtlich zu arbeiten",
+            "distractors": ["einen Kletterkurs", "eine längere Konferenz", "einen Ausflug in eine andere Stadt"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Werben Sie für sich!",
+      "goal": "einen Lebenslauf analysieren, eine Bewerbung schreiben, ein Vorstellungsgespräch üben",
+      "skills": ["L", "W", "S"],
+      "summary": "Wie sieht ein guter Lebenslauf aus? Man analysiert einen Lebenslauf, schreibt ein Bewerbungsschreiben auf eine Stellenanzeige und übt typische Fragen und Antworten im Vorstellungsgespräch.",
+      "words": [
+        {
+          "lemma": "das Anschreiben",
+          "kind": "N",
+          "article": "das",
+          "plural": "Anschreiben",
+          "definition": "Brief, der einer Bewerbung beiliegt"
+        },
+        {
+          "lemma": "der Werdegang",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "beruflicher und schulischer Weg einer Person"
+        },
+        {
+          "lemma": "die Kenntnisse",
+          "kind": "N",
+          "article": "die",
+          "pluralOnly": true,
+          "definition": "Wissen und Fähigkeiten, z. B. Sprach- oder EDV-Kenntnisse"
+        },
+        {
+          "lemma": "belastbar",
+          "kind": "Adj",
+          "definition": "kann auch unter Druck gut arbeiten"
+        },
+        {
+          "lemma": "die Gehaltsvorstellung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Gehaltsvorstellungen",
+          "definition": "Gehalt, das man sich wünscht"
+        },
+        {
+          "lemma": "der Eintrittstermin",
+          "kind": "N",
+          "article": "der",
+          "plural": "Eintrittstermine",
+          "definition": "Datum, an dem man eine Stelle antritt"
+        }
+      ],
+      "redemittel": ["w_bewerb", "w_brief_a", "w_brief_c"],
+      "scenarioIds": ["b2-3-bewerbung", "b2-3-gespraech"],
+      "reading": {
+        "title": "Fünf Fehler im Vorstellungsgespräch",
+        "text": "Personalberaterin Jana Kurz führt jede Woche Vorstellungsgespräche und hört immer wieder dieselben Fehler. Erstens: schlechte Vorbereitung. Wer nicht weiß, was die Firma macht, wirkt desinteressiert. Zweitens: die Stärken-Schwächen-Frage. „Ich bin zu perfektionistisch“ glaubt niemand mehr. Besser ist eine echte Schwäche mit einem Plan, wie man daran arbeitet. Drittens: schlecht über den alten Arbeitgeber reden. Auch wenn es Probleme gab, sollte man sachlich bleiben. Viertens: keine eigenen Fragen. Wer am Ende nichts fragt, verschenkt die Chance, Interesse zu zeigen. Und fünftens: die Gehaltsfrage. Man sollte eine realistische Zahl nennen, statt zu sagen „Das überlasse ich Ihnen“. Das, so Kurz, wirke nicht bescheiden, sondern unsicher.",
+        "questions": [
+          {
+            "q": "Warum ist schlechte Vorbereitung ein Fehler?",
+            "answer": "Man wirkt desinteressiert.",
+            "distractors": ["Man kommt zu spät.", "Man spricht zu lange.", "Man verlangt zu viel Geld."]
+          },
+          {
+            "q": "Was empfiehlt Frau Kurz bei der Frage nach Schwächen?",
+            "answer": "eine echte Schwäche mit einem Plan nennen",
+            "distractors": [
+              "sagen, dass man perfektionistisch ist",
+              "keine Schwäche zugeben",
+              "die Frage höflich ablehnen"
+            ]
+          },
+          {
+            "q": "Wie sollte man über den alten Arbeitgeber sprechen?",
+            "answer": "sachlich",
+            "distractors": ["gar nicht", "sehr kritisch", "nur positiv und begeistert"]
+          },
+          {
+            "q": "Wie wirkt „Das überlasse ich Ihnen“ bei der Gehaltsfrage?",
+            "answer": "unsicher",
+            "distractors": ["bescheiden", "professionell", "selbstbewusst"]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Zweiteilige Konnektoren",
+      "refId": "r_zw",
+      "practice": [
+        {
+          "topicId": "zw"
+        }
+      ]
+    },
+    {
+      "title": "um … zu, ohne … zu, (an)statt … zu und Alternativen",
+      "refId": "r_inf",
+      "practice": [
+        {
+          "topicId": "inf",
+          "generatorIdx": [2]
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "manomama",
+    "summary": "Ein Textilunternehmen aus Augsburg, 2010 von Sina Trinkwalder gegründet. Die Firma stellt Kleidung und Taschen aus ökologischen Materialien in der Region her und gibt bewusst Menschen eine Stelle, die auf dem Arbeitsmarkt kaum Chancen hatten, etwa Langzeitarbeitslosen oder Alleinerziehenden. Das Unternehmen gilt als Beispiel für soziales Unternehmertum."
+  },
+  "film": {
+    "title": "Gleicher Lohn für gleiche Arbeit?",
+    "summary": "Ein Film über die Lohnlücke zwischen Frauen und Männern in Deutschland: Warum verdienen Frauen im Durchschnitt weniger? Teilzeit, schlechter bezahlte Branchen, Pausen für die Familie und fehlende Transparenz bei Gehältern spielen eine Rolle.",
+    "words": [
+      {
+        "lemma": "die Lohnlücke",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Unterschied zwischen den Durchschnittslöhnen von Frauen und Männern"
+      },
+      {
+        "lemma": "die Teilzeit",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Arbeit mit weniger Stunden als üblich"
+      },
+      {
+        "lemma": "die Gleichstellung",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "gleiche Rechte und Chancen für alle"
+      },
+      {
+        "lemma": "verhandeln",
+        "kind": "V",
+        "definition": "über Bedingungen sprechen, um sich zu einigen"
+      }
+    ]
+  },
+  "exam": "Goethe Schreiben Teil 2 (formelle Nachricht) und telc Schreiben: Bewerbung (Modul 4) · telc Hören: Umfrage (Modul 1)",
+  "strategy": {
+    "title": "Einen Lebenslauf schreiben",
+    "tip": "Tabellarisch, lückenlos, die aktuellste Station zuerst. Daten einheitlich (MM/JJJJ), höchstens zwei Seiten. Jede Station mit einer konkreten Aufgabe oder einem Ergebnis."
+  },
+  "redemittel": ["w_bewerb", "s_meinung", "s_plan"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

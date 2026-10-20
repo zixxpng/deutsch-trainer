@@ -1,0 +1,456 @@
+{
+  "id": "B2-2",
+  "level": "B2",
+  "number": 2,
+  "title": "Sprich mit mir!",
+  "themes": "Kommunikation, Körpersprache, Fremdsprachen lernen, Smalltalk, Streit",
+  "intro": {
+    "summary": "Kommunikation ist mehr als Wörter: Zeichnungen, Blicke, Münder, Piktogramme, Geschenke und Geräusche sagen etwas aus. Ein kleiner Test zeigt, auf wie vielen Wegen wir uns verständigen.",
+    "words": [
+      {
+        "lemma": "sich verständigen",
+        "kind": "V",
+        "definition": "sich so ausdrücken, dass andere einen verstehen"
+      },
+      {
+        "lemma": "das Piktogramm",
+        "kind": "N",
+        "article": "das",
+        "plural": "Piktogramme",
+        "definition": "Bildzeichen, das eine Information ohne Worte gibt"
+      },
+      {
+        "lemma": "der Anlass",
+        "kind": "N",
+        "article": "der",
+        "plural": "Anlässe",
+        "definition": "Ereignis oder Grund für etwas, z. B. für ein Geschenk"
+      },
+      {
+        "lemma": "die Botschaft",
+        "kind": "N",
+        "article": "die",
+        "plural": "Botschaften",
+        "definition": "Information, die jemand mitteilen will"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Gesten sagen mehr als tausend Worte",
+      "goal": "einen Fachtext über nonverbale Kommunikation verstehen",
+      "skills": ["L", "H"],
+      "summary": "Gesten haben in verschiedenen Ländern verschiedene Bedeutungen. Ein Hörbeitrag erklärt, was Körpersprache ist: Mimik, Gestik und Haltung verraten Gefühle, manches ist angeboren, vieles kulturell gelernt.",
+      "words": [
+        {
+          "lemma": "die Gestik",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "alle Bewegungen der Hände und Arme beim Sprechen"
+        },
+        {
+          "lemma": "die Haltung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Haltungen",
+          "definition": "wie man steht oder sitzt; auch: Einstellung"
+        },
+        {
+          "lemma": "nonverbal",
+          "kind": "Adj",
+          "definition": "ohne Worte"
+        },
+        {
+          "lemma": "etwas deuten",
+          "kind": "V",
+          "definition": "erklären, was etwas bedeutet"
+        },
+        {
+          "lemma": "angeboren",
+          "kind": "Adj",
+          "definition": "von Geburt an vorhanden"
+        },
+        {
+          "lemma": "etwas verraten",
+          "kind": "V",
+          "definition": "etwas zeigen, das man eigentlich nicht zeigen wollte"
+        },
+        {
+          "lemma": "wahrnehmen",
+          "kind": "V",
+          "definition": "mit den Sinnen bemerken"
+        },
+        {
+          "lemma": "die Verständigung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Verständigungen",
+          "definition": "das gegenseitige Verstehen"
+        }
+      ],
+      "redemittel": ["s_meinung"],
+      "scenarioIds": ["b2-2-gesten"],
+      "reading": {
+        "title": "Lächeln ist nicht gleich Lächeln",
+        "text": "Ein Lächeln versteht jedes Baby auf der Welt als freundliches Signal. Trotzdem kann es zu Missverständnissen kommen. In vielen asiatischen Ländern lächeln Menschen auch, wenn sie verlegen sind oder eine schlechte Nachricht überbringen. Wer das nicht weiß, hält sie vielleicht für unhöflich oder sogar für schadenfroh. Auch Blickkontakt wird unterschiedlich gedeutet: In Deutschland gilt ein direkter Blick als ehrlich und selbstbewusst, in anderen Kulturen dagegen als respektlos, besonders gegenüber älteren Menschen. Forscherinnen und Forscher empfehlen deshalb, die Körpersprache anderer nicht sofort zu bewerten. Je länger man mit Menschen aus einer anderen Kultur zu tun hat, desto besser versteht man ihre Signale. Und wer unsicher ist, kann einfach nachfragen. Das wirkt fast überall freundlich.",
+        "questions": [
+          {
+            "q": "Wann lächeln Menschen in vielen asiatischen Ländern auch?",
+            "answer": "wenn sie verlegen sind",
+            "distractors": ["nur bei guten Nachrichten", "nie in der Öffentlichkeit", "wenn sie wütend sind"]
+          },
+          {
+            "q": "Wie gilt direkter Blickkontakt in Deutschland?",
+            "answer": "als ehrlich und selbstbewusst",
+            "distractors": ["als respektlos", "als aggressiv", "als schüchtern"]
+          },
+          {
+            "q": "Was empfehlen Forscher?",
+            "answer": "Körpersprache nicht sofort zu bewerten",
+            "distractors": ["immer direkt in die Augen zu sehen", "weniger zu lächeln", "Gesten ganz zu vermeiden"]
+          },
+          {
+            "q": "Welcher Satz entspricht dem Text?",
+            "answer": "Mit der Zeit versteht man fremde Körpersignale besser.",
+            "distractors": [
+              "Körpersprache ist überall gleich.",
+              "Nachfragen wirkt meistens unhöflich.",
+              "Babys verstehen kein Lächeln."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Sprachen kinderleicht?!",
+      "goal": "über frühes Fremdsprachenlernen diskutieren",
+      "skills": ["L", "S", "W"],
+      "summary": "Ein Artikel über frühes Fremdsprachenlernen: Die EU wünscht es, Eltern hoffen auf bessere Chancen, Forscher sagen, kleine Kinder lernen Sprachen fast mühelos. Kritische Leserkommentare widersprechen. Man sammelt Argumente und antwortet auf einen Kommentar.",
+      "words": [
+        {
+          "lemma": "zweisprachig",
+          "kind": "Adj",
+          "definition": "mit zwei Sprachen (aufgewachsen)"
+        },
+        {
+          "lemma": "aufwachsen",
+          "kind": "V",
+          "definition": "als Kind groß werden"
+        },
+        {
+          "lemma": "jemanden überfordern",
+          "kind": "V",
+          "definition": "von jemandem mehr verlangen, als er schaffen kann"
+        },
+        {
+          "lemma": "jemanden unterfordern",
+          "kind": "V",
+          "definition": "von jemandem weniger verlangen, als er kann"
+        },
+        {
+          "lemma": "die Startchance",
+          "kind": "N",
+          "article": "die",
+          "plural": "Startchancen",
+          "definition": "Möglichkeiten am Anfang, z. B. im Leben oder Beruf"
+        },
+        {
+          "lemma": "sich etwas aneignen",
+          "kind": "V",
+          "definition": "etwas lernen und sich zu eigen machen"
+        },
+        {
+          "lemma": "das Defizit",
+          "kind": "N",
+          "article": "das",
+          "plural": "Defizite",
+          "definition": "Mangel, etwas, das fehlt"
+        },
+        {
+          "lemma": "sich auszahlen",
+          "kind": "V",
+          "definition": "sich lohnen, später Vorteile bringen"
+        }
+      ],
+      "redemittel": ["w_begr", "w_gegen", "s_zust", "s_erfahr"],
+      "scenarioIds": ["b2-2-frueh"],
+      "reading": {
+        "title": "Drei Sprachen am Küchentisch",
+        "text": "Bei Familie Haddad in Köln werden beim Abendessen drei Sprachen gesprochen. Der Vater spricht mit den Kindern Arabisch, die Mutter Spanisch, und untereinander reden die Geschwister meistens Deutsch. „Am Anfang hatten wir Angst, die Kinder zu überfordern“, erzählt die Mutter. Tatsächlich sprach der Sohn erst mit drei Jahren ganze Sätze, später als seine Freunde aus dem Kindergarten. Heute ist er neun und wechselt mühelos zwischen den Sprachen. Nur beim Schreiben merkt man, dass Deutsch seine stärkste Sprache ist. Wichtig sei vor allem Geduld, sagen die Eltern, und eine klare Regel: Jeder Elternteil bleibt bei seiner Sprache. Zwingen wollen sie die Kinder aber nicht. Wenn die Tochter auf Spanisch keine Lust hat, darf sie auch auf Deutsch antworten, solange sie zuhört.",
+        "questions": [
+          {
+            "q": "Welche Sprache sprechen die Geschwister miteinander?",
+            "answer": "meistens Deutsch",
+            "distractors": ["Arabisch", "Spanisch", "alle drei gleich oft"]
+          },
+          {
+            "q": "Was war beim Sohn anders als bei anderen Kindern?",
+            "answer": "Er sprach später ganze Sätze.",
+            "distractors": [
+              "Er sprach früher ganze Sätze.",
+              "Er wollte nie Arabisch sprechen.",
+              "Er hatte keine Freunde im Kindergarten."
+            ]
+          },
+          {
+            "q": "Welche Regel hat die Familie?",
+            "answer": "Jeder Elternteil spricht seine eigene Sprache.",
+            "distractors": [
+              "Beim Essen wird nur Deutsch gesprochen.",
+              "Die Kinder müssen immer auf Spanisch antworten.",
+              "Jeden Tag gibt es eine andere Sprache."
+            ]
+          },
+          {
+            "q": "Wie reagieren die Eltern, wenn die Tochter keine Lust auf Spanisch hat?",
+            "answer": "Sie darf auf Deutsch antworten.",
+            "distractors": [
+              "Sie bekommt eine Strafe.",
+              "Sie muss die Antwort wiederholen.",
+              "Die Mutter wechselt ins Arabische."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Smalltalk – die Kunst der kleinen Worte",
+      "goal": "eine Radiosendung hören und Notizen machen",
+      "skills": ["H", "S"],
+      "summary": "Eine Radiosendung über Smalltalk: wozu er dient, warum manche ihn ablehnen und Tipps einer Expertin (Interesse zeigen, nicht sofort nach dem Beruf fragen, im Zweifel das Wetter). Dazu das Wort es.",
+      "words": [
+        {
+          "lemma": "ins Gespräch kommen",
+          "kind": "A",
+          "definition": "ein Gespräch mit jemandem beginnen"
+        },
+        {
+          "lemma": "unverbindlich",
+          "kind": "Adj",
+          "definition": "locker, ohne Verpflichtung"
+        },
+        {
+          "lemma": "oberflächlich",
+          "kind": "Adj",
+          "definition": "nicht tief, ohne wichtigen Inhalt"
+        },
+        {
+          "lemma": "nichtssagend",
+          "kind": "Adj",
+          "definition": "ohne Aussage, langweilig"
+        },
+        {
+          "lemma": "auf Nummer sicher gehen",
+          "kind": "A",
+          "definition": "kein Risiko eingehen"
+        },
+        {
+          "lemma": "das Gegenüber",
+          "kind": "N",
+          "article": "das",
+          "plural": "Gegenüber",
+          "definition": "die Person, mit der man spricht"
+        },
+        {
+          "lemma": "das Einstiegsthema",
+          "kind": "N",
+          "article": "das",
+          "plural": "Einstiegsthemen",
+          "definition": "Thema, mit dem man ein Gespräch beginnt"
+        }
+      ],
+      "redemittel": ["s_small"],
+      "scenarioIds": ["b2-2-aufzug", "b2-2-essen"],
+      "reading": {
+        "title": "Mehr als nur das Wetter",
+        "text": "Viele halten Smalltalk für oberflächlich. Kommunikationstrainerin Anja Reuter sieht das anders: „Smalltalk ist die Tür zu jedem wichtigen Gespräch. Er zeigt: Ich nehme dich wahr, ich bin dir freundlich gesinnt.“ Ihr wichtigster Tipp: offene Fragen stellen. Wer fragt „Wie sind Sie heute hergekommen?“, bekommt mehr zu hören als bei „Sind Sie mit dem Auto gekommen?“. Außerdem sollte man aufmerksam zuhören und an Details aus der Antwort anknüpfen. Tabu sind dagegen Themen wie Gehalt, Krankheiten oder Politik, zumindest am Anfang. „Und keine Angst vor dem Wetter“, lacht Reuter. „Es ist kein schlechtes Thema, nur ein schlechtes Ende. Danach muss eine zweite Frage kommen.“",
+        "questions": [
+          {
+            "q": "Wie sieht Anja Reuter Smalltalk?",
+            "answer": "als Tür zu wichtigen Gesprächen",
+            "distractors": ["als Zeitverschwendung", "als typisch deutsch", "als schwieriges Prüfungsthema"]
+          },
+          {
+            "q": "Warum empfiehlt sie offene Fragen?",
+            "answer": "weil man dann mehr Antworten bekommt",
+            "distractors": ["weil sie höflicher klingen", "weil sie kürzer sind", "weil man dann weniger zuhören muss"]
+          },
+          {
+            "q": "Welche Themen sind am Anfang tabu?",
+            "answer": "Gehalt, Krankheiten, Politik",
+            "distractors": ["Wetter und Anreise", "Hobbys und Urlaub", "Essen und Trinken"]
+          },
+          {
+            "q": "Was sagt sie über das Wetter als Thema?",
+            "answer": "Man sollte danach eine weitere Frage stellen.",
+            "distractors": [
+              "Man sollte es immer vermeiden.",
+              "Es ist das beste Thema überhaupt.",
+              "Es ist nur im Sommer geeignet."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Wenn zwei sich streiten …",
+      "goal": "Kritik verstehen und einen Streit konstruktiv führen",
+      "skills": ["H", "L", "S", "W"],
+      "summary": "Drei Menschen erzählen, wie sie im Beruf mit Kritik umgehen. Ein Ratgeberartikel gibt acht Tipps für faires Streiten: ruhig bleiben, beim Thema bleiben, den richtigen Zeitpunkt wählen, zuhören, Ich-Botschaften statt Vorwürfen, Kompromisse, Entschuldigungen und ein Rückblick am Abend. Danach Rollenspiele zu typischen Konflikten.",
+      "words": [
+        {
+          "lemma": "Kritik einstecken",
+          "kind": "A",
+          "definition": "Kritik von anderen ertragen"
+        },
+        {
+          "lemma": "der Vorwurf",
+          "kind": "N",
+          "article": "der",
+          "plural": "Vorwürfe",
+          "definition": "Kritik, mit der man jemandem die Schuld gibt"
+        },
+        {
+          "lemma": "die Ich-Botschaft",
+          "kind": "N",
+          "article": "die",
+          "plural": "Ich-Botschaften",
+          "definition": "Aussage über die eigenen Gefühle statt eines Vorwurfs („Ich fühle mich …“)"
+        },
+        {
+          "lemma": "der Konsens",
+          "kind": "N",
+          "article": "der",
+          "plural": "Konsense",
+          "definition": "Übereinstimmung aller Beteiligten"
+        },
+        {
+          "lemma": "der Kompromiss",
+          "kind": "N",
+          "article": "der",
+          "plural": "Kompromisse",
+          "definition": "Lösung, bei der jede Seite etwas nachgibt"
+        },
+        {
+          "lemma": "die Rechtfertigung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Rechtfertigungen",
+          "definition": "Erklärung, warum man etwas getan hat"
+        },
+        {
+          "lemma": "etwas persönlich nehmen",
+          "kind": "A",
+          "definition": "Kritik als Angriff auf sich selbst verstehen"
+        },
+        {
+          "lemma": "Rücksicht nehmen",
+          "kind": "A",
+          "definition": "an die Bedürfnisse anderer denken"
+        }
+      ],
+      "redemittel": ["s_gefuehl", "s_kritik"],
+      "scenarioIds": ["b2-2-kritik", "b2-2-wg", "b2-2-urlaub", "b2-2-tagebuch"],
+      "everyday": "Wenn Streit in der Luft liegt: „Ich glaub, es geht los!“ · „Können wir uns kurz mal unterhalten?“ · „Das darf doch nicht wahr sein!“ · „Geht’s noch?“ (sehr umgangssprachlich, nur unter Freunden).",
+      "reading": {
+        "title": "Der Streit um den Abwasch",
+        "text": "Mara und Tim wohnen seit einem halben Jahr zusammen in einer WG. Seit Wochen stapelt sich das Geschirr, und Mara ist genervt. Gestern Abend platzte es aus ihr heraus: „Du räumst nie auf!“ Tim fühlte sich angegriffen und antwortete nur: „Und du bist immer so empfindlich.“ Die Tür knallte, beide gingen wütend ins Bett. Heute hat Mara einen neuen Versuch gestartet. Sie hat einen ruhigen Moment beim Frühstück gewählt und gesagt: „Ich ärgere mich, wenn ich abends in eine volle Küche komme, weil ich nach der Arbeit sehr müde bin.“ Tim hat zugehört und sich entschuldigt. Zusammen haben sie einen Plan gemacht: Wer kocht, muss nicht abwaschen. Ganz zufrieden ist Tim zwar nicht, denn er kocht selten, aber er findet den Kompromiss fair.",
+        "questions": [
+          {
+            "q": "Warum eskalierte der Streit gestern?",
+            "answer": "Mara begann mit einem Vorwurf.",
+            "distractors": ["Tim hatte das Geschirr zerbrochen.", "Beide waren betrunken.", "Mara wollte ausziehen."]
+          },
+          {
+            "q": "Was machte Mara heute anders?",
+            "answer": "Sie sprach in einem ruhigen Moment über ihre Gefühle.",
+            "distractors": [
+              "Sie schrieb Tim eine wütende Nachricht.",
+              "Sie wusch das Geschirr allein ab.",
+              "Sie bat die anderen Mitbewohner um Hilfe."
+            ]
+          },
+          {
+            "q": "Welche Lösung haben sie gefunden?",
+            "answer": "Wer kocht, muss nicht abwaschen.",
+            "distractors": ["Sie kaufen eine Spülmaschine.", "Tim wäscht immer ab.", "Jeder isst nur noch außer Haus."]
+          },
+          {
+            "q": "Wie findet Tim die Lösung?",
+            "answer": "fair, aber nicht ganz zufriedenstellend",
+            "distractors": ["völlig ungerecht", "perfekt", "überflüssig"]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Vergleichssätze mit als, wie, je … desto",
+      "refId": "r_vergl",
+      "practice": [
+        {
+          "topicId": "vergl",
+          "generatorIdx": [0]
+        },
+        {
+          "topicId": "komp"
+        }
+      ]
+    },
+    {
+      "title": "Das Wort es",
+      "refId": "r_es",
+      "practice": [
+        {
+          "topicId": "es"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Sophie Hunger",
+    "summary": "Schweizer Musikerin, Komponistin und Autorin (geboren 1983), die auf Schweizerdeutsch, Hochdeutsch, Englisch und Französisch singt. Ihr Album „1983“ stand auf Platz eins der Schweizer Charts. In Interviews spricht sie über Heimat, Sprache und die Wirkung von Musik; ihr Lieblingswort im Französischen ist „personne“, weil es zugleich „niemand“ und „Person“ bedeutet."
+  },
+  "film": {
+    "title": "Was man mit dem Körper sagen kann",
+    "summary": "Ein Film über Körpersprache: Sie besteht aus Mimik, Gestik und Haltung. Manches ist angeboren (Lachen, Angst, Wut, Ekel), vieles lernt man durch Nachahmung, deshalb ist Körpersprache kulturabhängig. Am Beispiel eines Arztgesprächs sieht man, wie Körpersprache ein Gespräch gelingen oder misslingen lässt.",
+    "words": [
+      {
+        "lemma": "die Nachahmung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Nachahmungen",
+        "definition": "das Kopieren des Verhaltens anderer"
+      },
+      {
+        "lemma": "kulturabhängig",
+        "kind": "Adj",
+        "definition": "von der Kultur bestimmt"
+      },
+      {
+        "lemma": "der Ekel",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "starkes Gefühl der Abneigung, z. B. gegen schlechten Geruch"
+      },
+      {
+        "lemma": "Hemmungen abbauen",
+        "kind": "A",
+        "definition": "Unsicherheit und Scheu verlieren"
+      }
+    ]
+  },
+  "exam": "telc Hören Teil 2 (Interview, richtig/falsch): Modul 4 · Goethe Sprechen Teil 2 (Diskussion): Modul 2",
+  "strategy": {
+    "title": "Argumente aus einem Text zusammenstellen",
+    "tip": "Markiere Argumente dafür und dagegen in zwei Farben. Formuliere jedes Argument danach als eigenen kurzen Satz, ohne in den Text zu schauen. So merkst du, ob du es wirklich verstanden hast."
+  },
+  "redemittel": ["s_small", "s_kritik", "s_zust", "s_wider"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

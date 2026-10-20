@@ -1,0 +1,422 @@
+{
+  "id": "C1-1",
+  "level": "C1",
+  "number": 1,
+  "title": "Alltägliches",
+  "themes": "Zeitgefühl, Vereine, Handynutzung, Wohngemeinschaften",
+  "intro": {
+    "summary": "Kurze Geschichten aus dem Alltag, über kleine Ärgernisse, Routinen und unerwartete Begegnungen. Man spricht darüber, was den eigenen Alltag ausmacht und was man an ihm schätzt oder gern ändern würde.",
+    "words": [
+      {
+        "lemma": "die Routine",
+        "kind": "N",
+        "article": "die",
+        "plural": "Routinen",
+        "definition": "Handlung, die man regelmäßig auf dieselbe Weise ausführt"
+      },
+      {
+        "lemma": "das Ärgernis",
+        "kind": "N",
+        "article": "das",
+        "plural": "Ärgernisse",
+        "definition": "etwas, das einen ärgert"
+      },
+      {
+        "lemma": "der Trott",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "eintöniger Ablauf, aus dem man schwer herauskommt"
+      },
+      {
+        "lemma": "unscheinbar",
+        "kind": "Adj",
+        "definition": "so, dass es kaum auffällt"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Zeitgefühl",
+      "goal": "wichtige Aussagen eines Interviews über Zeitempfinden zusammenfassen",
+      "skills": ["L", "S"],
+      "summary": "Zeitgefühl: Ein Interview mit einer Zeitforscherin darüber, warum Zeit manchmal rast und manchmal stillsteht, warum sie im Alter schneller zu vergehen scheint und wie Routinen unser Zeitempfinden prägen. Man fasst die wichtigsten Aussagen zusammen. Dazu Konnektoren wie folglich, andernfalls, außer wenn.",
+      "words": [
+        {
+          "lemma": "das Zeitempfinden",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "wie schnell oder langsam man Zeit erlebt"
+        },
+        {
+          "lemma": "die Wahrnehmung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Wahrnehmungen",
+          "definition": "das, was wir mit den Sinnen aufnehmen"
+        },
+        {
+          "lemma": "verstreichen",
+          "kind": "V",
+          "definition": "vergehen (Zeit)"
+        },
+        {
+          "lemma": "subjektiv",
+          "kind": "Adj",
+          "definition": "vom persönlichen Empfinden abhängig"
+        },
+        {
+          "lemma": "die Gleichförmigkeit",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Zustand, in dem alles gleich bleibt"
+        },
+        {
+          "lemma": "sich verdichten",
+          "kind": "V",
+          "definition": "enger, intensiver werden"
+        }
+      ],
+      "redemittel": ["w_zusammen", "s_meinung"],
+      "scenarioIds": ["c1-1-zeit"],
+      "reading": {
+        "title": "Warum die Jahre schneller vergehen",
+        "text": "Fast alle Menschen haben den Eindruck, dass die Zeit mit zunehmendem Alter schneller vergeht. Die Psychologie erklärt dieses Phänomen vor allem mit der Neuheit von Erfahrungen. Ein Kind erlebt täglich etwas Unbekanntes; sein Gehirn speichert folglich zahlreiche detailreiche Erinnerungen, sodass ein Jahr im Rückblick lang erscheint. Erwachsene hingegen verbringen ihre Tage häufig in Routinen, die das Gedächtnis kaum noch als eigenständige Ereignisse ablegt. Die Monate verschwimmen, es sei denn, sie werden durch Besonderes unterbrochen. Forscher raten deshalb, bewusst Neues in den Alltag einzubauen, etwa einen anderen Weg zur Arbeit oder ein unbekanntes Hobby. Andernfalls laufe man Gefahr, dass ganze Jahre im Rückblick zu einem einzigen grauen Block zusammenschrumpfen.",
+        "questions": [
+          {
+            "q": "Womit erklärt die Psychologie das Phänomen?",
+            "answer": "mit der Neuheit von Erfahrungen",
+            "distractors": ["mit dem Nachlassen der Sehkraft", "mit dem Klimawandel", "mit der Länge des Arbeitstages"]
+          },
+          {
+            "q": "Warum erscheint einem Kind ein Jahr lang?",
+            "answer": "Es speichert viele detailreiche Erinnerungen.",
+            "distractors": ["Es schläft mehr als Erwachsene.", "Es hat noch keine Uhr.", "Es hat mehr Ferien."]
+          },
+          {
+            "q": "Was passiert mit Routinen im Gedächtnis?",
+            "answer": "Sie werden kaum als eigene Ereignisse gespeichert.",
+            "distractors": [
+              "Sie werden besonders genau gespeichert.",
+              "Sie werden zu Albträumen.",
+              "Sie verlängern die Erinnerung."
+            ]
+          },
+          {
+            "q": "Was raten die Forscher?",
+            "answer": "bewusst Neues in den Alltag einzubauen",
+            "distractors": ["mehr Routinen zu entwickeln", "weniger zu arbeiten", "früher schlafen zu gehen"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Vereine heute",
+      "goal": "Aussagen über Engagement verstehen; andere von einem Verein überzeugen",
+      "skills": ["H", "S"],
+      "summary": "Vereine heute: Mitglieder aus Sport-, Kultur- und Nachbarschaftsvereinen erzählen, warum sie sich engagieren und warum Vereine Nachwuchs suchen. Man erkennt Gemeinsamkeiten in den Aussagen und versucht, andere von einem Verein zu überzeugen.",
+      "words": [
+        {
+          "lemma": "der Verein",
+          "kind": "N",
+          "article": "der",
+          "plural": "Vereine",
+          "definition": "organisierte Gruppe mit gemeinsamen Interessen"
+        },
+        {
+          "lemma": "das Engagement",
+          "kind": "N",
+          "article": "das",
+          "plural": "Engagements",
+          "definition": "persönlicher Einsatz für eine Sache"
+        },
+        {
+          "lemma": "der Nachwuchs",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "junge Menschen, die eine Aufgabe übernehmen sollen"
+        },
+        {
+          "lemma": "die Mitgliedschaft",
+          "kind": "N",
+          "article": "die",
+          "plural": "Mitgliedschaften",
+          "definition": "Zugehörigkeit zu einem Verein"
+        },
+        {
+          "lemma": "das Ehrenamt",
+          "kind": "N",
+          "article": "das",
+          "plural": "Ehrenämter",
+          "definition": "freiwillige, unbezahlte Tätigkeit"
+        },
+        {
+          "lemma": "die Vereinsmeierei",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "übertriebenes, kleinliches Vereinsleben (abwertend)"
+        }
+      ],
+      "redemittel": ["s_ueberz", "s_meinung"],
+      "scenarioIds": ["c1-1-verein"],
+      "reading": {
+        "title": "Der Verein lebt, aber anders",
+        "text": "Mit rund 600.000 eingetragenen Vereinen ist Deutschland ein Land der Vereine. Doch viele traditionelle Clubs klagen über Mitgliederschwund, insbesondere bei jungen Menschen. Soziologen sehen darin jedoch kein Desinteresse am Engagement, sondern einen Wandel: Junge Leute engagieren sich zunehmend projektbezogen und zeitlich begrenzt, etwa bei einer Kleidersammlung oder einer Klimaaktion, anstatt sich langfristig an Vorstandsposten zu binden. Vereine, die flexible Mitarbeit ermöglichen, digitale Kommunikation nutzen und auf Hierarchien verzichten, verzeichnen dagegen sogar Zuwächse. Ein Fußballverein in Leipzig etwa bietet „Schnuppermitgliedschaften“ für drei Monate an und gewinnt so jedes Jahr Dutzende neue Mitglieder.",
+        "questions": [
+          {
+            "q": "Worüber klagen viele traditionelle Vereine?",
+            "answer": "über sinkende Mitgliederzahlen",
+            "distractors": ["über zu viele Mitglieder", "über fehlende Räume", "über zu hohe Steuern"]
+          },
+          {
+            "q": "Wie deuten Soziologen den Rückgang?",
+            "answer": "als Wandel der Art des Engagements",
+            "distractors": [
+              "als völliges Desinteresse junger Menschen",
+              "als Folge von Geldmangel",
+              "als vorübergehende Mode"
+            ]
+          },
+          {
+            "q": "Welche Vereine gewinnen Mitglieder?",
+            "answer": "Vereine mit flexibler Mitarbeit und flachen Hierarchien",
+            "distractors": [
+              "Vereine mit hohen Beiträgen",
+              "Vereine ohne Internetauftritt",
+              "Vereine mit langer Tradition"
+            ]
+          },
+          {
+            "q": "Was bietet der Leipziger Fußballverein an?",
+            "answer": "dreimonatige Schnuppermitgliedschaften",
+            "distractors": ["kostenlose Trikots", "Vorstandsposten für Jugendliche", "Reisen ins Ausland"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Zuletzt online …",
+      "goal": "Notizen zu einem Artikel über Handynutzung machen",
+      "skills": ["L", "S"],
+      "summary": "Zuletzt online …: Ein Artikel über unsere Handynutzung, über ständige Erreichbarkeit, Benachrichtigungen und digitale Pausen. Man macht Notizen und tauscht eigene Erfahrungen aus. Dazu trennbare und untrennbare Verben mit durch-, über-, um-, unter-, wider- und wieder-.",
+      "words": [
+        {
+          "lemma": "die Benachrichtigung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Benachrichtigungen",
+          "definition": "Hinweis auf dem Handy, dass etwas Neues da ist"
+        },
+        {
+          "lemma": "die Erreichbarkeit",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Möglichkeit, jemanden jederzeit zu kontaktieren"
+        },
+        {
+          "lemma": "der Digital Detox",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "bewusster Verzicht auf digitale Geräte für eine Zeit"
+        },
+        {
+          "lemma": "überprüfen",
+          "kind": "V",
+          "definition": "kontrollieren"
+        },
+        {
+          "lemma": "unterbrechen",
+          "kind": "V",
+          "definition": "eine Tätigkeit für kurze Zeit stoppen"
+        },
+        {
+          "lemma": "die Ablenkung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Ablenkungen",
+          "definition": "etwas, das die Aufmerksamkeit von einer Sache wegzieht"
+        }
+      ],
+      "redemittel": ["s_erfahr", "s_meinung"],
+      "scenarioIds": ["c1-1-handy"],
+      "reading": {
+        "title": "Der Griff in die Tasche",
+        "text": "Durchschnittlich entsperren Menschen ihr Smartphone über fünfzig Mal am Tag, viele davon ohne konkreten Anlass. Psychologen sprechen von einem antrainierten Reflex: Jede neue Nachricht verschafft dem Gehirn eine kleine Belohnung, weshalb wir das Gerät immer wieder überprüfen. Problematisch ist weniger die Gesamtzeit am Bildschirm als die ständige Unterbrechung. Wer bei einer konzentrierten Tätigkeit durch eine Benachrichtigung abgelenkt wird, braucht Studien zufolge mehrere Minuten, um wieder vollständig in die Aufgabe hineinzufinden. Einfache Maßnahmen zeigen bereits Wirkung: Benachrichtigungen abschalten, das Handy beim Arbeiten in einen anderen Raum legen oder feste Offline-Zeiten vereinbaren, beispielsweise beim Essen.",
+        "questions": [
+          {
+            "q": "Wie oft entsperren Menschen ihr Handy durchschnittlich?",
+            "answer": "über fünfzig Mal am Tag",
+            "distractors": ["etwa zehnmal am Tag", "einmal pro Stunde", "über fünfhundert Mal am Tag"]
+          },
+          {
+            "q": "Warum überprüfen wir das Handy so oft?",
+            "answer": "Neue Nachrichten wirken wie eine kleine Belohnung.",
+            "distractors": [
+              "Wir müssen es aus beruflichen Gründen.",
+              "Das Handy erinnert uns daran.",
+              "Wir haben Angst vor Diebstahl."
+            ]
+          },
+          {
+            "q": "Was ist laut Text das eigentliche Problem?",
+            "answer": "die ständigen Unterbrechungen",
+            "distractors": ["die Strahlung des Handys", "die hohen Kosten", "die kleine Schrift"]
+          },
+          {
+            "q": "Welche Maßnahme wird genannt?",
+            "answer": "das Handy beim Arbeiten in einen anderen Raum legen",
+            "distractors": ["ein neues Handy kaufen", "ganz auf das Handy verzichten", "nur noch telefonieren"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Unser Zuhause",
+      "goal": "Probleme in einer WG diskutieren; einen Beschwerdebrief über Mängel schreiben",
+      "skills": ["H", "L", "S", "W"],
+      "summary": "Unser Zuhause: Probleme in Wohngemeinschaften, etwa Putzplan, Lärm, Besuch und Nebenkosten. Man diskutiert gemeinsam Lösungen und schreibt einen Beschwerdebrief an die Hausverwaltung über Mängel in der Wohnung.",
+      "words": [
+        {
+          "lemma": "der Mangel",
+          "kind": "N",
+          "article": "der",
+          "plural": "Mängel",
+          "definition": "Fehler oder Schaden, z. B. in einer Wohnung"
+        },
+        {
+          "lemma": "die Hausverwaltung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Hausverwaltungen",
+          "definition": "Firma, die sich im Auftrag des Eigentümers um ein Haus kümmert"
+        },
+        {
+          "lemma": "die Mietminderung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Mietminderungen",
+          "definition": "Reduzierung der Miete wegen Mängeln"
+        },
+        {
+          "lemma": "der Schimmel",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "Pilz, der an feuchten Wänden wächst"
+        },
+        {
+          "lemma": "beheben",
+          "kind": "V",
+          "definition": "ein Problem oder einen Schaden beseitigen"
+        },
+        {
+          "lemma": "die Frist setzen",
+          "kind": "A",
+          "definition": "einen Termin festlegen, bis zu dem etwas erledigt sein muss"
+        }
+      ],
+      "redemittel": ["w_beschw", "s_plan", "s_problem"],
+      "scenarioIds": ["c1-1-wg", "c1-1-mangel"],
+      "reading": {
+        "title": "Wenn die Heizung streikt",
+        "text": "Mieterinnen und Mieter haben in Deutschland weitreichende Rechte, wenn ihre Wohnung Mängel aufweist. Fällt etwa im Winter die Heizung aus oder breitet sich Schimmel aus, muss der Vermieter den Schaden beheben, sobald er davon erfährt. Juristen empfehlen, Mängel stets schriftlich anzuzeigen, sie mit Fotos zu dokumentieren und eine angemessene Frist zu setzen. Unter Umständen darf die Miete gemindert werden; wie stark, hängt davon ab, wie sehr der Mangel die Nutzung beeinträchtigt. Von eigenmächtigem Handeln raten Fachleute allerdings ab: Wer die Miete ohne Ankündigung kürzt oder den Schaden auf eigene Faust reparieren lässt, riskiert, auf den Kosten sitzen zu bleiben oder sogar die Kündigung zu erhalten.",
+        "questions": [
+          {
+            "q": "Wann muss der Vermieter einen Schaden beheben?",
+            "answer": "sobald er davon erfährt",
+            "distractors": ["nur nach einem Gerichtsurteil", "erst am Ende des Mietvertrags", "nur im Sommer"]
+          },
+          {
+            "q": "Was empfehlen Juristen?",
+            "answer": "Mängel schriftlich anzuzeigen und eine Frist zu setzen",
+            "distractors": [
+              "sofort auszuziehen",
+              "die Miete komplett einzubehalten",
+              "den Schaden selbst zu reparieren"
+            ]
+          },
+          {
+            "q": "Wovon hängt die Höhe der Mietminderung ab?",
+            "answer": "davon, wie sehr der Mangel die Nutzung beeinträchtigt",
+            "distractors": ["vom Einkommen des Mieters", "von der Größe der Stadt", "vom Alter des Hauses"]
+          },
+          {
+            "q": "Wovor warnen Fachleute?",
+            "answer": "vor eigenmächtigem Handeln",
+            "distractors": ["vor schriftlichen Beschwerden", "vor Fotos von Schäden", "vor Gesprächen mit Nachbarn"]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Konnektoren: andernfalls, folglich, außer wenn …",
+      "refId": "r_kon1",
+      "practice": [
+        {
+          "topicId": "kon1"
+        }
+      ]
+    },
+    {
+      "title": "Trennbare und untrennbare Verben",
+      "refId": "r_trenn",
+      "practice": [
+        {
+          "topicId": "trenn"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Dinge des Alltags – Made in D-A-CH",
+    "summary": "Viele Gegenstände, die wir täglich benutzen, stammen aus Deutschland, Österreich oder der Schweiz: der Kaffeefilter aus Papier (1908 von Melitta Bentz in Dresden erfunden), der Dübel, das Schweizer Taschenmesser oder der Klettverschluss, den ein Schweizer Ingenieur nach dem Vorbild von Kletten erfand."
+  },
+  "film": {
+    "title": "Dorf der Nachhaltigkeit",
+    "summary": "Ein Dorf, das sich vorgenommen hat, nachhaltig zu leben: mit eigener Energie aus Sonne, Wind und Biogas, regionalen Lebensmitteln und Gemeinschaftsprojekten. Der Film zeigt, wie die Bewohner das gemeinsam organisieren und wo es Konflikte gibt.",
+    "words": [
+      {
+        "lemma": "nachhaltig",
+        "kind": "Adj",
+        "definition": "so, dass Ressourcen langfristig erhalten bleiben"
+      },
+      {
+        "lemma": "die Energiewende",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Umstieg von fossiler auf erneuerbare Energie"
+      },
+      {
+        "lemma": "autark",
+        "kind": "Adj",
+        "definition": "unabhängig, sich selbst versorgend"
+      },
+      {
+        "lemma": "die Gemeinschaft",
+        "kind": "N",
+        "article": "die",
+        "plural": "Gemeinschaften",
+        "definition": "Gruppe von Menschen, die etwas teilen"
+      }
+    ]
+  },
+  "exam": "Goethe C1 Hören (Interview zusammenfassen): Modul 1 · Goethe C1 Schreiben: Beschwerde (Modul 4)",
+  "strategy": {
+    "title": "Gemeinsamkeiten in Äußerungen erkennen",
+    "tip": "Notiere beim Hören zu jeder Person die Position (+ / −) und das Hauptargument. Vergleiche erst danach: Wer sagt Ähnliches mit anderen Worten?"
+  },
+  "redemittel": ["s_ueberz", "w_beschw", "s_problem"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

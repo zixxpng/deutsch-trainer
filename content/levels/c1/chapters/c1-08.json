@@ -1,0 +1,430 @@
+{
+  "id": "C1-8",
+  "level": "C1",
+  "number": 8,
+  "title": "Du bist, was du bist",
+  "themes": "Experimente zum Alltag, Hirnforschung, Hochbegabung, Erziehung",
+  "intro": {
+    "summary": "Über die Darstellung von Emotionen sprechen: Wie zeigen Menschen Freude, Scham oder Stolz, und sind diese Ausdrucksformen angeboren oder anerzogen? Man beschreibt Gesichter und Situationen möglichst genau.",
+    "words": [
+      {
+        "lemma": "die Emotion",
+        "kind": "N",
+        "article": "die",
+        "plural": "Emotionen",
+        "definition": "starkes Gefühl"
+      },
+      {
+        "lemma": "die Scham",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "unangenehmes Gefühl, wenn man sich bloßgestellt fühlt"
+      },
+      {
+        "lemma": "anerzogen",
+        "kind": "Adj",
+        "definition": "durch Erziehung gelernt"
+      },
+      {
+        "lemma": "der Gesichtsausdruck",
+        "kind": "N",
+        "article": "der",
+        "plural": "Gesichtsausdrücke",
+        "definition": "was das Gesicht über Gefühle zeigt"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Wussten Sie schon …?",
+      "goal": "Ergebnisse von Alltagsexperimenten zusammenfassen",
+      "skills": ["L", "S"],
+      "summary": "Wussten Sie schon …?: Ergebnisse überraschender Experimente zum Alltagsleben, etwa wie Tellerfarbe, Musik oder Raumtemperatur unser Verhalten beeinflussen. Man fasst sie zusammen. Dazu subjektive Modalverben für Behauptungen (sollen, wollen).",
+      "words": [
+        {
+          "lemma": "der Proband",
+          "kind": "N",
+          "article": "der",
+          "plural": "Probanden",
+          "definition": "Testperson in einer Studie"
+        },
+        {
+          "lemma": "die Versuchsanordnung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Versuchsanordnungen",
+          "definition": "wie ein Experiment aufgebaut ist"
+        },
+        {
+          "lemma": "unbewusst",
+          "kind": "Adj",
+          "definition": "ohne dass man es bemerkt"
+        },
+        {
+          "lemma": "beeinflussen",
+          "kind": "V",
+          "definition": "eine Wirkung auf jemanden haben"
+        },
+        {
+          "lemma": "die Kontrollgruppe",
+          "kind": "N",
+          "article": "die",
+          "plural": "Kontrollgruppen",
+          "definition": "Gruppe in einer Studie, die zum Vergleich dient"
+        },
+        {
+          "lemma": "signifikant",
+          "kind": "Adj",
+          "definition": "deutlich, statistisch bedeutsam"
+        }
+      ],
+      "redemittel": ["w_zusammen"],
+      "scenarioIds": ["c1-8-experiment"],
+      "reading": {
+        "title": "Der Duft frischer Brötchen",
+        "text": "Menschen sollen hilfsbereiter sein, wenn es angenehm riecht. Das behaupten Forschende nach einem Experiment in einem Einkaufszentrum. Eine Versuchsperson ließ dort vor Passanten einen Gegenstand fallen oder bat um Kleingeld, entweder vor einer Bäckerei oder vor einem geruchsneutralen Geschäft. Vor der Bäckerei sollen deutlich mehr Menschen geholfen haben. Die Forschenden vermuten, dass angenehme Gerüche die Stimmung heben und gut gelaunte Menschen eher bereit sind, anderen zu helfen. Kritiker wenden ein, solche Ergebnisse ließen sich oft nicht wiederholen. Tatsächlich ist die Psychologie in den letzten Jahren selbstkritischer geworden und überprüft viele berühmte Studien mit größeren Stichproben.",
+        "questions": [
+          {
+            "q": "Was behaupten die Forschenden?",
+            "answer": "Bei angenehmem Geruch sind Menschen hilfsbereiter.",
+            "distractors": [
+              "Brötchen machen müde.",
+              "Einkaufszentren machen aggressiv.",
+              "Gerüche haben keine Wirkung."
+            ]
+          },
+          {
+            "q": "Wo half man laut Studie häufiger?",
+            "answer": "vor einer Bäckerei",
+            "distractors": ["vor einem Schuhgeschäft", "im Parkhaus", "in einer Bank"]
+          },
+          {
+            "q": "Wie erklären die Forschenden das Ergebnis?",
+            "answer": "Angenehme Gerüche heben die Stimmung.",
+            "distractors": [
+              "Hungrige Menschen sind netter.",
+              "In Bäckereien ist es wärmer.",
+              "Bäckereien haben mehr Kunden."
+            ]
+          },
+          {
+            "q": "Was wenden Kritiker ein?",
+            "answer": "Solche Ergebnisse lassen sich oft nicht wiederholen.",
+            "distractors": [
+              "Das Experiment war zu teuer.",
+              "Man hätte Kinder befragen sollen.",
+              "Gerüche sind gefährlich."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Von Anfang an anders?",
+      "goal": "einen Vortrag zur Hirnforschung mitschreiben; einen Forumsbeitrag verfassen",
+      "skills": ["W", "H"],
+      "summary": "Von Anfang an anders?: Ein Vortrag zur Hirnforschung und zum Verhalten von Jungen und Mädchen: Was ist angeboren, was anerzogen? Man schreibt mit und verfasst einen Forumsbeitrag.",
+      "words": [
+        {
+          "lemma": "die Hirnforschung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Wissenschaft, die das Gehirn untersucht"
+        },
+        {
+          "lemma": "das Geschlechterverhalten",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "typisches Verhalten von Männern und Frauen"
+        },
+        {
+          "lemma": "die Sozialisation",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Prägung durch Familie, Schule und Gesellschaft"
+        },
+        {
+          "lemma": "das Klischee",
+          "kind": "N",
+          "article": "das",
+          "plural": "Klischees",
+          "definition": "stark vereinfachte, verbreitete Vorstellung"
+        },
+        {
+          "lemma": "die Veranlagung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Veranlagungen",
+          "definition": "angeborene Eigenschaft"
+        },
+        {
+          "lemma": "widerlegen",
+          "kind": "V",
+          "definition": "beweisen, dass etwas falsch ist"
+        }
+      ],
+      "redemittel": ["w_forum", "w_begr", "w_gegen"],
+      "scenarioIds": ["c1-8-forum"],
+      "reading": {
+        "title": "Rosa für Mädchen?",
+        "text": "Dass Mädchen Rosa mögen und Jungen Blau, gilt vielen als natürlich. Historisch betrachtet ist diese Zuordnung jedoch erstaunlich jung: Anfang des 20. Jahrhunderts wurde in einigen Ratgebern sogar empfohlen, Jungen Rosa anzuziehen, weil es als kräftige Farbe galt. Hirnforscherinnen betonen, dass sich die Gehirne von Jungen und Mädchen zwar in einzelnen Merkmalen unterscheiden, die Unterschiede innerhalb der Geschlechter aber meist größer sind als zwischen ihnen. Viele Verhaltensweisen, die als typisch männlich oder weiblich gelten, dürften daher eher durch Sozialisation entstehen: durch Spielzeug, Erwartungen der Eltern und Vorbilder. Das Gehirn ist formbar, und es verändert sich durch das, was wir tun und üben.",
+        "questions": [
+          {
+            "q": "Was empfahlen manche Ratgeber Anfang des 20. Jahrhunderts?",
+            "answer": "Jungen Rosa anzuziehen",
+            "distractors": ["Mädchen Schwarz anzuziehen", "nur Weiß zu tragen", "Kindern keine Farben zu geben"]
+          },
+          {
+            "q": "Was sagen Hirnforscherinnen über die Unterschiede?",
+            "answer": "Die Unterschiede innerhalb der Geschlechter sind meist größer als zwischen ihnen.",
+            "distractors": [
+              "Männer- und Frauengehirne sind völlig verschieden.",
+              "Es gibt überhaupt keine Unterschiede.",
+              "Nur Erwachsene haben Unterschiede."
+            ]
+          },
+          {
+            "q": "Wodurch entstehen viele typische Verhaltensweisen wahrscheinlich?",
+            "answer": "durch Sozialisation",
+            "distractors": ["durch das Klima", "durch die Ernährung", "durch Zufall"]
+          },
+          {
+            "q": "Was bedeutet „Das Gehirn ist formbar“?",
+            "answer": "Es verändert sich durch das, was wir tun.",
+            "distractors": [
+              "Es bleibt ein Leben lang gleich.",
+              "Es kann operiert werden.",
+              "Es wächst nur bis zum zehnten Lebensjahr."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Voll auf Zack!",
+      "goal": "eine Ratgebersendung über Hochbegabte verstehen; Vermutungen äußern",
+      "skills": ["H", "S"],
+      "summary": "Voll auf Zack!: Eine Ratgebersendung über hochbegabte Kinder, die oft unterfordert sind, in der Schule auffallen oder unerkannt bleiben. Man versteht Ratschläge und äußert Vermutungen mit muss, dürfte, kann und könnte.",
+      "words": [
+        {
+          "lemma": "hochbegabt",
+          "kind": "Adj",
+          "definition": "mit weit überdurchschnittlicher Intelligenz"
+        },
+        {
+          "lemma": "die Unterforderung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "wenn Aufgaben zu leicht sind und langweilen"
+        },
+        {
+          "lemma": "der Intelligenzquotient",
+          "kind": "N",
+          "article": "der",
+          "plural": "Intelligenzquotienten",
+          "definition": "Messwert für Intelligenz (IQ)"
+        },
+        {
+          "lemma": "verhaltensauffällig",
+          "kind": "Adj",
+          "definition": "mit ungewöhnlichem, störendem Verhalten"
+        },
+        {
+          "lemma": "fördern",
+          "kind": "V",
+          "definition": "unterstützen, damit sich jemand entwickelt"
+        },
+        {
+          "lemma": "eine Klasse überspringen",
+          "kind": "A",
+          "definition": "direkt in eine höhere Klasse wechseln"
+        }
+      ],
+      "redemittel": ["s_vermut"],
+      "scenarioIds": ["c1-8-vermutung"],
+      "reading": {
+        "title": "Klug und trotzdem schlecht in der Schule",
+        "text": "Rund zwei Prozent aller Kinder gelten als hochbegabt. Man könnte meinen, sie hätten es in der Schule besonders leicht. Doch nicht wenige von ihnen haben schlechte Noten, stören den Unterricht oder ziehen sich zurück. Fachleute erklären dies häufig mit Unterforderung: Wer den Stoff nach einmaligem Hören verstanden hat, dürfte sich bei der fünften Wiederholung langweilen und das Interesse verlieren. Manche Kinder verbergen ihre Fähigkeiten sogar, um nicht als Außenseiter zu gelten. Eine frühe Diagnose kann helfen, die passende Förderung zu finden, etwa durch zusätzliche Projekte, Kurse an Universitäten oder das Überspringen einer Klasse. Entscheidend sei jedoch, das Kind nicht auf seinen IQ zu reduzieren.",
+        "questions": [
+          {
+            "q": "Wie viele Kinder gelten als hochbegabt?",
+            "answer": "rund zwei Prozent",
+            "distractors": ["etwa zwanzig Prozent", "die Hälfte", "fast keines"]
+          },
+          {
+            "q": "Warum haben manche Hochbegabte schlechte Noten?",
+            "answer": "Sie sind oft unterfordert und verlieren das Interesse.",
+            "distractors": ["Sie lernen langsamer.", "Sie dürfen keine Prüfungen schreiben.", "Sie haben keine Lehrer."]
+          },
+          {
+            "q": "Warum verbergen manche Kinder ihre Fähigkeiten?",
+            "answer": "um nicht als Außenseiter zu gelten",
+            "distractors": ["weil es verboten ist", "weil ihre Eltern es verlangen", "weil sie keine Zeit haben"]
+          },
+          {
+            "q": "Was ist laut Fachleuten entscheidend?",
+            "answer": "das Kind nicht auf seinen IQ zu reduzieren",
+            "distractors": [
+              "das Kind möglichst früh einzuschulen",
+              "dem Kind mehr Hausaufgaben zu geben",
+              "das Kind von anderen zu trennen"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kindertage … schönste Jahre!?",
+      "goal": "zu Erziehungsfragen Stellung nehmen; eine Diskussion führen",
+      "skills": ["H", "L", "S", "W"],
+      "summary": "Kindertage … schönste Jahre!?: Ein Artikel über aktuelle Erziehungsfragen, etwa Helikoptereltern, Bildschirmzeit und Freiheit beim Spielen, eine Umfrage darüber, was uns glücklich macht, und eine Diskussion. Man übt dafür Vorträge.",
+      "words": [
+        {
+          "lemma": "die Erziehung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Begleitung und Förderung von Kindern"
+        },
+        {
+          "lemma": "die Helikoptereltern",
+          "kind": "N",
+          "article": "die",
+          "pluralOnly": true,
+          "definition": "Eltern, die ihre Kinder ständig überwachen und behüten"
+        },
+        {
+          "lemma": "die Selbstständigkeit",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Fähigkeit, Dinge allein zu tun"
+        },
+        {
+          "lemma": "behüten",
+          "kind": "V",
+          "definition": "beschützen und umsorgen"
+        },
+        {
+          "lemma": "die Grenze setzen",
+          "kind": "A",
+          "definition": "klare Regeln vorgeben"
+        },
+        {
+          "lemma": "unbeschwert",
+          "kind": "Adj",
+          "definition": "ohne Sorgen"
+        }
+      ],
+      "redemittel": ["s_meinung", "s_erfahr", "s_disk"],
+      "scenarioIds": ["c1-8-erziehung", "c1-8-glueck"],
+      "reading": {
+        "title": "Allein zur Schule",
+        "text": "Noch vor dreißig Jahren gingen die meisten Grundschulkinder allein oder mit Freunden zur Schule. Heute werden viele mit dem Auto gebracht, bis vor das Schultor. Erziehungswissenschaftler sehen darin ein Symptom einer übervorsichtigen Erziehung: Aus Sorge vor Unfällen oder Fremden nehmen Eltern ihren Kindern viele Gelegenheiten, Selbstständigkeit zu lernen. Dabei sei der Schulweg eine wichtige Erfahrung, bei der Kinder sich orientieren, Risiken einschätzen und Freundschaften pflegen. Statistisch gesehen ist der Schulweg heute sicherer als früher, nicht zuletzt wegen der vielen Elterntaxis, die selbst ein Verkehrsrisiko darstellen. Manche Schulen richten deshalb „Elternhaltestellen“ in einiger Entfernung ein, damit Kinder wenigstens die letzten Meter allein gehen.",
+        "questions": [
+          {
+            "q": "Wie kommen viele Grundschulkinder heute zur Schule?",
+            "answer": "mit dem Auto der Eltern",
+            "distractors": ["allein mit dem Bus", "mit dem Fahrrad", "zu Fuß mit Freunden"]
+          },
+          {
+            "q": "Wofür halten Erziehungswissenschaftler das?",
+            "answer": "für ein Symptom übervorsichtiger Erziehung",
+            "distractors": [
+              "für eine gute Entwicklung",
+              "für eine Folge schlechter Busverbindungen",
+              "für eine Pflicht der Schulen"
+            ]
+          },
+          {
+            "q": "Was lernen Kinder auf dem Schulweg?",
+            "answer": "sich zu orientieren und Risiken einzuschätzen",
+            "distractors": ["nur Verkehrsschilder", "Fremdsprachen", "Hausaufgaben"]
+          },
+          {
+            "q": "Was sind „Elternhaltestellen“?",
+            "answer": "Haltestellen in einiger Entfernung, damit Kinder die letzten Meter allein gehen",
+            "distractors": [
+              "Parkplätze direkt vor dem Schultor",
+              "Wartezimmer für Eltern",
+              "Bushaltestellen nur für Eltern"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Subjektive Modalverben: Behauptungen",
+      "refId": "r_modsubj",
+      "practice": [
+        {
+          "topicId": "modsubj",
+          "generatorIdx": [1]
+        }
+      ]
+    },
+    {
+      "title": "Subjektive Modalverben: Vermutungen",
+      "refId": "r_modsubj",
+      "practice": [
+        {
+          "topicId": "modsubj",
+          "generatorIdx": [0, 2]
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Remo Largo",
+    "summary": "Schweizer Kinderarzt und Entwicklungsforscher (1943–2020), der über Jahrzehnte die Entwicklung von Kindern untersuchte. Seine Bücher „Babyjahre“ und „Kinderjahre“ wurden zu Klassikern. Seine zentrale Botschaft: Jedes Kind entwickelt sich in seinem eigenen Tempo, und Eltern sollten es nicht mit anderen vergleichen."
+  },
+  "film": {
+    "title": "Intuition – das schlaue Gefühl",
+    "summary": "Ein Film über das Bauchgefühl: Wann führen schnelle, intuitive Entscheidungen zum Erfolg, etwa bei erfahrenen Ärzten, Feuerwehrleuten oder Sportlern, und wann führt die Intuition in die Irre?",
+    "words": [
+      {
+        "lemma": "die Intuition",
+        "kind": "N",
+        "article": "die",
+        "plural": "Intuitionen",
+        "definition": "Gefühl, das ohne Nachdenken zu einer Entscheidung führt"
+      },
+      {
+        "lemma": "das Bauchgefühl",
+        "kind": "N",
+        "article": "das",
+        "plural": "Bauchgefühle",
+        "definition": "spontane Ahnung"
+      },
+      {
+        "lemma": "die Erfahrung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Erfahrungen",
+        "definition": "Wissen, das man durch Erleben gewinnt"
+      },
+      {
+        "lemma": "sich täuschen",
+        "kind": "V",
+        "definition": "sich irren"
+      }
+    ]
+  },
+  "exam": "Goethe C1 Sprechen Teil 2 (Diskussion): Modul 4 · Goethe C1 Hören: Vortrag mitschreiben (Modul 2)",
+  "strategy": {
+    "title": "Vorträge üben",
+    "tip": "Laut üben, mit Uhr. Einstieg und Schluss auswendig, den Rest frei mit Stichpunkten. Pausen bewusst setzen und vor der wichtigsten Aussage kurz innehalten."
+  },
+  "redemittel": ["s_vermut", "s_disk", "w_forum"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}
