@@ -101,6 +101,8 @@ globalThis.__h = {
     if (id === "place") startPlacement(); else newRound(id, sub);
   },
   nextRound() { newRound(ROUND.tp, SUB && SUB.sub); },
+  /* legacy closeSession: the state lines */
+  close() { st.topic = null; saveSt(); SUB = null; ROUND = null; PLACE = null; },
   settings(o) { Object.assign(st, o); },
   next() {
     __cap = null; __frames.length = 0;
@@ -139,6 +141,8 @@ globalThis.__h = {
   dueKeys(tp, sub) { return dueKeys(tp || null, sub); },
   mastery(tp) { return mastery(tp); },
   getR(tp) { return getR(tp); },
+  tScore(tp) { return tScore(tp); },
+  dueCount() { return dueCount(); },
   topics() { return TOPICS.map((t) => t.id); },
   chapters() { return ["B2", "C1"].flatMap((lv) => KURS[lv].ch.map((c) => ({ lv, n: c.n, key: chKey(lv, c.n), p: chProgress(lv, c), topics: chTopics(c) }))); },
   gramLevels() { return __j(gramLevels()); },
@@ -165,6 +169,7 @@ export interface LegacyEngine {
   storage(): Record<string, string>;
   open(id: string, sub?: number[]): void;
   nextRound(): void;
+  close(): void;
   settings(o: Record<string, unknown>): void;
   next(): Json;
   answer(ok: boolean, mode?: string): void;
@@ -174,6 +179,8 @@ export interface LegacyEngine {
   dueKeys(tp?: string | null, sub?: number[]): string[];
   mastery(tp: string): number;
   getR(tp: string): number;
+  tScore(tp: string): number;
+  dueCount(): number;
   topics(): string[];
   chapters(): { lv: string; n: number; key: string; p: number; topics: string[] }[];
   gramLevels(): Json;

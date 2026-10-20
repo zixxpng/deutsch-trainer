@@ -121,8 +121,8 @@ const EXAM_KEYS: readonly [string, string][] = [
 ];
 
 /** Legacy accuracy-derived ratings stay within this mastery band, so 0 % / 100 % do not become extreme ratings. */
-const DERIVED_MASTERY_MIN = 0.02;
-const DERIVED_MASTERY_MAX = 0.98;
+const DERIVED_MASTERY_MIN = 0.015;
+const DERIVED_MASTERY_MAX = 0.985;
 
 const PLACEMENT_LEVEL: Readonly<Record<string, Level>> = { C1: "C1", "B2+": "B2", B2: "B2", "B1+": "B1" };
 
@@ -139,6 +139,8 @@ const keyOfDay = (day: number): string => new Date(day * 864e5).toISOString().sl
 function snapshotExercise(key: string, e: LegacyItem, topic: EngineTopic): Exercise | null {
   const s = e.s;
   if (!s) return null;
+  // an item that cannot be shown again: no tiles, or no answer among at least two options
+  if (s.t === "tl" ? !s.tiles?.length : !s.a || (s.o?.length ?? 0) < 2 || !s.o?.includes(s.a)) return null;
   const raw: RawItem =
     s.t === "tl"
       ? {

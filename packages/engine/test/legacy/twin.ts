@@ -171,6 +171,7 @@ export class Twin {
     } else if (s.type === "placement-result") {
       expect(l.kind, at).toBe("placement-result");
       expect(l.html, at).toContain(`Dein Niveau: ${s.result.level}`);
+      this.events.push(s.event);
     } else expect(l.kind, at).toBe(s.type);
     this.compareState(at);
     return s.type;
