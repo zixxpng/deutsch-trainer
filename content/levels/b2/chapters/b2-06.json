@@ -1,0 +1,407 @@
+{
+  "id": "B2-6",
+  "level": "B2",
+  "number": 6,
+  "title": "Fit für …",
+  "themes": "Onlineeinkauf, Telefonieren, Umgang mit Kollegen, Prüfungen",
+  "intro": {
+    "summary": "Denkaufgaben und Rätsel als Aufwärmen: Fit sein heißt nicht nur sportlich sein, sondern auch im Alltag, im Beruf und in Prüfungen zurechtzukommen.",
+    "words": [
+      {
+        "lemma": "die Denkaufgabe",
+        "kind": "N",
+        "article": "die",
+        "plural": "Denkaufgaben",
+        "definition": "Aufgabe, die man durch logisches Denken löst"
+      },
+      {
+        "lemma": "das Rätsel",
+        "kind": "N",
+        "article": "das",
+        "plural": "Rätsel",
+        "definition": "Frage oder Aufgabe, deren Lösung man erraten muss"
+      },
+      {
+        "lemma": "knifflig",
+        "kind": "Adj",
+        "definition": "schwierig, aber interessant"
+      },
+      {
+        "lemma": "fit sein für",
+        "kind": "A",
+        "definition": "gut vorbereitet sein auf"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Fit für den Onlineeinkauf",
+      "goal": "eine Ratgebersendung zum Einkaufen im Internet verstehen",
+      "skills": ["H"],
+      "summary": "Eine Ratgebersendung zum Einkaufen im Internet: sichere Zahlung, Widerrufsrecht, Rücksendung, gefälschte Shops und was man tut, wenn die Ware beschädigt ankommt. Dazu das Passiv mit sein.",
+      "words": [
+        {
+          "lemma": "der Onlineshop",
+          "kind": "N",
+          "article": "der",
+          "plural": "Onlineshops",
+          "definition": "Geschäft im Internet"
+        },
+        {
+          "lemma": "das Widerrufsrecht",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "Recht, einen Kauf innerhalb einer Frist rückgängig zu machen"
+        },
+        {
+          "lemma": "die Rücksendung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Rücksendungen",
+          "definition": "das Zurückschicken einer Ware"
+        },
+        {
+          "lemma": "beschädigt",
+          "kind": "Adj",
+          "definition": "kaputt, nicht mehr in gutem Zustand"
+        },
+        {
+          "lemma": "die Reklamation",
+          "kind": "N",
+          "article": "die",
+          "plural": "Reklamationen",
+          "definition": "Beschwerde über eine fehlerhafte Ware"
+        },
+        {
+          "lemma": "die Lieferzeit",
+          "kind": "N",
+          "article": "die",
+          "plural": "Lieferzeiten",
+          "definition": "Zeit, bis eine Bestellung ankommt"
+        }
+      ],
+      "redemittel": ["w_beschw", "s_problem"],
+      "scenarioIds": ["b2-6-onlinekauf"],
+      "reading": {
+        "title": "Das Paket, das nie kam",
+        "text": "Frau Becker hatte im Internet eine Kaffeemaschine bestellt, deutlich billiger als im Geschäft. Das Geld war sofort überwiesen, doch die Lieferung kam nicht. Nach drei Wochen war die Website verschwunden. Verbraucherschützer warnen vor solchen Fake-Shops: Typisch sind sehr niedrige Preise, kein Impressum und als Zahlungsart nur Vorkasse. Sicherer ist es, auf Rechnung oder mit einem Bezahldienst mit Käuferschutz zu zahlen. Wer seriös einkauft, hat außerdem ein Widerrufsrecht von vierzehn Tagen: Die Ware kann ohne Begründung zurückgeschickt werden. Ist sie beim Auspacken schon beschädigt, sollte man sofort Fotos machen und den Händler schriftlich informieren.",
+        "questions": [
+          {
+            "q": "Warum bestellte Frau Becker online?",
+            "answer": "Die Maschine war billiger als im Geschäft.",
+            "distractors": [
+              "Im Geschäft gab es sie nicht.",
+              "Sie bekam einen Gutschein.",
+              "Ihre Tochter hatte es empfohlen."
+            ]
+          },
+          {
+            "q": "Was ist typisch für Fake-Shops?",
+            "answer": "sehr niedrige Preise und nur Vorkasse",
+            "distractors": ["lange Lieferzeiten", "ein ausführliches Impressum", "Zahlung nur auf Rechnung"]
+          },
+          {
+            "q": "Wie lange dauert das Widerrufsrecht?",
+            "answer": "vierzehn Tage",
+            "distractors": ["drei Tage", "einen Monat", "ein Jahr"]
+          },
+          {
+            "q": "Was sollte man bei beschädigter Ware tun?",
+            "answer": "Fotos machen und den Händler schriftlich informieren",
+            "distractors": ["die Ware sofort wegwerfen", "bei der Polizei anrufen", "eine neue Bestellung aufgeben"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Fit am Telefon",
+      "goal": "Telefongespräche erfolgreich führen",
+      "skills": ["S"],
+      "summary": "Fit am Telefon: Telefongespräche erfolgreich führen, sich verbinden lassen, nachfragen, eine Nachricht hinterlassen, sich verwählen, das Gespräch zusammenfassen und höflich beenden.",
+      "words": [
+        {
+          "lemma": "sich verwählen",
+          "kind": "V",
+          "definition": "eine falsche Nummer wählen"
+        },
+        {
+          "lemma": "die Durchwahl",
+          "kind": "N",
+          "article": "die",
+          "plural": "Durchwahlen",
+          "definition": "direkte Telefonnummer einer Person in einer Firma"
+        },
+        {
+          "lemma": "jemanden verbinden",
+          "kind": "V",
+          "definition": "am Telefon zu einer anderen Person weiterleiten"
+        },
+        {
+          "lemma": "eine Nachricht hinterlassen",
+          "kind": "A",
+          "definition": "eine Information für jemanden, der nicht da ist, sagen oder aufschreiben"
+        },
+        {
+          "lemma": "zurückrufen",
+          "kind": "V",
+          "definition": "jemanden später anrufen, der angerufen hat"
+        },
+        {
+          "lemma": "die Warteschleife",
+          "kind": "N",
+          "article": "die",
+          "plural": "Warteschleifen",
+          "definition": "Musik oder Ansage, während man am Telefon wartet"
+        }
+      ],
+      "redemittel": ["s_tel"],
+      "scenarioIds": ["b2-6-termin", "b2-6-reklamation"],
+      "reading": {
+        "title": "Keine Angst vorm Telefon",
+        "text": "Viele Menschen telefonieren in einer Fremdsprache nicht gern. Man sieht das Gesicht des anderen nicht, kann nicht nachlesen, und alles geht schnell. Die Trainerin Petra Lind rät, sich vorher Stichpunkte zu machen: Wen will ich sprechen, was ist mein Anliegen, welche Daten brauche ich? „Wer gut vorbereitet ist, ist viel ruhiger“, sagt sie. Während des Gesprächs sollte man wichtige Informationen wie Namen, Zahlen und Termine wiederholen. Das wirkt nicht unsicher, sondern professionell. Und wenn man etwas nicht verstanden hat, darf man nachfragen: „Könnten Sie das bitte noch einmal wiederholen?“ Am Ende hilft eine kurze Zusammenfassung, damit es keine Missverständnisse gibt.",
+        "questions": [
+          {
+            "q": "Warum telefonieren viele ungern in einer Fremdsprache?",
+            "answer": "Man sieht den anderen nicht und alles geht schnell.",
+            "distractors": [
+              "Telefonieren ist zu teuer.",
+              "Die Verbindung ist oft schlecht.",
+              "Man darf nicht nachfragen."
+            ]
+          },
+          {
+            "q": "Was rät die Trainerin vor dem Gespräch?",
+            "answer": "sich Stichpunkte zu machen",
+            "distractors": ["lange zu üben", "jemand anderen anrufen zu lassen", "nur E-Mails zu schreiben"]
+          },
+          {
+            "q": "Wie wirkt das Wiederholen von Namen und Zahlen?",
+            "answer": "professionell",
+            "distractors": ["unhöflich", "unsicher", "langweilig"]
+          },
+          {
+            "q": "Wozu dient die Zusammenfassung am Ende?",
+            "answer": "um Missverständnisse zu vermeiden",
+            "distractors": ["um das Gespräch zu verlängern", "um höflich zu sein", "um Zeit zu sparen"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Fit für die Kollegen",
+      "goal": "Tipps für den Umgang am Arbeitsplatz verstehen",
+      "skills": ["L", "H"],
+      "summary": "Fit für die Kollegen: Tipps für den Umgang am Arbeitsplatz, z. B. mit Kollegen, die alles besser wissen, die nie zuhören oder die sich gern beschweren. Dazu irreale Vergleichssätze mit als, als ob und als wenn.",
+      "words": [
+        {
+          "lemma": "das Arbeitsklima",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "Stimmung unter Kollegen"
+        },
+        {
+          "lemma": "der Besserwisser",
+          "kind": "N",
+          "article": "der",
+          "plural": "Besserwisser",
+          "definition": "Person, die immer alles besser zu wissen glaubt"
+        },
+        {
+          "lemma": "lästern",
+          "kind": "V",
+          "definition": "schlecht über jemanden reden, der nicht da ist"
+        },
+        {
+          "lemma": "sich ausgenutzt fühlen",
+          "kind": "A",
+          "definition": "das Gefühl haben, dass andere einen nur benutzen"
+        },
+        {
+          "lemma": "sich abgrenzen",
+          "kind": "V",
+          "definition": "klar zeigen, wo die eigenen Grenzen sind"
+        },
+        {
+          "lemma": "kollegial",
+          "kind": "Adj",
+          "definition": "hilfsbereit und fair gegenüber Kollegen"
+        }
+      ],
+      "redemittel": ["s_kritik", "s_rat"],
+      "scenarioIds": ["b2-6-kollege"],
+      "reading": {
+        "title": "Der Kollege, der alles weiß",
+        "text": "Herr Kluge arbeitet seit zwanzig Jahren in der Firma und tut so, als ob er alles besser wüsste. Jede neue Idee kommentiert er mit „Das haben wir schon immer anders gemacht“. Viele jüngere Kolleginnen ärgern sich über ihn, sagen aber nichts. Die Karriereberaterin Ines Holm empfiehlt, Besserwisser nicht persönlich zu nehmen. Oft steckt Unsicherheit dahinter: Wer lange in einer Firma ist, hat Angst, dass seine Erfahrung nichts mehr wert ist. Sie rät deshalb, die Erfahrung solcher Kollegen gezielt anzuerkennen und sie um Rat zu fragen, bevor man eine neue Idee vorstellt. „Dann fühlen sie sich ernst genommen und blockieren weniger.“",
+        "questions": [
+          {
+            "q": "Wie verhält sich Herr Kluge?",
+            "answer": "Er tut so, als ob er alles besser wüsste.",
+            "distractors": [
+              "Er sagt nie etwas in Meetings.",
+              "Er hilft allen neuen Kollegen.",
+              "Er kommt immer zu spät."
+            ]
+          },
+          {
+            "q": "Was steckt laut Beraterin oft hinter Besserwisserei?",
+            "answer": "Unsicherheit",
+            "distractors": ["Langeweile", "Bosheit", "zu viel Arbeit"]
+          },
+          {
+            "q": "Was empfiehlt Ines Holm?",
+            "answer": "die Erfahrung des Kollegen anzuerkennen und ihn um Rat zu fragen",
+            "distractors": ["ihn zu ignorieren", "sich beim Chef zu beschweren", "die Abteilung zu wechseln"]
+          },
+          {
+            "q": "Welche Folge erwartet sie davon?",
+            "answer": "Er blockiert weniger.",
+            "distractors": ["Er geht früher in Rente.", "Er wird befördert.", "Er arbeitet mehr."]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Fit für die Prüfung",
+      "goal": "Informationen aus einem Text weitergeben; einen persönlichen Brief schreiben",
+      "skills": ["L", "W"],
+      "summary": "Fit für die Prüfung: Ein Text über Prüfungsangst und gute Vorbereitung. Man gibt Informationen aus dem Text weiter und schreibt einem Freund einen persönlichen Brief mit Tipps.",
+      "words": [
+        {
+          "lemma": "die Prüfungsangst",
+          "kind": "N",
+          "article": "die",
+          "plural": "Prüfungsängste",
+          "definition": "starke Nervosität vor oder in einer Prüfung"
+        },
+        {
+          "lemma": "das Blackout",
+          "kind": "N",
+          "article": "das",
+          "plural": "Blackouts",
+          "definition": "Moment, in dem man plötzlich nichts mehr weiß"
+        },
+        {
+          "lemma": "der Lernplan",
+          "kind": "N",
+          "article": "der",
+          "plural": "Lernpläne",
+          "definition": "Plan, wann man was lernt"
+        },
+        {
+          "lemma": "die Entspannungsübung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Entspannungsübungen",
+          "definition": "Übung, die hilft, ruhig zu werden"
+        },
+        {
+          "lemma": "sich etwas einprägen",
+          "kind": "V",
+          "definition": "sich etwas gut merken"
+        },
+        {
+          "lemma": "verdrängen",
+          "kind": "V",
+          "definition": "einen Gedanken unbewusst wegschieben"
+        }
+      ],
+      "redemittel": ["s_rat", "w_brief_a"],
+      "scenarioIds": ["b2-6-brief"],
+      "reading": {
+        "title": "Wenn der Kopf plötzlich leer ist",
+        "text": "Jede dritte Studentin und jeder vierte Student kennt das Gefühl: Man hat wochenlang gelernt, und in der Prüfung ist der Kopf plötzlich leer. Psychologen erklären das Blackout so: Bei starkem Stress schüttet der Körper Hormone aus, die das Denken blockieren. Gegen Prüfungsangst hilft vor allem eine gute Vorbereitung. Ein realistischer Lernplan mit Pausen ist besser als nächtliches Lernen kurz vor der Prüfung. Außerdem sollte man die Prüfungssituation üben, zum Beispiel mit alten Prüfungsaufgaben und einer Uhr. Wer trotzdem ein Blackout hat, sollte nicht in Panik geraten: tief durchatmen, eine leichtere Aufgabe zuerst lösen und dann zurückkommen.",
+        "questions": [
+          {
+            "q": "Was passiert bei einem Blackout?",
+            "answer": "Man kann sich plötzlich an nichts erinnern.",
+            "distractors": ["Man schläft in der Prüfung ein.", "Man schreibt zu schnell.", "Man verpasst die Prüfung."]
+          },
+          {
+            "q": "Warum blockiert Stress das Denken?",
+            "answer": "Der Körper schüttet bestimmte Hormone aus.",
+            "distractors": ["Man hat zu wenig gegessen.", "Die Prüfungsräume sind zu warm.", "Man hat zu viel gelernt."]
+          },
+          {
+            "q": "Was ist besser als nächtliches Lernen?",
+            "answer": "ein realistischer Lernplan mit Pausen",
+            "distractors": ["Lernen in der Gruppe am Prüfungstag", "viel Kaffee", "gar nicht zu lernen"]
+          },
+          {
+            "q": "Was sollte man bei einem Blackout tun?",
+            "answer": "durchatmen und eine leichtere Aufgabe zuerst lösen",
+            "distractors": ["die Prüfung sofort abgeben", "laut um Hilfe rufen", "von vorn anfangen"]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Passiv mit sein (Zustandspassiv)",
+      "refId": "r_passiv",
+      "practice": [
+        {
+          "topicId": "passiv",
+          "generatorIdx": [3]
+        }
+      ]
+    },
+    {
+      "title": "Irreale Vergleichssätze: als, als ob, als wenn",
+      "refId": "r_vergl",
+      "practice": [
+        {
+          "topicId": "vergl",
+          "generatorIdx": [1]
+        },
+        {
+          "topicId": "konj2"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Fit im Sport",
+    "summary": "Porträts von Sportlerinnen und Sportlern aus dem deutschsprachigen Raum: Was bedeutet es, an der Spitze zu sein? Training, Disziplin, Rückschläge, Verletzungen und die Frage, was nach der Karriere kommt."
+  },
+  "film": {
+    "title": "Faszination Freeclimbing",
+    "summary": "Ein Film über Kletterer, die ohne technische Hilfsmittel zum Vorwärtskommen nur mit Händen und Füßen an Felswänden klettern. Was treibt sie an? Wie gehen sie mit Angst und Risiko um?",
+    "words": [
+      {
+        "lemma": "die Felswand",
+        "kind": "N",
+        "article": "die",
+        "plural": "Felswände",
+        "definition": "steile Wand aus Stein im Gebirge"
+      },
+      {
+        "lemma": "sichern",
+        "kind": "V",
+        "definition": "beim Klettern mit einem Seil vor dem Absturz schützen"
+      },
+      {
+        "lemma": "das Risiko eingehen",
+        "kind": "A",
+        "definition": "bereit sein, eine Gefahr in Kauf zu nehmen"
+      },
+      {
+        "lemma": "die Herausforderung suchen",
+        "kind": "A",
+        "definition": "absichtlich schwierige Aufgaben wählen"
+      }
+    ]
+  },
+  "exam": "Goethe Sprechen und telc: Telefongespräche (Modul 2) · telc Schreiben: persönlicher Brief (Modul 4) · Goethe Hören Teil 3: Modul 1",
+  "strategy": {
+    "title": "Telefonieren",
+    "tip": "Vorher Stichpunkte notieren: Ziel, Fragen, Daten, Namen. Während des Gesprächs Namen und Zahlen wiederholen. Am Ende zusammenfassen: „Wir verbleiben also so: …“"
+  },
+  "redemittel": ["s_tel", "s_problem", "w_beschw", "s_rat"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

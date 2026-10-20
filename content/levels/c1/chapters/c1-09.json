@@ -1,0 +1,420 @@
+{
+  "id": "C1-9",
+  "level": "C1",
+  "number": 9,
+  "title": "Die schöne Welt der Künste",
+  "themes": "Kreativität, Kino, Leben als Künstler, Lesen",
+  "intro": {
+    "summary": "Über verschiedene Bereiche der Kunst sprechen: Malerei, Musik, Theater, Literatur, Film, Street-Art. Was ist für dich Kunst, und wer entscheidet eigentlich, was Kunst ist?",
+    "words": [
+      {
+        "lemma": "die bildende Kunst",
+        "kind": "A",
+        "definition": "Malerei, Bildhauerei, Grafik und Fotografie"
+      },
+      {
+        "lemma": "die darstellende Kunst",
+        "kind": "A",
+        "definition": "Theater, Tanz und Performance"
+      },
+      {
+        "lemma": "die Street-Art",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Kunst im öffentlichen Raum, z. B. Graffiti"
+      },
+      {
+        "lemma": "der Kunstbegriff",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "Vorstellung davon, was Kunst ist"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Kreativ",
+      "goal": "ein Fazit aus Texten über Kreativitätsmethoden ziehen",
+      "skills": ["L", "S"],
+      "summary": "Kreativ: Texte über Methoden, die Kreativität fördern sollen, etwa Brainstorming, Perspektivwechsel und Pausen, und über die Frage, ob Kreativität lernbar ist. Man zieht ein Fazit. Dazu Nominalisierung und Verbalisierung von Präpositionalergänzungen.",
+      "words": [
+        {
+          "lemma": "die Kreativität",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Fähigkeit, Neues und Originelles zu schaffen"
+        },
+        {
+          "lemma": "der Einfall",
+          "kind": "N",
+          "article": "der",
+          "plural": "Einfälle",
+          "definition": "plötzliche Idee"
+        },
+        {
+          "lemma": "das Brainstorming",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "Methode, bei der man spontan viele Ideen sammelt"
+        },
+        {
+          "lemma": "der Perspektivwechsel",
+          "kind": "N",
+          "article": "der",
+          "plural": "Perspektivwechsel",
+          "definition": "bewusstes Betrachten aus einem anderen Blickwinkel"
+        },
+        {
+          "lemma": "die Eingebung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Eingebungen",
+          "definition": "plötzliche Idee, die wie von selbst kommt"
+        },
+        {
+          "lemma": "die Blockade",
+          "kind": "N",
+          "article": "die",
+          "plural": "Blockaden",
+          "definition": "Zustand, in dem einem nichts einfällt"
+        }
+      ],
+      "redemittel": ["w_fazit", "s_erfahr"],
+      "scenarioIds": ["c1-9-kreativ"],
+      "reading": {
+        "title": "Die besten Ideen kommen unter der Dusche",
+        "text": "Viele berichten, dass ihnen die besten Einfälle nicht am Schreibtisch kommen, sondern beim Spazierengehen, unter der Dusche oder kurz vor dem Einschlafen. Kreativitätsforscher erklären dies damit, dass das Gehirn in entspannten Momenten frei assoziieren kann, während konzentriertes Nachdenken den Blick verengt. Daraus folgt jedoch nicht, dass man auf Eingebungen nur warten sollte. Studien deuten vielmehr darauf hin, dass kreative Durchbrüche fast immer eine intensive Beschäftigung mit dem Problem voraussetzen. Erst wer sich gründlich in ein Thema eingearbeitet hat, kann in der Pause unbewusst neue Verbindungen herstellen. Kreativität beruht also auf dem Wechsel zwischen Anstrengung und Loslassen.",
+        "questions": [
+          {
+            "q": "Wann kommen vielen die besten Einfälle?",
+            "answer": "in entspannten Momenten wie beim Spazierengehen",
+            "distractors": ["nur am Schreibtisch", "in Konferenzen", "bei großem Stress"]
+          },
+          {
+            "q": "Warum ist das so?",
+            "answer": "Das Gehirn kann in Ruhe frei assoziieren.",
+            "distractors": ["Man schläft dabei ein.", "Wasser macht klüger.", "Man ist allein."]
+          },
+          {
+            "q": "Was setzen kreative Durchbrüche laut Studien voraus?",
+            "answer": "eine intensive Beschäftigung mit dem Problem",
+            "distractors": ["viel Freizeit", "Talent von Geburt an", "teure Ausrüstung"]
+          },
+          {
+            "q": "Wie lautet das Fazit des Textes?",
+            "answer": "Kreativität beruht auf dem Wechsel zwischen Anstrengung und Loslassen.",
+            "distractors": [
+              "Man sollte nur auf Eingebungen warten.",
+              "Kreativität ist nicht erklärbar.",
+              "Nur Künstler sind kreativ."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kino, Kino",
+      "goal": "Filmbeschreibungen zusammenfassen; über eine Grafik zum Filmkonsum schreiben",
+      "skills": ["W", "H"],
+      "summary": "Kino, Kino: Man liest und hört Filmbeschreibungen, fasst sie zusammen und schreibt über eine Grafik zum Filmkonsum: Kino, Streaming, Fernsehen und wie sich die Sehgewohnheiten verändern.",
+      "words": [
+        {
+          "lemma": "der Streamingdienst",
+          "kind": "N",
+          "article": "der",
+          "plural": "Streamingdienste",
+          "definition": "Anbieter, bei dem man Filme online ansehen kann"
+        },
+        {
+          "lemma": "die Sehgewohnheit",
+          "kind": "N",
+          "article": "die",
+          "plural": "Sehgewohnheiten",
+          "definition": "wie und was man gewöhnlich anschaut"
+        },
+        {
+          "lemma": "die Kinokasse",
+          "kind": "N",
+          "article": "die",
+          "plural": "Kinokassen",
+          "definition": "Ort, an dem man Kinokarten kauft; auch: Einnahmen eines Films"
+        },
+        {
+          "lemma": "der Regisseur",
+          "kind": "N",
+          "article": "der",
+          "plural": "Regisseure",
+          "definition": "Person, die einen Film leitet"
+        },
+        {
+          "lemma": "die Verfilmung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Verfilmungen",
+          "definition": "Umsetzung eines Buches als Film"
+        },
+        {
+          "lemma": "der Anteil",
+          "kind": "N",
+          "article": "der",
+          "plural": "Anteile",
+          "definition": "Teil eines Ganzen, oft in Prozent"
+        }
+      ],
+      "redemittel": ["w_grafik", "w_zusammen"],
+      "scenarioIds": ["c1-9-grafik"],
+      "reading": {
+        "title": "Das Kino lebt",
+        "text": "Als Streamingdienste vor einigen Jahren ihren Siegeszug begannen, sagten viele Experten das Ende des Kinos voraus. Tatsächlich verbringen Menschen heute deutlich mehr Zeit mit Filmen und Serien auf dem Sofa als im Kinosaal, und während der Pandemie brachen die Besucherzahlen zeitweise fast vollständig ein. Seitdem erholen sie sich jedoch, wenn auch langsamer als erhofft. Kinobetreiber setzen auf das, was das Wohnzimmer nicht bieten kann: riesige Leinwände, aufwendigen Ton, Premieren mit Gästen und das gemeinsame Erlebnis. Kleine Programmkinos punkten zudem mit Filmgesprächen und ausgewählten Filmen abseits des Mainstreams. Das Kino werde nicht verschwinden, meinen Branchenkenner, aber es werde immer mehr zum besonderen Ereignis.",
+        "questions": [
+          {
+            "q": "Was sagten viele Experten zu Beginn des Streamingbooms voraus?",
+            "answer": "das Ende des Kinos",
+            "distractors": ["einen Kinoboom", "billigere Kinokarten", "mehr Kinosäle"]
+          },
+          {
+            "q": "Was geschah während der Pandemie?",
+            "answer": "Die Besucherzahlen brachen fast vollständig ein.",
+            "distractors": ["Die Kinos waren überfüllt.", "Streaming wurde verboten.", "Es wurden mehr Filme gedreht."]
+          },
+          {
+            "q": "Worauf setzen Kinobetreiber?",
+            "answer": "auf große Leinwände, guten Ton und das gemeinsame Erlebnis",
+            "distractors": ["auf niedrigere Preise", "auf kürzere Filme", "auf Werbung im Fernsehen"]
+          },
+          {
+            "q": "Was meinen Branchenkenner über die Zukunft des Kinos?",
+            "answer": "Es wird zum besonderen Ereignis.",
+            "distractors": [
+              "Es wird bald verschwinden.",
+              "Es wird billiger als Streaming.",
+              "Es wird nur noch Kinderfilme zeigen."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ein Leben für die Kunst",
+      "goal": "einen Artikel über das Künstlerleben kommentieren; Ratschläge per E-Mail",
+      "skills": ["L", "W"],
+      "summary": "Ein Leben für die Kunst: Ein Artikel über das Leben als Künstlerin oder Künstler, zwischen Leidenschaft und finanzieller Unsicherheit. Man kommentiert ihn und gibt in einer E-Mail Ratschläge. Dazu Konnektoren wie allerdings, dagegen, vielmehr, mittlerweile.",
+      "words": [
+        {
+          "lemma": "brotlos",
+          "kind": "Adj",
+          "definition": "bringt kaum Geld (brotlose Kunst)"
+        },
+        {
+          "lemma": "freischaffend",
+          "kind": "Adj",
+          "definition": "selbstständig, nicht fest angestellt"
+        },
+        {
+          "lemma": "das Stipendium",
+          "kind": "N",
+          "article": "das",
+          "plural": "Stipendien",
+          "definition": "finanzielle Förderung, z. B. für Künstler"
+        },
+        {
+          "lemma": "die Leidenschaft",
+          "kind": "N",
+          "article": "die",
+          "plural": "Leidenschaften",
+          "definition": "sehr starke Begeisterung"
+        },
+        {
+          "lemma": "sich über Wasser halten",
+          "kind": "A",
+          "definition": "gerade genug Geld zum Leben haben"
+        },
+        {
+          "lemma": "der Durchbruch",
+          "kind": "N",
+          "article": "der",
+          "plural": "Durchbrüche",
+          "definition": "plötzlicher großer Erfolg"
+        }
+      ],
+      "redemittel": ["w_leser", "s_rat", "w_brief_a"],
+      "scenarioIds": ["c1-9-kuenstler"],
+      "reading": {
+        "title": "Leben von der Kunst?",
+        "text": "Nur ein kleiner Teil der Künstlerinnen und Künstler in Deutschland kann ausschließlich von seiner Kunst leben. Laut Erhebungen der Künstlersozialkasse liegt das durchschnittliche Jahreseinkommen freischaffender bildender Künstler deutlich unter dem Durchschnittslohn. Viele halten sich daher mit Nebenjobs, Lehraufträgen oder Stipendien über Wasser. Die Malerin Jana Roth etwa unterrichtet zweimal pro Woche an einer Volkshochschule. Allerdings möchte sie ihr Leben gegen keinen anderen Beruf tauschen: „Ich habe Jahre gebraucht, um von meinen Bildern leben zu wollen, ohne davon leben zu müssen.“ Mittlerweile verkauft sie regelmäßig Werke, betont jedoch, dass ihr Erfolg weniger auf einem großen Durchbruch beruhe als vielmehr auf beharrlicher Arbeit und einem guten Netzwerk.",
+        "questions": [
+          {
+            "q": "Wie viele Künstler können ausschließlich von ihrer Kunst leben?",
+            "answer": "nur ein kleiner Teil",
+            "distractors": ["fast alle", "etwa die Hälfte", "niemand"]
+          },
+          {
+            "q": "Wie liegt das Durchschnittseinkommen freischaffender bildender Künstler?",
+            "answer": "deutlich unter dem Durchschnittslohn",
+            "distractors": ["weit über dem Durchschnitt", "genau beim Durchschnitt", "es wird nicht erfasst"]
+          },
+          {
+            "q": "Wie verdient Jana Roth zusätzlich Geld?",
+            "answer": "Sie unterrichtet an einer Volkshochschule.",
+            "distractors": [
+              "Sie arbeitet in einer Bank.",
+              "Sie verkauft Kunstbedarf.",
+              "Sie bekommt Geld von ihren Eltern."
+            ]
+          },
+          {
+            "q": "Worauf beruht ihr Erfolg laut eigener Aussage?",
+            "answer": "auf beharrlicher Arbeit und einem guten Netzwerk",
+            "distractors": ["auf einem großen Durchbruch", "auf Glück", "auf einer reichen Familie"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Leseratten",
+      "goal": "einen autobiografischen Text verstehen; über Lesegewohnheiten sprechen",
+      "skills": ["H", "L", "S", "W"],
+      "summary": "Leseratten: Ein autobiografischer Text über die Liebe zum Lesen, ein Gespräch über Lesegewohnheiten, gedruckt oder digital, und ein Interview mit einem Buchkritiker, das man zusammenfasst. Strategie: Texte abwechslungsreich gestalten.",
+      "words": [
+        {
+          "lemma": "die Leseratte",
+          "kind": "N",
+          "article": "die",
+          "plural": "Leseratten",
+          "definition": "Person, die sehr gern und viel liest"
+        },
+        {
+          "lemma": "der Buchkritiker",
+          "kind": "N",
+          "article": "der",
+          "plural": "Buchkritiker",
+          "definition": "Person, die Bücher professionell beurteilt"
+        },
+        {
+          "lemma": "das E-Book",
+          "kind": "N",
+          "article": "das",
+          "plural": "E-Books",
+          "definition": "Buch in digitaler Form"
+        },
+        {
+          "lemma": "autobiografisch",
+          "kind": "Adj",
+          "definition": "beschreibt das eigene Leben"
+        },
+        {
+          "lemma": "verschlingen",
+          "kind": "V",
+          "definition": "hier: sehr schnell und begeistert lesen"
+        },
+        {
+          "lemma": "die Lektüre",
+          "kind": "N",
+          "article": "die",
+          "plural": "Lektüren",
+          "definition": "das Lesen; auch: Lesestoff"
+        }
+      ],
+      "redemittel": ["s_erfahr", "w_zusammen", "s_praes"],
+      "scenarioIds": ["c1-9-lesen"],
+      "reading": {
+        "title": "Papier oder Bildschirm?",
+        "text": "Obwohl E-Reader praktisch und leicht sind, greifen in Deutschland weiterhin die meisten Leserinnen und Leser zum gedruckten Buch. Leseforscher interessieren sich jedoch weniger für das Medium als für die Art des Lesens. Ihren Untersuchungen zufolge lesen viele Menschen am Bildschirm schneller und oberflächlicher, sie überfliegen Texte, statt sich in sie zu vertiefen. Beim Lesen langer, komplexer Texte schneiden Testpersonen mit gedruckten Texten im Durchschnitt besser ab, wenn es um das Verständnis geht. Das liege nicht am Bildschirm selbst, sondern an unseren Gewohnheiten: Digitale Texte verbinden wir mit schnellen Nachrichten. Wer konzentriert lesen wolle, solle daher bewusst Ablenkungen ausschalten, gleich auf welchem Gerät.",
+        "questions": [
+          {
+            "q": "Welches Medium bevorzugen die meisten Leser in Deutschland?",
+            "answer": "das gedruckte Buch",
+            "distractors": ["den E-Reader", "das Smartphone", "Hörbücher"]
+          },
+          {
+            "q": "Wie lesen viele Menschen am Bildschirm?",
+            "answer": "schneller und oberflächlicher",
+            "distractors": ["langsamer und genauer", "gar nicht", "nur Bilder"]
+          },
+          {
+            "q": "Woran liegt der Unterschied laut Forschern?",
+            "answer": "an unseren Gewohnheiten",
+            "distractors": ["an der Helligkeit des Bildschirms", "an der Schriftart", "am Gewicht des Geräts"]
+          },
+          {
+            "q": "Was empfehlen die Forscher?",
+            "answer": "bewusst Ablenkungen auszuschalten",
+            "distractors": ["nur noch gedruckte Bücher zu lesen", "keine E-Reader zu kaufen", "kürzere Texte zu lesen"]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Nominalisierung und Verbalisierung von Präpositionalergänzungen",
+      "refId": "r_nvc1",
+      "practice": [
+        {
+          "topicId": "nvpe"
+        }
+      ]
+    },
+    {
+      "title": "Konnektoren: allerdings, mittlerweile, vielmehr …",
+      "refId": "r_kon2",
+      "practice": [
+        {
+          "topicId": "kon2"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Kunstsammlungen in D-A-CH",
+    "summary": "Bedeutende Museen und Sammlungen im deutschsprachigen Raum, etwa die Museumsinsel in Berlin (UNESCO-Welterbe), die Albertina in Wien mit einer der größten grafischen Sammlungen der Welt oder das Kunsthaus Zürich. Viele entstanden aus fürstlichen oder bürgerlichen Privatsammlungen."
+  },
+  "film": {
+    "title": "Der Schimmelreiter",
+    "summary": "Eine Annäherung an Theodor Storms Novelle von 1888: Der Deichgraf Hauke Haien baut an der nordfriesischen Küste einen neuen, modernen Deich und stößt dabei auf Misstrauen und Aberglauben der Dorfbewohner. Seit seinem Tod in einer Sturmflut soll bei Unwetter ein Reiter auf einem weißen Pferd erscheinen.",
+    "words": [
+      {
+        "lemma": "die Novelle",
+        "kind": "N",
+        "article": "die",
+        "plural": "Novellen",
+        "definition": "kürzere Erzählung über ein besonderes Ereignis"
+      },
+      {
+        "lemma": "der Deich",
+        "kind": "N",
+        "article": "der",
+        "plural": "Deiche",
+        "definition": "Damm, der das Land vor dem Meer schützt"
+      },
+      {
+        "lemma": "der Aberglaube",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "Glaube an übernatürliche Kräfte und Zeichen"
+      },
+      {
+        "lemma": "die Sturmflut",
+        "kind": "N",
+        "article": "die",
+        "plural": "Sturmfluten",
+        "definition": "sehr hohes Wasser durch Sturm an der Küste"
+      }
+    ]
+  },
+  "exam": "Goethe C1 Schreiben (Grafik beschreiben): Modul 2 · Goethe C1 Hören: Interview zusammenfassen (Modul 4)",
+  "strategy": {
+    "title": "Texte abwechslungsreich gestalten",
+    "tip": "Satzanfänge variieren, Konnektoren wie allerdings, vielmehr, stattdessen einsetzen und Wiederholungen durch Synonyme oder Pronomen ersetzen."
+  },
+  "redemittel": ["w_grafik", "s_rat", "w_zusammen"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

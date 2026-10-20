@@ -1,0 +1,122 @@
+{
+  "scenarios": [
+    {
+      "id": "c1-6-placebo",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-6",
+      "type": "dialog",
+      "title": "Diskussion: Dürfen Ärzte Placebos geben?",
+      "situation": "In einem Seminar zur Medizinethik diskutiert ihr, ob Ärztinnen und Ärzte bewusst Placebos verschreiben dürfen.",
+      "partnerRole": "Die Kommilitonin Dana: Medizinstudentin, hält Placebos ohne Aufklärung für Betrug am Patienten und betont das Vertrauensverhältnis. Sie argumentiert präzise und fragt nach Belegen.",
+      "opening": "Ich finde, ein Arzt, der wissentlich ein Scheinmedikament gibt, belügt seinen Patienten. Da kann der Effekt noch so groß sein, das ist ethisch nicht vertretbar. Oder siehst du das anders?",
+      "points": [
+        "Deine Position klar formulieren",
+        "Auf das Argument des Vertrauens eingehen",
+        "Forschungsergebnisse anführen (z. B. offene Placebos)",
+        "Eine differenzierte Lösung vorschlagen"
+      ],
+      "redemittel": ["s_meinung", "s_wider", "s_disk"],
+      "grammarFocus": "Infinitivsätze: Es ist vertretbar, … zu …; Patienten berichten, geholfen worden zu sein",
+      "minWords": 0,
+      "example": "Ich verstehe deinen Einwand, aber es gibt ja auch sogenannte offene Placebos. Studien zeigen, dass Patienten profitieren, obwohl sie wissen, ein Scheinmedikament bekommen zu haben.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-6-maenner",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-6",
+      "type": "text",
+      "title": "Zusammenfassung: Gesundheit von Männern und Frauen",
+      "situation": "Fasse für ein Gesundheitsportal den Artikel „Warum Frauen länger leben“ (siehe Modul 2) in einem Absatz zusammen und ergänze eine kurze eigene Einschätzung.",
+      "points": [
+        "Thema und Hauptaussage",
+        "Wichtigste Befunde",
+        "Mögliche Ursachen",
+        "Eigene Einschätzung in einem Satz"
+      ],
+      "redemittel": ["w_zusammen", "w_fazit"],
+      "grammarFocus": "Redewiedergabe und Nominalstil; keine wörtlichen Zitate",
+      "minWords": 130,
+      "model": "Der Artikel befasst sich mit der Frage, warum Frauen in Deutschland im Durchschnitt fast fünf Jahre länger leben als Männer. Lange sei dieser Unterschied vor allem biologisch erklärt worden. Eine Studie an Ordensleuten habe jedoch gezeigt, dass Mönche unter vergleichbaren Lebensbedingungen beinahe ebenso alt würden wie Nonnen. Daraus schließen die Forschenden, dass die Lebensweise den größeren Einfluss habe: Männer rauchten häufiger, tränken mehr Alkohol, verunglückten öfter und nähmen seltener Vorsorgeuntersuchungen in Anspruch. Der Artikel endet mit der Forderung nach Präventionsangeboten speziell für Männer. Ich halte diese Forderung für überzeugend, da sie zeigt, dass ein großer Teil des Unterschieds beeinflussbar ist.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-6-lebensmittel",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-6",
+      "type": "monolog",
+      "title": "Lebensmittel: Vergleich mit deinem Land",
+      "situation": "In einer internationalen Gruppe vergleicht ihr, wie in euren Ländern mit Lebensmitteln umgegangen wird: Einkauf, Qualität, Kontrolle und Verschwendung.",
+      "points": [
+        "Wo und wie kauft man bei dir ein?",
+        "Vertrauen in Qualität und Kontrollen",
+        "Umgang mit Resten und Haltbarkeit",
+        "Was könnte Deutschland von deinem Land lernen (oder umgekehrt)?"
+      ],
+      "redemittel": ["w_vergl", "s_erfahr"],
+      "grammarFocus": "Konditionalsätze nominal/verbal: bei Überschreitung / wenn … überschritten wird; ohne Kontrolle / wenn nicht kontrolliert wird",
+      "minWords": 150,
+      "model": "In Marokko kaufen viele Menschen Obst, Gemüse und Fleisch noch auf dem Markt, während in Deutschland die meisten Lebensmittel im Supermarkt gekauft werden. Auf dem Markt vertraut man eher dem Händler, den man persönlich kennt, als einem Siegel. In Deutschland dagegen gibt es strenge Kontrollen, und bei Überschreitung von Grenzwerten werden Produkte sofort zurückgerufen, was ich sehr beruhigend finde. Beim Umgang mit Resten sehe ich einen deutlichen Unterschied: Bei uns wird Brot fast nie weggeworfen, weil es als respektlos gilt. Wenn etwas übrig bleibt, macht man daraus ein neues Gericht. Ich glaube, Deutschland könnte von dieser Haltung lernen, denn hier landet viel Essbares im Müll, nur weil das Datum abgelaufen ist.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-6-wellness",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-6",
+      "type": "text",
+      "title": "Kommentar: Selbstoptimierung, gesund oder krankhaft?",
+      "situation": "Eine Gesundheitszeitschrift veröffentlicht die Schlagzeile „Fitnessarmband und Kalorien-App: Wir optimieren uns krank“. Schreib einen Kommentar.",
+      "points": [
+        "Bezug auf die These",
+        "Positive Aspekte der Selbstvermessung",
+        "Risiken (Druck, Schönheitsideale, Daten)",
+        "Deine Schlussfolgerung"
+      ],
+      "redemittel": ["w_leser", "w_begr", "w_gegen", "w_fazit"],
+      "grammarFocus": "Infinitivsätze in Gegenwart und Vergangenheit; Konditionalsätze nominal",
+      "minWords": 180,
+      "model": "Mein Kommentar bezieht sich auf die zugespitzte These, wir würden uns durch Fitnessarmbänder und Kalorien-Apps krank optimieren. Sicher ist die Selbstvermessung für viele sinnvoll: Wer sieht, wie wenig er sich im Alltag bewegt, beginnt vielleicht, die Treppe statt des Aufzugs zu nehmen. Einige Nutzer berichten, durch die Apps zehn Kilo abgenommen zu haben. Bei übermäßiger Nutzung kippt dieser Effekt jedoch ins Gegenteil. Wer sich schuldig fühlt, ein Tagesziel verfehlt zu haben, macht Gesundheit zu einer Leistungsprüfung. Hinzu kommen Schönheitsideale aus sozialen Medien, die mit der Realität wenig zu tun haben, sowie die Frage, wer eigentlich die gesammelten Gesundheitsdaten nutzt. Für mich persönlich ist die Schlussfolgerung klar: Technik kann ein hilfreiches Werkzeug sein, solange wir es benutzen und nicht umgekehrt. Gesundheit bedeutet auch, einen Tag ohne Zahlen zu genießen.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-6-referat",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-6",
+      "type": "monolog",
+      "title": "Referat mit Handout: Schlaf und Leistungsfähigkeit",
+      "situation": "Du hältst ein Referat (ca. 3 Minuten) zum Thema „Schlaf und Leistungsfähigkeit“. Stell dir vor, dein Publikum hat ein Handout mit deiner Gliederung vor sich.",
+      "points": [
+        "Einleitung und Gliederung",
+        "Was passiert im Schlaf?",
+        "Folgen von Schlafmangel",
+        "Tipps für besseren Schlaf",
+        "Zusammenfassung und Frage ans Publikum"
+      ],
+      "redemittel": ["s_praes", "w_ueber", "w_fazit"],
+      "grammarFocus": "Strukturierungsredemittel, Nominalstil, Konditionalsätze ohne wenn",
+      "minWords": 200,
+      "model": "Guten Tag, das Thema meines Referats lautet „Schlaf und Leistungsfähigkeit“. Wie Sie auf dem Handout sehen, gliedert sich mein Vortrag in drei Teile: Zunächst erkläre ich, was im Schlaf passiert, dann gehe ich auf die Folgen von Schlafmangel ein, und zum Schluss stelle ich einige Tipps vor. Im Schlaf ist unser Gehirn keineswegs untätig. Es verarbeitet die Eindrücke des Tages und überträgt Gelerntes ins Langzeitgedächtnis. Schläft man dauerhaft weniger als sechs Stunden, sinken Konzentration und Reaktionsfähigkeit deutlich; Studien zufolge ist das Unfallrisiko vergleichbar mit dem unter leichtem Alkoholeinfluss. Was kann man also tun? Erstens sollte man möglichst regelmäßige Schlafzeiten einhalten. Zweitens empfiehlt es sich, eine Stunde vor dem Schlafen auf Bildschirme zu verzichten. Und drittens: Hat man nachmittags ein Tief, hilft ein kurzer Mittagsschlaf von höchstens zwanzig Minuten. Zusammenfassend lässt sich sagen, dass guter Schlaf keine verlorene Zeit, sondern eine Investition ist. Gibt es noch Fragen?",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    }
+  ]
+}

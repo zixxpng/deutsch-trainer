@@ -1,0 +1,30 @@
+{
+  "id": "c1",
+  "kind": "grammar-check",
+  "title": "C1-Grammatik-Check",
+  "description": "Aufgaben aus allen C1-Themen",
+  "legacyHistoryKey": "kt5-c1-hist",
+  "tiers": ["C1"],
+  "topicWeights": {
+    "konj2": 2,
+    "passiv": 2,
+    "vpraep": 2,
+    "ns": 2,
+    "rel": 2,
+    "konj1": 1,
+    "nvtk": 3,
+    "nvkf": 3,
+    "modsubj": 3
+  },
+  "defaultWeight": 2,
+  "extras": [],
+  "pass": {
+    "minScore": 80,
+    "minArea": 70,
+    "areas": "category"
+  },
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

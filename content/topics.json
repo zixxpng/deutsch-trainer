@@ -1,0 +1,818 @@
+{
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  },
+  "categories": [
+    {
+      "id": "kw",
+      "title": "Kasus und Wortformen"
+    },
+    {
+      "id": "vz",
+      "title": "Verben und Zeiten"
+    },
+    {
+      "id": "vp",
+      "title": "Präpositionen"
+    },
+    {
+      "id": "sb",
+      "title": "Satzbau und Konnektoren"
+    },
+    {
+      "id": "st",
+      "title": "Stil und Text"
+    },
+    {
+      "id": "wo",
+      "title": "Wortschatz"
+    }
+  ],
+  "topics": [
+    {
+      "id": "kasus",
+      "level": "B1",
+      "basis": true,
+      "category": "kw",
+      "title": "Kasus & Adjektivendungen",
+      "subtitle": "Artikel, Adjektiv, Nomen",
+      "rule": "Das Signal (r, e, s, n, m) steht nur einmal: im Artikel, wenn er es zeigen kann, sonst im Adjektiv. Füller: -e nur im Nom. Sg. und Akk. f/n Sg., sonst -en. Mehr im Spickzettel.",
+      "refId": "r_adj",
+      "generators": [],
+      "special": "kasus"
+    },
+    {
+      "id": "pron",
+      "level": "B1",
+      "basis": true,
+      "category": "kw",
+      "title": "Pronomen",
+      "subtitle": "ihr · ihnen · Ihnen · ihre",
+      "rule": "Kein Nomen danach → Personalpronomen (ihr = Dat. von sie, ihnen = sie Pl., Ihnen = Sie). Nomen danach → Possessiv mit der Endung des Nomens (ihrer Schwester, ihren Eltern). Stamm = Besitzer: er/es → sein-, sie → ihr-, Sie → Ihr-.",
+      "refId": "r_pron",
+      "generators": [],
+      "special": "pron"
+    },
+    {
+      "id": "komp",
+      "level": "B2",
+      "category": "kw",
+      "title": "Komparativ & Superlativ",
+      "subtitle": "größer, am besten, je … desto",
+      "rule": "Komparativ: + er, oft mit Umlaut (groß → größer, alt → älter). Superlativ: am …sten / der, die, das …ste. Unregelmäßig: gut – besser – am besten · viel – mehr – am meisten · gern – lieber – am liebsten · hoch – höher · nah – näher. Gleich: genauso … wie · ungleich: Komparativ + als. Vor einem Nomen bekommt der Komparativ die normale Adjektivendung (eine größere Wohnung).",
+      "refId": "r_komp",
+      "generators": ["bank:komp"]
+    },
+    {
+      "id": "wechsel",
+      "level": "B1",
+      "basis": true,
+      "category": "kw",
+      "title": "legen/liegen, stellen/stehen",
+      "subtitle": "Wohin? Akk. · Wo? Dat.",
+      "rule": "Bewegung (wohin?) → legen, stellen, (sich) setzen, hängen + Akkusativ. Position (wo?) → liegen, stehen, sitzen, hängen + Dativ.",
+      "refId": "r_wechsel",
+      "generators": ["gWV"]
+    },
+    {
+      "id": "es",
+      "level": "B2",
+      "category": "kw",
+      "title": "„es“ als Platzhalter",
+      "subtitle": "Es geht um …, Es kommt darauf an …",
+      "rule": "Feste Wendungen mit es: es gibt, es geht um, es handelt sich um, es kommt darauf an. es kündigt einen dass-Satz an (Ich finde es wichtig, dass …), fällt aber weg, wenn der dass-Satz vorne steht. Im unpersönlichen Passiv steht es nur auf Position 1.",
+      "refId": "r_es",
+      "generators": ["bank:es"]
+    },
+    {
+      "id": "prt",
+      "level": "B1",
+      "basis": true,
+      "category": "vz",
+      "title": "Präteritum",
+      "subtitle": "kam, fuhr, dachte …",
+      "rule": "Regelmäßig: Stamm + te (machte, machten). Unregelmäßig: eigener Stamm (kam, ging, fand), Plural + en. Trennbare Verben: Präfix ans Satzende (kam … an). Typisch für Texte und Erzählungen; im Gespräch vor allem bei sein, haben und Modalverben.",
+      "refId": "r_verg",
+      "generators": ["gPrt"]
+    },
+    {
+      "id": "perf",
+      "level": "B1",
+      "basis": true,
+      "category": "vz",
+      "title": "Perfekt",
+      "subtitle": "haben/sein + Partizip II",
+      "rule": "haben/sein + Partizip II am Ende. sein bei Bewegung von A nach B, Zustandsänderung und bei sein, bleiben, werden. Partizip: ge…t / ge…en · trennbar: an-ge-kommen · kein ge- bei be-, ver-, er-, ent-, zer-, über-, unter- und bei -ieren.",
+      "refId": "r_verg",
+      "generators": ["gPerfTiles", "gPerfP2", "gPerfAux"]
+    },
+    {
+      "id": "plusq",
+      "level": "B1",
+      "basis": true,
+      "category": "vz",
+      "title": "Plusquamperfekt",
+      "subtitle": "Nachdem ich gegessen hatte …",
+      "rule": "hatte/war + Partizip II = Vorvergangenheit. Typisch: Nachdem ich angekommen war, rief ich meine Schwester an. (Nachdem + Plusquamperfekt → Hauptsatz Präteritum.)",
+      "refId": "r_verg",
+      "generators": ["gPlusq"]
+    },
+    {
+      "id": "futur",
+      "level": "B1",
+      "basis": true,
+      "category": "vz",
+      "title": "Futur I & II",
+      "subtitle": "Vermutungen",
+      "rule": "Futur I: werden + Infinitiv (Zukunft, Absicht oder Vermutung über jetzt: Er wird wohl krank sein). Futur II: werden + Partizip II + haben/sein = Vermutung über Vergangenes (Sie wird den Zug verpasst haben).",
+      "refId": "r_futur",
+      "generators": ["gFut1", "gFut2"]
+    },
+    {
+      "id": "konj2",
+      "level": "B2",
+      "category": "vz",
+      "title": "Konjunktiv II",
+      "subtitle": "hätte, wäre, würde, hätte … sollen",
+      "rule": "Gegenwart: würde + Infinitiv; eigene Formen bei haben, sein, Modalverben, wissen (hätte, wäre, könnte, müsste, wüsste). Vergangenheit: hätte/wäre + Partizip II. Mit Modalverb: hätte + Infinitiv + Modalverb (hätte anrufen sollen). Auch für Höflichkeit (Könnten Sie …?), Ratschläge (Du solltest …) und als ob.",
+      "refId": "r_konj2",
+      "generators": ["gK2a", "gK2main", "gK2past", "gK2modal", "bank:k2b"]
+    },
+    {
+      "id": "konj1",
+      "level": "B2",
+      "category": "vz",
+      "title": "Konjunktiv I",
+      "subtitle": "indirekte Rede: er sei, sie habe",
+      "rule": "Indirekte Rede in Texten und Nachrichten: Stamm + e (er komme, habe, könne, werde), sein → sei. Wenn Konjunktiv I wie der Indikativ aussieht (meist im Plural) → Konjunktiv II (sie hätten, könnten). Vergangenheit: sei/habe + Partizip II.",
+      "refId": "r_konj1",
+      "generators": ["gK1"]
+    },
+    {
+      "id": "passiv",
+      "level": "B2",
+      "category": "vz",
+      "title": "Passiv",
+      "subtitle": "wird, wurde, ist … worden",
+      "rule": "Präsens: wird + Partizip II · Präteritum: wurde + Partizip II · Perfekt: ist + Partizip II + worden · mit Modalverb: muss + Partizip II + werden. Das Akkusativ-Objekt wird zum Subjekt. Zustandspassiv: sein + Partizip II (Das Fenster ist geöffnet).",
+      "refId": "r_passiv",
+      "generators": ["gPassiv", "gPassiv", "gPassivWorden", "gPassivZustand"]
+    },
+    {
+      "id": "passersatz",
+      "level": "B2",
+      "category": "vz",
+      "title": "Passiversatz",
+      "subtitle": "lässt sich, ist zu, -bar",
+      "rule": "kann … werden = lässt sich + Infinitiv = ist + Adjektiv auf -bar. muss/kann … werden = ist + zu + Infinitiv (Der Antrag ist bis Freitag einzureichen).",
+      "refId": "r_passiv",
+      "generators": ["gPassErsatz"]
+    },
+    {
+      "id": "modal",
+      "level": "B1",
+      "basis": true,
+      "category": "vz",
+      "title": "Modalverben",
+      "subtitle": "ohne zu, Perfekt, brauchen nicht zu",
+      "rule": "Modalverb + Infinitiv ohne zu. Perfekt: haben + Infinitiv + Modalverb im Infinitiv (Ich habe arbeiten müssen). nicht müssen = nicht brauchen + zu + Infinitiv.",
+      "refId": "r_modal",
+      "generators": ["gModPerf", "gModZu", "gBrauchen"]
+    },
+    {
+      "id": "modsubj",
+      "level": "C1",
+      "category": "vz",
+      "title": "Subjektive Modalverben",
+      "subtitle": "soll, will, muss, dürfte, könnte",
+      "rule": "Behauptung: sollen = man sagt / man liest, wollen = die Person behauptet es selbst. Vermutung: muss (fast sicher) > dürfte (sehr wahrscheinlich) > kann (möglich) > könnte (vielleicht); kann nicht = unmöglich. Vergangenheit: Modalverb + Partizip II + haben/sein (Er soll abgereist sein).",
+      "refId": "r_modsubj",
+      "generators": ["gModSubj", "bank:modbeh", "bank:modver"]
+    },
+    {
+      "id": "lassen",
+      "level": "B1",
+      "basis": true,
+      "category": "vz",
+      "title": "lassen",
+      "subtitle": "machen lassen, sich lassen",
+      "rule": "etwas machen lassen = jemand anderes macht es · jemanden etwas tun lassen = erlauben · sich lassen = kann … werden · lassen als Vollverb = nicht mitnehmen (Partizip gelassen). Mit Infinitiv im Perfekt: Ich habe es reparieren lassen.",
+      "refId": "r_lassen",
+      "generators": ["bank:lassen"]
+    },
+    {
+      "id": "refl",
+      "level": "B1",
+      "basis": true,
+      "category": "vz",
+      "title": "Reflexive Verben",
+      "subtitle": "mich oder mir?",
+      "rule": "Kein anderes Akkusativ-Objekt → Akkusativ (ich wasche mich). Gibt es schon ein Akkusativ-Objekt → Dativ (ich wasche mir die Hände). Nur bei ich und du sichtbar (mich/mir, dich/dir).",
+      "refId": "r_refl",
+      "generators": ["gRefl"]
+    },
+    {
+      "id": "trenn",
+      "level": "C1",
+      "category": "vz",
+      "title": "Trennbar / untrennbar",
+      "subtitle": "übersetzen, umziehen, unterschreiben",
+      "rule": "be-, ver-, er-, ent-, zer-, ge-, emp-, miss- sind immer untrennbar. über-, um-, durch-, unter-, wieder- können beides sein: trennbar = wörtliche Bedeutung und Betonung auf dem Präfix (über|setzen mit der Fähre), untrennbar = übertragene Bedeutung (übersetzen = Text in eine andere Sprache).",
+      "refId": "r_trenn",
+      "generators": ["gTrenn"]
+    },
+    {
+      "id": "vpraep",
+      "level": "B2",
+      "category": "vp",
+      "title": "Verben mit Präposition",
+      "subtitle": "sich freuen auf + A, teilnehmen an + D",
+      "rule": "Viele Verben haben eine feste Präposition mit festem Kasus. Lerne sie als Block: sich freuen auf + A (Zukunft) / über + A (jetzt), warten auf + A, teilnehmen an + D, abhängen von + D … Bei auf und über in Verbverbindungen fast immer Akkusativ.",
+      "refId": "r_vpraep",
+      "generators": ["gVP"]
+    },
+    {
+      "id": "dawo",
+      "level": "B2",
+      "category": "vp",
+      "title": "darauf, worüber …",
+      "subtitle": "da(r)- und wo(r)-",
+      "rule": "Sache: da(r) + Präposition kündigt einen dass-Satz oder Infinitiv an (Ich freue mich darauf, dass …). Frage nach Sachen: wo(r) + Präposition (Worauf wartest du?). Bei Personen: Präposition + Pronomen / wen, wem (Auf wen wartest du?). Vor Vokal: dar-, wor-.",
+      "refId": "r_dawo",
+      "generators": ["gDaWo"]
+    },
+    {
+      "id": "ws",
+      "level": "B2",
+      "category": "sb",
+      "title": "Verb an Position 2",
+      "subtitle": "Inversion",
+      "rule": "Im Hauptsatz steht das konjugierte Verb auf Position 2, egal was auf Position 1 steht (Zeit, Adverb, ganzer Nebensatz). Dann folgt das Subjekt. Infinitiv, Partizip und Präfix stehen am Ende.",
+      "refId": "r_wortst",
+      "generators": ["gWS"]
+    },
+    {
+      "id": "mf",
+      "level": "B2",
+      "category": "sb",
+      "title": "Reihenfolge im Mittelfeld",
+      "subtitle": "Dativ, Akkusativ, Pronomen",
+      "rule": "Zwei Nomen: Dativ vor Akkusativ. Pronomen vor Nomen. Zwei Pronomen: Akkusativ vor Dativ (Ich gebe ihn ihm). Zeit – Grund – Art – Ort (TeKaMoLo) als Faustregel.",
+      "refId": "r_wortst",
+      "generators": ["gMF"]
+    },
+    {
+      "id": "ns",
+      "level": "B1",
+      "basis": true,
+      "category": "sb",
+      "title": "Nebensätze",
+      "subtitle": "weil, obwohl, nachdem, indem …",
+      "rule": "Konnektor + Subjekt … + konjugiertes Verb am Ende. Bedeutungen: weil/da Grund · obwohl Gegengrund · wenn/falls Bedingung · nachdem vorher · bevor nachher · während gleichzeitig · damit Zweck · sodass Folge · indem Methode · seit(dem) Beginn · bis Endpunkt · sobald sofort danach · als einmalig in der Vergangenheit · wenn wiederholt · ob indirekte Ja/Nein-Frage.",
+      "refId": "r_ns",
+      "generators": ["gNSconn", "gNStiles"]
+    },
+    {
+      "id": "ka",
+      "level": "B1",
+      "basis": true,
+      "category": "sb",
+      "title": "Konnektoren: deshalb, trotzdem …",
+      "subtitle": "Adverb auf Position 1",
+      "rule": "deshalb/deswegen/daher (Folge) · trotzdem/dennoch (gegen die Erwartung) · außerdem/zudem (zusätzlich) · stattdessen (Alternative) · sonst (wenn nicht) · danach/anschließend (Zeit) · allerdings (Einschränkung). Sie stehen auf Position 1 → danach kommt sofort das Verb.",
+      "refId": "r_ka",
+      "generators": ["gKA"]
+    },
+    {
+      "id": "zw",
+      "level": "B2",
+      "category": "sb",
+      "title": "Zweiteilige Konnektoren",
+      "subtitle": "sowohl … als auch, weder … noch",
+      "rule": "sowohl … als auch (beides) · weder … noch (keins von beiden) · entweder … oder (eins von beiden) · nicht nur … sondern auch (Steigerung) · zwar … aber (Einräumung) · je + Komparativ …, desto + Komparativ …",
+      "refId": "r_zw",
+      "generators": ["gZW"]
+    },
+    {
+      "id": "rel",
+      "level": "B1",
+      "basis": true,
+      "category": "sb",
+      "title": "Relativsätze",
+      "subtitle": "der, den, dem, denen, dessen …",
+      "rule": "Genus und Zahl kommen vom Bezugswort, der Kasus von der Rolle im Relativsatz. Formen wie der Artikel, aber: Dativ Plural denen, Genitiv dessen (m/n) / deren (f/Pl). Präposition steht vor dem Relativpronomen (mit dem, auf den). Verb am Ende.",
+      "refId": "r_rel",
+      "generators": ["gRel"]
+    },
+    {
+      "id": "inf",
+      "level": "B2",
+      "category": "sb",
+      "title": "Infinitiv mit zu",
+      "subtitle": "anzurufen, um … zu, gelöst zu haben",
+      "rule": "zu + Infinitiv nach Verben wie vergessen, versuchen, vorhaben und nach „es ist wichtig“. Trennbar: an-zu-rufen. Nicht nach Modalverben! um … zu (Zweck, gleiches Subjekt) / damit (andere Subjekte) · ohne … zu · (an)statt … zu. Infinitiv Perfekt: gelöst zu haben, angekommen zu sein.",
+      "refId": "r_inf",
+      "generators": ["gZu", "gZuPerf", "bank:umzu"]
+    },
+    {
+      "id": "iq",
+      "level": "B1",
+      "basis": true,
+      "category": "sb",
+      "title": "Indirekte Fragen",
+      "subtitle": "Können Sie mir sagen, wann …?",
+      "rule": "W-Frage → Fragewort + … + Verb am Ende (wann der Kurs beginnt). Ja/Nein-Frage → ob + … + Verb am Ende. Sehr höflich am Amt und am Telefon.",
+      "refId": "r_iq",
+      "generators": ["gIQ"]
+    },
+    {
+      "id": "neg",
+      "level": "B2",
+      "category": "sb",
+      "title": "Negation",
+      "subtitle": "nicht, kein, nie, un-, -los",
+      "rule": "kein vor Nomen ohne Artikel oder mit ein. nicht am Satzende, aber vor Infinitiv, Partizip, Präfix, Adjektiv und Ortsangaben. Kontrast: nicht direkt vor dem verneinten Teil (… sondern …). Nur EINE Verneinung im Satz.",
+      "refId": "r_neg",
+      "generators": ["gNeg", "bank:negwb", "bank:negw"]
+    },
+    {
+      "id": "nom",
+      "level": "B2",
+      "category": "st",
+      "title": "Nominalstil",
+      "subtitle": "weil es regnet → wegen des Regens",
+      "rule": "Nebensatz → Präposition + Nomen: weil → wegen/aufgrund + Gen. · obwohl → trotz + Gen. · während → während + Gen. · wenn → bei + Dat. · nachdem → nach + Dat. · bevor → vor + Dat. · seit → seit + Dat. · damit/um zu → zu(r) + Dat. · indem → durch + Akk.",
+      "refId": "r_nom",
+      "generators": ["gNom"]
+    },
+    {
+      "id": "pa",
+      "level": "B2",
+      "category": "st",
+      "title": "Partizipialattribute",
+      "subtitle": "die seit Jahren steigenden Mieten",
+      "rule": "Partizip I (Infinitiv + d) = aktiv, gleichzeitig: die steigenden Mieten (die Mieten, die steigen). Partizip II = passiv oder abgeschlossen: die bestellten Bücher. Alles, was im Relativsatz steht, kommt zwischen Artikel und Partizip. Das Partizip bekommt die Adjektivendung.",
+      "refId": "r_pa",
+      "generators": ["gPA"]
+    },
+    {
+      "id": "mp",
+      "level": "B2",
+      "category": "st",
+      "title": "Modalpartikeln",
+      "subtitle": "doch, ja, mal, denn, eben …",
+      "rule": "ja: bekannt oder überraschend · doch: das solltest du wissen / Ermunterung · mal: macht Bitten locker · denn: interessierte Frage · eben/halt: so ist es nun mal · eigentlich: neues Thema · schon: beruhigt · etwa: befürchtet Ja.",
+      "refId": "r_mp",
+      "generators": ["bank:mp"]
+    },
+    {
+      "id": "vergl",
+      "level": "B2",
+      "category": "sb",
+      "title": "Vergleichssätze",
+      "subtitle": "als, wie, je … desto, als ob",
+      "rule": "Gleichheit: so + Grundform + wie. Ungleichheit: Komparativ + als, anders als. je + Komparativ (Verb am Ende), desto/umso + Komparativ + Verb. Irrealer Vergleich: als ob/als wenn + Verb am Ende im Konjunktiv II, oder als + Verb direkt danach (als hätte sie …).",
+      "refId": "r_vergl",
+      "generators": ["bank:vergl", "bank:alsob"]
+    },
+    {
+      "id": "wer",
+      "level": "B2",
+      "category": "sb",
+      "title": "Relativsätze mit wer",
+      "subtitle": "Wer …, (der) …",
+      "rule": "wer/wen/wem beschreibt eine unbestimmte Person. Der Nebensatz steht vorn, der Hauptsatz beginnt mit der/den/dem. Den Kasus bestimmt jeweils das eigene Verb. Bei gleichem Kasus kann der/den/dem wegfallen: Wer viel liest, (der) weiß viel.",
+      "refId": "r_wer",
+      "generators": ["bank:wer"]
+    },
+    {
+      "id": "indef",
+      "level": "B2",
+      "category": "kw",
+      "title": "Indefinitpronomen",
+      "subtitle": "jemand, niemand, irgendwo, keins",
+      "rule": "Person: man, jemand, einer, irgendwer → niemand, keiner. Ort: irgendwo(hin/her) → nirgendwo, nirgends. Zeit: irgendwann → nie. Sache: etwas, irgendwas, eins → nichts, keins. jemand/niemand: Akk. -en, Dat. -em. man: Akk. einen, Dat. einem. einer/keiner richten sich nach dem Genus: einen, eins, eine.",
+      "refId": "r_indef",
+      "generators": ["bank:indef"]
+    },
+    {
+      "id": "adjp",
+      "level": "B2",
+      "category": "vp",
+      "title": "Nomen und Adjektive mit Präposition",
+      "subtitle": "stolz auf, die Angst vor",
+      "rule": "Viele Nomen und Adjektive haben dieselbe Präposition wie das verwandte Verb: sich freuen über → die Freude über → erfreut über. Lerne sie als Block mit Kasus: stolz auf + A, abhängig von + D, zufrieden mit + D, die Angst vor + D.",
+      "refId": "r_vpraep",
+      "generators": ["bank:adjp"]
+    },
+    {
+      "id": "gen",
+      "level": "B2",
+      "category": "vp",
+      "title": "Präpositionen mit Genitiv",
+      "subtitle": "während, trotz, innerhalb, aufgrund",
+      "rule": "Zeit: während, innerhalb, außerhalb. Ort: innerhalb, außerhalb, jenseits, unweit. Grund: wegen, aufgrund, dank, infolge, angesichts, anlässlich. Gegengrund: trotz. Alle + Genitiv. Konnektor während: zeitlich (gleichzeitig) oder als Gegensatz.",
+      "refId": "r_gen",
+      "generators": ["bank:genp", "bank:genf"]
+    },
+    {
+      "id": "nvv",
+      "level": "B2",
+      "category": "st",
+      "title": "Nomen-Verb-Verbindungen",
+      "subtitle": "eine Rolle spielen, in Kraft treten",
+      "rule": "Das Verb hat kaum eigene Bedeutung, das Nomen trägt sie: eine Entscheidung treffen = entscheiden. Typ 2 kann man nicht direkt ableiten: unter Druck stehen = gestresst sein. Manche sind passivisch: Beachtung finden = beachtet werden. Als feste Blöcke lernen.",
+      "refId": "r_nvv",
+      "generators": ["bank:nvv"]
+    },
+    {
+      "id": "textz",
+      "level": "B2",
+      "category": "st",
+      "title": "Textzusammenhang",
+      "subtitle": "Verweiswörter: dies, dort, damals, darüber",
+      "rule": "Texte hängen zusammen durch Artikelwörter (der, dieser, sein), Pronomen (er, das, keiner), Zeit- und Ortsangaben (damals, danach, dort), Konnektoren, Präpositionaladverbien (darüber, dabei) und Synonyme statt Wiederholungen.",
+      "refId": "r_textz",
+      "generators": ["bank:textz"]
+    },
+    {
+      "id": "modsatz",
+      "level": "B2",
+      "category": "sb",
+      "title": "Modalsätze: indem, dadurch, dass",
+      "subtitle": "Wie? Wodurch? ohne dass",
+      "rule": "indem + Verb am Ende = Mittel oder Methode. dadurch, dass: dadurch steht im Hauptsatz (oft auf Position 1), dass leitet den Nebensatz ein; oft auch kausal. Nicht verwechseln: indem (Konnektor) und in dem (Präposition + Relativpronomen). ohne … zu / ohne dass: etwas Erwartetes passiert nicht.",
+      "refId": "r_modsatz",
+      "generators": ["bank:modsatz"]
+    },
+    {
+      "id": "nomverb",
+      "level": "B2",
+      "category": "st",
+      "title": "Nominalisierung von Verben",
+      "subtitle": "die Wahl, das Erlebnis, die Reaktion",
+      "rule": "Häufige Muster: Stamm ohne Endung (der Abbau, die Wahl), das + Infinitiv (das Lernen), -ung (die Entstehung), -e (die Hilfe), -nis (das Erlebnis, die Erkenntnis), -(t)ion (die Reaktion). Satz → Nominalgruppe: Subjekt → Genitiv; Akkusativ mit Artikel → Genitiv, ohne Artikel → von + Dat.; der Handelnde → durch + Akk.",
+      "refId": "r_nomverb",
+      "generators": ["bank:nomv", "bank:noms"]
+    },
+    {
+      "id": "kon1",
+      "level": "C1",
+      "category": "sb",
+      "title": "Konnektoren: Bedingung und Folge",
+      "subtitle": "außer wenn, es sei denn, folglich, sonst",
+      "rule": "außer wenn + Nebensatz und es sei denn + Hauptsatz = wenn … nicht (Einschränkung). folglich, somit, demnach, infolgedessen = Folge. sonst, andernfalls = negative Folge. dann = meist positive Folge. Diese Adverbien stehen auf Position 1 → Verb direkt danach.",
+      "refId": "r_kon1",
+      "generators": ["bank:kon1"]
+    },
+    {
+      "id": "kon2",
+      "level": "C1",
+      "category": "sb",
+      "title": "Konnektoren: allerdings, vielmehr …",
+      "subtitle": "Einschränkung, Gegensatz, Zeit",
+      "rule": "Einschränkung: allerdings. Gegensatz: dagegen, demgegenüber, stattdessen, vielmehr (nach Verneinung). Zeit: bis dahin, daraufhin, gleichzeitig, inzwischen, mittlerweile, währenddessen. Sie leiten einen Hauptsatz ein und machen Texte abwechslungsreich.",
+      "refId": "r_kon2",
+      "generators": ["bank:kon2"]
+    },
+    {
+      "id": "rede",
+      "level": "C1",
+      "category": "st",
+      "title": "Redewiedergabe",
+      "subtitle": "laut, zufolge, nach, wie, Konjunktiv I",
+      "rule": "laut + Dativ (vor dem Nomen), zufolge + Dativ (nach dem Nomen), nach + Dativ (vor oder nach dem Nomen: nach Angaben von …, meiner Meinung nach). Nebensatz mit wie: Wie die Ministerin betont, … Indirekte Rede im Konjunktiv I; wenn er wie der Indikativ aussieht, Konjunktiv II.",
+      "refId": "r_rede",
+      "generators": ["bank:rede"]
+    },
+    {
+      "id": "subjobj",
+      "level": "C1",
+      "category": "sb",
+      "title": "Subjekt- und Objektsätze",
+      "subtitle": "Nomen → dass-Satz / Infinitivsatz",
+      "rule": "Ein Subjekt oder Akkusativobjekt kann zum dass-Satz werden: die Angabe falscher Daten → dass man falsche Daten angibt. Infinitivsatz nur, wenn das Subjekt im Hauptsatz vorkommt oder man ist. Wer etwas erleidet, steht im Passiv: kritisiert zu werden.",
+      "refId": "r_subjobj",
+      "generators": ["bank:subjobj"]
+    },
+    {
+      "id": "weiterf",
+      "level": "C1",
+      "category": "sb",
+      "title": "Weiterführende Nebensätze",
+      "subtitle": "was, worüber, weshalb",
+      "rule": "Sie kommentieren den ganzen Hauptsatz und stehen immer danach. Einleitung mit was, wo(r) + Präposition (worüber, wofür, woran) oder weshalb/weswegen. Bezieht sich das Pronomen auf ein einzelnes Nomen, ist es ein normaler Relativsatz (der, die, das).",
+      "refId": "r_weiterf",
+      "generators": ["bank:weiterf"]
+    },
+    {
+      "id": "nvtk",
+      "level": "C1",
+      "category": "st",
+      "title": "Nominal ↔ Verbal: Zeit, Grund, Art",
+      "subtitle": "seit, nach, bei, wegen, durch",
+      "rule": "seit(dem) ↔ seit + D · nachdem ↔ nach + D · als/wenn ↔ bei + D · bis ↔ bis zu + D · bevor ↔ vor + D · während ↔ während + G · weil/da ↔ wegen/aufgrund + G · indem/dadurch, dass ↔ durch + A.",
+      "refId": "r_nvc1",
+      "generators": ["bank:nvtk"]
+    },
+    {
+      "id": "nvkf",
+      "level": "C1",
+      "category": "st",
+      "title": "Nominal ↔ Verbal: Gegengrund, Zweck, Bedingung",
+      "subtitle": "trotz, zur, für, bei, ohne",
+      "rule": "obwohl / trotzdem / zwar … aber ↔ trotz + G · um … zu / damit ↔ zu + D, für + A · wenn, falls, sofern ↔ bei + D · wenn … nicht ↔ ohne + A.",
+      "refId": "r_nvc1",
+      "generators": ["bank:nvkf"]
+    },
+    {
+      "id": "nvpe",
+      "level": "C1",
+      "category": "vp",
+      "title": "Präpositionalergänzung ↔ dass / zu",
+      "subtitle": "darauf, dass … · daran, … zu",
+      "rule": "Aus der Präposition wird ein Präpositionaladverb im Hauptsatz: Ich freue mich auf deinen Besuch → Ich freue mich darauf, dass du kommst. Infinitivsatz bei gleichem Subjekt. Bei vielen Verben kann das Präpositionaladverb wegfallen (sich freuen, hoffen).",
+      "refId": "r_nvc1",
+      "generators": ["bank:nvpe"]
+    },
+    {
+      "id": "zuals",
+      "level": "C1",
+      "category": "sb",
+      "title": "Negative Konsekutivsätze",
+      "subtitle": "zu …, um zu / zu …, als dass",
+      "rule": "zu + Adjektiv im Hauptsatz, dann um … zu + Infinitiv (gleiches Subjekt) oder als dass + Konjunktiv II. Bedeutung: Wegen der Eigenschaft passiert etwas nicht. Kein nicht im Nebensatz: zu müde, als dass er fahren könnte.",
+      "refId": "r_zuals",
+      "generators": ["bank:zuals"]
+    },
+    {
+      "id": "infz",
+      "level": "C1",
+      "category": "sb",
+      "title": "Infinitivsätze: Gegenwart und Vergangenheit",
+      "subtitle": "zu sein, gekommen zu sein, getröstet worden zu sein",
+      "rule": "Präsens aktiv: zu + Infinitiv · Präsens passiv: Partizip II + zu werden · Perfekt aktiv: Partizip II + zu haben/sein · Perfekt passiv: Partizip II + worden zu sein. Nur möglich, wenn das Subjekt im Hauptsatz vorkommt oder man ist.",
+      "refId": "r_infz",
+      "generators": ["bank:infz"]
+    },
+    {
+      "id": "passc1",
+      "level": "C1",
+      "category": "vz",
+      "title": "Passiv: Besonderheiten",
+      "subtitle": "es wurde gefeiert, hat werden können",
+      "rule": "Passiv ohne Subjekt: es nur auf Position 1, nie im Nebensatz. Passiv mit Modalverb: Präsens muss gemacht werden, Präteritum musste gemacht werden, Perfekt hat gemacht werden müssen. Im Nebensatz mit drei Verben am Ende: …, dass er hat gefasst werden können.",
+      "refId": "r_passc1",
+      "generators": ["bank:passc1"]
+    },
+    {
+      "id": "modpart",
+      "level": "C1",
+      "category": "st",
+      "title": "Modales Partizip",
+      "subtitle": "die zu beachtenden Regeln",
+      "rule": "zu + Partizip I + Adjektivendung, vor dem Nomen. Bedeutung wie ein Relativsatz im Passiv mit Modalverb: die zu beachtenden Regeln = die Regeln, die beachtet werden müssen. Trennbar: die einzureichenden Unterlagen. Typisch für Gesetze, Anweisungen und Fachtexte.",
+      "refId": "r_modpart",
+      "generators": ["bank:modpart"]
+    },
+    {
+      "id": "kondc1",
+      "level": "C1",
+      "category": "sb",
+      "title": "Konditionalsätze ohne wenn",
+      "subtitle": "Hätte ich …, Genau betrachtet …",
+      "rule": "Ohne wenn steht das konjugierte Verb auf Position 1: Hast du Zeit, (dann) komm vorbei. Hätte ich das gewusst, … Partizipialgruppen sind verkürzte Bedingungen: genau betrachtet, kurz gesagt, grob geschätzt, abgesehen von, verglichen mit, angenommen, dass …",
+      "refId": "r_kondc1",
+      "generators": ["bank:kondc1"]
+    },
+    {
+      "id": "modalit",
+      "level": "C1",
+      "category": "vz",
+      "title": "Modalitätsverben",
+      "subtitle": "ist zu, hat zu, scheint zu, droht zu",
+      "rule": "sein + zu = kann/muss … werden (passivisch). haben + zu = muss (aktiv). nicht brauchen + zu = nicht müssen. scheinen + zu = anscheinend. drohen + zu = in Gefahr sein. wissen/verstehen + zu = können.",
+      "refId": "r_modalit",
+      "generators": ["bank:modalit"]
+    },
+    {
+      "id": "wsB2",
+      "level": "B2",
+      "category": "wo",
+      "title": "Wortschatz B2",
+      "subtitle": "420 Wörter aus den B2-Kapiteln",
+      "rule": "Lerne Nomen immer mit Artikel und Plural. Die Erklärungen sind auf Deutsch, damit du gleichzeitig lernst, Wörter zu umschreiben.",
+      "generators": ["vocab:B2"]
+    },
+    {
+      "id": "wsC1",
+      "level": "C1",
+      "category": "wo",
+      "title": "Wortschatz C1",
+      "subtitle": "378 Wörter aus den C1-Kapiteln",
+      "rule": "Lerne Nomen immer mit Artikel und Plural. Die Erklärungen sind auf Deutsch, damit du gleichzeitig lernst, Wörter zu umschreiben.",
+      "generators": ["vocab:C1"]
+    },
+    {
+      "id": "ws-B2-1",
+      "level": "B2",
+      "category": "wo",
+      "title": "Wortschatz B2 · Kapitel 1",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:B2-1"],
+      "hidden": true
+    },
+    {
+      "id": "ws-B2-2",
+      "level": "B2",
+      "category": "wo",
+      "title": "Wortschatz B2 · Kapitel 2",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:B2-2"],
+      "hidden": true
+    },
+    {
+      "id": "ws-B2-3",
+      "level": "B2",
+      "category": "wo",
+      "title": "Wortschatz B2 · Kapitel 3",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:B2-3"],
+      "hidden": true
+    },
+    {
+      "id": "ws-B2-4",
+      "level": "B2",
+      "category": "wo",
+      "title": "Wortschatz B2 · Kapitel 4",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:B2-4"],
+      "hidden": true
+    },
+    {
+      "id": "ws-B2-5",
+      "level": "B2",
+      "category": "wo",
+      "title": "Wortschatz B2 · Kapitel 5",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:B2-5"],
+      "hidden": true
+    },
+    {
+      "id": "ws-B2-6",
+      "level": "B2",
+      "category": "wo",
+      "title": "Wortschatz B2 · Kapitel 6",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:B2-6"],
+      "hidden": true
+    },
+    {
+      "id": "ws-B2-7",
+      "level": "B2",
+      "category": "wo",
+      "title": "Wortschatz B2 · Kapitel 7",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:B2-7"],
+      "hidden": true
+    },
+    {
+      "id": "ws-B2-8",
+      "level": "B2",
+      "category": "wo",
+      "title": "Wortschatz B2 · Kapitel 8",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:B2-8"],
+      "hidden": true
+    },
+    {
+      "id": "ws-B2-9",
+      "level": "B2",
+      "category": "wo",
+      "title": "Wortschatz B2 · Kapitel 9",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:B2-9"],
+      "hidden": true
+    },
+    {
+      "id": "ws-B2-10",
+      "level": "B2",
+      "category": "wo",
+      "title": "Wortschatz B2 · Kapitel 10",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:B2-10"],
+      "hidden": true
+    },
+    {
+      "id": "ws-C1-1",
+      "level": "C1",
+      "category": "wo",
+      "title": "Wortschatz C1 · Kapitel 1",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:C1-1"],
+      "hidden": true
+    },
+    {
+      "id": "ws-C1-2",
+      "level": "C1",
+      "category": "wo",
+      "title": "Wortschatz C1 · Kapitel 2",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:C1-2"],
+      "hidden": true
+    },
+    {
+      "id": "ws-C1-3",
+      "level": "C1",
+      "category": "wo",
+      "title": "Wortschatz C1 · Kapitel 3",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:C1-3"],
+      "hidden": true
+    },
+    {
+      "id": "ws-C1-4",
+      "level": "C1",
+      "category": "wo",
+      "title": "Wortschatz C1 · Kapitel 4",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:C1-4"],
+      "hidden": true
+    },
+    {
+      "id": "ws-C1-5",
+      "level": "C1",
+      "category": "wo",
+      "title": "Wortschatz C1 · Kapitel 5",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:C1-5"],
+      "hidden": true
+    },
+    {
+      "id": "ws-C1-6",
+      "level": "C1",
+      "category": "wo",
+      "title": "Wortschatz C1 · Kapitel 6",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:C1-6"],
+      "hidden": true
+    },
+    {
+      "id": "ws-C1-7",
+      "level": "C1",
+      "category": "wo",
+      "title": "Wortschatz C1 · Kapitel 7",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:C1-7"],
+      "hidden": true
+    },
+    {
+      "id": "ws-C1-8",
+      "level": "C1",
+      "category": "wo",
+      "title": "Wortschatz C1 · Kapitel 8",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:C1-8"],
+      "hidden": true
+    },
+    {
+      "id": "ws-C1-9",
+      "level": "C1",
+      "category": "wo",
+      "title": "Wortschatz C1 · Kapitel 9",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:C1-9"],
+      "hidden": true
+    },
+    {
+      "id": "ws-C1-10",
+      "level": "C1",
+      "category": "wo",
+      "title": "Wortschatz C1 · Kapitel 10",
+      "subtitle": "",
+      "rule": "Lerne Nomen immer mit Artikel und Plural.",
+      "generators": ["vocab:C1-10"],
+      "hidden": true
+    }
+  ]
+}

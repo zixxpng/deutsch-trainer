@@ -1,0 +1,460 @@
+{
+  "id": "B2-1",
+  "level": "B2",
+  "number": 1,
+  "title": "Heimat ist …",
+  "themes": "Heimat, Auswandern, Mehrsprachigkeit, Integration",
+  "intro": {
+    "summary": "Was bedeutet Heimat für dich: ein Ort, ein Geruch, eine Sprache, Menschen? Das Kapitel beginnt mit Fotos und bekannten Zitaten zum Begriff Heimat und mit der Frage, ob man Heimweh oder Fernweh besser kennt.",
+    "words": [
+      {
+        "lemma": "das Fernweh",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "Sehnsucht nach fernen Ländern und Reisen"
+      },
+      {
+        "lemma": "die Vertrautheit",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Gefühl, etwas oder jemanden gut zu kennen"
+      },
+      {
+        "lemma": "verwurzelt sein",
+        "kind": "A",
+        "definition": "sich fest mit einem Ort verbunden fühlen"
+      },
+      {
+        "lemma": "die Geborgenheit",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Gefühl, sicher und beschützt zu sein"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Neue Heimat",
+      "goal": "Erfahrungsberichte über das Auswandern verstehen",
+      "skills": ["L", "S"],
+      "summary": "Ein Blogbeitrag einer Frau, die aus Liebe ins Ausland gezogen ist: was sie vorher erledigen musste, wie schwer der Anfang war und warum sie ihre Entscheidung trotzdem nicht bereut.",
+      "words": [
+        {
+          "lemma": "ein Visum beantragen",
+          "kind": "A",
+          "definition": "offiziell um die Erlaubnis bitten, in ein Land einzureisen"
+        },
+        {
+          "lemma": "die Wohnung auflösen",
+          "kind": "A",
+          "definition": "eine Wohnung leer räumen und aufgeben"
+        },
+        {
+          "lemma": "Kontakte knüpfen",
+          "kind": "A",
+          "definition": "neue Menschen kennenlernen und Beziehungen aufbauen"
+        },
+        {
+          "lemma": "einen Nachmieter finden",
+          "kind": "A",
+          "definition": "jemanden finden, der die eigene Wohnung übernimmt"
+        },
+        {
+          "lemma": "Zeugnisse übersetzen lassen",
+          "kind": "A",
+          "definition": "offizielle Dokumente von einem Übersetzer übersetzen lassen"
+        },
+        {
+          "lemma": "die Arbeitserlaubnis",
+          "kind": "N",
+          "article": "die",
+          "plural": "Arbeitserlaubnisse",
+          "definition": "offizielle Erlaubnis, in einem Land zu arbeiten"
+        },
+        {
+          "lemma": "etwas bereuen",
+          "kind": "V",
+          "definition": "traurig sein, dass man etwas getan hat, und es lieber nicht getan hätte"
+        },
+        {
+          "lemma": "den Horizont erweitern",
+          "kind": "A",
+          "definition": "neue Erfahrungen machen und dadurch mehr verstehen"
+        }
+      ],
+      "redemittel": ["s_erfahr"],
+      "scenarioIds": ["b2-1-ausland", "b2-1-tipps"],
+      "reading": {
+        "title": "Mein erstes Jahr in Leipzig",
+        "text": "Als Youssef vor einem Jahr aus Marrakesch nach Leipzig zog, hatte er einen Koffer, ein Stipendium und viele Erwartungen. Vorher musste er unzählige Formulare ausfüllen, sein Abiturzeugnis übersetzen lassen und monatelang auf das Visum warten. Die ersten Wochen waren härter, als er gedacht hatte: Es war dunkel und kalt, und in den Vorlesungen verstand er nur die Hälfte. Am meisten fehlten ihm die langen Abendessen mit seiner Familie. Deshalb trat er einem Laufverein bei, obwohl er eigentlich gar nicht gern läuft. Dort knüpfte er die ersten Kontakte, und einer seiner Laufpartner half ihm sogar bei der Wohnungssuche. Heute sagt Youssef, dass er seine Entscheidung nie bereut hat. Er hat gelernt, geduldig zu sein und um Hilfe zu bitten. Seine Mutter ruft er trotzdem jeden Sonntag an, denn Heimweh hat er immer noch, nur nicht mehr jeden Tag.",
+        "questions": [
+          {
+            "q": "Was musste Youssef vor dem Umzug machen?",
+            "answer": "Dokumente übersetzen lassen und auf das Visum warten",
+            "distractors": [
+              "eine Wohnung in Leipzig kaufen",
+              "einen Sprachkurs in Leipzig bezahlen",
+              "seinen Job in Marrakesch kündigen"
+            ]
+          },
+          {
+            "q": "Warum trat er einem Laufverein bei?",
+            "answer": "um Menschen kennenzulernen",
+            "distractors": ["weil er sehr gern läuft", "weil sein Stipendium es verlangte", "um eine Wohnung zu finden"]
+          },
+          {
+            "q": "Was stimmt laut Text?",
+            "answer": "Er hat immer noch Heimweh, aber seltener.",
+            "distractors": [
+              "Er hat überhaupt kein Heimweh mehr.",
+              "Er möchte bald nach Marrakesch zurück.",
+              "Er telefoniert jeden Tag mit seiner Mutter."
+            ]
+          },
+          {
+            "q": "Was hat Youssef in Leipzig gelernt?",
+            "answer": "geduldig zu sein und um Hilfe zu bitten",
+            "distractors": ["schnell zu laufen", "ohne Familie glücklich zu sein", "alles allein zu schaffen"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ein Land, viele Sprachen",
+      "goal": "Vielsprachigkeit in der Schweiz; einen Forumsbeitrag schreiben",
+      "skills": ["L", "W"],
+      "summary": "Ein Sachtext über die Schweiz mit vier offiziellen Landessprachen: wie die Vielsprachigkeit entstanden ist, welche Fremdsprache Kinder zuerst lernen und was sie im Alltag bedeutet (Schilder, Verpackungen, Sitzungen). Danach schreibt man einen Forumsbeitrag zur Situation im eigenen Land.",
+      "words": [
+        {
+          "lemma": "die Amtssprache",
+          "kind": "N",
+          "article": "die",
+          "plural": "Amtssprachen",
+          "definition": "Sprache, die Behörden und Gerichte offiziell benutzen"
+        },
+        {
+          "lemma": "der Kanton",
+          "kind": "N",
+          "article": "der",
+          "plural": "Kantone",
+          "definition": "Bundesland in der Schweiz"
+        },
+        {
+          "lemma": "eine Sprache fließend beherrschen",
+          "kind": "A",
+          "definition": "eine Sprache sehr gut und ohne Mühe sprechen"
+        },
+        {
+          "lemma": "die Eidgenossenschaft",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "offizielle Bezeichnung für die Schweiz als Bund von Kantonen"
+        },
+        {
+          "lemma": "der Lehrplan",
+          "kind": "N",
+          "article": "der",
+          "plural": "Lehrpläne",
+          "definition": "offizieller Plan, was in der Schule unterrichtet wird"
+        },
+        {
+          "lemma": "einheitlich",
+          "kind": "Adj",
+          "definition": "überall gleich"
+        },
+        {
+          "lemma": "voraussetzen",
+          "kind": "V",
+          "definition": "annehmen, dass etwas schon vorhanden oder bekannt ist"
+        },
+        {
+          "lemma": "die Vielfalt",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "große Zahl verschiedener Arten oder Formen"
+        }
+      ],
+      "redemittel": ["w_vergl", "s_meinung", "w_forum"],
+      "scenarioIds": ["b2-1-forum"],
+      "reading": {
+        "title": "Drei Sprachen vor dem Frühstück",
+        "text": "In Luxemburg ist Mehrsprachigkeit ganz normal. Zu Hause sprechen die meisten Familien Luxemburgisch, in der Grundschule lernen die Kinder zuerst auf Deutsch lesen, und ab der Sekundarschule wird vor allem auf Französisch unterrichtet. Zeitungen erscheinen oft in zwei Sprachen, Gesetze auf Französisch. Hinzu kommt, dass fast die Hälfte der Einwohner keinen luxemburgischen Pass hat; im Supermarkt hört man daher auch viel Portugiesisch. Für Kinder bedeutet das viel Arbeit, aber auch einen großen Vorteil: Wer in Luxemburg zur Schule gegangen ist, kann später in mehreren Ländern studieren und arbeiten. Kritiker weisen allerdings darauf hin, dass Kinder aus zugewanderten Familien es besonders schwer haben, weil sie gleich mehrere neue Sprachen auf einmal lernen müssen.",
+        "questions": [
+          {
+            "q": "In welcher Sprache lernen Kinder in Luxemburg zuerst lesen?",
+            "answer": "auf Deutsch",
+            "distractors": ["auf Luxemburgisch", "auf Französisch", "auf Portugiesisch"]
+          },
+          {
+            "q": "Warum hört man im Supermarkt oft Portugiesisch?",
+            "answer": "weil viele Einwohner aus anderen Ländern kommen",
+            "distractors": [
+              "weil Portugiesisch Amtssprache ist",
+              "weil es in der Schule unterrichtet wird",
+              "weil die Zeitungen auf Portugiesisch erscheinen"
+            ]
+          },
+          {
+            "q": "Welchen Vorteil nennt der Text?",
+            "answer": "Man kann später in mehreren Ländern studieren und arbeiten.",
+            "distractors": [
+              "Man braucht keine Fremdsprachen mehr zu lernen.",
+              "Die Schule ist kürzer als in anderen Ländern.",
+              "Alle Gesetze sind leicht zu verstehen."
+            ]
+          },
+          {
+            "q": "Was kritisieren manche?",
+            "answer": "Kinder aus zugewanderten Familien müssen mehrere neue Sprachen gleichzeitig lernen.",
+            "distractors": [
+              "Es gibt zu wenige Zeitungen.",
+              "Luxemburgisch wird zu selten gesprochen.",
+              "Französisch wird zu spät unterrichtet."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Missverständliches",
+      "goal": "über interkulturelle Missverständnisse sprechen",
+      "skills": ["H", "S"],
+      "summary": "Drei Hörbeispiele für interkulturelle Missverständnisse und ein Radiobeitrag über kulturelle „Spielregeln“: Regeln sind verschieden, nicht richtig oder falsch. Dazu Negation mit Wörtern und Wortbildung.",
+      "words": [
+        {
+          "lemma": "das Missverständnis",
+          "kind": "N",
+          "article": "das",
+          "plural": "Missverständnisse",
+          "definition": "Situation, in der jemand etwas falsch versteht"
+        },
+        {
+          "lemma": "als unhöflich gelten",
+          "kind": "A",
+          "definition": "von anderen als nicht höflich angesehen werden"
+        },
+        {
+          "lemma": "die Spielregel",
+          "kind": "N",
+          "article": "die",
+          "plural": "Spielregeln",
+          "definition": "Regel, die festlegt, wie man sich in einer Situation verhält"
+        },
+        {
+          "lemma": "peinlich",
+          "kind": "Adj",
+          "definition": "so, dass man sich schämt"
+        },
+        {
+          "lemma": "die Geste",
+          "kind": "N",
+          "article": "die",
+          "plural": "Gesten",
+          "definition": "Bewegung der Hände oder des Kopfes, die etwas ausdrückt"
+        },
+        {
+          "lemma": "jemandem etwas übel nehmen",
+          "kind": "A",
+          "definition": "wegen etwas beleidigt oder böse auf jemanden sein"
+        }
+      ],
+      "redemittel": ["s_erfahr"],
+      "scenarioIds": ["b2-1-missverst"],
+      "everyday": "Im Gespräch verneint man oft locker: „Das macht doch nix.“ (nichts) · „Nö, keine Zeit.“ · „Ne, noch nie gesehen.“ Im Schreiben und in der Prüfung: nichts, nein.",
+      "reading": {
+        "title": "Der leere Teller",
+        "text": "Als Lena zum ersten Mal bei der Familie ihres Freundes in Shanghai zu Abend aß, wollte sie besonders höflich sein. Sie probierte von jedem Gericht und aß ihren Teller jedes Mal leer. Doch kaum war der Teller leer, legte ihr die Mutter ihres Freundes noch mehr auf. Nach dem vierten Nachschlag konnte Lena nicht mehr und war verzweifelt. Später erklärte ihr Freund ihr den Grund: In seiner Familie bedeutet ein leerer Teller, dass der Gast noch Hunger hat. Wer satt ist, lässt einen kleinen Rest liegen. In Lenas Familie dagegen gilt es als unhöflich, Essen übrig zu lassen. Niemand hatte also etwas falsch gemacht; beide Seiten hatten nur andere Spielregeln. Heute lachen alle über den Abend, und Lena lässt bei ihren Besuchen immer einen Bissen auf dem Teller.",
+        "questions": [
+          {
+            "q": "Warum aß Lena ihren Teller immer leer?",
+            "answer": "Sie wollte höflich sein.",
+            "distractors": ["Sie hatte großen Hunger.", "Das Essen war sehr gut.", "Ihr Freund hatte es ihr gesagt."]
+          },
+          {
+            "q": "Was bedeutet ein leerer Teller in der Familie ihres Freundes?",
+            "answer": "Der Gast möchte noch mehr essen.",
+            "distractors": [
+              "Der Gast ist satt und zufrieden.",
+              "Das Essen hat nicht geschmeckt.",
+              "Der Gast will nach Hause gehen."
+            ]
+          },
+          {
+            "q": "Welche Aussage passt zum Text?",
+            "answer": "Keine der beiden Seiten hat sich falsch verhalten.",
+            "distractors": [
+              "Lena hat sich unhöflich verhalten.",
+              "Die Mutter wollte Lena ärgern.",
+              "Ein Teller Essen ist überall gleich."
+            ]
+          },
+          {
+            "q": "Was macht Lena heute bei Besuchen?",
+            "answer": "Sie lässt einen kleinen Rest liegen.",
+            "distractors": ["Sie isst gar nichts mehr.", "Sie bringt eigenes Essen mit.", "Sie isst nur ein Gericht."]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Zu Hause in Deutschland",
+      "goal": "einen Radiobeitrag über Integration verstehen; einen Kommentar schreiben",
+      "skills": ["H", "L", "S", "W"],
+      "summary": "Ein Radiobeitrag über Integration in Deutschland mit Zahlen und Meinungen, drei Porträts von Menschen mit Migrationsgeschichte (wer fühlt sich zu Hause, wer nicht?), ein Kommentar zu einem Integrationsprojekt und die gemeinsame Planung eines multikulturellen Fests.",
+      "words": [
+        {
+          "lemma": "der Migrationshintergrund",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "wenn man selbst oder ein Elternteil aus einem anderen Land eingewandert ist"
+        },
+        {
+          "lemma": "die Chancengleichheit",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "gleiche Möglichkeiten für alle, unabhängig von Herkunft"
+        },
+        {
+          "lemma": "die Einwanderung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Einwanderungen",
+          "definition": "das Kommen in ein Land, um dort dauerhaft zu leben"
+        },
+        {
+          "lemma": "sich zerrissen fühlen",
+          "kind": "A",
+          "definition": "sich zwischen zwei Seiten, z. B. zwei Kulturen, nicht entscheiden können"
+        },
+        {
+          "lemma": "zurechtkommen",
+          "kind": "V",
+          "definition": "eine Situation gut bewältigen"
+        },
+        {
+          "lemma": "die Staatsbürgerschaft",
+          "kind": "N",
+          "article": "die",
+          "plural": "Staatsbürgerschaften",
+          "definition": "offizielle Zugehörigkeit zu einem Staat"
+        },
+        {
+          "lemma": "die Diskriminierung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Diskriminierungen",
+          "definition": "schlechtere Behandlung wegen Herkunft, Geschlecht o. Ä."
+        },
+        {
+          "lemma": "ehrenamtlich",
+          "kind": "Adj",
+          "definition": "freiwillig und ohne Bezahlung"
+        }
+      ],
+      "redemittel": ["s_meinung", "s_zust", "s_wider", "s_plan", "w_leser"],
+      "scenarioIds": ["b2-1-diskussion", "b2-1-kommentar", "b2-1-fest"],
+      "reading": {
+        "title": "Nachhilfe von nebenan",
+        "text": "Seit drei Jahren gibt es in Chemnitz das Projekt „Lesepaten“. Rentnerinnen und Rentner aus dem Stadtteil treffen sich einmal pro Woche mit Grundschulkindern, deren Eltern erst vor Kurzem nach Deutschland gekommen sind. Gemeinsam lesen sie Bücher, machen Hausaufgaben oder spielen Wortspiele. Die Paten werden nicht bezahlt, aber sie bekommen eine kurze Schulung. „Am Anfang war ich unsicher, ob ich das kann“, erzählt die frühere Bankangestellte Ingrid Weber. „Heute ist der Mittwoch mein Lieblingstag.“ Die Schule berichtet, dass sich die Lesefähigkeit vieler Kinder deutlich verbessert hat. Und noch etwas hat sich verändert: Einige Familien laden ihre Paten inzwischen zu Festen ein. So entstehen Kontakte, die es vorher im Stadtteil kaum gab.",
+        "questions": [
+          {
+            "q": "Wer sind die Lesepaten?",
+            "answer": "Rentnerinnen und Rentner aus dem Stadtteil",
+            "distractors": ["Lehrerinnen der Grundschule", "Studierende aus Chemnitz", "Eltern der Kinder"]
+          },
+          {
+            "q": "Was bekommen die Paten?",
+            "answer": "eine kurze Schulung",
+            "distractors": ["ein kleines Gehalt", "kostenlose Bücher", "einen Preis der Stadt"]
+          },
+          {
+            "q": "Wie fühlte sich Frau Weber am Anfang?",
+            "answer": "unsicher",
+            "distractors": ["gelangweilt", "verärgert", "überfordert und krank"]
+          },
+          {
+            "q": "Welche Folge hat das Projekt außer besseren Lesefähigkeiten?",
+            "answer": "Es entstehen neue Kontakte im Stadtteil.",
+            "distractors": [
+              "Die Kinder bekommen bessere Noten in Mathematik.",
+              "Die Familien ziehen in andere Stadtteile.",
+              "Die Schule bekommt mehr Geld."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Wortstellung im Satz",
+      "refId": "r_wortst",
+      "practice": [
+        {
+          "topicId": "mf"
+        },
+        {
+          "topicId": "ws"
+        }
+      ]
+    },
+    {
+      "title": "Negation",
+      "refId": "r_neg",
+      "practice": [
+        {
+          "topicId": "neg"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Fatih Akin",
+    "summary": "Deutscher Regisseur, Drehbuchautor und Produzent, 1973 in Hamburg als Sohn türkischer Eltern geboren. Seine Filme spielen oft in Milieus „nah an der Straße“ und zwischen den Kulturen. Mit „Gegen die Wand“ gewann er 2004 als erster deutscher Regisseur seit 18 Jahren den Goldenen Bären der Berlinale; „Auf der anderen Seite“ bekam in Cannes den Drehbuchpreis. Hamburg-Altona ist bis heute sein Zuhause."
+  },
+  "film": {
+    "title": "Ganz von vorn beginnen",
+    "summary": "Eine Familie verlässt Bielefeld und wandert nach Spanien aus. Der Film zeigt Gründe, Hoffnungen und Probleme: Arbeit, Wohnen, Sprache, Behörden und Kinder, die nicht gefragt wurden.",
+    "words": [
+      {
+        "lemma": "etwas in Angriff nehmen",
+        "kind": "A",
+        "definition": "beginnen, etwas zu tun"
+      },
+      {
+        "lemma": "sich durchbeißen",
+        "kind": "V",
+        "definition": "etwas trotz großer Probleme schaffen"
+      },
+      {
+        "lemma": "das Herz wird schwer",
+        "kind": "A",
+        "definition": "man wird traurig"
+      },
+      {
+        "lemma": "der Lebensabend",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "die Jahre nach dem Arbeitsleben"
+      }
+    ]
+  },
+  "exam": "telc Sprechen Teil 3 (gemeinsam etwas planen): Modul 4 · Goethe Schreiben: Forumsbeitrag (Modul 2) und Kommentar (Modul 4)",
+  "strategy": {
+    "title": "Informationen notieren",
+    "tip": "Beim Hören nur Schlüsselwörter notieren: Nomen, Zahlen, Namen. Symbole wie →, +, ≠ und eigene Abkürzungen sparen Zeit. Direkt danach die Notizen ergänzen, solange du dich erinnerst."
+  },
+  "redemittel": ["s_erfahr", "s_meinung", "w_forum", "w_leser"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}
