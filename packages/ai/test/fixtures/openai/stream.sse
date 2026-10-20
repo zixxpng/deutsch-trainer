@@ -1,0 +1,12 @@
+: OPENROUTER PROCESSING
+
+data: {"id":"gen-fixture-1","object":"chat.completion.chunk","created":1760870000,"model":"openai/gpt-oss-120b","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"gen-fixture-1","object":"chat.completion.chunk","created":1760870000,"model":"openai/gpt-oss-120b","choices":[{"index":0,"delta":{"content":"Guten Tag, "},"finish_reason":null}]}
+
+data: {"id":"gen-fixture-1","object":"chat.completion.chunk","created":1760870000,"model":"openai/gpt-oss-120b","choices":[{"index":0,"delta":{"content":"was darf es für Sie sein?"},"finish_reason":null}]}
+
+data: {"id":"gen-fixture-1","object":"chat.completion.chunk","created":1760870000,"model":"openai/gpt-oss-120b","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":9,"completion_tokens":11,"total_tokens":20}}
+
+data: [DONE]
+

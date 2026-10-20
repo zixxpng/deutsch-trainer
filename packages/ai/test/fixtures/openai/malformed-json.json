@@ -1,0 +1,16 @@
+{
+  "id": "chatcmpl-fixture-5",
+  "object": "chat.completion",
+  "created": 1760870000,
+  "model": "local-model",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\n  \"corrections\": [],\n  // natural alternative\n  \"naturalAlternative\": \"Könnten Sie das bitte wiederholen?\",\n  \"goalsDone\": [\"g1\"],\n  \"hints\": [\"Frag nach dem Preis.\", \"Sag, wann du Zeit hast.\", \"Bedank dich.\"],\n}\n```"
+      },
+      "finish_reason": "stop"
+    }
+  ]
+}

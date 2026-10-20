@@ -1,0 +1,18 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "{\"corrections\": [], \"naturalAlternative\": \"Könnten Sie das bitte wiederholen?\", \"goalsDone\": [\"g1\"], \"hints\": [\"Frag nach dem Preis.\", \"Sag, wann du Zeit hast.\", \"Bedank dich.\"]}"
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": { "promptTokenCount": 140, "candidatesTokenCount": 48, "totalTokenCount": 188 },
+  "modelVersion": "gemini-3.8-flash"
+}
