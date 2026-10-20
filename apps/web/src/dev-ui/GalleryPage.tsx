@@ -8,6 +8,7 @@ import { DataDemo } from "./demos/Data.js";
 import { InputsDemo } from "./demos/Inputs.js";
 import { LayoutDemo } from "./demos/Layout.js";
 import { LearningDemo } from "./demos/Learning.js";
+import { TemplatesDemo } from "./demos/Templates.js";
 import { DemoGroup } from "./demos/parts.js";
 
 type ThemeChoice = "system" | "light" | "dark";
@@ -155,6 +156,7 @@ export function GalleryPage() {
       <DataDemo />
       <InputsDemo />
       <LearningDemo />
+      <TemplatesDemo />
     </div>
   );
 }

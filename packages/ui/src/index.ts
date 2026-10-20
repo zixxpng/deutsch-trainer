@@ -70,6 +70,53 @@ export { Toggle, type ToggleProps } from "./components/Toggle.js";
 export { Tooltip, TooltipTrigger } from "./components/Tooltip.js";
 export { UmlautBar, type UmlautBarProps, upperOf } from "./components/UmlautBar.js";
 export { WordPopover, type WordEntryView, type WordPopoverProps } from "./components/WordPopover.js";
+export {
+  BackButton,
+  type BackTarget,
+  DashboardCell,
+  type DashboardCellProps,
+  DashboardGrid,
+  type DashboardGridProps,
+  ListPage,
+  type ListPageProps,
+  MasterDetail,
+  type MasterDetailProps,
+  PageHeader,
+  type PageHeaderProps,
+  ReaderLayout,
+  type ReaderLayoutProps,
+  SessionLayout,
+  type SessionLayoutProps,
+} from "./layouts/Layouts.js";
+export { type AppChrome, AppChromeContext, useAppChrome } from "./shell/chrome.js";
+export {
+  AppHeader,
+  type AppHeaderProps,
+  BrandLink,
+  BrandMark,
+  DailyStatus,
+  type DailyStatusProps,
+  SearchButton,
+  type SearchButtonProps,
+  SkipLink,
+} from "./shell/Header.js";
+export {
+  NavRail,
+  type NavRailProps,
+  type ShellNavItem,
+  SubNav,
+  type SubNavProps,
+  TabBar,
+  type TabBarProps,
+} from "./shell/Nav.js";
+export { ProfileMenu, type ProfileMenuProps } from "./shell/ProfileMenu.js";
+export {
+  SearchDialog,
+  type SearchDialogProps,
+  type SearchResult,
+  type SearchResultGroup,
+  type SearchStatus,
+} from "./shell/SearchDialog.js";
 export { cx } from "./lib/cx.js";
 export { countWords, formatTime, insertAtCursor } from "./lib/text.js";
 export { formatRate, uiStrings } from "./strings.js";
