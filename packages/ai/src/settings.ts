@@ -93,3 +93,45 @@ export function createTranslatorClient(
   const client = factory === undefined ? new ChromeTranslatorClient() : new ChromeTranslatorClient(factory);
   return client.configured() ? client : null;
 }
+
+// Editing the stored settings (the "KI einrichten" screen). Pure: each returns a new settings object.
+
+/** The active provider's config, or null for "Ohne KI". */
+export function activeProvider(settings: AISettings): AIProviderConfig | null {
+  return settings.providers.find((p) => p.id === settings.active) ?? null;
+}
+
+/** Adds or replaces a provider (by id) and, by default, makes it the active one. */
+export function upsertProvider(
+  settings: AISettings,
+  config: AIProviderConfig,
+  opts: { activate?: boolean } = {},
+): AISettings {
+  const providers = settings.providers.some((p) => p.id === config.id)
+    ? settings.providers.map((p) => (p.id === config.id ? config : p))
+    : [...settings.providers, config];
+  return { ...settings, providers, active: (opts.activate ?? true) ? config.id : settings.active };
+}
+
+/** Removes a provider; if it was active, the app falls back to "Ohne KI". The caller deletes its key. */
+export function removeProvider(settings: AISettings, id: string): AISettings {
+  return {
+    ...settings,
+    providers: settings.providers.filter((p) => p.id !== id),
+    active: settings.active === id ? null : settings.active,
+  };
+}
+
+/** Switches to a stored provider, or to "Ohne KI" with null. Unknown ids are ignored. */
+export function setActiveProvider(settings: AISettings, id: string | null): AISettings {
+  if (id !== null && !settings.providers.some((p) => p.id === id)) return settings;
+  return { ...settings, active: id };
+}
+
+/** The next free id for a custom provider: "custom-1", "custom-2", … */
+export function nextCustomId(settings: AISettings): string {
+  const used = new Set(settings.providers.map((p) => p.id));
+  let n = 1;
+  while (used.has(`custom-${n}`)) n++;
+  return `custom-${n}`;
+}

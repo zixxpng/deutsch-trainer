@@ -76,8 +76,13 @@ export {
   AISettingsSchema,
   AI_SETTINGS_KEY,
   DEFAULT_AI_SETTINGS,
+  activeProvider,
   createAIClient,
   createActiveClient,
+  nextCustomId,
+  removeProvider,
+  setActiveProvider,
+  upsertProvider,
   createTranslatorClient,
   parseAISettings,
   type AISettings,
@@ -99,3 +104,23 @@ export {
   type CryptoLike,
   type SessionStorageLike,
 } from "./oauth/openrouter.js";
+
+// AI tasks owned by WS-09 (contracts section 9)
+export {
+  NO_TRANSLATION_MESSAGE,
+  TOO_LONG_MESSAGE,
+  hashText,
+  translate,
+  translateDetailed,
+  translationCacheKey,
+  type DeviceTranslator,
+  type TranslateDeps,
+  type TranslateResult,
+  type TranslationCache,
+  type TranslationSource,
+} from "./tasks/translate.js";
+export {
+  PROMPT_ID as TRANSLATE_PROMPT_ID,
+  TranslateOutputSchema,
+  type TranslateInput,
+} from "../prompts/translate/v1.js";

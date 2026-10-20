@@ -31,6 +31,9 @@ importers:
       '@dt/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@dt/engine':
+        specifier: workspace:*
+        version: link:../../packages/engine
       '@dt/platform':
         specifier: workspace:*
         version: link:../../packages/platform
@@ -58,6 +61,9 @@ importers:
       workbox-window:
         specifier: ^7.4.1
         version: 7.4.1
+      zod:
+        specifier: ^3.25.76
+        version: 3.25.76
     devDependencies:
       '@axe-core/playwright':
         specifier: ^4.14.0
