@@ -1,33 +1,51 @@
-// Smoke test for every route in the nav: renders, has a heading, passes axe in light and dark, fits 360 px,
-// and makes no request beyond the app's own origin. New feature routes are covered once they are in the nav.
+// Smoke test for every feature route: the shell links it, it renders with an h1, exactly one navigation link marks
+// it as the current page, it passes axe in light and dark, fits 360 px and makes no request beyond the app's own
+// origin. New feature routes are covered once they are in the nav (see FEATURE_PATHS).
 
 import { expect, test } from "@playwright/test";
-import { expectNoHorizontalScroll, expectNoSeriousA11yViolations, recordExternalRequests } from "./helpers.js";
+import {
+  FEATURE_PATHS,
+  PROFILE_PATHS,
+  expectNoHorizontalScroll,
+  expectNoSeriousA11yViolations,
+  mainNav,
+  navLinkHrefs,
+  recordExternalRequests,
+} from "./helpers.js";
 
-async function navHrefs(page: import("@playwright/test").Page): Promise<string[]> {
+test("the shell links every placeholder route", async ({ page }, testInfo) => {
   await page.goto("/");
-  const nav = page.getByRole("navigation", { name: "Hauptnavigation" });
-  const hrefs = await nav.getByRole("link").evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? ""));
-  return [...new Set(hrefs)];
-}
-
-test("the shell lists all placeholder routes", async ({ page }) => {
-  const hrefs = await navHrefs(page);
-  expect(hrefs).toEqual(expect.arrayContaining(["/", "/kurs", "/ueben", "/grammatik", "/karteikarten", "/lesen"]));
-  expect(hrefs).toHaveLength(12);
+  const fromStart = new Set(await navLinkHrefs(page));
+  if (testInfo.project.name === "desktop") {
+    // The rail lists every section page; the Profil menu the rest.
+    expect([...fromStart].sort()).toEqual([...FEATURE_PATHS].sort());
+  }
+  // On phones a section's pages appear in its sub-navigation once the tab is open.
+  const all = new Set(fromStart);
+  for (const href of await mainNav(page)
+    .getByRole("link")
+    .evaluateAll((l) => l.map((a) => a.getAttribute("href")))) {
+    await page.goto(href ?? "/");
+    for (const h of await navLinkHrefs(page)) all.add(h);
+  }
+  expect([...all].sort()).toEqual([...FEATURE_PATHS].sort());
 });
 
 for (const scheme of ["light", "dark"] as const) {
-  test(`every nav route renders and passes axe (${scheme})`, async ({ page, baseURL }) => {
+  test(`every feature route renders and passes axe (${scheme})`, async ({ page, baseURL }) => {
     await page.emulateMedia({ colorScheme: scheme });
     const origin = new URL(baseURL ?? "").origin;
     const external = recordExternalRequests(page, (url) => url.origin === origin);
 
-    for (const href of await navHrefs(page)) {
+    for (const href of FEATURE_PATHS) {
       await test.step(href, async () => {
         await page.goto(href);
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+        // Exactly one link in all navigation landmarks names the current page (strict locator).
         await expect(page.locator('nav a[aria-current="page"]')).toHaveAttribute("href", href);
+        if ((PROFILE_PATHS as readonly string[]).includes(href)) {
+          await expect(page.getByRole("button", { name: "Profil" })).toHaveAttribute("aria-current", "true");
+        }
         await expectNoSeriousA11yViolations(page);
         await expectNoHorizontalScroll(page);
       });
@@ -38,9 +56,13 @@ for (const scheme of ["light", "dark"] as const) {
 
 test("navigating through the nav changes the route without a reload", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("navigation", { name: "Hauptnavigation" }).getByRole("link", { name: "Kurs" }).click();
+  await page.evaluate(() => {
+    (window as unknown as { __noReload: boolean }).__noReload = true;
+  });
+  await mainNav(page).getByRole("link", { name: "Kurs" }).click();
   await expect(page).toHaveURL(/\/kurs$/);
   await expect(page.getByRole("heading", { level: 1, name: "Kurs" })).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload)).toBe(true);
 });
 
 test("unknown paths show a German not-found page", async ({ page }) => {

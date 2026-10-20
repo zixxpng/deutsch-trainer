@@ -6,17 +6,20 @@ import { ProgressRing } from "../components/Progress.js";
 import { cx } from "../lib/cx.js";
 import { uiStrings } from "../strings.js";
 
-/** The "de" mark of the legacy app: ink tile, serif letters, a stroke of highlighter across their feet. */
+/**
+ * The "de" mark of the legacy app: ink tile, serif letters, a stroke of highlighter across their feet. The letters
+ * are drawn by CSS so they never count as the visible label of the link around the mark.
+ */
 export function BrandMark({ className }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
       className={cx(
         "relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-sm bg-ink font-bold font-serif text-base text-on-ink leading-none",
+        "before:relative before:-mt-0.5 before:content-['de']",
         className,
       )}
     >
-      <span className="relative -mt-0.5">de</span>
       <span className="absolute inset-x-[5px] bottom-[7px] h-[5px] bg-hl opacity-90 mix-blend-multiply" />
     </span>
   );
@@ -24,23 +27,22 @@ export function BrandMark({ className }: { className?: string }) {
 
 export interface BrandLinkProps {
   href?: string;
-  /** Show "Deutsch-Trainer" next to the mark (hidden on narrow phones by the caller's class). */
-  nameClassName?: string;
-  label?: string;
+  /** `always` shows "Deutsch-Trainer" next to the mark; `sm` only from 640 px (screen readers always hear it). */
+  name?: "always" | "sm";
 }
 
-/** The mark and name, linking to Heute. */
-export function BrandLink({ href = "/", nameClassName, label = uiStrings.brandHome }: BrandLinkProps) {
+/** The mark and name, linking to Heute ("Deutsch-Trainer, zu Heute"). */
+export function BrandLink({ href = "/", name = "always" }: BrandLinkProps) {
   return (
     <Link
       href={href}
-      aria-label={label}
       className="-ml-1 flex min-h-touch shrink-0 items-center gap-2.5 rounded-md px-1 text-ink outline-none data-focus-visible:focus-ring"
     >
       <BrandMark />
-      <span aria-hidden="true" className={cx("font-bold text-lg tracking-tight", nameClassName)}>
+      <span className={cx("font-bold text-lg tracking-tight", name === "sm" && "sr-only sm:not-sr-only")}>
         Deutsch-
         <span className="bg-[linear-gradient(transparent_72%,var(--color-hl)_72%)] px-px">Trainer</span>
+        <span className="sr-only">{uiStrings.brandHomeSuffix}</span>
       </span>
     </Link>
   );
@@ -126,7 +128,7 @@ export function DailyStatus({ goal, streakDays, variant = "compact", className }
         valueLabel={uiStrings.goalValue(goal.done, goal.target)}
         tone={reached ? "ok" : "ink"}
       >
-        <span aria-hidden="true">{goal.done}</span>
+        {variant === "compact" ? <span aria-hidden="true">{goal.done}</span> : null}
       </ProgressRing>
       {variant === "row" && (
         <span aria-hidden="true" className="flex-1 text-ink-2 text-sm leading-tight">
@@ -159,7 +161,6 @@ export function SearchButton({ onPress, variant = "icon", apple = false }: Searc
   return (
     <Button
       onPress={onPress}
-      aria-label={uiStrings.searchOpen}
       aria-keyshortcuts={apple ? "Meta+K" : "Control+K"}
       className={cx(
         "flex min-h-touch w-full items-center gap-2 rounded-md bg-surface-2 pr-2 pl-3 text-ink-2 outline-none",
@@ -167,7 +168,7 @@ export function SearchButton({ onPress, variant = "icon", apple = false }: Searc
       )}
     >
       <Search aria-hidden="true" className="size-5 shrink-0" />
-      <span className="flex-1 text-left">{uiStrings.searchTitle}</span>
+      <span className="flex-1 text-left">{uiStrings.searchOpen}</span>
       <span aria-hidden="true" className="rounded-xs bg-surface px-1.5 py-0.5 text-ink-2 text-xs">
         {shortcut}
       </span>

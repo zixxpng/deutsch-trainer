@@ -184,7 +184,7 @@ export function Shell({ nav, search, children }: ShellProps) {
         {!session && !desktop && (
           <>
             <AppHeader
-              start={<BrandLink nameClassName="hidden sm:inline" />}
+              start={<BrandLink name="sm" />}
               end={
                 <>
                   <SearchButton onPress={openSearch} />
