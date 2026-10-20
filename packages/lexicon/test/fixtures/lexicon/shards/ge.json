@@ -1,0 +1,14 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "ge",
+  "entries": {},
+  "forms": {
+    "gefahren": ["fahren:verb"],
+    "gefangen": ["fangen:verb"],
+    "gefreut": ["freuen:verb"],
+    "gegessen": ["essen:verb"],
+    "geholfen": ["helfen:verb"],
+    "gesagt": ["sagen:verb"]
+  }
+}

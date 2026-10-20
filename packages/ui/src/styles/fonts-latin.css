@@ -1,0 +1,31 @@
+/*! Atkinson Hyperlegible Next: Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors. Literata: Copyright 2017 The Literata Project Authors. Both licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). */
+
+/*
+ * Reduced font set for the single-file build, which inlines every font as a data: URI: the latin subset of both
+ * families, upright only (about 86 KB instead of 245 KB). German text, „“ quotes and € are all in latin.
+ * Characters outside it (latin-ext, e.g. Ł, Ş, ẞ) fall back to the system fonts in the stacks of tokens.css, and
+ * italic Literata is synthesised by the browser. Keep the latin faces identical to fonts.css.
+ */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("@fontsource-variable/literata/files/literata-latin-wght-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

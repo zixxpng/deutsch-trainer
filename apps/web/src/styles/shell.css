@@ -1,0 +1,27 @@
+/*
+ * Shell insets (WS-01, task 1.3). Fixed and sticky chrome reserves its space through two variables that page
+ * templates and @dt/ui components read:
+ *
+ * --app-top-inset     height of the sticky phone/tablet header, including the top safe area (0 with the rail)
+ * --app-bottom-inset  height of the bottom tab bar, without the bottom safe area, which consumers add with
+ *                     env(safe-area-inset-bottom) themselves (Exercise action bar, ToastRegion)
+ *
+ * They follow whatever chrome is in the page, so session screens (no tab bar) and the desktop rail get 0 without
+ * any script. scroll-padding keeps focused elements and anchors clear of the chrome (WCAG 2.2, 2.4.11).
+ */
+@layer base {
+  :root {
+    --app-top-inset: 0px;
+    --app-bottom-inset: 0px;
+    scroll-padding-top: calc(var(--app-top-inset) + 0.75rem);
+    scroll-padding-bottom: calc(var(--app-bottom-inset) + env(safe-area-inset-bottom) + 0.75rem);
+  }
+
+  :root:has([data-app-header]) {
+    --app-top-inset: calc(3.5rem + env(safe-area-inset-top));
+  }
+
+  :root:has([data-app-tabbar]) {
+    --app-bottom-inset: 4rem;
+  }
+}

@@ -11,7 +11,7 @@ const file = resolve(import.meta.dirname, "../dist-single/index.html");
 test.describe("single-file build", () => {
   test.skip(!existsSync(file), "run pnpm build:single first");
 
-  test("opens from file:// offline and navigates with hash routes", async ({ page, context }) => {
+  test("opens from file:// offline and navigates with hash routes", async ({ page, context }, testInfo) => {
     const external = recordExternalRequests(page, (url) => url.protocol === "file:" || url.protocol === "data:");
     await context.setOffline(true);
 
@@ -19,10 +19,27 @@ test.describe("single-file build", () => {
     await expect(page.locator("[data-target]")).toHaveAttribute("data-target", "single-file");
     await expect(page.getByRole("heading", { level: 1, name: "Heute" })).toBeVisible();
 
-    await page.getByRole("navigation", { name: "Hauptnavigation" }).getByRole("link", { name: "Grammatik" }).click();
+    // Grammatik sits in the rail on desktops and behind the Üben tab on phones.
+    const nav = page.getByRole("navigation", { name: "Hauptnavigation" });
+    if (testInfo.project.name === "phone") {
+      await nav.getByRole("link", { name: "Üben" }).click();
+      await page.getByRole("navigation", { name: "Üben" }).getByRole("link", { name: "Grammatik" }).click();
+    } else {
+      await nav.getByRole("link", { name: "Grammatik" }).click();
+    }
     await expect(page).toHaveURL(/#\/grammatik$/);
     await expect(page.getByRole("heading", { level: 1, name: "Grammatik" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Grammatik" })).toBeFocused();
     await expectNoSeriousA11yViolations(page);
+
+    // The skip link moves focus without touching the hash route.
+    await page.reload();
+    await expect(page.getByRole("heading", { level: 1, name: "Grammatik" })).toBeVisible();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Zum Inhalt springen" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("main")).toBeFocused();
+    await expect(page).toHaveURL(/#\/grammatik$/);
 
     expect(external).toEqual([]);
   });

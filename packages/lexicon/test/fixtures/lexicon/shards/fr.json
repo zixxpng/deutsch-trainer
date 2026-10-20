@@ -1,0 +1,23 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "fr",
+  "entries": {
+    "freuen:verb": {
+      "lemma": "freuen",
+      "pos": "verb",
+      "verb": {
+        "present3": "freut",
+        "preterite": "freute",
+        "participle": "gefreut",
+        "aux": "haben",
+        "reflexive": true
+      },
+      "governs": ["auf + A"],
+      "glosses": { "en": ["to look forward to", "to please, to make happy"] },
+      "frequencyRank": 20,
+      "level": "A1"
+    }
+  },
+  "forms": { "freuen": ["freuen:verb"], "freut": ["freuen:verb"], "freute": ["freuen:verb"] }
+}

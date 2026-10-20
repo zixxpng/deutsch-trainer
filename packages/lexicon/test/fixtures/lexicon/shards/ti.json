@@ -1,0 +1,26 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "ti",
+  "entries": {
+    "Tisch:noun": {
+      "lemma": "Tisch",
+      "pos": "noun",
+      "gender": "m",
+      "plural": "Tische",
+      "genitive": "Tisches",
+      "ipa": "/tɪʃ/",
+      "glosses": { "en": ["piece of furniture with a flat top on legs", "a meal, as in being at the table"] },
+      "examples": [{ "de": "Das Buch liegt auf dem Tisch.", "en": "The book is on the table." }],
+      "frequencyRank": 6,
+      "level": "A1"
+    }
+  },
+  "forms": {
+    "tisch": ["Tisch:noun"],
+    "tische": ["Tisch:noun"],
+    "tischen": ["Tisch:noun"],
+    "tisches": ["Tisch:noun"],
+    "tischs": ["Tisch:noun"]
+  }
+}

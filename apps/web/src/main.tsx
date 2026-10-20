@@ -3,7 +3,8 @@ import { RouterProvider } from "@tanstack/react-router";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { createAppRouter } from "./features/registry.js";
-import "./index.css";
+import "@dt/ui/fonts.css";
+import "./styles/index.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {

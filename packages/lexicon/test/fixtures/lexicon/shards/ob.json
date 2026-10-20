@@ -1,0 +1,18 @@
+{
+  "format": "dt-lexicon-shard",
+  "version": 1,
+  "key": "ob",
+  "entries": {
+    "Obst:noun": {
+      "lemma": "Obst",
+      "pos": "noun",
+      "gender": "n",
+      "plural": null,
+      "genitive": "Obstes",
+      "glosses": { "en": ["fruit (collectively)"] },
+      "frequencyRank": 18,
+      "level": "A1"
+    }
+  },
+  "forms": { "obst": ["Obst:noun"], "obstes": ["Obst:noun"], "obsts": ["Obst:noun"] }
+}

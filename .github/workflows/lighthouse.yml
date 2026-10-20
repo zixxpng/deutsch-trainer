@@ -1,0 +1,44 @@
+# Lighthouse CI (WS-01, task 1.8), on demand: mobile performance >= 90, LCP <= 2.5 s, CLS < 0.1 on Heute, Kurs and
+# a session screen (apps/web/lighthouserc.json). INP is a field metric; total blocking time stands in for it here.
+# Bundle budgets (initial JS <= 180 KB gzip, route chunks <= 100 KB gzip) run on every PR in e2e/budgets.spec.ts.
+# Separate from ci.yml because three runs per page take minutes and simulated throttling varies between runners.
+
+name: Lighthouse
+
+on:
+  workflow_dispatch:
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.12.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build web
+        run: pnpm build:web
+
+      - name: Lighthouse CI
+        working-directory: apps/web
+        run: pnpm dlx @lhci/cli@0.15.1 autorun --config=lighthouserc.json
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: apps/web/lighthouse-report
+          retention-days: 14

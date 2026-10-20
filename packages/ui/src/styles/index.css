@@ -1,0 +1,11 @@
+/*
+ * @dt/ui stylesheet: tokens and element defaults. Import it after Tailwind's preflight and utilities layers
+ * (see apps/web/src/styles/index.css). Fonts are a separate import (@dt/ui/fonts.css) so the bundler resolves the
+ * font files from this package.
+ */
+@import "./tokens.css";
+@import "./base.css";
+
+/* Let Tailwind find the class names used by the components in this package (the token tooling has none). */
+@source "../";
+@source not "../tokens";

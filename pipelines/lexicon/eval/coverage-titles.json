@@ -1,0 +1,67 @@
+{
+  "description": "Articles for the 12.2 coverage check (≥ 95 % of word tokens resolve to a lemma). Fetched at run time from the MediaWiki APIs; the texts are measured, never stored or committed. Missing titles are reported and skipped.",
+  "sources": [
+    {
+      "id": "klexikon",
+      "api": "https://klexikon.zum.de/api.php",
+      "titles": [
+        "Hund",
+        "Katze",
+        "Pferd",
+        "Elefant",
+        "Pinguin",
+        "Biene",
+        "Baum",
+        "Wald",
+        "Apfel",
+        "Brot",
+        "Wasser",
+        "Sonne",
+        "Mond",
+        "Regen",
+        "Vulkan",
+        "Dinosaurier",
+        "Berlin",
+        "Deutschland",
+        "Rhein",
+        "Schule",
+        "Fußball",
+        "Fahrrad",
+        "Eisenbahn",
+        "Computer",
+        "Feuerwehr"
+      ]
+    },
+    {
+      "id": "wikipedia",
+      "api": "https://de.wikipedia.org/w/api.php",
+      "titles": [
+        "Haushund",
+        "Hauskatze",
+        "Brot",
+        "Kaffee",
+        "Apfel",
+        "Wald",
+        "Fahrrad",
+        "Bahnhof",
+        "Schule",
+        "Bibliothek",
+        "Krankenhaus",
+        "Bäckerei",
+        "Zeitung",
+        "Musik",
+        "Wetter",
+        "Garten",
+        "Fußball",
+        "Rhein",
+        "Bodensee",
+        "Hamburg",
+        "Wien",
+        "Zürich",
+        "Weihnachten",
+        "Kartoffel",
+        "Erdbeeren"
+      ]
+    }
+  ]
+}

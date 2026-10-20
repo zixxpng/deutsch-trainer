@@ -1,76 +1,244 @@
-// Placeholder shell from WS-00. WS-01 replaces it with the real shell (bottom tabs on phones, rail on desktop).
+// App shell (WS-01, task 1.3): phone and tablet get a header, a section sub-navigation and a bottom tab bar;
+// desktops (from 1024 px) a left rail. Session screens hide all of it. The information architecture comes from
+// ia.ts; the presentational parts live in @dt/ui (shell/).
 
-import { Link } from "@tanstack/react-router";
 import {
-  BookMarked,
-  BookOpen,
-  Calendar,
-  Compass,
-  Dumbbell,
-  Glasses,
-  GraduationCap,
-  Headphones,
-  Layers,
-  type LucideIcon,
-  MessageSquare,
-  Mic,
-  User,
-} from "lucide-react";
-import type { ReactNode } from "react";
+  type AppChrome,
+  AppChromeContext,
+  AppHeader,
+  BrandLink,
+  DailyStatus,
+  NavRail,
+  OfflineBadge,
+  ProfileMenu,
+  SearchButton,
+  type SearchResult,
+  type ShellNavItem,
+  SkipLink,
+  SubNav,
+  TabBar,
+  ToastRegion,
+} from "@dt/ui";
+import { useRouter, useRouterState } from "@tanstack/react-router";
+import { type ReactNode, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { buildTarget } from "../target.js";
-import type { NavEntry, NavGroups } from "./nav.js";
+import { MAIN_ID, useRouteFocus } from "./focus.js";
+import {
+  type SectionId,
+  type ShellEntry,
+  buildShellNav,
+  entryCurrent,
+  findCurrent,
+  hasSubNav,
+  railChildren,
+  railCurrent,
+  tabCurrent,
+  tabHref,
+} from "./ia.js";
+import { iconFor } from "./icons.js";
+import { installStore } from "./install.js";
+import type { NavGroups } from "./nav.js";
+import { useOnline } from "./online.js";
+import type { SearchSource } from "./search.js";
+import { useDailyStatus } from "./status.js";
+import { DESKTOP_QUERY, useMediaQuery } from "./useMediaQuery.js";
 
-const ICONS: Record<string, LucideIcon> = {
-  BookMarked,
-  BookOpen,
-  Calendar,
-  Compass,
-  Dumbbell,
-  Glasses,
-  GraduationCap,
-  Headphones,
-  Layers,
-  MessageSquare,
-  Mic,
-  User,
-};
+/** Loaded on the first search, so React Aria's autocomplete stays out of the initial bundle. */
+const GlobalSearch = lazy(() => import("./GlobalSearch.js"));
+/** Service worker registration and update prompts; only the hosted web app has a service worker. */
+const PwaPrompts = lazy(() => import("./PwaPrompts.js"));
 
-function NavList({ items }: { items: NavEntry[] }) {
+function Icon({ name }: { name: string }) {
+  const C = iconFor(name);
+  return <C aria-hidden="true" />;
+}
+
+function toItem(entry: ShellEntry, current: ShellNavItem["current"]): ShellNavItem {
+  return { id: entry.id, label: entry.label, href: entry.href, icon: <Icon name={entry.icon} />, current };
+}
+
+const isApple = () =>
+  typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
+
+function prefersReducedMotion(): boolean {
   return (
-    <ul className="flex flex-wrap gap-1 md:flex-col">
-      {items.map((item) => {
-        const Icon = ICONS[item.icon] ?? BookMarked;
-        return (
-          <li key={item.id}>
-            <Link
-              to={item.href}
-              activeOptions={{ exact: item.href === "/" }}
-              className="flex min-h-11 items-center gap-3 rounded-lg px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-              activeProps={{ className: "bg-hl font-semibold text-hl-ink" }}
-              inactiveProps={{ className: "text-ink-muted hover:bg-surface-2 hover:text-ink" }}
-            >
-              <Icon aria-hidden="true" className="size-5 shrink-0" />
-              {item.label}
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+    document.documentElement.dataset.motion === "reduce" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
 }
 
-export function Shell({ nav, children }: { nav: NavGroups; children: ReactNode }) {
+export interface ShellProps {
+  nav: NavGroups;
+  search: readonly SearchSource[];
+  children: ReactNode;
+}
+
+export function Shell({ nav, search, children }: ShellProps) {
+  const router = useRouter();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const shellNav = useMemo(() => buildShellNav(nav), [nav]);
+  const place = findCurrent(pathname, shellNav);
+  const desktop = useMediaQuery(DESKTOP_QUERY);
+  const status = useDailyStatus();
+  const online = useOnline();
+  useRouteFocus();
+  // Catch the one-time install event early; the Profil screen (WS-09) offers it with useInstallPrompt().
+  useEffect(() => {
+    installStore();
+  }, []);
+
+  // Tabs keep their place within a visit: Medien returns to Hören if that was open last.
+  const lastVisited = useRef(new Map<SectionId, string>());
+  if (place.section) lastVisited.current.set(place.section.id, pathname);
+
+  // Session mode: a counter, so overlapping session screens (during a transition) do not flicker the chrome.
+  const [sessions, setSessions] = useState(0);
+  const session = sessions > 0;
+  const chrome = useMemo<AppChrome>(
+    () => ({
+      enterSession: () => {
+        setSessions((n) => n + 1);
+        let left = false;
+        return () => {
+          if (left) return;
+          left = true;
+          setSessions((n) => n - 1);
+        };
+      },
+      goBack: (fallbackHref) => {
+        if (router.history.canGoBack()) router.history.back();
+        else void router.navigate({ to: fallbackHref, replace: true });
+      },
+    }),
+    [router],
+  );
+
+  // Global search: ⌘K / Ctrl+K anywhere, or the search button. Mounted on first use, then kept.
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchUsed, setSearchUsed] = useState(false);
+  const openSearch = useCallback(() => {
+    setSearchUsed(true);
+    setSearchOpen(true);
+  }, []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openSearch();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openSearch]);
+  const onSelect = useCallback(
+    (result: SearchResult) => {
+      setSearchOpen(false);
+      void router.navigate({ href: result.href });
+    },
+    [router],
+  );
+  // Close the search on any navigation (the platform back button included).
+  const lastPath = useRef(pathname);
+  useEffect(() => {
+    if (lastPath.current !== pathname) setSearchOpen(false);
+    lastPath.current = pathname;
+  }, [pathname]);
+
+  const scrollToTop = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }, []);
+
+  const menuItems = shellNav.menu.map((e) => toItem(e, entryCurrent(e, place)));
+  const tabs: ShellNavItem[] = shellNav.sections.map((s) => ({
+    id: s.id,
+    label: s.label,
+    href: tabHref(s, lastVisited.current),
+    icon: <Icon name={s.icon} />,
+    current: tabCurrent(s, place),
+  }));
+  const rail: ShellNavItem[] = shellNav.sections.map((s) => ({
+    id: s.id,
+    label: s.label,
+    href: tabHref(s, lastVisited.current),
+    icon: <Icon name={s.icon} />,
+    current: railCurrent(s, place),
+    children: railChildren(s).map((e) => toItem(e, entryCurrent(e, place))),
+  }));
+  const subNavSection = place.section && hasSubNav(place.section) ? place.section : undefined;
+
   return (
-    <div data-target={buildTarget} className="min-h-dvh bg-bg text-ink md:flex">
-      <header className="bg-surface px-3 pt-[max(1rem,env(safe-area-inset-top))] pb-3 md:min-h-dvh md:w-64 md:shrink-0">
-        <p className="px-3 pb-3 text-lg font-semibold">Deutsch-Trainer</p>
-        <nav aria-label="Hauptnavigation" className="space-y-1 md:space-y-4">
-          <NavList items={nav.tab} />
-          <NavList items={nav.rail} />
-          <NavList items={nav.menu} />
-        </nav>
-      </header>
-      <main className="min-w-0 flex-1 pb-[env(safe-area-inset-bottom)]">{children}</main>
-    </div>
+    <AppChromeContext.Provider value={chrome}>
+      <div
+        data-target={buildTarget}
+        data-layout={session ? "session" : desktop ? "rail" : "tabs"}
+        className="min-h-dvh bg-bg text-ink lg:flex"
+      >
+        <SkipLink targetId={MAIN_ID} />
+        {!session && desktop && (
+          <NavRail
+            items={rail}
+            header={
+              <>
+                <BrandLink />
+                <SearchButton variant="field" onPress={openSearch} apple={isApple()} />
+                <OfflineBadge offline={!online} className="self-start" />
+              </>
+            }
+            footer={
+              <>
+                <DailyStatus goal={status.goal} streakDays={status.streakDays} variant="row" className="px-2" />
+                <ProfileMenu items={menuItems} variant="row" />
+              </>
+            }
+          />
+        )}
+        {!session && !desktop && (
+          <>
+            <AppHeader
+              start={<BrandLink name="sm" />}
+              end={
+                <>
+                  <OfflineBadge offline={!online} className="mr-1" />
+                  <SearchButton onPress={openSearch} />
+                  <DailyStatus goal={status.goal} streakDays={status.streakDays} className="px-1" />
+                  <ProfileMenu items={menuItems} />
+                </>
+              }
+            />
+            {subNavSection && (
+              <SubNav
+                label={subNavSection.label}
+                items={subNavSection.entries.map((e) => toItem(e, entryCurrent(e, place)))}
+              />
+            )}
+          </>
+        )}
+        <main
+          id={MAIN_ID}
+          tabIndex={-1}
+          className="min-w-0 flex-1 pb-[calc(var(--app-bottom-inset,0px)+env(safe-area-inset-bottom))] focus-visible:outline-none"
+        >
+          {children}
+        </main>
+        {!session && !desktop && <TabBar items={tabs} onReselect={(item) => item.href === pathname && scrollToTop()} />}
+        <ToastRegion />
+        {buildTarget === "web" && (
+          <Suspense fallback={null}>
+            <PwaPrompts session={session} />
+          </Suspense>
+        )}
+        {searchUsed && (
+          <Suspense fallback={null}>
+            <GlobalSearch
+              isOpen={searchOpen}
+              onOpenChange={setSearchOpen}
+              sources={search}
+              pages={shellNav}
+              onSelect={onSelect}
+            />
+          </Suspense>
+        )}
+      </div>
+    </AppChromeContext.Provider>
   );
 }

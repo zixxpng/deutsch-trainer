@@ -90,6 +90,47 @@ Template:
 - Additive or breaking: additive
 - Decision: pending
 
+## CCR-007: Abort signal, response headers and body stream for `NativeBridge.fetch`
+- Requested by: WS-09, 2026-10-19
+- Change: `NativeBridge.fetch` init gains `signal?: AbortSignal`; the response gains
+  `headers: { get(name: string): string | null }` and `body: ReadableStream<Uint8Array> | null` (null where the platform
+  can't stream).
+- Why: streamed AI replies (SSE, Ollama's NDJSON) need the body as a stream, rate-limit handling needs `retry-after`,
+  and "Stopp" in role-play needs abort. With v1 the adapters can only read the whole reply at once.
+- Workaround until decided: `@dt/platform` exports `WebNativeBridge` / `BridgeFetchInit` / `BridgeResponse` with these
+  fields (implemented by `createWebNativeBridge`); the `@dt/ai` adapters treat them as optional and fall back to
+  `text()` without incremental streaming.
+- Affected workstreams: WS-09 (the Tauri bridge in 9b implements the same fields), WS-04 (streaming, stop), WS-05 and
+  WS-06 (may read headers such as ETag)
+- Additive or breaking: additive
+- Decision: pending
+
+## CCR-008: `"gemini"` as an `AIProviderConfig.kind`
+- Requested by: WS-09, 2026-10-19
+- Change: `AIProviderConfig.kind` gains `"gemini"` (and the id comment lists `"gemini"`).
+- Why: owner decision 1 makes Gemini the default provider, and `GeminiClient` uses Gemini's native API (streaming,
+  JSON Schema output), but the kind union only knows `"openai-compatible" | "ollama" | "claude-sample" | "chrome-translator"`.
+- Workaround until decided: `configFromPreset("gemini")` reports kind `"openai-compatible"` (Gemini also serves that API)
+  and `createAIClient` routes the reserved id `"gemini"` to `GeminiClient`. After the change, only the preset and the
+  router change in `@dt/ai`.
+- Affected workstreams: WS-09 (presets, setup screen), WS-04 and WS-03 only if they switch on `kind` (they shouldn't need to)
+- Additive or breaking: additive
+- Decision: pending
+
+## CCR-010: Let a feature name its navigation section
+- Requested by: WS-01, 2026-10-20
+- Change: `FeatureManifest.nav` gains an optional `section?: "heute" | "kurs" | "ueben" | "medien" | "sprechen" | "profil"`
+  (the brief's information architecture), and `placement` is documented as a hint only. Optional
+  `subLabel?: string` for the label inside the section's sub-navigation (e.g. "Training" for Üben's start page).
+- Why: the shell groups the 12 features into five tabs plus the Profil menu (Üben = Training, Karteikarten, Prüfung,
+  Grammatik; Medien = Lesen, Hören). `nav.placement` ("tab" | "rail" | "menu") cannot say that, and today's values
+  contradict it (Grammatik and Karteikarten say "tab", Sprechen says "rail"). Until then the grouping is derived from
+  feature ids in `apps/web/src/app/ia.ts`; unknown features fall back to the Profil menu so nothing is unreachable,
+  but a new feature cannot choose its section without editing the shell.
+- Affected workstreams: WS-01 (reads it in `ia.ts`), every feature lane (may set it; nothing breaks if they don't)
+- Additive or breaking: additive
+- Decision: pending
+
 ## CCR-020: Options on the rewrite exercise
 - Requested by: WS-02 (lane 2b), 2026-10-20
 - Change: additive optional field on `Exercise` kind `"rewrite"`: `options?: string[]` (choices for the choose
@@ -151,5 +192,19 @@ Template:
 - Workaround until decided: `@dt/grader` reads these fields when present (its exported `GradeContext` type adds the
   context fields; `createGrader({ swissSpelling })` sets the default). Callers using only v1 fields keep working.
 - Affected workstreams: WS-02 (Üben player passes context, mode, time), WS-07 (typed cards), WS-10 (exams)
+- Additive or breaking: additive
+- Decision: pending
+
+## CCR-040: Optional adjective comparison and proper-noun flag on `LexEntry`, `LexEntrySchema` in core
+- Requested by: WS-12, 2026-10-19 (WS-12 numbers CCRs in its lane range CCR-040 to CCR-049)
+- Change: additive optional fields on `LexEntry`: `comparison?: { comparative: string; superlative: string }` (adjectives
+  and adverbs, e.g. "größer", "am größten") and `proper?: boolean` (proper nouns such as "Berlin"); export a
+  `LexEntrySchema` from `@dt/core` (today `LexEntryDataSchema` lives in `@dt/lexicon/format` with a compile-time parity
+  check against the contract type).
+- Why: the WordPopover (12.5) and WS-07 adjective cards need the comparison forms, which Wiktionary provides but
+  `LexEntry` cannot hold; proper nouns currently become `pos: "noun"` without level, indistinguishable from common nouns.
+  Workaround until decided: comparison forms are only in the inflection index (lookup of "größer" works, display does
+  not); proper nouns are nouns without rank or level; plural-only nouns have no gender and `plural` equal to the lemma.
+- Affected workstreams: WS-12, WS-07 (adjective cards), WS-05 (glossary)
 - Additive or breaking: additive
 - Decision: pending
