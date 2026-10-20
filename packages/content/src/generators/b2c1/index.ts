@@ -12,6 +12,7 @@ export {
   GENERATOR_SOURCE,
   answerText,
   exerciseId,
+  exerciseSchemaProblems,
   kasusExercise,
   legacyModes,
   legacyText,
@@ -38,6 +39,7 @@ export {
   kasusSlots,
   kasusSpot,
   kasusTokens,
+  mineItem,
 } from "./kasus.js";
 export { type VocItem, type VocabSourceEntry, VocabPools, toVocItem } from "./vocab.js";
 export {

@@ -15,7 +15,7 @@
 // tracked for spaced repetition). Options keep the legacy order (answer first, distractors shuffled); views shuffle
 // them for display, as legacy `renderItem` did.
 
-import type { Exercise, Level, PresentationMode, Skill, SourceRef } from "@dt/core";
+import { type Exercise, ExerciseSchema, type Level, type PresentationMode, type Skill, type SourceRef } from "@dt/core";
 import { htmlToText } from "../../html.js";
 import type { KasusPhraseData } from "./kasus.js";
 import type { GapItem, McItem, RawItem, TilesItem } from "./types.js";
@@ -40,7 +40,8 @@ const MEANING =
 export function legacyModes(it: RawItem): LegacyMode[] {
   if (it.t === "tl") return ["tl"];
   if (it.t === "gap") return ["type"];
-  if (!it.a) return ["mc"];
+  // the pronoun deck (legacy pronNew) is choose-only; modesFor never saw it
+  if (!it.a || it.bank === "pron") return ["mc"];
   if (it.noType) return ["mc"];
   if (MEANING.test(it.q || "") || it.o.length < 4 || it.a === "–") return ["mc"];
   const gap = /___/.test(it.s || "");
@@ -167,6 +168,12 @@ export function kasusExercise(phrase: KasusPhraseData, key: string, meta: Exerci
     kind: "kasus",
     phrase: { ...phrase },
   };
+}
+
+/** Problems of a value against the @dt/core `ExerciseSchema` ("<path>: <message>"); [] when valid. */
+export function exerciseSchemaProblems(value: unknown): string[] {
+  const result = ExerciseSchema.safeParse(value);
+  return result.success ? [] : result.error.issues.map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`);
 }
 
 /** The answer of a choice or gap exercise as one string (legacy `a`: gap parts joined by " … "). */

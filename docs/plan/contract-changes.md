@@ -89,3 +89,35 @@ Template:
 - Affected workstreams: WS-02 (Kurs view), WS-07 (plural cards), WS-08 (beginner chapters use the same shape), WS-12
 - Additive or breaking: additive
 - Decision: pending
+
+## CCR-020: Options on the rewrite exercise
+- Requested by: WS-02 (lane 2b), 2026-10-20
+- Change: additive optional field on `Exercise` kind `"rewrite"`: `options?: string[]` (choices for the choose
+  presentation; the first model answer is among them). Zod: the same on `ExerciseRewriteSchema`.
+- Why: legacy full-sentence items (12 topics: nvtk, nvkf, nvpe, subjobj, mf, infz, modpart, kondc1, rede, …; 2,916 of the
+  37,500 draws in the parity run)
+  start in the choose mode and move on to writing the whole sentence as the learner improves. v1 `rewrite` cannot
+  hold the options, so mapping them to `rewrite` (as the WS-02 brief says) would drop the choose mode and make
+  beginners write whole sentences at once.
+- Workaround until decided: these items are `choice` exercises with the tags `mode:write` and `full`;
+  `rewriteView(ex)` in `@dt/content` returns the rewrite form (original, instruction as legacy `writeQ`, models) for
+  the grader's `GradeTask` `rewrite`. Once approved they become `rewrite` with `options` (one mapping change).
+- Affected workstreams: WS-02 (lanes 2b, 2c, 2d), WS-03 (rewrite grading), WS-08
+- Additive or breaking: additive
+- Decision: pending
+
+## CCR-021: Real shape of KasusPhrase
+- Requested by: WS-02 (lane 2b), 2026-10-20 (follow-up announced in CCR-002)
+- Change: replace the placeholder `KasusPhrase = Record<string, unknown>` with the ported phrase data
+  (`KasusPhraseData` in `packages/content/src/generators/b2c1/kasus.ts`): `template`, `context`, `contextLabel`,
+  `case`, `caseName`, `trigger`, `sentence` (with "___"), `leading`, `noun`, `number`, `determiner`, `genderIndex`,
+  `adjective`, `adjectiveEnding { e, mode }`, `words` (accepted phrases as words of parts `{ t, h? }`), `answers`,
+  `roles`, `nounWhy`, `solution`, `slots` (tap mode), `tokens` (spot mode), `chain` (five-step explanation `{ k, v, r? }`),
+  `spoken?`, `hints { determiner, adjective, noun, plural, gender }`. All plain text. Zod schema to match.
+- Why: the Kasus modes (tap, type, case, spot, speak) need these fields; with the placeholder every consumer has to
+  cast. The shape is checked against the legacy engine by the parity harness (1,700 phrases identical).
+- Workaround until decided: `kind: "kasus"` exercises carry the data in `phrase` (valid under the placeholder);
+  consumers import the `KasusPhraseData` type from `@dt/content`.
+- Affected workstreams: WS-02 (lanes 2c, 2d)
+- Additive or breaking: breaking only for the placeholder type (no released data uses it)
+- Decision: pending

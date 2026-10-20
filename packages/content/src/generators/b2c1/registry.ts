@@ -2,11 +2,11 @@
 // Ids (lane 2a's scheme): "bank:<bank id>", "vocab:<scope>", otherwise the legacy function name. The two topics with
 // their own engine have no generators in topics.json (`special`); their generators are listed in SPECIAL_GENERATORS.
 
-import type { Exercise, Generator, Level, Rng, Skill } from "@dt/core";
+import { type Exercise, type Generator, type Level, type Rng, type Skill, createRng } from "@dt/core";
 import { bankDraw, bankItem } from "./bank.js";
 import { BANKS, gPron, pronounItem } from "./banks.js";
 import { type ExerciseMeta, kasusExercise, toExercise } from "./exercise.js";
-import { DEFAULT_KASUS_SETTINGS, type KasusSettings, gMine, genKasus, kasusKey } from "./kasus.js";
+import { DEFAULT_KASUS_SETTINGS, type KasusSettings, gMine, genKasus, kasusKey, mineItem } from "./kasus.js";
 import {
   gDaWo,
   gIQ,
@@ -145,6 +145,10 @@ export interface GeneratorSet {
   draw(topicId: string, rng: Rng): Exercise;
   /** The raw legacy-shaped item of a non-Kasus generator (parity harness and QA). */
   raw(id: string, rng: Rng): RawItem;
+  /** `count` topic draws from `createRng(seed)` (QA, tests). */
+  sample(topicId: string, count: number, seed: string): Exercise[];
+  /** Every row of a bank-like generator (`byIndex`), in order; [] for other generators. */
+  rows(id: string, seed: string): Exercise[];
 }
 
 const skillOf = (topic: TopicInput): Skill => (topic.category === "wo" ? "wortschatz" : "grammatik");
@@ -165,6 +169,7 @@ function rawGenerator(id: string, pools: VocabPools): RawGenerator | null {
 
 function byIndexOf(id: string): ((i: number, rng: Rng) => RawItem | null) | null {
   if (id === PRONOUN_DECK) return (i) => pronounItem(i);
+  if (id === KASUS_MINE) return (i) => mineItem(i);
   if (!id.startsWith("bank:")) return null;
   const bank = BANKS[id.slice(5)];
   return bank ? (i, rng) => bankItem(bank, i, rng) : null;
@@ -224,22 +229,38 @@ export function createGenerators(input: GeneratorSetInput): GeneratorSet {
   }
 
   const get = (id: string) => generators.get(id);
+  const draw = (topicId: string, rng: Rng): Exercise => {
+    const list = drawLists.get(topicId);
+    if (!list || list.length === 0) throw new Error(`topic ${topicId} has no generators`);
+    const g = get(rng.pick(list));
+    if (!g) throw new Error(`topic ${topicId}: generator missing`);
+    return g.make(rng);
+  };
   return {
     decks,
     generators,
     get,
     drawList: (topicId) => drawLists.get(topicId) ?? [],
-    draw(topicId, rng) {
-      const list = drawLists.get(topicId);
-      if (!list || list.length === 0) throw new Error(`topic ${topicId} has no generators`);
-      const g = get(rng.pick(list));
-      if (!g) throw new Error(`topic ${topicId}: generator missing`);
-      return g.make(rng);
-    },
+    draw,
     raw(id, rng) {
       const raw = raws.get(id);
       if (!raw) throw new Error(`no raw generator ${id}`);
       return raw({ rng, decks });
+    },
+    sample(topicId, count, seed) {
+      const rng = createRng(seed);
+      return Array.from({ length: count }, () => draw(topicId, rng));
+    },
+    rows(id, seed) {
+      const g = get(id);
+      if (!g?.byIndex) return [];
+      const rng = createRng(seed);
+      const out: Exercise[] = [];
+      for (let i = 0; ; i++) {
+        const ex = g.byIndex(i, rng);
+        if (!ex) return out;
+        out.push(ex);
+      }
     },
   };
 }

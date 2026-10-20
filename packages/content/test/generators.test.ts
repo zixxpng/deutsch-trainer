@@ -225,6 +225,19 @@ describe("registry", () => {
     }
   });
 
+  it("keeps the pronoun deck choose-only and lists every row of both decks", () => {
+    const pron = set.rows(PRONOUN_DECK, "r");
+    expect(pron.length).toBe(36);
+    for (const ex of pron) {
+      expect(ex.kind).toBe("choice");
+      expect(ex.tags).toEqual(["mode:choose", "bank:pron"]);
+    }
+    expect(set.rows(KASUS_MINE, "r").map((ex) => ex.key)).toEqual(
+      Array.from({ length: set.rows(KASUS_MINE, "r").length }, (_, i) => `mine#${i}`),
+    );
+    expect(set.rows("gPrt", "r")).toEqual([]);
+  });
+
   it("rejects unknown generator ids and generators shared between topics", () => {
     const topic = { id: "x", level: "B2", category: "kw", generators: ["gNope"] } as const;
     expect(() => createGenerators({ topics: [topic], vocabulary: [] })).toThrow(/unknown generator gNope/);

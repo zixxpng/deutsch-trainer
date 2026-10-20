@@ -1,0 +1,47 @@
+{
+  "entries": [
+    {
+      "rule": "key-conflict",
+      "keyPattern": "^(prt|perfA|perfT|perfP|plusq|fut2|fut1|k2a|k2m|k2p|k2mod|mp|br|mz|zu|zup)\\|",
+      "reason": "Legacy keys of generated verb items leave out parts of the sentence (perfP has no subject; prt and plusq use the person number, so 'Lisa' and 'Imane' share a key). The keys must stay as they are so imported progress keeps matching; the variants share one review entry, which is harmless.",
+      "action": "accept"
+    },
+    {
+      "rule": "key-conflict",
+      "keyPattern": "^(nsc|ka)\\d+$",
+      "reason": "gNSconn and gKA key a deck row, but pick the answer at random among connectors of the same meaning (weil/da, Deshalb/Deswegen/Daher/Folglich …), so one key shows different answers. Goes away with the fix proposed for ambiguous-typed-answer below.",
+      "action": "fix-in-content"
+    },
+    {
+      "rule": "ambiguous-typed-answer",
+      "topic": "ns",
+      "reason": "Legacy issue: gNSconn draws one of the synonymous connectors (weil/da, wenn/falls, seit/seitdem) as the answer; in the type mode the other, equally correct one is marked wrong (the learner can only override with 'Meine Antwort stimmt auch'). Proposed fix: accept every connector of NSC[relation] as a typed answer (gap answers list) while keeping the drawn one as the model answer. It changes graded behaviour, so it needs the coordinator's go-ahead.",
+      "action": "fix-in-content"
+    },
+    {
+      "rule": "ambiguous-typed-answer",
+      "topic": "ka",
+      "reason": "Legacy issue, same as for ns: gKA draws one adverb of KAC[relation] (Deshalb/Deswegen/Daher/Folglich, Trotzdem/Dennoch, Sonst/Andernfalls …); a typed synonym is marked wrong. Proposed fix: accept every adverb of the relation as a typed answer.",
+      "action": "fix-in-content"
+    },
+    {
+      "rule": "duplicate-item",
+      "topic": "mf",
+      "reason": "gMF keys use the person noun; when the person is a pronoun ('ihm', 'ihr') different nouns give the same sentence. Same exercise twice in the review queue at worst; keys must stay stable.",
+      "action": "accept"
+    },
+    {
+      "rule": "options-indistinguishable",
+      "topic": "pron",
+      "reason": "Capitalisation is the point of these items (Ihnen/ihnen, Ihre/ihre: Sie-form vs. sie). The pronoun deck is choose-only, so typing never compares the options.",
+      "action": "accept"
+    },
+    {
+      "rule": "options-indistinguishable",
+      "topic": "nvpe",
+      "keys": ["nvpe#0"],
+      "reason": "The distractor differs from the answer only in the comma position (comma placement is tested in the choose mode). The write mode is self-assessed against the model answer, so the normalised equality does not grade anything wrongly.",
+      "action": "accept"
+    }
+  ]
+}

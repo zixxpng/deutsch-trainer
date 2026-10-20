@@ -472,10 +472,10 @@ export function genKasus(rng: Rng, options: KasusGenOptions = {}): KasusPhraseDa
 
 // ---------- "Meine Fehler" (legacy mineNew): typed gap items from the owner's own error log ----------
 
-export function gMine({ rng, decks }: GenContext): GapItem {
-  const i = decks.next("mine", MINE.length, rng);
+/** The "Meine Fehler" item at row `i`, or null. */
+export function mineItem(i: number): GapItem | null {
   const row = MINE[i];
-  if (!row) throw new Error(`MINE ${i} missing`);
+  if (!row) return null;
   const [raw, accepted, ex] = row;
   const m = /\(([^)]*)\)\s*$/.exec(raw);
   const item: GapItem = {
@@ -489,5 +489,12 @@ export function gMine({ rng, decks }: GenContext): GapItem {
     bi: i,
   };
   if (m?.[1] !== undefined) item.h = m[1];
+  return item;
+}
+
+export function gMine({ rng, decks }: GenContext): GapItem {
+  const i = decks.next("mine", MINE.length, rng);
+  const item = mineItem(i);
+  if (!item) throw new Error(`MINE ${i} missing`);
   return item;
 }

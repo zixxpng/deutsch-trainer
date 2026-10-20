@@ -12,8 +12,22 @@ content:check found 1 problem(s) in 1 file(s):
 ```
 
 Files outside the compiled folders (`listening/`, `decks/` …) are only checked for JSON syntax. Use
-`--content <dir>` to check another folder. The QA rules over generated items (task 2.8: duplicates, missing
-explanations, ambiguous answers, level fit) come with the ported generators.
+`--content <dir>` to check another folder.
+
+## Content QA over generated exercises (task 2.8)
+
+After the schema check passes, `content:check` generates 300 seeded draws for every topic plus every row of every bank,
+the pronoun deck and "Meine Fehler" (about 23,600 exercises; about 1.5 s) and runs the rules in `src/qa/rules.ts`:
+schema, empty prompt or explanation, unfilled placeholders, empty answers, answer not among the options, duplicate or
+too few options, options that typed answers cannot tell apart, gap counts, tiles, Kasus slots, unbalanced German quotes,
+sentences too long for the level, key conflicts, duplicate exercises and ambiguous typed answers (the same gap with
+different answers). It writes [`report/qa-report.md`](report/qa-report.md) and `report/qa-report.json` (deterministic,
+only for the repository's own content; a test fails if they are out of date).
+
+Severe findings fail the check unless [`allowlist.json`](allowlist.json) lists them; every entry needs a `reason` and
+an `action` (`accept`, `fix-in-content`, `ask-owner`) and matches by `rule`, optional `topic`, exact `keys` or a
+`keyPattern`. Warnings never fail; reviewed ones are listed too, so "open" in the report means "not reviewed yet".
+Entries that match nothing are reported as stale. Options: `--items <n>` (draws per topic), `--no-write`.
 
 Runs with Node's built-in type stripping (Node 22.18+ or 24) through `@dt/content/ts-hooks`, so keep to erasable
 TypeScript syntax.
