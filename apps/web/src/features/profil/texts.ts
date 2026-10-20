@@ -51,7 +51,7 @@ export const T = {
     helper: "Erklärungen zusätzlich auf",
     helperHint: "Weitere Sprachen kommen später.",
     minutes: "Minuten pro Tag",
-    minutesUnit: (n: number) => `${n} Min.`,
+    minutesUnit: (n: number) => `${n}`,
     display: "Darstellung",
     displayLead: "Schriftgröße, Kontrast und helles oder dunkles Design.",
     displaySoon: "Diese Einstellungen kommen bald.",

@@ -208,3 +208,17 @@ Template:
 - Affected workstreams: WS-12, WS-07 (adjective cards), WS-05 (glossary)
 - Additive or breaking: additive
 - Decision: pending
+
+## CCR-050: Learner profile schema in `@dt/core`
+- Requested by: WS-09, 2026-10-20
+- Change: add `LearnerProfile` and `LearnerProfileSchema` (`version: 1`, `level: Level | null`, `goals: ("alltag" |
+  "beruf" | "studium" | "pruefung")[]`, `interests: string[]`, `helperLang: HelperLang | null`, `dailyMinutes: number`)
+  plus the setting key `"learner.profile"` and the interest ids (`INTERESTS`) to `@dt/core`.
+- Why: Profil (WS-09) and onboarding (WS-10) write the profile; Heute's `PlanContext` (level, minutes, interests),
+  Lesen (WS-05) and Hören (WS-06, "Dein Thema") read it. Features should not import each other.
+- Workaround until decided: the schema and constants live in `apps/web/src/platform/profile.ts`, exported from
+  `apps/web/src/platform/index.ts`; after approval they move to core and that file re-exports them.
+- Affected workstreams: WS-09, WS-10, WS-05, WS-06
+- Additive or breaking: additive
+- Decision: pending
+

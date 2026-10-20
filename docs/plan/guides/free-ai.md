@@ -120,3 +120,21 @@ one-click connect uses OAuth PKCE (verifier in session storage, exchange on retu
 Verification: contract and response tests use **documentation-based fixtures** (`packages/ai/test/fixtures/README.md`);
 nothing has been checked against a live provider yet. Gate 1 needs one local (Ollama or LM Studio) and one free cloud
 provider (Gemini) tested live with the owner's key.
+
+## 8. Setup screen and translate task (WS-09 tasks 9.4, October 2026)
+
+- **Profil → KI einrichten** (`apps/web/src/features/profil/AISetupPage.tsx`, copy in `texts.ts`): "Ohne KI",
+  "Auf diesem Computer" (Ollama or LM Studio; shows `OLLAMA_ORIGINS=<this origin> ollama serve`), "OpenRouter"
+  (one-click PKCE connect; in the single file, where no redirect can come back, a pasted key instead), "Eigener
+  Schlüssel" (`presetsFor(target)` without local and OpenRouter: Gemini and custom in the web build; Groq, Cerebras,
+  Mistral only in the apps). "Verbindung testen" lists the provider's models (no generation quota used); saving tests
+  first, so a rejected key is never stored. Limits are shown as "laut Anbieter, Stand Oktober 2026" from section 2;
+  the Gemini text says the figures are unconfirmed. The privacy note from section 4 is always shown.
+- Keys go only through `KeyVault` (IndexedDB `secrets`), never into settings, logs or backups unless "Mit
+  KI-Schlüsseln" is ticked; "Schlüssel entfernen" deletes the key at once. After a restore without keys the screen
+  says the key is missing on this device.
+- `translate` task (`packages/ai/src/tasks/translate.ts`, prompt `packages/ai/prompts/translate/v1.ts`): cache,
+  Chrome's on-device Translator, then the active provider with a validated JSON answer; no translator → AIError
+  `not_configured` and the feature shows German only. App wiring: `translateText()` in `apps/web/src/platform/ai.ts`.
+- All of it is tested with mocked providers (Playwright `e2e/profil.spec.ts`); nothing was checked against a live
+  provider.

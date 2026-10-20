@@ -48,6 +48,13 @@ function dumpDb(page: Page): Promise<DbDump> {
   });
 }
 
+/** OptionCards are labels around a visually hidden radio: tap the card, as a learner does. */
+const pickOption = (page: Page, name: RegExp, role: "radio" | "switch" = "radio") =>
+  page
+    .locator("label")
+    .filter({ has: page.getByRole(role, { name }) })
+    .click();
+
 const h1 = (page: Page, name: string) => page.getByRole("heading", { level: 1, name });
 
 async function openData(page: Page) {
@@ -87,7 +94,7 @@ test.describe("Profil", () => {
     const level = page.getByRole("radiogroup", { name: "Niveau" });
     await level.getByRole("radio", { name: "B1" }).click();
     await page.getByRole("toolbar", { name: "Ziele" }).getByRole("button", { name: "Beruf" }).click();
-    await page.getByRole("radiogroup", { name: "Minuten pro Tag" }).getByRole("radio", { name: "20 Min." }).click();
+    await page.getByRole("radiogroup", { name: "Minuten pro Tag" }).getByRole("radio", { name: "20" }).click();
     await page.getByRole("toolbar", { name: "Interessen" }).getByRole("button", { name: "Technik" }).click();
     await expect(page.locator('[data-slot="comfort-settings"]')).toBeVisible();
 
@@ -279,7 +286,7 @@ test.describe("KI einrichten", () => {
     const started = Date.now();
     await page.goto("/profil/ki");
     await expect(h1(page, "KI einrichten")).toBeVisible();
-    await page.getByRole("radio", { name: /OpenRouter/ }).click(); // tap 1
+    await pickOption(page, /OpenRouter/); // tap 1
     await page.getByRole("button", { name: "Mit OpenRouter verbinden" }).click(); // tap 2
     await expect(page).toHaveURL(/openrouter\.ai\/auth/);
     await page.getByRole("link", { name: "Zulassen" }).click(); // tap 3, on openrouter.ai
@@ -305,7 +312,7 @@ test.describe("KI einrichten", () => {
     await openData(page);
     const plain = await downloadBackup(page);
     expect(plain.text).not.toContain("sk-or-v1-mocked-learner-key");
-    await page.getByRole("switch", { name: /Mit KI-Schlüsseln/ }).click();
+    await pickOption(page, /Mit KI-Schlüsseln/, "switch");
     const withKeys = await downloadBackup(page);
     expect(JSON.parse(withKeys.text).keys).toEqual({ "ai.key.openrouter": "sk-or-v1-mocked-learner-key" });
 
@@ -341,7 +348,7 @@ test.describe("KI einrichten", () => {
     });
 
     await page.goto("/profil/ki");
-    await page.getByRole("radio", { name: /Eigener Schlüssel/ }).click();
+    await pickOption(page, /Eigener Schlüssel/);
     await expect(page.getByLabel("Anbieter")).toHaveValue("gemini");
     await expect(page.getByText(/Laut Anbieter je nach Modell begrenzt/)).toBeVisible();
     await expect(page.getByText(/Wenn du einen Online-Anbieter nutzt/)).toBeVisible();
@@ -365,7 +372,7 @@ test.describe("KI einrichten", () => {
     expect(ai.active).toBe("gemini");
     expect(ai.providers[0]).toMatchObject({ id: "gemini", model: "gemini-3.8-flash", keyRef: "ai.key.gemini" });
 
-    await page.getByRole("radio", { name: /Ohne KI/ }).click();
+    await pickOption(page, /Ohne KI/);
     await page.getByRole("button", { name: "Ohne KI lernen" }).click();
     await expect(page.getByText("Du lernst jetzt ohne KI.")).toBeVisible();
   });
@@ -375,7 +382,7 @@ test.describe("KI einrichten", () => {
       json(route, 200, { models: [{ name: "gemma3:12b", size: 8_100_000_000, details: { parameter_size: "12B" } }] }),
     );
     await page.goto("/profil/ki");
-    await page.getByRole("radio", { name: /Auf diesem Computer/ }).click();
+    await pickOption(page, /Auf diesem Computer/);
     await expect(page.getByText(/OLLAMA_ORIGINS=http:\/\/localhost:\d+ ollama serve/)).toBeVisible();
     await page.getByRole("button", { name: "Verbindung testen" }).click();
     await expect(page.getByText("Verbindung klappt. 1 Modell gefunden.")).toBeVisible();
@@ -415,8 +422,10 @@ test("capture Profil screenshots", async ({ page }, testInfo) => {
     }
   }
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/profil/ki");
-  await page.getByRole("radio", { name: /OpenRouter/ }).click();
+  await pickOption(page, /OpenRouter/);
+  await page.setViewportSize({ width: 390, height: await page.evaluate(() => document.documentElement.scrollHeight) });
   await page.screenshot({
     path: `${outDir}/profil-ki-openrouter-390-light.png`,
     fullPage: true,
