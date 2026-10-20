@@ -1,4 +1,5 @@
-// Placeholder shell from WS-00. WS-01 replaces it with the real shell (bottom tabs on phones, rail on desktop).
+// Placeholder shell from WS-00, styled with the WS-01 tokens. Lane 1b (task 1.3) replaces it with the real shell
+// (bottom tabs on phones, rail on desktop).
 
 import { Link } from "@tanstack/react-router";
 import {
@@ -45,9 +46,9 @@ function NavList({ items }: { items: NavEntry[] }) {
             <Link
               to={item.href}
               activeOptions={{ exact: item.href === "/" }}
-              className="flex min-h-11 items-center gap-3 rounded-lg px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="flex min-h-touch items-center gap-3 rounded-md px-3 transition-colors duration-fast"
               activeProps={{ className: "bg-hl font-semibold text-hl-ink" }}
-              inactiveProps={{ className: "text-ink-muted hover:bg-surface-2 hover:text-ink" }}
+              inactiveProps={{ className: "text-ink-2 hover:bg-surface-2 hover:text-ink" }}
             >
               <Icon aria-hidden="true" className="size-5 shrink-0" />
               {item.label}
@@ -63,7 +64,7 @@ export function Shell({ nav, children }: { nav: NavGroups; children: ReactNode }
   return (
     <div data-target={buildTarget} className="min-h-dvh bg-bg text-ink md:flex">
       <header className="bg-surface px-3 pt-[max(1rem,env(safe-area-inset-top))] pb-3 md:min-h-dvh md:w-64 md:shrink-0">
-        <p className="px-3 pb-3 text-lg font-semibold">Deutsch-Trainer</p>
+        <p className="px-3 pb-3 text-lg font-bold tracking-tight">Deutsch-Trainer</p>
         <nav aria-label="Hauptnavigation" className="space-y-1 md:space-y-4">
           <NavList items={nav.tab} />
           <NavList items={nav.rail} />

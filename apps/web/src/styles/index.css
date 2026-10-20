@@ -1,0 +1,10 @@
+/*
+ * Entry stylesheet of the web app (WS-01). Tailwind's preflight and utilities, without its default theme: the only
+ * theme is the @dt/ui token set (packages/ui/src/styles/tokens.css, documented in packages/ui/README.md).
+ * Fonts are imported in main.tsx so Vite resolves them from @dt/ui.
+ */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@dt/ui/styles.css";

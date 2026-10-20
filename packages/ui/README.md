@@ -1,5 +1,211 @@
 # @dt/ui
 
-Design system, shell, and reusable UI components.
+Design system of Deutsch-Trainer 2.0: tokens, fonts and (from task 1.2) the shared components.
 
 **Owning workstream:** [WS-01 (Design system, shell, navigation)](../../docs/plan/workstreams/ws-01-design-system.md)
+
+The identity is the legacy "workbook": paper surfaces, ink for actions and text, one highlighter for what matters
+(endings, the answer, the current step). Structure comes from tone steps, not lines. Light is the default; dark is a
+soft slate, never black.
+
+## Using it
+
+The web app's entry stylesheet (`apps/web/src/styles/index.css`) loads Tailwind's preflight and utilities **without
+Tailwind's default theme**, then the tokens:
+
+```css
+@layer theme, base, components, utilities;
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@dt/ui/styles.css"; /* tokens.css + base.css, and @source for this package's components */
+```
+
+```ts
+import "@dt/ui/fonts.css"; // in main.tsx, so Vite resolves the font files from this package
+```
+
+Only the tokens below exist as utilities. `bg-red-500`, `text-gray-600` or `shadow-lg` generate nothing, which keeps
+features on the design system. Standard Tailwind scale names (`text-sm` … `text-4xl`, `rounded-sm` … `rounded-xl`,
+`max-w-3xl`, `md:`) are kept but carry our values. Components never use raw hex values or `dark:`; the tokens switch
+by themselves.
+
+| Export | File | Content |
+| --- | --- | --- |
+| `@dt/ui/styles.css` | `src/styles/index.css` | tokens + element defaults + `@source` for this package |
+| `@dt/ui/tokens.css` | `src/styles/tokens.css` | the token source of truth (`@theme static`, dark and motion overrides, variants, text styles) |
+| `@dt/ui/fonts.css` | `src/styles/fonts.css` | self-hosted fonts, latin + latin-ext, Literata italic |
+| `@dt/ui/fonts-latin.css` | `src/styles/fonts-latin.css` | latin upright faces only, for the single-file build |
+
+## Theme, motion and the settings hooks
+
+| Attribute on `<html>` | Effect |
+| --- | --- |
+| none | light, or dark when the system prefers dark |
+| `data-theme="light"` | light, whatever the system says |
+| `data-theme="dark"` | dark, whatever the system says |
+| `data-motion="reduce"` | reduced motion even if the system does not ask for it |
+
+The comfort settings (task 1.6) only set these attributes: "System / Hell / Dunkel" maps to no attribute / `light` /
+`dark`. `color-scheme` follows, so scrollbars and native controls match. The `dark:`, `motion-reduce:` and
+`motion-safe:` variants honour the attributes too. With reduced motion (system or attribute) every duration token is
+`0ms`, and a safety net in `base.css` stops animations that bypass the tokens.
+
+Font size scaling (task 1.6) can set `font-size` on `<html>`: type, spacing and touch targets are in `rem` and scale
+with it.
+
+## Colour
+
+Utilities: `bg-*`, `text-*`, `border-*`, `outline-*`, `fill-*`, `stroke-*` with the names below, e.g. `bg-surface-2`,
+`text-ink-2`, `border-line-strong`. CSS: `var(--color-surface-2)`.
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `bg` | `#f6f6f3` | `#1d2027` | page (paper) |
+| `surface` | `#ffffff` | `#262a33` | cards, sheets, bars: one step up |
+| `surface-2` | `#efefea` | `#30353f` | controls, insets inside a surface; hover on surface |
+| `surface-3` | `#e3e3dc` | `#3a404c` | pressed, hover on surface-2, progress tracks |
+| `ink` | `#16181d` | `#f0f1f4` | text, primary actions, progress fill |
+| `ink-2` | `#4c515c` | `#bcc2cd` | secondary text, inactive nav |
+| `ink-3` | `#62676f` | `#a3aab6` | hints, placeholders (not on surface-3) |
+| `on-ink` | `#ffffff` | `#1d2027` | text on ink (primary button, selected chip) |
+| `line` | `#d8d8d0` | `#434a57` | decorative dividers only |
+| `line-strong` | `#7a7f88` | `#7d8594` | boundaries of inputs and controls (3:1) |
+| `hl` | `#ffd84a` | `#f0cf55` | the highlighter: endings, the answer, the current step |
+| `hl-ink` | `#14161b` | `#1d2027` | text on `hl` (the only text colour allowed on it) |
+| `hl-soft` | `#fff4c2` | `#453b1c` | a softer highlight: tips, the learner's own chat bubble |
+| `ok` / `ok-soft` / `on-ok` | `#11703d` / `#e0f1e6` / `#ffffff` | `#6fd99d` / `#1d3a2a` / `#1d2027` | correct answers only |
+| `bad` / `bad-soft` / `on-bad` | `#b3261e` / `#fbe6e3` / `#ffffff` | `#ff9a8f` / `#47221e` / `#1d2027` | wrong answers and errors only |
+| `der` / `der-ink` | `#dfe9fb` / `#1f4e96` | `#22324e` / `#a9c8ff` | masculine (blue) |
+| `die` / `die-ink` | `#f6e3f0` / `#8a2b6c` | `#43243b` / `#f4b2de` | feminine (plum) |
+| `das` / `das-ink` | `#dcf0ec` / `#0f6158` | `#183b37` / `#8fdccf` | neuter (teal) |
+| `focus` | `#16181d` | `#f0f1f4` | focus ring (2 px, 2 px offset) |
+| `scrim` | `rgb(16 18 22 / 0.42)` | `rgb(8 9 12 / 0.6)` | behind dialogs and sheets |
+| `shadow` | `rgb(20 22 27 / 0.12)` | `rgb(0 0 0 / 0.36)` | colour of the overlay shadow |
+| `ink-muted` | = `ink-2` | = `ink-2` | deprecated alias from the WS-00 placeholder; removed at Gate 1 |
+
+Rules:
+
+- **Allowed pairs only.** [`contrast-report.md`](contrast-report.md) lists every text/background and control pair with
+  its ratio in both themes. A pair that is not listed is not allowed (e.g. `ink-3` on `surface-3`, `ink-2` on `hl`).
+- **One accent.** `hl` marks what matters; never as decoration, and never as the only signal on a light surface (it is
+  1.3:1 against white): pair it with text or an icon in `hl-ink`.
+- **Green and red only for feedback.** That is why the gender colours are blue, plum and teal rather than the
+  classic blue, red, green.
+- **Gender colours are soft tints behind the article text**, never colour alone: `bg-der text-der-ink` with "der"
+  written out.
+
+## Type
+
+Families: `font-sans` (Atkinson Hyperlegible Next, UI) and `font-serif` (Literata, German texts and examples).
+
+The scale is fluid: the size grows linearly from a 360 px to a 1280 px viewport, inside `rem` bounds.
+
+| Token | 360 px | 1280 px | Line height |
+| --- | --- | --- | --- |
+| `text-xs` | 13 px | 13 px | 1.4 |
+| `text-sm` | 14 px | 15 px | 1.45 |
+| `text-base` | 16 px | 17 px | 1.55 |
+| `text-lg` | 18 px | 19 px | 1.5 |
+| `text-xl` | 20 px | 22 px | 1.3 |
+| `text-2xl` | 22 px | 26 px | 1.25 |
+| `text-3xl` | 26 px | 32 px | 1.15 |
+| `text-4xl` | 30 px | 40 px | 1.1 |
+| `text-sentence` | 21 px | 24 px | 1.5 |
+
+Weights `font-normal` 400, `font-medium` 500, `font-semibold` 600, `font-bold` 700. Tracking `tracking-tighter`
+(-0.02em), `tracking-tight` (-0.01em). Leading `leading-none`, `-tight` 1.15, `-snug` 1.3, `-normal` 1.55, `-relaxed` 1.7.
+
+Text styles set size, weight, leading and tracking together; prefer them over loose combinations:
+
+| Utility | Use |
+| --- | --- |
+| `type-display` | hero number or greeting |
+| `type-title` | page heading (h1) |
+| `type-heading` | section heading (h2) |
+| `type-subheading` | card or group heading (h3) |
+| `type-body`, `type-small` | running text, secondary text |
+| `type-label` | form labels, compact buttons |
+| `type-sentence` | a German sentence in an exercise (serif) |
+| `type-reading` | German reading text (serif, 1.7 leading); combine with `max-w-reader` |
+
+No all-caps eyebrows, no monospace micro-labels.
+
+## Spacing, layout, radii
+
+- Spacing: 4 px steps (`p-1` = 4 px, `gap-4` = 16 px). Named: `touch` = 44 px (`min-h-touch`, `size-touch`) for every
+  touch target; `gutter` = 16 → 32 px fluid page padding (`px-gutter`).
+- Breakpoints: `sm` 640, `md` 768 (tablet), `lg` 1024 (desktop rail), `xl` 1280, `2xl` 1536 px. Mobile first; 360 px
+  must work without horizontal scrolling.
+- Widths: `max-w-reader` (68 characters), `max-w-page` (780 px, a single column), `max-w-wide` (1000 px), plus the
+  standard `max-w-xs` … `max-w-6xl`.
+- Radii: `rounded-xs` 4 px (tags), `-sm` 6 px (chips, small controls), `-md` 10 px (buttons, inputs, options),
+  `-lg` 14 px (cards), `-xl` 18 px (sheets, dialogs), `rounded-full` (pills).
+
+## Elevation
+
+Elevation is tone, not shadow: `bg` (page) → `surface` (card) → `surface-2` (control inside a card) → `surface-3`
+(pressed). Only floating layers get a shadow: `shadow-overlay` for popovers, dialogs, sheets and toasts,
+`shadow-xs` for a raised segment thumb. Dialog backdrops use `bg-scrim`. `backdrop-blur-sm`/`-md` are available for a
+translucent sticky header.
+
+## Motion
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `duration-fast` | 120 ms | hover, press, colour changes |
+| `duration-base` | 180 ms | default for `transition`; small enter animations |
+| `duration-slow` | 280 ms | sheets, dialogs, page transitions |
+| `ease-out` | `cubic-bezier(0.2, 0.7, 0.2, 1)` | things entering (default) |
+| `ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | things leaving |
+| `ease-in-out` | `cubic-bezier(0.45, 0, 0.25, 1)` | things moving on screen |
+| `animate-fade-in`, `animate-fade-out`, `animate-rise-in` | built from the tokens above | enter and exit |
+| `animate-spin`, `animate-pulse` | loaders | stopped by the reduced-motion safety net |
+
+Motion is subtle and purposeful; with reduced motion all durations are 0 (see above). Use `transition` with the
+default duration rather than raw `duration-150`.
+
+## Focus
+
+`:focus-visible` gets a 2 px `focus` outline with a 2 px offset everywhere (`base.css`). Custom controls built on
+React Aria use `data-focus-visible:focus-ring`.
+
+## Fonts
+
+Atkinson Hyperlegible Next (200–800) and Literata (200–900) as variable woff2 files from the
+`@fontsource-variable/*` npm packages, bundled with the app, `font-display: swap`. No request goes to Google Fonts or
+any CDN; the e2e tests fail if one does.
+
+| Build | Faces | Size |
+| --- | --- | --- |
+| web, native apps | latin + latin-ext of both families, Literata italic; each file loads only when a page uses its characters (`unicode-range`) | 34 KB (Atkinson) and 52 KB (Literata) for the latin uprights; 245 KB for all six files |
+| single file | latin uprights of both families, inlined as `data:` URIs (via an alias in `apps/web/vite.singlefile.config.ts`) | about +120 KB in the HTML file (471 KB in total); latin-ext characters fall back to system fonts, italic is synthesised |
+
+German text, „“ quotes, – and € are in the latin subset. Licences: SIL Open Font License 1.1, texts in
+[`fonts/`](fonts/); the shipped CSS keeps the copyright notice. The "Über und Lizenzen" page (WS-09) should list both.
+
+## Tests
+
+`pnpm --filter @dt/ui test` runs `test/tokens.test.ts`, which parses `tokens.css` and fails when:
+
+- a pair in `src/tokens/pairs.ts` falls below WCAG 2.2 AA in light or dark (4.5:1 text, 3:1 focus/controls/fills);
+- the two dark blocks (system and `data-theme`) differ, or a colour token has no dark value;
+- a colour other than the overlays is not opaque hex, or the dark palette contains black;
+- a duration leaves 120–280 ms, reduced motion does not zero it, or an animation ignores the duration tokens;
+- the type scale is out of order, not `rem`-bounded, or body text drops below 16 px;
+- `contrast-report.md` is out of date. After an intended token change run `pnpm --filter @dt/ui test -u`.
+
+The Playwright spec `apps/web/e2e/design-tokens.spec.ts` checks the same rules in the built app: theme switching,
+reduced motion, fonts from the app's own origin and from the offline single-file build.
+
+## From the legacy app
+
+| Legacy (`legacy/src/styles.css`) | Token |
+| --- | --- |
+| `--bg`, `--surface`, `--surface-2`, `--surface-3` | same names |
+| `--ink`, `--ink-2`, `--ink-3`, `--on-ink`, `--line` | same names; `ink-3` slightly darker for 4.5:1 on `surface-2` |
+| `--hl`, `--hl-ink`, `--hl-soft`, `--ok`, `--ok-soft`, `--bad`, `--bad-soft` | same names |
+| `color: #fff` on `.chip.right/.wrong` | `on-ok`, `on-bad` |
+| `--r-s`, `--r-m`, `--r-l`, sheet 18 px | `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl` |
+| `--ease` | `ease-out` |
+| `--sans`, `--serif` | `font-sans`, `font-serif` |
+| new | `line-strong`, `focus`, `der`/`die`/`das`, `scrim`, `shadow`, fluid type, motion durations |

@@ -6,6 +6,10 @@ import { defineBuildTarget } from "./build-target.js";
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), viteSingleFile()],
+  resolve: {
+    // Every font is inlined as a data: URI here, so only the latin upright faces ship (see @dt/ui fonts-latin.css).
+    alias: [{ find: /^@dt\/ui\/fonts\.css$/, replacement: "@dt/ui/fonts-latin.css" }],
+  },
   build: {
     target: "esnext",
     assetsInlineLimit: 100000000,
