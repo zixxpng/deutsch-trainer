@@ -1,0 +1,98 @@
+{
+  "scenarios": [
+    {
+      "id": "b2-9-musik",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-9",
+      "type": "monolog",
+      "title": "Welche Rolle spielt Musik in deinem Leben?",
+      "situation": "Ein Podcast für Deutschlernende sammelt kurze Sprachnachrichten zum Thema „Musik und ich“. Erzähl von dir.",
+      "points": [
+        "Welche Musik hörst du und wann?",
+        "Ein Lied, das dir besonders viel bedeutet, und warum",
+        "Wie wirkt Musik auf dich?",
+        "Spielst du ein Instrument oder würdest du gern eins lernen?"
+      ],
+      "redemittel": ["s_erfahr", "s_gefuehl"],
+      "grammarFocus": "Nominalisierung: das Hören, die Wirkung, beim Lernen, zur Entspannung",
+      "minWords": 90,
+      "model": "Musik begleitet mich eigentlich den ganzen Tag. Beim Lernen höre ich ruhige Klaviermusik ohne Gesang, und zur Entspannung am Abend höre ich arabische Musik, die mich an zu Hause erinnert. Ein Lied, das mir besonders viel bedeutet, ist ein altes Lied von Fairuz, das meine Mutter beim Kochen immer gesungen hat. Wenn ich es höre, bekomme ich jedes Mal Gänsehaut und ein bisschen Heimweh. Ein Instrument spiele ich leider nicht, aber ich würde gern Oud lernen. Vielleicht finde ich ja in Deutschland einen Kurs.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-9-farben",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-9",
+      "type": "monolog",
+      "title": "Farben und ihre Bedeutung",
+      "situation": "In einem Seminar über interkulturelle Kommunikation sollst du erklären, welche Bedeutungen Farben in deinem Land haben und wie Farben auf dich wirken.",
+      "points": [
+        "Welche Farben haben bei dir eine besondere Bedeutung?",
+        "Unterschiede zu Deutschland",
+        "Deine Lieblingsfarbe und ihre Wirkung auf dich",
+        "Wann achtest du bewusst auf Farben?"
+      ],
+      "redemittel": ["w_vergl", "s_meinung"],
+      "grammarFocus": "Vergleiche: im Gegensatz zu, während, genauso wie",
+      "minWords": 90,
+      "model": "In Marokko spielt Grün eine besondere Rolle, weil es die Farbe des Islam ist; man sieht es an vielen Moscheen. Bei Hochzeiten tragen Frauen oft sehr bunte, prächtige Kleider, im Gegensatz zu Deutschland, wo Bräute meistens Weiß tragen. Meine Lieblingsfarbe ist Blau, weil sie mich beruhigt. Mein Zimmer ist deshalb in hellen Blautönen eingerichtet. Bewusst achte ich auf Farben vor allem bei Kleidung für wichtige Termine: Zum Vorstellungsgespräch würde ich nie Grellrot tragen, sondern lieber etwas Dunkles und Schlichtes.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-9-reaktion",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-9",
+      "type": "dialog",
+      "title": "Gefühle zeigen: auf Neuigkeiten reagieren",
+      "situation": "Eine Freundin erzählt dir nacheinander mehrere Neuigkeiten, gute und schlechte. Reagiere jedes Mal passend und mit Gefühl.",
+      "partnerRole": "Die Freundin Elif: erzählt in jeder Nachricht genau eine Neuigkeit (z. B. eine bestandene Prüfung, einen Wohnungsverlust, eine Verlobung, Ärger mit dem Chef) und reagiert auf deine Antwort, bevor sie die nächste erzählt.",
+      "opening": "Du, ich muss dir was erzählen! Ich hab die Stelle bekommen! Die in München, von der ich dir erzählt hatte!",
+      "points": [
+        "Freude, Überraschung, Mitgefühl oder Empörung zeigen",
+        "Modalpartikeln benutzen (ja, doch, aber, denn)",
+        "Nachfragen stellen",
+        "Passend zur Stimmung antworten"
+      ],
+      "redemittel": ["s_gefuehl"],
+      "grammarFocus": "Modalpartikeln: Das ist ja toll! Das ist doch unmöglich! Wie war es denn?",
+      "minWords": 0,
+      "example": "Was? Das ist ja fantastisch! Herzlichen Glückwunsch! Wann fängst du denn an?",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-9-entscheidung",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-9",
+      "type": "text",
+      "title": "E-Mail: Tipps für eine schwierige Entscheidung",
+      "situation": "Deine Freundin Lea kann sich nicht entscheiden: Soll sie ihr sicheres Studium abbrechen und eine Ausbildung als Fotografin machen? Sie bittet dich um Rat.",
+      "points": [
+        "Verständnis zeigen",
+        "Wie sie Vor- und Nachteile abwägen kann",
+        "Deine Meinung oder eigene Erfahrung",
+        "Ermutigender Schluss"
+      ],
+      "redemittel": ["s_rat", "w_brief_a", "w_brief_c"],
+      "grammarFocus": "Ratschläge im Konjunktiv II und Nominalisierung (die Entscheidung, das Abwägen)",
+      "minWords": 130,
+      "model": "Liebe Lea,\ndanke für deine lange Nachricht. Ich kann gut verstehen, dass du hin- und hergerissen bist, so eine Entscheidung trifft man nicht jeden Tag.\nAn deiner Stelle würde ich mir zuerst eine Liste machen: Was spricht für das Studium, was für die Ausbildung? Vielleicht könntest du auch ein Praktikum bei einem Fotografen machen, bevor du dich entscheidest. So merkst du, ob dir der Alltag in diesem Beruf wirklich gefällt.\nIch selbst habe einmal den Studiengang gewechselt und es nie bereut. Wichtig ist, dass du auch auf dein Bauchgefühl hörst. Wenn du beim Fotografieren so glücklich bist, wie du schreibst, ist das ein starkes Argument.\nEgal, wie du dich entscheidest, ich bin für dich da!\nLiebe Grüße\nLina",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    }
+  ]
+}

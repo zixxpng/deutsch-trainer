@@ -1,0 +1,177 @@
+{
+  "group": {
+    "id": "verb",
+    "title": "Verben"
+  },
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  },
+  "pages": [
+    {
+      "id": "r_verg",
+      "group": "verb",
+      "level": "B1",
+      "basis": true,
+      "title": "Vergangenheit: Präteritum, Perfekt, Plusquamperfekt",
+      "keywords": "Präteritum Perfekt Plusquamperfekt Partizip haben sein",
+      "short": "Perfekt im Gespräch und in E-Mails, Präteritum in Texten (und bei sein, haben, Modalverben), Plusquamperfekt für das, was noch früher war.",
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Zeit</th><th>Bildung</th><th>Beispiel</th></tr></thead><tbody><tr><th>Präteritum</th><td>Stamm + te / eigener Stamm</td><td>sie arbeitete, er kam</td></tr><tr><th>Perfekt</th><td>haben/sein + Partizip II</td><td>ich habe gearbeitet, er ist gekommen</td></tr><tr><th>Plusquamperfekt</th><td>hatte/war + Partizip II</td><td>nachdem ich gegessen hatte</td></tr></tbody></table></div><ul class=\"rules\"><li><strong>sein</strong> bei Bewegung von A nach B, bei Zustandsänderung (einschlafen, aufwachen, sterben) und bei sein, bleiben, werden.</li><li><strong>Partizip II:</strong> ge…t / ge…en; trennbar: an<b class=\"e\">ge</b>kommen; kein ge- bei be-, ver-, er-, ent-, zer-, über-, unter- und bei -ieren (verstanden, studiert).</li><li>Unregelmäßig gemischt: kennen – kannte – gekannt, denken – dachte – gedacht, bringen – brachte – gebracht, wissen – wusste – gewusst.</li></ul>",
+      "topicIds": ["prt", "perf", "plusq"]
+    },
+    {
+      "id": "r_futur",
+      "group": "verb",
+      "level": "B1",
+      "basis": true,
+      "title": "Futur I und II",
+      "keywords": "werden Vermutung wohl Zukunft",
+      "short": "Futur I (werden + Infinitiv) für Pläne und Vermutungen über jetzt. Futur II (werden + Partizip II + haben/sein) für Vermutungen über Vergangenes.",
+      "examples": [
+        "Er <b class=\"e\">wird</b> wohl krank <b class=\"e\">sein</b>.",
+        "Sie <b class=\"e\">wird</b> den Zug verpasst <b class=\"e\">haben</b>."
+      ],
+      "bodyHtml": "",
+      "topicIds": ["futur"]
+    },
+    {
+      "id": "r_konj2",
+      "group": "verb",
+      "level": "B2",
+      "title": "Konjunktiv II",
+      "keywords": "würde hätte wäre könnte Wunsch Höflichkeit irreal",
+      "short": "Für Wünsche, höfliche Bitten, Ratschläge, Vermutungen und alles, was nicht real ist.",
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th></th><th>Gegenwart</th><th>Vergangenheit</th></tr></thead><tbody><tr><th>meiste Verben</th><td>würde + Infinitiv: er würde gehen</td><td>hätte/wäre + Partizip II: er wäre gegangen</td></tr><tr><th>eigene Formen</th><td>hätte, wäre, könnte, müsste, dürfte, sollte, wüsste, bräuchte</td><td>—</td></tr><tr><th>mit Modalverb</th><td>sie könnte anrufen</td><td>hätte + Infinitiv + Modalverb: sie hätte anrufen müssen</td></tr></tbody></table></div><ul class=\"exs\"><li><b class=\"e\">Könnten</b> Sie mir bitte helfen? (Bitte)</li><li>An deiner Stelle <b class=\"e\">würde</b> ich früher losfahren. (Rat)</li><li>Wenn ich mehr Zeit <b class=\"e\">hätte</b>, <b class=\"e\">würde</b> ich öfter reisen. (irreal)</li><li>Ich <b class=\"e\">hätte</b> fast den Zug verpasst. (ist nicht passiert)</li></ul>",
+      "topicIds": ["konj2"],
+      "bookChapter": "B2 · Kapitel 6"
+    },
+    {
+      "id": "r_konj1",
+      "group": "verb",
+      "level": "B2",
+      "title": "Konjunktiv I: indirekte Rede",
+      "keywords": "sei habe könne indirekte Rede Nachrichten",
+      "short": "Mit dem Konjunktiv I zeigt man, dass man fremde Worte wiedergibt, typisch in Nachrichten und Fachtexten. Bildung: Infinitivstamm + Endung.",
+      "examples": [
+        "Die Ministerin sagt, die Lage <b class=\"e\">sei</b> stabil.",
+        "Er berichtet, er <b class=\"e\">habe</b> nichts davon gewusst."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th></th><th>sein</th><th>haben</th><th>können</th><th>andere</th></tr></thead><tbody><tr><th>ich</th><td>sei</td><td>habe → hätte</td><td>könne</td><td>sehe → würde sehen</td></tr><tr><th>er/sie/es</th><td>sei</td><td>habe</td><td>könne</td><td>sehe</td></tr><tr><th>wir</th><td>seien</td><td>haben → hätten</td><td>können → könnten</td><td>sehen → würden sehen</td></tr><tr><th>sie/Sie</th><td>seien</td><td>haben → hätten</td><td>können → könnten</td><td>sehen → würden sehen</td></tr></tbody></table></div><p>Sieht der Konjunktiv I aus wie der Indikativ, nimmt man den Konjunktiv II. Vergangenheit: sei/habe + Partizip II.</p><ul class=\"exs\"><li>Der Minister sagt, die Lage <b class=\"e\">sei</b> stabil.</li><li>Die Forscher erklären, sie <b class=\"e\">hätten</b> neue Daten.</li><li>Sie berichtet, sie <b class=\"e\">habe</b> nichts gewusst.</li></ul>",
+      "topicIds": ["konj1"],
+      "bookChapter": "B2 · Kapitel 8"
+    },
+    {
+      "id": "r_passiv",
+      "group": "verb",
+      "level": "B2",
+      "title": "Passiv und Passiversatzformen",
+      "keywords": "werden worden Vorgangspassiv Zustandspassiv lassen sich bar zu",
+      "short": "Im Passiv steht die Handlung im Vordergrund, nicht die handelnde Person. Das Akkusativobjekt des Aktivsatzes wird zum Subjekt.",
+      "examples": [
+        "Die Wohnung <b class=\"e\">wird</b> gerade <b class=\"e\">renoviert</b>. (Vorgang)",
+        "Die Wohnung <b class=\"e\">ist</b> schon <b class=\"e\">renoviert</b>. (Zustand)"
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Zeit</th><th>Vorgangspassiv</th><th>Beispiel</th></tr></thead><tbody><tr><th>Präsens</th><td>werden + Partizip II</td><td>Die Wohnung wird renoviert.</td></tr><tr><th>Präteritum</th><td>wurde + Partizip II</td><td>Die Wohnung wurde renoviert.</td></tr><tr><th>Perfekt</th><td>sein + Partizip II + worden</td><td>Die Wohnung ist renoviert worden.</td></tr><tr><th>Plusquamperfekt</th><td>war + Partizip II + worden</td><td>Die Wohnung war renoviert worden.</td></tr><tr><th>mit Modalverb</th><td>Modalverb + Partizip II + werden</td><td>Die Wohnung muss renoviert werden.</td></tr></tbody></table></div><p><strong>Zustandspassiv</strong> (sein + Partizip II) beschreibt das Ergebnis: Die Wohnung <b class=\"e\">ist</b> renoviert. Vorgang: Die Wohnung <b class=\"e\">wird</b> gerade renoviert.</p><div class=\"tbl\"><table><thead><tr><th>Ersatzform</th><th>Bedeutung</th><th>Beispiel</th></tr></thead><tbody><tr><th>sich lassen + Infinitiv</th><td>kann … werden</td><td>Das Problem lässt sich lösen.</td></tr><tr><th>sein + Adjektiv auf -bar / -lich</th><td>kann … werden</td><td>Das Problem ist lösbar.</td></tr><tr><th>sein + zu + Infinitiv</th><td>kann / muss … werden</td><td>Der Antrag ist bis Freitag einzureichen.</td></tr></tbody></table></div>",
+      "topicIds": ["passiv", "passersatz"],
+      "bookChapter": "B2 · Kapitel 5 und 6"
+    },
+    {
+      "id": "r_passc1",
+      "group": "verb",
+      "level": "C1",
+      "title": "Passiv: Besonderheiten",
+      "keywords": "unpersönliches Passiv es Modalverb Perfekt Nebensatz",
+      "short": "Ohne Subjekt steht es als Platzhalter auf Position 1. Mit Modalverb im Perfekt stehen drei Verben am Ende.",
+      "examples": [
+        "<b class=\"e\">Es</b> wurde lange diskutiert. → Lange <b class=\"e\">wurde</b> diskutiert.",
+        "Der Täter <b class=\"e\">hat</b> schnell gefasst <b class=\"e\">werden können</b>."
+      ],
+      "bodyHtml": "<p><strong>Unpersönliches Passiv:</strong> <b class=\"e\">Es</b> wurde lange diskutiert. → Lange <b class=\"e\">wurde</b> diskutiert. Im Nebensatz kein es: …, dass lange diskutiert wurde.</p><div class=\"tbl\"><table><thead><tr><th></th><th>Bildung</th><th>Beispiel</th></tr></thead><tbody><tr><th>Präsens</th><td>Modalverb + Partizip II + werden</td><td>Der Fall muss geklärt werden.</td></tr><tr><th>Präteritum</th><td>Modalverb (Prät.) + Partizip II + werden</td><td>Der Fall musste geklärt werden.</td></tr><tr><th>Perfekt</th><td>haben + Partizip II + werden + Modalverb</td><td>Der Fall hat geklärt werden müssen.</td></tr><tr><th>Konjunktiv II Verg.</th><td>hätte + Partizip II + werden + Modalverb</td><td>Der Fall hätte geklärt werden müssen.</td></tr></tbody></table></div><p>Im Nebensatz steht das konjugierte Verb dann vor dem Partizip: …, dass der Fall <b class=\"e\">hat</b> geklärt werden müssen. Für die Vergangenheit nimmt man im Passiv meist das Präteritum.</p>",
+      "topicIds": ["passc1"],
+      "bookChapter": "C1 · Kapitel 7"
+    },
+    {
+      "id": "r_modal",
+      "group": "verb",
+      "level": "B1",
+      "basis": true,
+      "title": "Modalverben",
+      "keywords": "müssen können dürfen sollen wollen möchten brauchen",
+      "short": "Modalverb + Infinitiv ohne zu. Im Perfekt: haben + Infinitiv + Modalverb im Infinitiv.",
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Modalverb</th><th>Bedeutung</th><th>Alternative mit zu</th></tr></thead><tbody><tr><th>dürfen</th><td>Erlaubnis</td><td>die Erlaubnis haben, es ist erlaubt</td></tr><tr><th>nicht dürfen</th><td>Verbot</td><td>es ist verboten</td></tr><tr><th>können</th><td>Möglichkeit / Fähigkeit</td><td>die Möglichkeit haben, in der Lage sein</td></tr><tr><th>müssen</th><td>Notwendigkeit</td><td>es ist notwendig, gezwungen sein</td></tr><tr><th>sollen</th><td>Auftrag</td><td>den Auftrag haben, verpflichtet sein</td></tr><tr><th>wollen</th><td>Absicht</td><td>die Absicht haben, vorhaben</td></tr><tr><th>nicht müssen</th><td>keine Notwendigkeit</td><td>nicht brauchen + zu</td></tr></tbody></table></div><ul class=\"exs\"><li>Ich <b class=\"e\">habe</b> lange arbeiten <b class=\"e\">müssen</b>.</li><li>Du <b class=\"e\">brauchst</b> heute nicht <b class=\"e\">zu</b> kommen.</li></ul>",
+      "topicIds": ["modal"]
+    },
+    {
+      "id": "r_modsubj",
+      "group": "verb",
+      "level": "C1",
+      "title": "Subjektive Modalverben",
+      "keywords": "soll will muss dürfte könnte Behauptung Vermutung",
+      "short": "Modalverben können auch ausdrücken, wie sicher der Sprecher ist oder woher eine Information kommt.",
+      "examples": [
+        "Er <b class=\"e\">soll</b> sehr reich sein. (man sagt es)",
+        "Sie <b class=\"e\">muss</b> den Termin vergessen <b class=\"e\">haben</b>. (fast sicher)"
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Modalverb</th><th>Bedeutung</th><th>Umschreibung</th></tr></thead><tbody><tr><th>sollen</th><td>fremde Behauptung</td><td>man sagt / in der Zeitung steht, dass …</td></tr><tr><th>wollen</th><td>eigene Behauptung</td><td>er behauptet von sich, dass …</td></tr><tr><th>müssen</th><td>fast sicher</td><td>ich bin überzeugt, alles deutet darauf hin</td></tr><tr><th>nicht können</th><td>ausgeschlossen</td><td>es ist unmöglich, dass …</td></tr><tr><th>dürfte</th><td>sehr wahrscheinlich</td><td>aller Wahrscheinlichkeit nach</td></tr><tr><th>können</th><td>möglich</td><td>es kann sein, dass …</td></tr><tr><th>könnte</th><td>vielleicht</td><td>es ist nicht ausgeschlossen, dass …</td></tr></tbody></table></div><p><strong>Vergangenheit:</strong> Modalverb + Partizip II + haben/sein: Er <b class=\"e\">soll</b> abgereist <b class=\"e\">sein</b>. Passiv: Es <b class=\"e\">soll</b> renoviert <b class=\"e\">worden sein</b>. Objektiv dagegen: Er <b class=\"e\">hat</b> abreisen <b class=\"e\">müssen</b> (Pflicht).</p>",
+      "topicIds": ["modsubj"],
+      "bookChapter": "C1 · Kapitel 8"
+    },
+    {
+      "id": "r_modalit",
+      "group": "verb",
+      "level": "C1",
+      "title": "Modalitätsverben",
+      "keywords": "sein zu haben zu scheinen drohen brauchen verstehen wissen",
+      "short": "Diese Verben + zu + Infinitiv funktionieren ähnlich wie Modalverben.",
+      "examples": [
+        "Das Problem <b class=\"e\">ist</b> leicht <b class=\"e\">zu</b> lösen. (kann gelöst werden)",
+        "Du <b class=\"e\">brauchst</b> nicht <b class=\"e\">zu</b> warten. (musst nicht)"
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Verb + zu</th><th>Beispiel</th><th>entspricht</th></tr></thead><tbody><tr><th>sein</th><td>Das Problem ist leicht zu lösen.</td><td>kann gelöst werden (passivisch)</td></tr><tr><th>sein</th><td>Die Gebühr ist sofort zu zahlen.</td><td>muss gezahlt werden</td></tr><tr><th>haben</th><td>Ich habe noch viel zu tun.</td><td>muss (aktiv)</td></tr><tr><th>haben (verneint)</th><td>Du hast hier nichts zu sagen.</td><td>darfst nicht</td></tr><tr><th>nicht brauchen</th><td>Du brauchst nicht zu warten.</td><td>musst nicht</td></tr><tr><th>scheinen</th><td>Er scheint krank zu sein.</td><td>anscheinend</td></tr><tr><th>drohen</th><td>Die Brücke droht einzustürzen.</td><td>ist in Gefahr</td></tr><tr><th>wissen / verstehen</th><td>Sie weiß sich zu helfen.</td><td>kann</td></tr></tbody></table></div>",
+      "topicIds": ["modalit"],
+      "bookChapter": "C1 · Kapitel 10"
+    },
+    {
+      "id": "r_lassen",
+      "group": "verb",
+      "level": "B1",
+      "basis": true,
+      "title": "lassen",
+      "keywords": "lassen machen lassen gelassen",
+      "short": "lassen hat vier Bedeutungen: veranlassen, erlauben, nicht mitnehmen und kann … werden.",
+      "bodyHtml": "<ul class=\"rules\"><li>etwas machen lassen = jemand anderes macht es: Ich lasse das Fahrrad reparieren.</li><li>jemanden etwas tun lassen = erlauben: Sie lässt die Kinder spielen.</li><li>sich lassen + Infinitiv = kann … werden: Das lässt sich ändern.</li><li>als Vollverb = nicht mitnehmen: Ich habe den Schlüssel zu Hause <b class=\"e\">gelassen</b>.</li><li>Mit Infinitiv im Perfekt steht „lassen“ statt „gelassen“: Ich habe das Auto reparieren <b class=\"e\">lassen</b>.</li></ul>",
+      "topicIds": ["lassen"]
+    },
+    {
+      "id": "r_refl",
+      "group": "verb",
+      "level": "B1",
+      "basis": true,
+      "title": "Reflexive Verben",
+      "keywords": "mich mir dich dir sich",
+      "short": "Gibt es kein anderes Akkusativobjekt, steht das Reflexivpronomen im Akkusativ, sonst im Dativ. Sichtbar ist der Unterschied nur bei ich und du.",
+      "examples": [
+        "Ich wasche <b class=\"e\">mich</b>.",
+        "Ich wasche <b class=\"e\">mir</b> die Hände.",
+        "Ich kann <b class=\"e\">mir</b> das vorstellen."
+      ],
+      "bodyHtml": "",
+      "topicIds": ["refl"]
+    },
+    {
+      "id": "r_trenn",
+      "group": "verb",
+      "level": "C1",
+      "title": "Trennbare und untrennbare Verben",
+      "keywords": "durch über um unter wider wieder Präfix betont",
+      "short": "be-, ver-, er-, ent-, zer-, ge-, emp-, miss- sind nie trennbar. durch-, über-, um-, unter-, wider-, wieder- können beides sein: betont = trennbar.",
+      "examples": [
+        "Ich <b class=\"e\">steige</b> in Leipzig <b class=\"e\">um</b>. (trennbar)",
+        "Sie <b class=\"e\">unterschreibt</b> den Vertrag. (untrennbar)"
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th></th><th>trennbar (betont)</th><th>untrennbar</th><th>beides möglich</th></tr></thead><tbody><tr><th>durch-</th><td>durchfallen, durchhalten</td><td>durchqueren</td><td>durchschauen, durchsetzen</td></tr><tr><th>über-</th><td>überkochen, übersiedeln</td><td>überarbeiten, überraschen</td><td>übersetzen, übergehen</td></tr><tr><th>um-</th><td>umsteigen, umziehen</td><td>umarmen, umgeben</td><td>umfahren, umgehen</td></tr><tr><th>unter-</th><td>unterbringen, untergehen</td><td>unterbrechen, unterschreiben</td><td>unterhalten, unterstellen</td></tr><tr><th>wider-</th><td>widerspiegeln</td><td>widersprechen, widerstehen</td><td>—</td></tr><tr><th>wieder-</th><td>wiedersehen, wiederfinden</td><td>—</td><td>wiederholen</td></tr></tbody></table></div><ul class=\"exs\"><li>Die Fähre <b class=\"e\">setzt</b> uns ans andere Ufer <b class=\"e\">über</b>. (wörtlich, trennbar)</li><li>Sie <b class=\"e\">übersetzt</b> den Text. (übertragen, untrennbar)</li></ul>",
+      "topicIds": ["trenn"],
+      "bookChapter": "C1 · Kapitel 1"
+    }
+  ]
+}

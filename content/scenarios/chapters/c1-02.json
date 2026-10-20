@@ -1,0 +1,98 @@
+{
+  "scenarios": [
+    {
+      "id": "c1-2-medien",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-2",
+      "type": "text",
+      "title": "Positionen wiedergeben: Fluch oder Segen der Erreichbarkeit?",
+      "situation": "Für eine Seminararbeit sollst du in einem Absatz zwei gegensätzliche Positionen zur ständigen Erreichbarkeit wiedergeben und anschließend kurz Stellung nehmen.",
+      "points": [
+        "Position A wiedergeben (laut, zufolge, Konjunktiv I)",
+        "Position B wiedergeben",
+        "Gemeinsamkeiten und Unterschiede",
+        "Eigene Stellungnahme"
+      ],
+      "redemittel": ["w_zusammen", "w_these", "w_gegen"],
+      "grammarFocus": "Redewiedergabe: laut + Dativ, … zufolge, wie X betont, Konjunktiv I",
+      "minWords": 170,
+      "model": "Die Frage, ob ständige Erreichbarkeit eher Fluch oder Segen ist, wird kontrovers diskutiert. Laut einer Arbeitsmedizinerin führe die permanente Verfügbarkeit zu chronischem Stress, da das Gehirn nie vollständig abschalten könne. Beschäftigte, die abends noch berufliche Nachrichten lesen, hätten ihr zufolge deutlich häufiger Schlafprobleme. Ein Medienforscher hält dem entgegen, dass dieselbe Technik vielen Menschen Freiheit verschaffe: Wie er betont, ermögliche sie flexibles Arbeiten und den Kontakt zu Angehörigen im Ausland. Beide Positionen stimmen darin überein, dass nicht die Geräte selbst das Problem seien, sondern die Art ihrer Nutzung. Meiner Ansicht nach liegt die Lösung daher weder in Verboten noch in grenzenloser Verfügbarkeit, sondern in klaren Absprachen darüber, wann man wirklich erreichbar sein muss.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-2-contra",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-2",
+      "type": "dialog",
+      "title": "Schlagfertig bleiben im Meeting",
+      "situation": "Im Team-Meeting macht ein Kollege wiederholt herablassende Bemerkungen über deine Ideen. Bleib ruhig, souverän und schlagfertig, ohne unhöflich zu werden.",
+      "partnerRole": "Der Kollege Herr Brandt: etwas arrogant, macht ironische, leicht herablassende Bemerkungen („Na, das hat sich ja jemand schön ausgedacht“), reagiert aber verunsichert, wenn man gelassen nachfragt oder humorvoll kontert.",
+      "opening": "Na, das ist ja eine originelle Idee. Hat das schon mal irgendwo funktioniert, oder ist das eher Theorie aus der Uni?",
+      "points": [
+        "Gelassen bleiben",
+        "Nachfragen statt verteidigen",
+        "Mit Fakten oder Humor kontern",
+        "Das Gespräch wieder auf die Sache lenken"
+      ],
+      "redemittel": ["s_disk", "s_kritik", "s_wider"],
+      "grammarFocus": "Redemittel zum Unterbrechen und Widersprechen, Konjunktiv II",
+      "minWords": 0,
+      "example": "Gute Frage! Wie meinen Sie das genau? Falls Sie Zweifel an der Umsetzung haben, erkläre ich gern, wo ein ähnliches Konzept schon erfolgreich war.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-2-lernen",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-2",
+      "type": "text",
+      "title": "Kommentar zu einem Fachtext über Fehlerkorrektur",
+      "situation": "In einem Fachtext heißt es: „Lernende sollten im Unterricht möglichst wenig korrigiert werden, da Korrekturen die Sprechbereitschaft hemmen.“ Kommentiere diese These.",
+      "points": [
+        "These kurz wiedergeben",
+        "Argumente, die sie stützen",
+        "Argumente, die dagegen sprechen",
+        "Eigene Erfahrung und Fazit"
+      ],
+      "redemittel": ["w_these", "w_begr", "w_gegen", "w_fazit"],
+      "grammarFocus": "Nominal- und Verbalstil abwechselnd verwenden",
+      "minWords": 180,
+      "model": "Der Autor vertritt die These, dass häufige Korrekturen die Sprechbereitschaft von Lernenden hemmen und daher reduziert werden sollten. Für diese Position spricht, dass viele Lernende aus Angst vor Fehlern lieber schweigen. Die ständige Unterbrechung durch die Lehrkraft verstärkt diese Hemmung zusätzlich. Gegen eine weitgehende Vermeidung von Korrekturen spricht jedoch, dass sich Fehler ohne Rückmeldung verfestigen können. Gerade fortgeschrittene Lernende wünschen sich häufig eine genaue Analyse ihrer Schwächen. Aus eigener Erfahrung kann ich bestätigen, dass mir Korrekturen dann am meisten geholfen haben, wenn sie nicht mitten im Satz, sondern im Anschluss an meine Äußerung kamen. Entscheidend ist folglich nicht die Frage, ob korrigiert wird, sondern wann und wie. Eine Korrektur, die Lernende ernst nimmt, fördert das Sprechen, statt es zu verhindern.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "c1-2-dialekt",
+      "level": "C1",
+      "group": "kapitel",
+      "chapterId": "C1-2",
+      "type": "text",
+      "title": "Leserbrief: Sollte Dialekt in der Schule gefördert werden?",
+      "situation": "In einer Zeitung schlägt ein Politiker vor, an Grundschulen in Bayern eine Stunde Dialekt pro Woche zu unterrichten. Schreib einen Leserbrief.",
+      "points": [
+        "Reaktion auf den Vorschlag",
+        "Argumente für Dialektunterricht",
+        "Argumente dagegen",
+        "Deine Position und ein Vorschlag"
+      ],
+      "redemittel": ["w_leser", "w_begr", "w_gegen", "w_fazit"],
+      "grammarFocus": "Redewiedergabe, Nominalstil, Konnektoren (allerdings, vielmehr)",
+      "minWords": 180,
+      "model": "Sehr geehrte Damen und Herren,\nmit Interesse habe ich den Vorschlag gelesen, an Grundschulen Dialekt zu unterrichten. Laut dem Politiker drohe der Dialekt auszusterben, weil immer weniger Familien ihn an ihre Kinder weitergeben. Diese Sorge teile ich: Mit dem Dialekt geht ein Stück regionaler Identität verloren. Zudem belegen Studien, dass Kinder, die mit mehreren Sprachformen aufwachsen, ein besseres Sprachgefühl entwickeln.\nAllerdings halte ich eine eigene Unterrichtsstunde nicht für den richtigen Weg. Ein Dialekt lebt vom Gebrauch im Alltag, nicht von Grammatiktabellen. Außerdem gibt es in vielen Klassen Kinder, deren Familien aus ganz anderen Regionen oder Ländern stammen und für die schon Hochdeutsch eine große Herausforderung ist.\nVielmehr sollte die Schule eine Atmosphäre schaffen, in der Dialekt nicht als Fehler gilt, etwa durch Lieder, Theaterprojekte oder Gespräche mit Großeltern.\nMit freundlichen Grüßen",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    }
+  ]
+}

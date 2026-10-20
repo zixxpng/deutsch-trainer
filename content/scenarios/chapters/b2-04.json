@@ -1,0 +1,122 @@
+{
+  "scenarios": [
+    {
+      "id": "b2-4-sport",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-4",
+      "type": "monolog",
+      "title": "Kann Sport gegen Gewalt helfen?",
+      "situation": "In einer Bürgerversammlung wird diskutiert, ob die Stadt Geld für ein Sportprojekt mit Jugendlichen aus einem schwierigen Viertel ausgeben soll. Sag deine Meinung.",
+      "points": [
+        "Deine Meinung zu solchen Projekten",
+        "Warum Sport helfen kann (oder nicht)",
+        "Was außer Sport noch nötig ist"
+      ],
+      "redemittel": ["s_meinung", "w_begr"],
+      "grammarFocus": "Relativsätze mit wer: Wer …, (der) …",
+      "minWords": 90,
+      "model": "Ich bin davon überzeugt, dass solche Projekte das Geld wert sind. Wer regelmäßig trainiert, lernt Disziplin und Respekt, und wer in einer Mannschaft spielt, merkt, dass man gemeinsam mehr erreicht. Außerdem haben die Jugendlichen einen Ort, an dem sie anerkannt werden. Allerdings reicht Sport allein nicht aus. Wem niemand bei den Hausaufgaben hilft, der hat trotzdem schlechte Chancen in der Schule. Deshalb sollte das Projekt auch Nachhilfe und Hilfe bei der Suche nach einem Ausbildungsplatz anbieten.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-4-armut",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-4",
+      "type": "monolog",
+      "title": "Armut in einem reichen Land",
+      "situation": "Im Seminar „Gesellschaft heute“ sollst du in einem kurzen Statement erklären, was Armut in Deutschland oder deinem Land bedeutet und was man dagegen tun kann.",
+      "points": [
+        "Was bedeutet Armut für dich?",
+        "Welche Ursachen siehst du?",
+        "Welche Folgen hat Armut, besonders für Kinder?",
+        "Ein konkreter Vorschlag"
+      ],
+      "redemittel": ["s_meinung", "w_folge", "s_plan"],
+      "grammarFocus": "Nomen-Verb-Verbindungen: eine Rolle spielen, Hilfe leisten, Maßnahmen ergreifen",
+      "minWords": 110,
+      "model": "Armut bedeutet für mich nicht nur, wenig Geld zu haben, sondern vor allem, nicht am normalen Leben teilnehmen zu können. Eine wichtige Rolle spielen dabei Arbeitslosigkeit, niedrige Löhne und hohe Mieten. Besonders hart trifft es Alleinerziehende und ihre Kinder. Wer als Kind nie in einen Sportverein oder auf eine Klassenfahrt gehen kann, verliert oft Freunde und Selbstvertrauen. Deshalb sollte der Staat gezielt Maßnahmen ergreifen: Ich würde zum Beispiel vorschlagen, dass Schulmaterial, Mittagessen und Vereinsbeiträge für alle Kinder kostenlos sind. So hätten wenigstens die Kinder die gleichen Chancen.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-4-online",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-4",
+      "type": "dialog",
+      "title": "Ein Freund ist ständig online",
+      "situation": "Dein Freund spielt jede Nacht bis drei Uhr Onlinespiele, schwänzt Vorlesungen und sagt Treffen ab. Du machst dir Sorgen und sprichst ihn an.",
+      "partnerRole": "Der Freund Kevin: spielt das Problem herunter, reagiert anfangs genervt („Ist doch mein Hobby“), öffnet sich aber langsam, wenn man verständnisvoll bleibt.",
+      "opening": "Na? Sorry, dass ich gestern abgesagt habe. Wir hatten noch ein wichtiges Match im Team.",
+      "points": [
+        "Deine Sorge freundlich ansprechen",
+        "Konkrete Beobachtungen nennen, keine Vorwürfe",
+        "Auf seine Ausreden reagieren",
+        "Hilfe oder einen Plan vorschlagen"
+      ],
+      "redemittel": ["s_rat", "s_problem", "s_gefuehl"],
+      "grammarFocus": "Ratschläge: Hast du schon mal darüber nachgedacht, …? Ich würde dir raten, …",
+      "minWords": 0,
+      "example": "Schon okay. Aber darf ich dir ehrlich etwas sagen? Ich mache mir ein bisschen Sorgen, weil du in letzter Zeit fast nie mehr in der Uni bist.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-4-zukunft",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-4",
+      "type": "text",
+      "title": "Meine Wünsche für die Zukunft",
+      "situation": "Eine Zeitschrift sammelt Texte zum Thema „So möchte ich in zehn Jahren leben“. Schreib einen Beitrag.",
+      "points": [
+        "Beruf und Arbeit",
+        "Familie, Wohnen, Freunde",
+        "Wie Männer und Frauen sich Aufgaben teilen sollten",
+        "Was du dafür tun willst"
+      ],
+      "redemittel": ["s_gefuehl", "w_these"],
+      "grammarFocus": "Konjunktiv II für Wünsche: Ich würde gern …, Es wäre schön, wenn …",
+      "minWords": 120,
+      "model": "In zehn Jahren würde ich gern als Projektleiterin in einem internationalen Unternehmen arbeiten, am liebsten in einer Stadt, die nicht zu groß ist. Wichtig ist mir, dass mein Job mir genug Zeit für Familie und Freunde lässt. Ich wünsche mir eine Partnerschaft, in der beide gleich viel arbeiten und sich Haushalt und Kinder fair teilen. Es wäre schön, wenn das in zehn Jahren ganz normal wäre und niemand mehr komisch schaut, wenn ein Vater Elternzeit nimmt. Damit meine Wünsche Wirklichkeit werden, möchte ich mein Studium gut abschließen, mein Deutsch weiter verbessern und mutig genug sein, auch Nein zu sagen.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-4-stoeren",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-4",
+      "type": "dialog",
+      "title": "Rollenspiel: Das stört mich an dir",
+      "situation": "Du wohnst mit deinem Partner zusammen. Er lässt ständig seine Sachen herumliegen und vergisst, was ihr ausgemacht habt. Du sprichst das Thema an.",
+      "partnerRole": "Der Partner Tom: liebevoll, aber etwas chaotisch. Er findet, dass auch du Dinge machst, die ihn stören (z. B. lange telefonieren), und bringt das ins Gespräch.",
+      "opening": "Hey, du bist schon da! Wie war dein Tag? Ich wollte gleich noch kurz eine Runde zocken.",
+      "points": [
+        "Das Problem sachlich ansprechen",
+        "Ich-Botschaften benutzen",
+        "Auf seine Kritik reagieren",
+        "Eine gemeinsame Lösung finden"
+      ],
+      "redemittel": ["s_kritik", "s_gefuehl", "s_plan"],
+      "grammarFocus": "Nomen-Verb-Verbindungen: Rücksicht nehmen, eine Lösung finden, Bescheid sagen",
+      "minWords": 0,
+      "example": "Mein Tag war anstrengend, ehrlich gesagt. Bevor du spielst: Können wir kurz reden? Es nervt mich ein bisschen, dass ich jeden Abend erst mal deine Sachen wegräumen muss.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    }
+  ]
+}
