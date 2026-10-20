@@ -12,13 +12,17 @@
       "types": "./dist/bundle.d.ts",
       "default": "./dist/bundle.js"
     },
-    "./ts-hooks": "./scripts/ts-hooks.mjs"
+    "./ts-hooks": "./scripts/ts-hooks.mjs",
+    "./parity": "./src/parity/parity.ts",
+    "./legacy-runtime": "./src/parity/legacy-runtime.ts"
   },
   "scripts": {
     "build": "node --import ./scripts/ts-hooks.mjs src/compiler/cli.ts",
     "import:legacy": "node --import ./scripts/ts-hooks.mjs src/legacy-import/cli.ts && biome format --write ../../content",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "import:generators": "node --import ./scripts/ts-hooks.mjs src/legacy-import/generators-cli.ts && biome format --write src/generators/b2c1/data",
+    "parity": "node --import ./scripts/ts-hooks.mjs src/parity/cli.ts"
   },
   "dependencies": {
     "@dt/core": "workspace:*",

@@ -12,3 +12,4 @@ export {
 export { sanitizeHtml, htmlToText } from "./html.js";
 export { chapterVocabulary, vocabEntryId } from "./vocab.js";
 export { examBand, examPassed } from "./exam.js";
+export * from "./generators/b2c1/index.js";
