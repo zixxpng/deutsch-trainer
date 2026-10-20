@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { declarations, findBlock, resolveToken, topLevelBlocks } from "../src/tokens/css.js";
 

@@ -10,6 +10,7 @@ import {
   createRouter,
 } from "@tanstack/react-router";
 import type { NavGroups } from "../app/nav.js";
+import { devRoutes } from "../dev-ui/routes.js";
 import { rootRoute } from "../routes/__root.js";
 import { buildTarget } from "../target.js";
 import { feedbackFeature } from "./feedback/index.js";
@@ -77,7 +78,8 @@ function defaultHistory(): RouterHistory {
 
 export function createAppRouter(opts: { history?: RouterHistory } = {}) {
   return createRouter({
-    routeTree: rootRoute.addChildren(featureRoutes()),
+    // devRoutes: the WS-01 component gallery, outside the nav (see src/dev-ui/routes.ts).
+    routeTree: rootRoute.addChildren([...featureRoutes(), ...devRoutes]),
     context: { nav: buildNav() },
     history: opts.history ?? defaultHistory(),
   });
