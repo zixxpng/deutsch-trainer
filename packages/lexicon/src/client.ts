@@ -274,13 +274,16 @@ export function createLexicon(options: LexiconClientOptions): LexiconClient {
       modifier: ["noun", "adj", "verb", "adv", "prep"],
       stem: ["verb"],
     } as const;
+    // Acronyms and initialisms (EL, RA) are not compound parts.
+    const fits = (e: LexEntry, role: keyof typeof allowed) =>
+      (allowed[role] as readonly string[]).includes(e.pos) && e.lemma !== e.lemma.toUpperCase();
     const parts = await splitCompound(form, async (spelling, role) =>
-      (await entriesOf(spelling)).some((e) => (allowed[role] as readonly string[]).includes(e.pos)),
+      (await entriesOf(spelling)).some((e) => fits(e, role)),
     );
     if (!parts) return null;
     const results: CompoundPartResult[] = [];
     for (const p of parts) {
-      const entries = (await entriesOf(p.lookup)).filter((e) => (allowed[p.role] as readonly string[]).includes(e.pos));
+      const entries = (await entriesOf(p.lookup)).filter((e) => fits(e, p.role));
       results.push({ surface: p.surface, lemma: entries[0]?.lemma ?? p.lookup, entries });
     }
     const head = results[results.length - 1];

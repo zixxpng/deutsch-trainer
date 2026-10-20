@@ -55,6 +55,23 @@ describe("splitCompound", () => {
     expect(await splitCompound("Haus", known)).toBeNull();
   });
 
+  it("prefers fewer parts over chains of short words", async () => {
+    const parts = new Set(["kar", "toffel", "sorten", "kartoffel"]);
+    const k = (s: string, role: PartRole) => role !== "stem" && parts.has(s);
+    expect((await splitCompound("Kartoffelsorten", k))?.map((p) => p.lookup)).toEqual(["kartoffel", "sorten"]);
+  });
+
+  it("allows three-letter parts only in two-part compounds", async () => {
+    const parts = new Set(["tee", "kanne", "deckel"]);
+    const k = (s: string, role: PartRole) => role !== "stem" && parts.has(s);
+    expect(await splitCompound("Teekannendeckel", k)).toBeNull();
+    expect((await splitCompound("Teekannendeckel", k, { minPartMany: 3 }))?.map((p) => p.lookup)).toEqual([
+      "tee",
+      "kanne",
+      "deckel",
+    ]);
+  });
+
   it("respects the part limit", async () => {
     expect(await splitCompound("Kindergartenplatz", known, { maxParts: 2 })).toBeNull();
   });

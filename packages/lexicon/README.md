@@ -22,8 +22,10 @@ void lexicon.prefetch(); // on idle: cache the shards that cover most running te
 3. **Separable verbs**: with the sentence (`tokens` + `index`), a finite verb whose particle closes the clause reads
    as the separable verb (*fängt … an* → *anfangen*), and tapping the particle finds its verb. Without a sentence a
    form that only exists in split position (*fang*) still names its verb.
-4. **Compounds**: unknown words of six letters or more are split into known parts, longest head first, with linking
-   elements (*Wohnungs-suche*) and verb stems (*Schreib-tisch*); the head's entries come first.
+4. **Compounds**: unknown words of six letters or more are split into known parts, with linking elements
+   (*Wohnungs-suche*) and verb stems (*Schreib-tisch*). Fewest parts first, then the longest head; three-letter parts
+   only in two-part compounds; no acronyms as parts. The head's entries come first. Splitting can still misread
+   place names (*Romanshorn* = Roman + Horn); the coverage report lists the most frequent splits for review.
 
 Results are `LexEntry` objects with `source` (Wiktionary attribution and page link, CC BY-SA 4.0).
 
