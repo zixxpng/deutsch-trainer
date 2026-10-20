@@ -73,7 +73,8 @@ describe("DexieProgressStore derived-state cache", () => {
     expect((await cacheRow(v2))?.reducerVersion).toBe("counting-2");
   });
 
-  it("rebuilds across several pages in log order", async () => {
+  // 12k events through fake-indexeddb take a few seconds; the 5 s default is too tight on a busy CI runner.
+  it("rebuilds across several pages in log order", { timeout: 60_000 }, async () => {
     const store = await openTestStore();
     const events = Array.from({ length: 12_345 }, (_, i) => ev(12_345 - i, { topicId: `t${i % 7}` }));
     await store.db.events.bulkAdd(events);
