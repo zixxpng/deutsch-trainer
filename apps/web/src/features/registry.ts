@@ -10,6 +10,7 @@ import {
   createRouter,
 } from "@tanstack/react-router";
 import type { NavGroups } from "../app/nav.js";
+import { searchSources } from "../app/search.js";
 import { devRoutes } from "../dev-ui/routes.js";
 import { rootRoute } from "../routes/__root.js";
 import { buildTarget } from "../target.js";
@@ -80,7 +81,9 @@ export function createAppRouter(opts: { history?: RouterHistory } = {}) {
   return createRouter({
     // devRoutes: the WS-01 component gallery, outside the nav (see src/dev-ui/routes.ts).
     routeTree: rootRoute.addChildren([...featureRoutes(), ...devRoutes]),
-    context: { nav: buildNav() },
+    // WS-01: the shell needs the nav and every feature's search; back/forward restore the scroll position.
+    context: { nav: buildNav(), search: searchSources(features) },
+    scrollRestoration: true,
     history: opts.history ?? defaultHistory(),
   });
 }

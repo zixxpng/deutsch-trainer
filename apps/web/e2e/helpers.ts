@@ -22,6 +22,32 @@ export async function expectNoSeriousA11yViolations(page: Page): Promise<void> {
   expect(serious).toEqual([]);
 }
 
+/** Every placeholder feature route (FeatureManifest of each of the 12 FeatureIds). */
+export const FEATURE_PATHS = [
+  "/",
+  "/kurs",
+  "/ueben",
+  "/karteikarten",
+  "/pruefung",
+  "/grammatik",
+  "/lesen",
+  "/hoeren",
+  "/sprechen",
+  "/profil",
+  "/feedback",
+  "/onboarding",
+] as const;
+
+/** Routes behind the Profil button (a disclosure navigation, hidden until opened). */
+export const PROFILE_PATHS = ["/profil", "/feedback", "/onboarding"] as const;
+
+/** Hrefs of every link in every navigation landmark on the page, including the closed Profil menu. */
+export async function navLinkHrefs(page: Page): Promise<string[]> {
+  return page.locator("nav a[href]").evaluateAll((links) => links.map((a) => a.getAttribute("href") ?? ""));
+}
+
+export const mainNav = (page: Page) => page.getByRole("navigation", { name: "Hauptnavigation" });
+
 export async function expectNoHorizontalScroll(page: Page): Promise<void> {
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

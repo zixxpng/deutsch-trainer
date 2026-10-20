@@ -44,6 +44,34 @@ export const uiStrings = {
   why: "Warum?",
   appeal: "Meine Antwort stimmt auch",
   trend: { up: "gestiegen", down: "gesunken", flat: "gleich geblieben" },
+  // App shell and page templates
+  mainNav: "Hauptnavigation",
+  skipToContent: "Zum Inhalt springen",
+  back: "Zurück",
+  exitSession: "Beenden",
+  sessionProgress: "Fortschritt",
+  /** Read after "Deutsch-Trainer" on the brand link. */
+  brandHomeSuffix: ", zu Heute",
+  profile: "Profil",
+  dailyGoal: "Tagesziel",
+  goalValue: (done: number, target: number) => `${done} von ${target} Minuten`,
+  streak: (days: number) => (days === 1 ? "1 Tag in Folge" : `${days} Tage in Folge`),
+  searchOpen: "Suchen",
+  searchTitle: "Suche",
+  searchLabel: "Suchbegriff",
+  searchPlaceholder: "Bereiche, Kapitel, Übungen …",
+  searchResults: "Treffer",
+  searchIdle: "Tippe ein Wort, um Bereiche, Kapitel, Übungen und Texte zu finden.",
+  searchLoading: "Wird gesucht …",
+  searchEmpty: (query: string) => `Keine Treffer für „${query}“.`,
+  searchEmptyHint: "Prüfe die Schreibweise oder versuche ein kürzeres Wort.",
+  searchCount: (n: number) => (n === 1 ? "1 Treffer" : `${n} Treffer`),
+  searchFailed: (n: number) =>
+    n === 1
+      ? "Ein Bereich konnte gerade nicht durchsucht werden."
+      : `${n} Bereiche konnten gerade nicht durchsucht werden.`,
+  /** The shortcut hint: "⌘ K" on Apple devices, "Strg K" elsewhere. */
+  searchShortcut: (apple: boolean) => (apple ? "⌘ K" : "Strg K"),
 } as const;
 
 export function formatRate(rate: number): string {

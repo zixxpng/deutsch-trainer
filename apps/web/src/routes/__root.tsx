@@ -7,9 +7,12 @@ import { I18nProvider, RouterProvider } from "react-aria-components";
 import { PlaceholderPage } from "../app/PlaceholderPage.js";
 import { Shell } from "../app/Shell.js";
 import type { NavGroups } from "../app/nav.js";
+import type { SearchSource } from "../app/search.js";
 
 export interface RouterContext {
   nav: NavGroups;
+  /** Every feature's FeatureManifest.search, for the global search (⌘K). */
+  search: SearchSource[];
 }
 
 /**
@@ -31,10 +34,10 @@ function AriaProviders({ children }: { children: ReactNode }) {
 }
 
 function RootLayout() {
-  const { nav } = rootRoute.useRouteContext();
+  const { nav, search } = rootRoute.useRouteContext();
   return (
     <AriaProviders>
-      <Shell nav={nav}>
+      <Shell nav={nav} search={search}>
         <Outlet />
       </Shell>
     </AriaProviders>

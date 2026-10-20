@@ -214,6 +214,50 @@ Conventions:
   replace it with the motion work in 1.4); Toast wraps React Aria's `UNSTABLE_Toast*` API in one file; the audio
   position is a native range input because React Aria's slider cannot say "1:23 von 4:56".
 
+## App shell (task 1.3)
+
+The shell itself lives in `apps/web/src/app/Shell.tsx`; its presentational parts are here (`src/shell/`), so they are
+tested with the components and can be reused by another app target.
+
+| Part | Where | Notes |
+| --- | --- | --- |
+| `TabBar` | phones and tablets (< 1024 px) | fixed bottom bar, 64 px + bottom safe area; sets `[data-app-tabbar]`, so the app's CSS gives `--app-bottom-inset: 4rem` |
+| `NavRail` | desktops (≥ 1024 px) | sticky left rail: brand, search, sections with their secondary items indented, daily status and Profil at the bottom |
+| `AppHeader` | phones and tablets | sticky, translucent, below the status bar; sets `[data-app-header]` → `--app-top-inset` |
+| `SubNav` | phones and tablets | the pages of the current section as pills (Üben: Training, Karteikarten, Prüfung, Grammatik; Medien: Lesen, Hören) |
+| `ProfileMenu` | header (icon) and rail (row) | a disclosure navigation (button with `aria-expanded` + a `nav` of links), not `role="menu"`: these are places to go |
+| `SearchDialog` | ⌘K / Ctrl+K and the search buttons | React Aria `Autocomplete`: the field keeps focus, arrows move through results, Enter opens one; German idle, loading, empty and failure states |
+| `BrandLink`, `BrandMark` | header and rail | the legacy "de" mark; the letters are CSS so the link's name is "Deutsch-Trainer, zu Heute" |
+| `DailyStatus` | header and rail | goal ring and streak (placeholder numbers until WS-10) |
+| `SkipLink` | first Tab stop | moves focus to `#main` by script, so it also works with the hash routes of the single file |
+| `AppChromeContext` / `useAppChrome()` | provided by the shell | `enterSession()` hides the chrome, `goBack(fallbackHref)` goes back like the platform does |
+
+`aria-current`: exactly one link on screen carries `"page"` (the most specific one: a sub-nav pill, a rail child or
+a Profil link). A tab or rail section that only *contains* the page carries `"true"`, and so does the Profil
+button while one of its pages is open. Colour is never the only signal: the current tab is also bold.
+
+Insets for fixed chrome (CSS variables on `:root`, from `apps/web/src/styles/shell.css`): `--app-top-inset` (sticky
+header including the top safe area) and `--app-bottom-inset` (tab bar, *without* the bottom safe area, which
+consumers add with `env(safe-area-inset-bottom)` as `ExerciseFrame` and `ToastRegion` do). Both are 0 with the rail
+and on session screens. `scroll-padding` uses them, so focused elements never hide under the chrome (WCAG 2.4.11).
+
+## Page templates (task 1.5)
+
+Features compose these instead of laying out pages themselves (`src/layouts/Layouts.tsx`, all in the gallery under
+"Seitenvorlagen" and at `/dev/session`):
+
+| Template | Use | Layout |
+| --- | --- | --- |
+| `PageHeader` | top of every page | optional `back` ("Zurück", via `useAppChrome().goBack`), meta line, h1 (`type-title`), lead, actions; `level` 2/3 inside panes |
+| `ListPage` | chapter list, deck list, archive, settings | `PageHeader` + toolbar + body; 780 px column (`width="wide"`: 1000 px) |
+| `MasterDetail` | chapter list + chapter, article list + reader, deck list + review | side by side from 768 px with a sticky list; on phones the list, then the detail (selection belongs in the URL so the back button returns to the list) |
+| `ReaderLayout` | articles, reading texts | Literata (`type-reading`), at most 68 characters per line (`max-w-reader`), `lang="de"`, source and licence under the text, glossary beside it from 1280 px |
+| `SessionLayout` | an exercise round, a role-play, a review | hides tab bar, header and rail while mounted; slim header with "Beenden", title (h1) and progress; actions stuck to the bottom within thumb reach |
+| `DashboardGrid` + `DashboardCell` | Heute, Fortschritt | 1 column, 2 from 768 px, 3 from 1280 px; cells span 2 or the full row |
+
+The shell focuses the page's h1 after every change of path and sets the document title from it ("Kurs –
+Deutsch-Trainer"), so every page needs exactly one h1, which the templates provide.
+
 ## Gallery
 
 `/dev/ui` (`apps/web/src/dev-ui`) shows every component and state, colour swatches with their current values, the
