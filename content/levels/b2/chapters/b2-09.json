@@ -1,0 +1,413 @@
+{
+  "id": "B2-9",
+  "level": "B2",
+  "number": 9,
+  "title": "Mit viel Gefühl …",
+  "themes": "Musik, Farben, Sprache und Gefühl, Angst und Entscheidungen",
+  "intro": {
+    "summary": "Gedichte und Sprüche über Liebe, Glück und Angst: Welche Gefühle drücken sie aus? Welcher Spruch passt zu dir? Man spricht darüber, wie man Gefühle in Worte fasst.",
+    "words": [
+      {
+        "lemma": "das Gedicht",
+        "kind": "N",
+        "article": "das",
+        "plural": "Gedichte",
+        "definition": "kurzer Text in Versen, oft mit Reimen"
+      },
+      {
+        "lemma": "der Spruch",
+        "kind": "N",
+        "article": "der",
+        "plural": "Sprüche",
+        "definition": "kurzer, bekannter Satz mit einer Lebensweisheit"
+      },
+      {
+        "lemma": "die Sehnsucht",
+        "kind": "N",
+        "article": "die",
+        "plural": "Sehnsüchte",
+        "definition": "starker Wunsch nach etwas, das fehlt"
+      },
+      {
+        "lemma": "Gefühle zeigen",
+        "kind": "A",
+        "definition": "andere sehen lassen, was man fühlt"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Mit Musik geht alles besser",
+      "goal": "Notizen zu einem Artikel über Musik machen",
+      "skills": ["L"],
+      "summary": "Musik und ihre Wirkung: Ein Artikel darüber, wie Musik Blutdruck, Stimmung und Lernen beeinflusst, warum wir bei manchen Liedern Gänsehaut bekommen und wie Musik in Therapie und Sport eingesetzt wird. Man macht strukturierte Notizen. Dazu Nominalisierung von Verben.",
+      "words": [
+        {
+          "lemma": "die Wirkung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Wirkungen",
+          "definition": "Effekt, den etwas auf jemanden hat"
+        },
+        {
+          "lemma": "die Gänsehaut",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Haut mit kleinen Punkten bei Kälte oder starken Gefühlen"
+        },
+        {
+          "lemma": "der Rhythmus",
+          "kind": "N",
+          "article": "der",
+          "plural": "Rhythmen",
+          "definition": "regelmäßige Abfolge von Tönen oder Bewegungen"
+        },
+        {
+          "lemma": "die Ausschüttung von Glückshormonen",
+          "kind": "A",
+          "definition": "wenn der Körper Stoffe freisetzt, die gute Laune machen"
+        },
+        {
+          "lemma": "entspannen",
+          "kind": "V",
+          "definition": "ruhig und locker werden"
+        },
+        {
+          "lemma": "die Musiktherapie",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Behandlung mit Musik"
+        }
+      ],
+      "redemittel": ["w_zusammen", "s_erfahr"],
+      "scenarioIds": ["b2-9-musik"],
+      "reading": {
+        "title": "Warum uns Lieder Gänsehaut machen",
+        "text": "Fast jeder kennt das Gefühl: Ein bestimmtes Lied beginnt, und plötzlich läuft einem ein Schauer über den Rücken. Forscher der Universität Montreal haben herausgefunden, dass das Gehirn dabei Dopamin ausschüttet, denselben Botenstoff, der auch beim Essen oder bei Verliebtheit eine Rolle spielt. Besonders stark ist die Reaktion bei Stellen, die überraschend sind, etwa wenn eine Stimme plötzlich leiser wird. Musik hat aber noch mehr Wirkungen: Langsame Musik kann den Blutdruck senken, schnelle Musik steigert beim Sport die Leistung. In Kliniken wird Musiktherapie eingesetzt, um Schmerzen zu lindern oder Menschen nach einem Schlaganfall beim Sprechen zu helfen. Die Erinnerung an Lieder bleibt übrigens oft erhalten, selbst wenn andere Erinnerungen verloren gehen.",
+        "questions": [
+          {
+            "q": "Was schüttet das Gehirn bei Gänsehautmomenten aus?",
+            "answer": "Dopamin",
+            "distractors": ["Adrenalin", "Insulin", "Melatonin"]
+          },
+          {
+            "q": "Wann ist die Reaktion besonders stark?",
+            "answer": "bei überraschenden Stellen",
+            "distractors": ["bei sehr lauter Musik", "bei Liedern in fremden Sprachen", "bei Musik ohne Gesang"]
+          },
+          {
+            "q": "Was kann langsame Musik bewirken?",
+            "answer": "den Blutdruck senken",
+            "distractors": ["die Leistung beim Sport steigern", "Hunger machen", "Kopfschmerzen auslösen"]
+          },
+          {
+            "q": "Wofür wird Musiktherapie eingesetzt?",
+            "answer": "um Schmerzen zu lindern und beim Sprechen zu helfen",
+            "distractors": ["um Lieder zu komponieren", "um besser zu schlafen", "um Fremdsprachen zu lernen"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Farbenfroh",
+      "goal": "zu Texten über die Wirkung von Farben Stellung nehmen",
+      "skills": ["H", "S"],
+      "summary": "Farbenfroh: Texte über die Wirkung von Farben, etwa Rot als Signal, Blau als beruhigend, Farben in Werbung, Kleidung und Räumen und ihre unterschiedlichen Bedeutungen in verschiedenen Kulturen. Man nimmt dazu Stellung.",
+      "words": [
+        {
+          "lemma": "die Signalfarbe",
+          "kind": "N",
+          "article": "die",
+          "plural": "Signalfarben",
+          "definition": "auffällige Farbe, die warnt oder Aufmerksamkeit weckt"
+        },
+        {
+          "lemma": "beruhigend",
+          "kind": "Adj",
+          "definition": "so, dass man ruhig wird"
+        },
+        {
+          "lemma": "grell",
+          "kind": "Adj",
+          "definition": "sehr hell und auffällig"
+        },
+        {
+          "lemma": "die Symbolik",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Bedeutung von Zeichen und Farben"
+        },
+        {
+          "lemma": "die Trauerfarbe",
+          "kind": "N",
+          "article": "die",
+          "plural": "Trauerfarben",
+          "definition": "Farbe, die man bei Trauer trägt"
+        },
+        {
+          "lemma": "auf etwas wirken",
+          "kind": "A",
+          "definition": "einen Effekt auf etwas haben"
+        }
+      ],
+      "redemittel": ["s_meinung", "w_vergl"],
+      "scenarioIds": ["b2-9-farben"],
+      "reading": {
+        "title": "Was Farben verraten",
+        "text": "Warum sind so viele Krankenhäuser innen hellgrün oder blau gestrichen? Farbpsychologen erklären, dass diese Farben beruhigend wirken und Stress reduzieren. Rot dagegen erhöht den Puls und zieht Aufmerksamkeit auf sich, weshalb es für Warnschilder und Sonderangebote benutzt wird. Doch die Wirkung von Farben ist nicht überall gleich. In Europa ist Schwarz die Farbe der Trauer, in Teilen Asiens ist es Weiß. Rot steht in China für Glück und wird bei Hochzeiten getragen, während in Südafrika Rot manchmal mit Trauer verbunden wird. Wer international arbeitet, etwa in der Werbung, sollte diese Unterschiede kennen. Sonst kann eine gut gemeinte Kampagne leicht das Gegenteil bewirken.",
+        "questions": [
+          {
+            "q": "Warum sind Krankenhäuser oft grün oder blau?",
+            "answer": "weil diese Farben beruhigend wirken",
+            "distractors": ["weil die Farben billig sind", "weil sie leicht zu reinigen sind", "weil Ärzte sie mögen"]
+          },
+          {
+            "q": "Wofür wird Rot oft benutzt?",
+            "answer": "für Warnschilder und Sonderangebote",
+            "distractors": ["für Schlafzimmer", "für Trauerkleidung in Europa", "für Krankenhausflure"]
+          },
+          {
+            "q": "Was bedeutet Rot in China?",
+            "answer": "Glück",
+            "distractors": ["Trauer", "Gefahr", "Frieden"]
+          },
+          {
+            "q": "Warum sollten Werbefachleute die Unterschiede kennen?",
+            "answer": "damit eine Kampagne nicht das Gegenteil bewirkt",
+            "distractors": [
+              "damit sie weniger Farben benutzen",
+              "weil es gesetzlich vorgeschrieben ist",
+              "weil Farben teuer sind"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Sprache und Gefühl",
+      "goal": "Dialoge verstehen und Aussagen emotional verstärken",
+      "skills": ["H", "S"],
+      "summary": "Sprache und Gefühl: Dialoge, in denen Menschen Freude, Überraschung, Ärger oder Freundlichkeit mit kleinen Wörtern ausdrücken. Man lernt, Aussagen mit Modalpartikeln emotional zu verstärken oder abzuschwächen.",
+      "words": [
+        {
+          "lemma": "die Modalpartikel",
+          "kind": "N",
+          "article": "die",
+          "plural": "Modalpartikeln",
+          "definition": "kleines Wort wie doch, ja, mal, das Gefühle oder Haltungen zeigt"
+        },
+        {
+          "lemma": "die Empörung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "starker Ärger über etwas Ungerechtes"
+        },
+        {
+          "lemma": "verstärken",
+          "kind": "V",
+          "definition": "stärker machen"
+        },
+        {
+          "lemma": "abschwächen",
+          "kind": "V",
+          "definition": "weniger stark machen"
+        },
+        {
+          "lemma": "die Betonung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Betonungen",
+          "definition": "wie stark ein Wort beim Sprechen hervorgehoben wird"
+        },
+        {
+          "lemma": "herzlich",
+          "kind": "Adj",
+          "definition": "sehr freundlich und warm"
+        }
+      ],
+      "redemittel": ["s_gefuehl"],
+      "scenarioIds": ["b2-9-reaktion"],
+      "reading": {
+        "title": "Kleine Wörter, große Wirkung",
+        "text": "„Komm rein!“ klingt wie ein Befehl. „Komm doch rein!“ klingt dagegen freundlich und einladend. Der Unterschied liegt in einem kleinen Wort: doch. Solche Modalpartikeln gibt es im Deutschen viele, und sie sind für Lernende oft schwer, weil man sie nicht wörtlich übersetzen kann. „Das ist ja toll!“ drückt Überraschung aus, „Wo bist du denn?“ zeigt Interesse oder leichte Ungeduld, und „Hilf mir mal!“ macht eine Bitte lockerer. Sprachwissenschaftler betonen, dass Modalpartikeln vor allem in der gesprochenen Sprache vorkommen. In formellen Texten benutzt man sie kaum. Wer sie aber im Gespräch richtig einsetzt, klingt sofort natürlicher und freundlicher.",
+        "questions": [
+          {
+            "q": "Wie wirkt „Komm doch rein!“?",
+            "answer": "freundlich und einladend",
+            "distractors": ["wie ein Befehl", "unhöflich", "traurig"]
+          },
+          {
+            "q": "Warum sind Modalpartikeln für Lernende schwer?",
+            "answer": "Man kann sie nicht wörtlich übersetzen.",
+            "distractors": ["Sie sind sehr lang.", "Sie kommen nur in Gedichten vor.", "Sie haben viele Endungen."]
+          },
+          {
+            "q": "Was drückt „Das ist ja toll!“ aus?",
+            "answer": "Überraschung",
+            "distractors": ["Ärger", "Langeweile", "Zweifel"]
+          },
+          {
+            "q": "Wo kommen Modalpartikeln vor allem vor?",
+            "answer": "in der gesprochenen Sprache",
+            "distractors": ["in Gesetzen", "in wissenschaftlichen Texten", "in Formularen"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Gemischte Gefühle",
+      "goal": "einen Vortrag über Angst verstehen; eine E-Mail mit Tipps schreiben",
+      "skills": ["H", "W"],
+      "summary": "Gemischte Gefühle: ein Vortrag über Angst, wozu sie gut ist und wann sie krank macht, und über schwierige Entscheidungen zwischen Kopf und Bauch. Man schreibt einer Freundin eine E-Mail mit Tipps zur Entscheidungsfindung.",
+      "words": [
+        {
+          "lemma": "die Angst",
+          "kind": "N",
+          "article": "die",
+          "plural": "Ängste",
+          "definition": "Gefühl, bedroht zu sein"
+        },
+        {
+          "lemma": "die Phobie",
+          "kind": "N",
+          "article": "die",
+          "plural": "Phobien",
+          "definition": "sehr starke, unbegründete Angst vor etwas Bestimmtem"
+        },
+        {
+          "lemma": "die Entscheidung treffen",
+          "kind": "A",
+          "definition": "sich entscheiden"
+        },
+        {
+          "lemma": "das Bauchgefühl",
+          "kind": "N",
+          "article": "das",
+          "plural": "Bauchgefühle",
+          "definition": "spontane Ahnung ohne langes Nachdenken"
+        },
+        {
+          "lemma": "abwägen",
+          "kind": "V",
+          "definition": "Vor- und Nachteile vergleichen"
+        },
+        {
+          "lemma": "zögern",
+          "kind": "V",
+          "definition": "nicht sofort handeln, weil man unsicher ist"
+        }
+      ],
+      "redemittel": ["s_rat", "w_brief_a"],
+      "scenarioIds": ["b2-9-entscheidung"],
+      "reading": {
+        "title": "Kopf oder Bauch?",
+        "text": "Soll ich die Stelle in Hamburg annehmen oder in meiner Heimatstadt bleiben? Bei großen Entscheidungen fühlen sich viele Menschen hin- und hergerissen. Der Psychologe Gerd Brand empfiehlt eine Kombination aus Kopf und Bauch. Zuerst sollte man alle Vor- und Nachteile aufschreiben und abwägen. Wenn danach immer noch keine Seite klar gewinnt, kann eine einfache Übung helfen: eine Münze werfen. „Es geht nicht darum, die Münze entscheiden zu lassen“, erklärt Brand. „Aber in dem Moment, in dem sie fällt, merken viele, welche Seite sie sich insgeheim wünschen.“ Wichtig sei außerdem, nicht zu lange zu zögern. Wer nie entscheidet, entscheidet auch, nämlich dafür, dass alles bleibt, wie es ist.",
+        "questions": [
+          {
+            "q": "Was empfiehlt der Psychologe zuerst?",
+            "answer": "Vor- und Nachteile aufzuschreiben und abzuwägen",
+            "distractors": [
+              "sofort auf das Bauchgefühl zu hören",
+              "Freunde entscheiden zu lassen",
+              "eine Nacht darüber zu schlafen"
+            ]
+          },
+          {
+            "q": "Wozu dient die Übung mit der Münze?",
+            "answer": "um zu merken, was man sich insgeheim wünscht",
+            "distractors": [
+              "um die Entscheidung dem Zufall zu überlassen",
+              "um Zeit zu gewinnen",
+              "um andere zu überraschen"
+            ]
+          },
+          {
+            "q": "Was sagt Brand über langes Zögern?",
+            "answer": "Auch Nichtentscheiden ist eine Entscheidung.",
+            "distractors": ["Zögern ist immer gut.", "Man sollte mindestens ein Jahr warten.", "Zögern macht krank."]
+          },
+          {
+            "q": "Um welche Art von Entscheidung geht es im Beispiel?",
+            "answer": "eine berufliche Entscheidung",
+            "distractors": [
+              "eine Entscheidung beim Einkaufen",
+              "eine politische Wahl",
+              "eine Entscheidung über ein Hobby"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Nominalisierung von Verben",
+      "refId": "r_nomverb",
+      "practice": [
+        {
+          "topicId": "nomverb"
+        },
+        {
+          "topicId": "nom"
+        }
+      ]
+    },
+    {
+      "title": "Modalpartikeln",
+      "refId": "r_mp",
+      "practice": [
+        {
+          "topicId": "mp"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Heinrich Heine",
+    "summary": "Dichter und Journalist (1797 in Düsseldorf geboren, 1856 in Paris gestorben), einer der wichtigsten deutschen Lyriker. Seine Gedichte, etwa im „Buch der Lieder“, verbinden romantische Gefühle mit Ironie. Wegen seiner politischen Kritik lebte er ab 1831 im Pariser Exil. Viele seiner Gedichte wurden vertont, zum Beispiel „Die Loreley“."
+  },
+  "film": {
+    "title": "Musik macht klug",
+    "summary": "Ein Film über die Frage, ob Musizieren intelligenter macht: Was passiert im Gehirn von Kindern, die ein Instrument lernen? Forscher berichten von besserer Konzentration und Sprachentwicklung, warnen aber vor zu hohen Erwartungen.",
+    "words": [
+      {
+        "lemma": "musizieren",
+        "kind": "V",
+        "definition": "Musik machen"
+      },
+      {
+        "lemma": "das Instrument",
+        "kind": "N",
+        "article": "das",
+        "plural": "Instrumente",
+        "definition": "Gegenstand, mit dem man Musik macht"
+      },
+      {
+        "lemma": "die Konzentration",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "volle Aufmerksamkeit auf eine Sache"
+      },
+      {
+        "lemma": "fördern",
+        "kind": "V",
+        "definition": "unterstützen, damit sich etwas entwickelt"
+      }
+    ]
+  },
+  "exam": "Goethe Hören Teil 4 (Vortrag mit Notizen): Modul 4 · Goethe Schreiben Teil 1: E-Mail mit Ratschlägen (Modul 4)",
+  "strategy": {
+    "title": "Strukturiert mitschreiben",
+    "tip": "Teile die Seite in zwei Spalten: links die Hauptpunkte, rechts Details und Beispiele. Pfeile für Ursache und Folge, Fragezeichen für das, was du später klären willst."
+  },
+  "redemittel": ["s_gefuehl", "s_rat", "w_forum"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

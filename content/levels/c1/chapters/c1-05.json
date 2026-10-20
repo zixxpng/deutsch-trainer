@@ -1,0 +1,420 @@
+{
+  "id": "C1-5",
+  "level": "C1",
+  "number": 5,
+  "title": "Ziele",
+  "themes": "Soziale Netzwerke, berufliche Ziele, gute Vorsätze, Ehrenamt",
+  "intro": {
+    "summary": "Ziele in einem Blogeintrag formulieren: kurzfristige und langfristige, berufliche und private. Was unterscheidet ein Ziel von einem Wunsch, und wie formuliert man es so, dass man es auch erreicht?",
+    "words": [
+      {
+        "lemma": "das Ziel",
+        "kind": "N",
+        "article": "das",
+        "plural": "Ziele",
+        "definition": "etwas, das man erreichen möchte"
+      },
+      {
+        "lemma": "kurzfristig",
+        "kind": "Adj",
+        "definition": "für eine kurze Zeit, bald"
+      },
+      {
+        "lemma": "langfristig",
+        "kind": "Adj",
+        "definition": "für eine lange Zeit"
+      },
+      {
+        "lemma": "sich etwas vornehmen",
+        "kind": "A",
+        "definition": "planen, etwas zu tun"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Vernetzt",
+      "goal": "einen Leserkommentar zu sozialen Netzwerken schreiben",
+      "skills": ["L", "W"],
+      "summary": "Vernetzt: Ein Interview über soziale Netzwerke und ihre Wirkung auf Selbstbild, Beziehungen und politische Meinungsbildung. Man schreibt einen Leserkommentar dazu. Dazu negative Konsekutivsätze mit zu …, um zu und zu …, als dass.",
+      "words": [
+        {
+          "lemma": "die Selbstdarstellung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "wie man sich anderen präsentiert"
+        },
+        {
+          "lemma": "die Filterblase",
+          "kind": "N",
+          "article": "die",
+          "plural": "Filterblasen",
+          "definition": "wenn man online nur Inhalte sieht, die zur eigenen Meinung passen"
+        },
+        {
+          "lemma": "der Algorithmus",
+          "kind": "N",
+          "article": "der",
+          "plural": "Algorithmen",
+          "definition": "Rechenvorschrift, nach der ein Programm Entscheidungen trifft"
+        },
+        {
+          "lemma": "die Privatsphäre",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "persönlicher Bereich, der andere nichts angeht"
+        },
+        {
+          "lemma": "teilen",
+          "kind": "V",
+          "definition": "hier: Inhalte im Internet für andere sichtbar machen"
+        },
+        {
+          "lemma": "der Shitstorm",
+          "kind": "N",
+          "article": "der",
+          "plural": "Shitstorms",
+          "definition": "Welle aggressiver Kritik im Internet"
+        }
+      ],
+      "redemittel": ["w_leser", "w_these", "w_gegen"],
+      "scenarioIds": ["c1-5-netzwerke"],
+      "reading": {
+        "title": "Immer im Vergleich",
+        "text": "Soziale Netzwerke versprechen Verbindung, doch Psychologinnen beobachten zunehmend eine Kehrseite. Wer täglich die scheinbar perfekten Urlaubsfotos, Karrieren und Beziehungen anderer sieht, neigt dazu, das eigene Leben als mangelhaft zu empfinden. Die gezeigten Ausschnitte sind allerdings sorgfältig ausgewählt und bearbeitet, als dass man sie für ein realistisches Abbild halten dürfte. Hinzu kommt, dass Algorithmen bevorzugt Inhalte anzeigen, die starke Gefühle auslösen, was Debatten polarisieren kann. Dennoch wäre es zu einfach, Netzwerke pauschal zu verurteilen: Für viele Menschen sind sie unverzichtbar, um Kontakt zu halten, sich zu informieren oder Gleichgesinnte zu finden. Entscheidend sei ein bewusster Umgang, betonen Expertinnen.",
+        "questions": [
+          {
+            "q": "Welche Kehrseite beobachten Psychologinnen?",
+            "answer": "Viele empfinden ihr eigenes Leben durch Vergleiche als mangelhaft.",
+            "distractors": [
+              "Viele verlieren alle Freunde.",
+              "Netzwerke machen süchtig nach Arbeit.",
+              "Niemand nutzt Netzwerke mehr."
+            ]
+          },
+          {
+            "q": "Warum sind die gezeigten Bilder kein realistisches Abbild?",
+            "answer": "Sie sind ausgewählt und bearbeitet.",
+            "distractors": ["Sie sind zu alt.", "Sie stammen von Werbefirmen.", "Sie sind zu klein."]
+          },
+          {
+            "q": "Welche Inhalte zeigen Algorithmen bevorzugt?",
+            "answer": "solche, die starke Gefühle auslösen",
+            "distractors": ["solche, die neutral sind", "nur Nachrichten", "nur Werbung"]
+          },
+          {
+            "q": "Was halten Expertinnen für entscheidend?",
+            "answer": "einen bewussten Umgang",
+            "distractors": ["ein vollständiges Verbot", "eine Altersgrenze von 30 Jahren", "mehr Werbung"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Der Weg ist das Ziel",
+      "goal": "Notizen zu einem Gespräch über berufliche Ziele",
+      "skills": ["S", "H"],
+      "summary": "Der Weg ist das Ziel: Ein Gespräch über berufliche Ziele, Karrierepläne und Umwege. Man macht Notizen und spricht darüber, wie man Ziele setzt, verfolgt und anpasst.",
+      "words": [
+        {
+          "lemma": "die Karriere",
+          "kind": "N",
+          "article": "die",
+          "plural": "Karrieren",
+          "definition": "beruflicher Aufstieg"
+        },
+        {
+          "lemma": "der Ehrgeiz",
+          "kind": "N",
+          "article": "der",
+          "plural": null,
+          "definition": "starker Wille, Erfolg zu haben"
+        },
+        {
+          "lemma": "etwas anstreben",
+          "kind": "V",
+          "definition": "versuchen, etwas zu erreichen"
+        },
+        {
+          "lemma": "der Rückschlag",
+          "kind": "N",
+          "article": "der",
+          "plural": "Rückschläge",
+          "definition": "plötzliche Verschlechterung nach Fortschritten"
+        },
+        {
+          "lemma": "die Zwischenetappe",
+          "kind": "N",
+          "article": "die",
+          "plural": "Zwischenetappen",
+          "definition": "Teilziel auf dem Weg zu einem größeren Ziel"
+        },
+        {
+          "lemma": "flexibel bleiben",
+          "kind": "A",
+          "definition": "bereit sein, Pläne zu ändern"
+        }
+      ],
+      "redemittel": ["s_erfahr", "s_meinung"],
+      "scenarioIds": ["c1-5-karriere"],
+      "reading": {
+        "title": "Ziele mit SMART",
+        "text": "Viele Menschen nehmen sich vor, „mehr Sport zu machen“ oder „beruflich weiterzukommen“, und scheitern, weil ihre Ziele zu vage sind. Coaches empfehlen deshalb die sogenannte SMART-Methode: Ein Ziel sollte spezifisch, messbar, attraktiv, realistisch und terminiert sein. Statt „besser Deutsch sprechen“ hieße das etwa: „Bis Ende Juni bestehe ich die C1-Prüfung und übe dafür täglich dreißig Minuten.“ Wer große Ziele in Zwischenetappen aufteilt, erlebt häufiger Erfolge und bleibt motivierter. Kritiker wenden ein, dass eine zu starke Fixierung auf messbare Ziele den Blick für unerwartete Chancen verstellen kann. Manchmal, so ihr Argument, entsteht das Wichtigste gerade auf Umwegen.",
+        "questions": [
+          {
+            "q": "Warum scheitern viele an ihren Zielen?",
+            "answer": "Die Ziele sind zu vage.",
+            "distractors": ["Die Ziele sind zu klein.", "Sie haben zu viel Zeit.", "Sie haben zu viele Helfer."]
+          },
+          {
+            "q": "Wofür steht das T in SMART?",
+            "answer": "terminiert",
+            "distractors": ["typisch", "teuer", "theoretisch"]
+          },
+          {
+            "q": "Was hilft, motiviert zu bleiben?",
+            "answer": "große Ziele in Zwischenetappen aufzuteilen",
+            "distractors": [
+              "keine Ziele zu setzen",
+              "nur ein einziges Ziel im Leben zu haben",
+              "Ziele geheim zu halten"
+            ]
+          },
+          {
+            "q": "Was wenden Kritiker ein?",
+            "answer": "Starke Fixierung auf Ziele kann unerwartete Chancen verdecken.",
+            "distractors": [
+              "SMART-Ziele sind zu einfach.",
+              "Ziele machen immer unglücklich.",
+              "Coaches verdienen zu viel Geld."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ab morgen!",
+      "goal": "einen Artikel über gute Vorsätze verstehen; Tipps geben",
+      "skills": ["L", "S"],
+      "summary": "Ab morgen!: Ein Artikel über gute Vorsätze, warum die meisten im Februar schon vergessen sind und was hilft, Gewohnheiten wirklich zu ändern. Man gibt Tipps zum Erreichen von Vorsätzen. Dazu Nominalisierung und Verbalisierung von Konzessiv- und Finalsätzen.",
+      "words": [
+        {
+          "lemma": "der Vorsatz",
+          "kind": "N",
+          "article": "der",
+          "plural": "Vorsätze",
+          "definition": "feste Absicht, etwas zu tun oder zu ändern"
+        },
+        {
+          "lemma": "die Gewohnheit",
+          "kind": "N",
+          "article": "die",
+          "plural": "Gewohnheiten",
+          "definition": "etwas, das man regelmäßig und automatisch tut"
+        },
+        {
+          "lemma": "die Willenskraft",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Fähigkeit, sich zu etwas zu zwingen"
+        },
+        {
+          "lemma": "der Rückfall",
+          "kind": "N",
+          "article": "der",
+          "plural": "Rückfälle",
+          "definition": "wenn man in ein altes Verhalten zurückfällt"
+        },
+        {
+          "lemma": "durchhalten",
+          "kind": "V",
+          "definition": "trotz Schwierigkeiten weitermachen"
+        },
+        {
+          "lemma": "die Belohnung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Belohnungen",
+          "definition": "etwas Angenehmes als Dank für eine Leistung"
+        }
+      ],
+      "redemittel": ["s_rat"],
+      "scenarioIds": ["c1-5-vorsatz"],
+      "reading": {
+        "title": "Warum Vorsätze scheitern",
+        "text": "Jedes Jahr am 1. Januar beschließen Millionen Menschen, gesünder zu essen, mehr Sport zu treiben oder weniger Zeit am Handy zu verbringen. Trotz bester Absichten hat ein Großteil diese Vorsätze bereits nach wenigen Wochen wieder aufgegeben. Verhaltensforscher sehen den Grund darin, dass viele auf Willenskraft setzen, statt ihre Umgebung zu verändern. Wer etwa abends joggen möchte, sollte die Laufschuhe sichtbar an die Tür stellen. Zur Festigung einer neuen Gewohnheit empfiehlt es sich zudem, sie an eine bestehende zu koppeln: Nach dem Zähneputzen zehn Vokabeln wiederholen fällt leichter als „irgendwann am Tag“. Ein Rückfall bedeutet dabei kein Scheitern; entscheidend ist, am nächsten Tag weiterzumachen.",
+        "questions": [
+          {
+            "q": "Was passiert mit vielen Vorsätzen?",
+            "answer": "Sie werden nach wenigen Wochen aufgegeben.",
+            "distractors": ["Sie werden alle erreicht.", "Sie werden im Sommer begonnen.", "Sie werden immer größer."]
+          },
+          {
+            "q": "Worin sehen Forscher den Grund?",
+            "answer": "Viele verlassen sich auf Willenskraft statt die Umgebung zu ändern.",
+            "distractors": [
+              "Die Vorsätze sind zu einfach.",
+              "Im Januar ist es zu kalt.",
+              "Niemand weiß, was gesund ist."
+            ]
+          },
+          {
+            "q": "Was empfehlen sie zur Festigung einer neuen Gewohnheit?",
+            "answer": "sie an eine bestehende Gewohnheit zu koppeln",
+            "distractors": ["sie nur am Wochenende auszuführen", "sie geheim zu halten", "sie jeden Tag zu wechseln"]
+          },
+          {
+            "q": "Wie sollte man mit einem Rückfall umgehen?",
+            "answer": "am nächsten Tag weitermachen",
+            "distractors": ["den Vorsatz aufgeben", "von vorn mit einem neuen Vorsatz beginnen", "sich bestrafen"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Ehrenamtlich",
+      "goal": "einen Aufsatz über freiwilliges Engagement schreiben",
+      "skills": ["H", "L", "S", "W"],
+      "summary": "Ehrenamtlich: Kurze Berichte von Menschen, die sich freiwillig engagieren, in der Flüchtlingshilfe, im Rettungsdienst oder im Naturschutz. Man fasst sie zusammen, achtet auf Textzusammenhänge und schreibt einen Aufsatz über freiwilliges Engagement.",
+      "words": [
+        {
+          "lemma": "das Ehrenamt",
+          "kind": "N",
+          "article": "das",
+          "plural": "Ehrenämter",
+          "definition": "freiwillige, unbezahlte Tätigkeit"
+        },
+        {
+          "lemma": "freiwillig",
+          "kind": "Adj",
+          "definition": "aus eigenem Willen, ohne Zwang"
+        },
+        {
+          "lemma": "die Wertschätzung",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Anerkennung und Respekt"
+        },
+        {
+          "lemma": "sich einsetzen für",
+          "kind": "A",
+          "definition": "sich engagieren, damit etwas erreicht wird"
+        },
+        {
+          "lemma": "die Freiwillige Feuerwehr",
+          "kind": "A",
+          "definition": "Feuerwehr, die aus Ehrenamtlichen besteht"
+        },
+        {
+          "lemma": "das Gemeinwohl",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "das Wohl aller Menschen einer Gemeinschaft"
+        }
+      ],
+      "redemittel": ["w_einl", "w_these", "w_begr", "w_fazit", "w_zusammen"],
+      "scenarioIds": ["c1-5-aufsatz"],
+      "reading": {
+        "title": "Ohne sie ginge vieles nicht",
+        "text": "Fast vierzig Prozent der Menschen in Deutschland engagieren sich ehrenamtlich, sei es im Sportverein, in der Nachbarschaftshilfe oder bei der Freiwilligen Feuerwehr, die in vielen ländlichen Regionen den gesamten Brandschutz sicherstellt. Ohne diese unbezahlte Arbeit wären zahlreiche Angebote nicht aufrechtzuerhalten. Die Motive sind vielfältig: Viele möchten etwas Sinnvolles tun, andere suchen Gemeinschaft oder wollen neue Fähigkeiten erwerben. Gleichzeitig klagen Organisationen darüber, dass es schwieriger werde, Menschen für langfristige Aufgaben zu gewinnen. Experten fordern daher mehr Wertschätzung, etwa durch die Anerkennung ehrenamtlicher Erfahrung bei Bewerbungen oder Vergünstigungen im öffentlichen Nahverkehr.",
+        "questions": [
+          {
+            "q": "Wie viele Menschen engagieren sich ehrenamtlich?",
+            "answer": "fast vierzig Prozent",
+            "distractors": ["fast niemand", "alle Rentner", "etwa zehn Prozent"]
+          },
+          {
+            "q": "Welche Rolle spielt die Freiwillige Feuerwehr auf dem Land?",
+            "answer": "Sie stellt oft den gesamten Brandschutz sicher.",
+            "distractors": [
+              "Sie ist nur für Feste zuständig.",
+              "Sie ist inzwischen abgeschafft.",
+              "Sie arbeitet nur in Städten."
+            ]
+          },
+          {
+            "q": "Welches Motiv wird genannt?",
+            "answer": "etwas Sinnvolles tun",
+            "distractors": ["viel Geld verdienen", "berühmt werden", "Steuern sparen"]
+          },
+          {
+            "q": "Was fordern Experten?",
+            "answer": "mehr Wertschätzung für Ehrenamtliche",
+            "distractors": ["eine Pflicht zum Ehrenamt", "weniger Vereine", "mehr Bürokratie"]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Negative Konsekutivsätze mit zu …, um zu / als dass",
+      "refId": "r_zuals",
+      "practice": [
+        {
+          "topicId": "zuals"
+        }
+      ]
+    },
+    {
+      "title": "Nominalisierung und Verbalisierung: Konzessiv- und Finalsätze",
+      "refId": "r_nvc1",
+      "practice": [
+        {
+          "topicId": "nvkf"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Hermann Gmeiner",
+    "summary": "Österreichischer Sozialpädagoge (1919–1986), der 1949 in Imst in Tirol das erste SOS-Kinderdorf gründete. Seine Idee: Kinder, die ihre Familie verloren haben, sollen in familienähnlichen Hausgemeinschaften mit einer festen Bezugsperson aufwachsen. Heute gibt es SOS-Kinderdörfer in über 130 Ländern."
+  },
+  "film": {
+    "title": "Lügendetektor der Zukunft",
+    "summary": "Ein Film über Forschung, die Lügen mit moderner Technik erkennen will: über Hirnscans, Stimmanalyse und künstliche Intelligenz, und über die ethische Frage, ob solche Verfahren eingesetzt werden dürfen.",
+    "words": [
+      {
+        "lemma": "der Lügendetektor",
+        "kind": "N",
+        "article": "der",
+        "plural": "Lügendetektoren",
+        "definition": "Gerät, das Lügen erkennen soll"
+      },
+      {
+        "lemma": "die Zuverlässigkeit",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "wie sehr man sich auf etwas verlassen kann"
+      },
+      {
+        "lemma": "ethisch",
+        "kind": "Adj",
+        "definition": "mit Moral und Verantwortung verbunden"
+      },
+      {
+        "lemma": "die Gedankenfreiheit",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Recht, frei zu denken, ohne kontrolliert zu werden"
+      }
+    ]
+  },
+  "exam": "Goethe C1 Schreiben Teil 1 (Aufsatz/Forumsbeitrag): Modul 4 · Goethe C1 Lesen: Modul 1 und 3",
+  "strategy": {
+    "title": "Auf Textzusammenhänge achten",
+    "tip": "Verweiswörter (dies, deren, dabei) und Konnektoren zeigen, wie Sätze zusammenhängen. Prüfe beim Überarbeiten: Knüpft jeder Absatz an den vorherigen an?"
+  },
+  "redemittel": ["w_einl", "w_these", "w_fazit", "s_rat"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

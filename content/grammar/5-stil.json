@@ -1,0 +1,158 @@
+{
+  "group": {
+    "id": "stil",
+    "title": "Stil und Textgrammatik"
+  },
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  },
+  "pages": [
+    {
+      "id": "r_es",
+      "group": "stil",
+      "level": "B2",
+      "title": "Das Wort es",
+      "keywords": "es Platzhalter es gibt es geht um Wetter",
+      "short": "es kann Pflicht sein (Wetter, feste Wendungen) oder einen dass-Satz bzw. Infinitiv ankündigen. Steht dieser vorn, fällt es weg.",
+      "examples": [
+        "<b class=\"e\">Es</b> geht um deine Bewerbung.",
+        "Ich finde <b class=\"e\">es</b> wichtig, pünktlich zu sein."
+      ],
+      "bodyHtml": "<ul class=\"rules\"><li><strong>Pflicht als Subjekt:</strong> Wetter (es regnet), Zeit (es ist spät), feste Wendungen: es gibt, es geht um, es handelt sich um, es kommt auf … an, es fehlt an.</li><li><strong>Pflicht als Objekt:</strong> es eilig haben, es ernst meinen, es gut haben, es weit bringen. Als Objekt nie auf Position 1.</li><li><strong>Platzhalter:</strong> <b class=\"e\">Es</b> ist wichtig, dass alle kommen. → Dass alle kommen, ist wichtig. Ich finde <b class=\"e\">es</b> schön, dich zu sehen.</li><li>Im unpersönlichen Passiv nur auf Position 1: Es wird getanzt. → Heute wird getanzt.</li></ul>",
+      "topicIds": ["es"],
+      "bookChapter": "B2 · Kapitel 2"
+    },
+    {
+      "id": "r_nvv",
+      "group": "stil",
+      "level": "B2",
+      "title": "Nomen-Verb-Verbindungen",
+      "keywords": "Funktionsverbgefüge Entscheidung treffen Rolle spielen in Kraft treten",
+      "short": "Das Verb hat kaum Bedeutung, das Nomen trägt sie. Typisch für Schriftsprache und Nachrichten.",
+      "examples": [
+        "Wir müssen bis Freitag eine Entscheidung <b class=\"e\">treffen</b>.",
+        "Pünktlichkeit <b class=\"e\">spielt</b> in Deutschland eine große Rolle."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Verbindung</th><th>Bedeutung</th></tr></thead><tbody><tr><th>eine Entscheidung treffen</th><td>entscheiden</td></tr><tr><th>eine Frage stellen</th><td>fragen</td></tr><tr><th>Kritik üben</th><td>kritisieren</td></tr><tr><th>Abschied nehmen</th><td>sich verabschieden</td></tr><tr><th>die Flucht ergreifen</th><td>fliehen</td></tr><tr><th>eine Rolle spielen</th><td>wichtig sein</td></tr><tr><th>unter Druck stehen</th><td>gestresst sein</td></tr><tr><th>in Betracht ziehen</th><td>als Möglichkeit sehen</td></tr><tr><th>in Frage stellen</th><td>bezweifeln</td></tr><tr><th>in Kraft treten</th><td>gültig werden</td></tr><tr><th>zur Sprache bringen</th><td>ansprechen</td></tr><tr><th>Beachtung finden</th><td>beachtet werden (passivisch)</td></tr></tbody></table></div>",
+      "topicIds": ["nvv"],
+      "bookChapter": "B2 · Kapitel 4"
+    },
+    {
+      "id": "r_textz",
+      "group": "stil",
+      "level": "B2",
+      "title": "Textzusammenhang",
+      "keywords": "Kohäsion Verweis Pronomen damals dort dabei darüber Synonym",
+      "short": "Gute Texte verweisen nach vorn und zurück, statt Wörter zu wiederholen.",
+      "examples": [
+        "Wir waren in Hamburg. <b class=\"e\">Dort</b> haben wir den Hafen besucht.",
+        "Viele ziehen in die Städte. <b class=\"e\">Das</b> hat Folgen für die Dörfer."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Mittel</th><th>Beispiele</th><th>Funktion</th></tr></thead><tbody><tr><th>Artikelwörter</th><td>der, dieser, sein</td><td>zeigen, ob etwas schon genannt wurde</td></tr><tr><th>Pronomen</th><td>er, das, deren, keiner</td><td>verweisen auf Nomen oder ganze Sätze</td></tr><tr><th>Zeit und Ort</th><td>damals, danach, dort, hier</td><td>ordnen Ereignisse ein</td></tr><tr><th>Konnektoren</th><td>deshalb, trotzdem, sowohl … als auch</td><td>zeigen logische Beziehungen</td></tr><tr><th>Präpositionaladverbien</th><td>darüber, dabei, daran</td><td>stehen für Satzteile oder Sätze</td></tr><tr><th>Synonyme</th><td>Wien → die Hauptstadt → die Stadt</td><td>vermeiden Wiederholung</td></tr></tbody></table></div>",
+      "topicIds": ["textz"],
+      "bookChapter": "B2 · Kapitel 7"
+    },
+    {
+      "id": "r_nom",
+      "group": "stil",
+      "level": "B2",
+      "title": "Nominalstil: Grundlagen",
+      "keywords": "wegen trotz während bei nach vor seit zu durch Nominalstil",
+      "short": "Nebensätze werden zu Präpositionalgruppen. Das ist typisch für Berichte und Fachtexte.",
+      "examples": [
+        "<b class=\"e\">weil</b> der Zug Verspätung hatte → <b class=\"e\">wegen der</b> Verspätung des Zuges",
+        "<b class=\"e\">indem</b> man übt → <b class=\"e\">durch</b> Üben"
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Nebensatz</th><th>Präposition + Nomen</th></tr></thead><tbody><tr><th>weil der Zug Verspätung hatte</th><td>wegen / aufgrund der Verspätung (+ G)</td></tr><tr><th>obwohl es regnete</th><td>trotz des Regens (+ G)</td></tr><tr><th>während wir aßen</th><td>während des Essens (+ G)</td></tr><tr><th>wenn es Probleme gibt</th><td>bei Problemen (+ D)</td></tr><tr><th>nachdem ich angekommen war</th><td>nach meiner Ankunft (+ D)</td></tr><tr><th>bevor ich abreise</th><td>vor meiner Abreise (+ D)</td></tr><tr><th>seit ich umgezogen bin</th><td>seit meinem Umzug (+ D)</td></tr><tr><th>damit die Kosten sinken</th><td>zur Senkung der Kosten (+ D)</td></tr><tr><th>indem man übt</th><td>durch Üben (+ A)</td></tr></tbody></table></div>",
+      "topicIds": ["nom"]
+    },
+    {
+      "id": "r_nomverb",
+      "group": "stil",
+      "level": "B2",
+      "title": "Nominalisierung von Verben",
+      "keywords": "Nomen aus Verben -ung -nis -ion Genitiv durch von",
+      "short": "Aus Verben werden Nomen mit typischen Endungen. Die Ergänzungen ändern sich dabei: Subjekt → Genitiv, Handelnder → durch.",
+      "examples": [
+        "entscheiden → <b class=\"e\">die Entscheidung</b>, erleben → <b class=\"e\">das Erlebnis</b>",
+        "Die Preise steigen. → <b class=\"e\">der Anstieg der Preise</b>"
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Muster</th><th>Verb → Nomen</th></tr></thead><tbody><tr><th>Stamm, oft mit Vokalwechsel</th><td>abbauen → der Abbau, wählen → die Wahl</td></tr><tr><th>das + Infinitiv</th><td>lernen → das Lernen</td></tr><tr><th>-ung (feminin)</th><td>entstehen → die Entstehung</td></tr><tr><th>-e</th><td>folgen → die Folge, helfen → die Hilfe</td></tr><tr><th>-nis</th><td>erleben → das Erlebnis, erkennen → die Erkenntnis</td></tr><tr><th>-(t)ion</th><td>reagieren → die Reaktion</td></tr></tbody></table></div><ul class=\"exs\"><li>Der Körper reagiert auf Musik. → die Reaktion <b class=\"e\">des Körpers</b> auf Musik</li><li>Musik senkt den Blutdruck. → die Senkung <b class=\"e\">des Blutdrucks durch</b> Musik</li><li>Musik baut Stress ab. → der Abbau <b class=\"e\">von</b> Stress <b class=\"e\">durch</b> Musik</li></ul>",
+      "topicIds": ["nomverb"],
+      "bookChapter": "B2 · Kapitel 9"
+    },
+    {
+      "id": "r_mp",
+      "group": "stil",
+      "level": "B2",
+      "title": "Modalpartikeln",
+      "keywords": "doch ja mal denn aber eben halt eigentlich schon etwa",
+      "short": "Kleine Wörter der gesprochenen Sprache, die Gefühle und Absichten zeigen. Sie stehen meist direkt nach dem Verb bzw. den Pronomen.",
+      "examples": ["Komm <b class=\"e\">doch</b> mit!", "Wie heißt du <b class=\"e\">denn</b>?"],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Partikel</th><th>Wirkung</th><th>Beispiel</th></tr></thead><tbody><tr><th>aber</th><td>Überraschung, Freundlichkeit</td><td>Das ist aber schön!</td></tr><tr><th>doch</th><td>Ermunterung, Empörung, Erinnerung</td><td>Komm doch mit! Das ist doch unmöglich!</td></tr><tr><th>ja</th><td>Überraschung, Bekanntes</td><td>Du bist ja auch hier!</td></tr><tr><th>mal</th><td>macht Bitten weicher</td><td>Hilf mir mal!</td></tr><tr><th>denn</th><td>interessierte Frage</td><td>Wie geht's dir denn?</td></tr><tr><th>eben / halt</th><td>so ist es nun mal</td><td>Das ist eben so.</td></tr><tr><th>eigentlich</th><td>neues Thema, höfliche Frage</td><td>Wie heißt du eigentlich?</td></tr><tr><th>etwa</th><td>befürchtete Ja-Antwort</td><td>Hast du etwa alles gegessen?</td></tr></tbody></table></div>",
+      "topicIds": ["mp"],
+      "bookChapter": "B2 · Kapitel 9"
+    },
+    {
+      "id": "r_pa",
+      "group": "stil",
+      "level": "B2",
+      "title": "Partizipien als Adjektive",
+      "keywords": "Partizip I Partizip II Partizipialattribut steigend bestellt",
+      "short": "Partizip I (Infinitiv + d) = aktiv und gleichzeitig. Partizip II = meist passiv oder abgeschlossen. Vor dem Nomen mit Adjektivendung.",
+      "examples": [
+        "die <b class=\"e\">steigenden</b> Mieten (= die Mieten, die steigen)",
+        "die gestern <b class=\"e\">bestellten</b> Bücher (= die Bücher, die gestern bestellt wurden)"
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Partizipialattribut</th><th>Relativsatz</th></tr></thead><tbody><tr><th>die seit Jahren steigend<b>en</b> Mieten</th><td>die Mieten, die seit Jahren steigen</td></tr><tr><th>ein schnell ausgelöst<b>er</b> Notruf</th><td>ein Notruf, der schnell ausgelöst wird</td></tr><tr><th>der auf der Messe vorgestellt<b>e</b> Roboter</th><td>der Roboter, der auf der Messe vorgestellt worden ist</td></tr></tbody></table></div><p>Alles, was im Relativsatz steht, kommt zwischen Artikel und Partizip.</p>",
+      "topicIds": ["pa"],
+      "bookChapter": "B2 · Kapitel 10"
+    },
+    {
+      "id": "r_rede",
+      "group": "stil",
+      "level": "C1",
+      "title": "Redewiedergabe",
+      "keywords": "laut zufolge nach wie Konjunktiv I Quelle zitieren",
+      "short": "Fremde Aussagen gibt man mit Präpositionen, einem wie-Satz oder in indirekter Rede wieder.",
+      "examples": [
+        "<b class=\"e\">Laut</b> der Studie schlafen wir zu wenig.",
+        "<b class=\"e\">Wie</b> die Autorin schreibt, ist Lesen wichtig."
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Mittel</th><th>Stellung</th><th>Beispiel</th></tr></thead><tbody><tr><th>laut + Dativ</th><td>vor dem Nomen</td><td>Laut der Studie schlafen wir zu wenig.</td></tr><tr><th>nach + Dativ</th><td>vor oder nach dem Nomen</td><td>Nach Angaben der Polizei … / Meiner Meinung nach …</td></tr><tr><th>zufolge + Dativ</th><td>nach dem Nomen</td><td>Der Studie zufolge schlafen wir zu wenig.</td></tr><tr><th>wie-Satz</th><td>Nebensatz vorn</td><td>Wie die Autorin schreibt, …</td></tr><tr><th>Konjunktiv I</th><td>indirekte Rede</td><td>Sie sagt, sie sei überzeugt.</td></tr></tbody></table></div>",
+      "topicIds": ["rede", "konj1"],
+      "bookChapter": "C1 · Kapitel 2"
+    },
+    {
+      "id": "r_nvc1",
+      "group": "stil",
+      "level": "C1",
+      "title": "Nominalisierung und Verbalisierung",
+      "keywords": "Nominalform Verbalform temporal kausal modal konzessiv final konditional Präpositionalergänzung",
+      "short": "Fachtexte nutzen die Nominalform, gesprochene Sprache die Verbalform. Auf C1-Niveau muss man in beide Richtungen umformen können.",
+      "examples": [
+        "<b class=\"e\">Weil</b> die Konkurrenz stark ist … ↔ <b class=\"e\">Wegen der</b> starken Konkurrenz …",
+        "<b class=\"e\">Wenn</b> es regnet … ↔ <b class=\"e\">Bei</b> Regen …"
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Bedeutung</th><th>Verbalform (Konnektor)</th><th>Nominalform (Präposition)</th></tr></thead><tbody><tr><th>Zeit</th><td>seit(dem)</td><td>seit + D</td></tr><tr><th></th><td>nachdem</td><td>nach + D</td></tr><tr><th></th><td>als, wenn</td><td>bei + D</td></tr><tr><th></th><td>bis</td><td>bis zu + D</td></tr><tr><th></th><td>bevor</td><td>vor + D</td></tr><tr><th></th><td>während</td><td>während + G</td></tr><tr><th>Grund</th><td>weil, da</td><td>wegen, aufgrund + G</td></tr><tr><th>Art und Weise</th><td>indem, dadurch, dass</td><td>durch + A</td></tr><tr><th>Gegengrund</th><td>obwohl, trotzdem, zwar … aber</td><td>trotz + G</td></tr><tr><th>Zweck</th><td>um … zu, damit</td><td>zu + D, für + A</td></tr><tr><th>Bedingung</th><td>wenn, falls, sofern</td><td>bei + D</td></tr><tr><th></th><td>wenn … nicht</td><td>ohne + A</td></tr></tbody></table></div><p><strong>Umformen:</strong> Akkusativ/Dativ → Präpositionalattribut oder Genitiv; Personalpronomen → Possessivartikel; Adverb → Adjektiv; transitives Verb: Objekt → Genitiv, Handelnder → durch + A; intransitives Verb: Subjekt → Genitiv.</p><ul class=\"exs\"><li>Weil die Preise <b class=\"e\">stark</b> steigen, … → Wegen des <b class=\"e\">starken</b> Anstiegs der Preise …</li><li>Präpositionalergänzung: Ich freue mich <b class=\"e\">auf</b> deinen Besuch. → Ich freue mich <b class=\"e\">darauf</b>, dass du kommst.</li></ul>",
+      "topicIds": ["nvtk", "nvkf", "nvpe"],
+      "bookChapter": "C1 · Kapitel 2, 4, 5, 6, 9"
+    },
+    {
+      "id": "r_modpart",
+      "group": "stil",
+      "level": "C1",
+      "title": "Modales Partizip",
+      "keywords": "zu Partizip I zu beachtende Regeln Gesetz Anweisung",
+      "short": "zu + Partizip I + Adjektivendung. Es ersetzt einen Relativsatz im Passiv mit Modalverb.",
+      "examples": [
+        "die <b class=\"e\">zu beachtenden</b> Regeln = die Regeln, die beachtet werden müssen",
+        "ein leicht <b class=\"e\">zu lösendes</b> Problem = ein Problem, das leicht gelöst werden kann"
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>modales Partizip</th><th>Relativsatz</th></tr></thead><tbody><tr><th>die zu beachtenden Regeln</th><td>die Regeln, die beachtet werden müssen</td></tr><tr><th>ein leicht zu lösendes Problem</th><td>ein Problem, das leicht gelöst werden kann</td></tr><tr><th>eine nicht zu unterschätzende Gefahr</th><td>eine Gefahr, die nicht unterschätzt werden darf</td></tr><tr><th>die einzureichenden Unterlagen</th><td>die Unterlagen, die eingereicht werden müssen</td></tr></tbody></table></div><p>Nur bei Verben, die ein Passiv bilden können. Typisch für Gesetze, Formulare, Anweisungen und wissenschaftliche Texte.</p>",
+      "topicIds": ["modpart"],
+      "bookChapter": "C1 · Kapitel 7"
+    }
+  ]
+}

@@ -1,0 +1,891 @@
+{
+  "level": "C1",
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  },
+  "chapters": {
+    "C1-1": [
+      {
+        "lemma": "das Zeitempfinden",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "wie schnell oder langsam man die Zeit erlebt"
+      },
+      {
+        "lemma": "der Verein",
+        "kind": "N",
+        "article": "der",
+        "plural": "Vereine",
+        "definition": "organisierte Gruppe mit gemeinsamen Interessen, zum Beispiel im Sport"
+      },
+      {
+        "lemma": "sich engagieren",
+        "kind": "V",
+        "definition": "sich aktiv für etwas einsetzen"
+      },
+      {
+        "lemma": "die Mitgliedschaft",
+        "kind": "N",
+        "article": "die",
+        "plural": "Mitgliedschaften",
+        "definition": "Zugehörigkeit zu einem Verein oder einer Organisation"
+      },
+      {
+        "lemma": "die Erreichbarkeit",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Möglichkeit, jemanden (zum Beispiel per Handy) zu kontaktieren"
+      },
+      {
+        "lemma": "die Wohngemeinschaft",
+        "kind": "N",
+        "article": "die",
+        "plural": "Wohngemeinschaften",
+        "definition": "mehrere Personen teilen sich eine Wohnung (WG)"
+      },
+      {
+        "lemma": "der Mangel",
+        "kind": "N",
+        "article": "der",
+        "plural": "Mängel",
+        "definition": "Fehler oder Schaden, zum Beispiel in einer Wohnung"
+      },
+      {
+        "lemma": "die Mietminderung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Mietminderungen",
+        "definition": "Reduzierung der Miete wegen Mängeln"
+      },
+      {
+        "lemma": "der Mitbewohner",
+        "kind": "N",
+        "article": "der",
+        "plural": "Mitbewohner",
+        "definition": "Person, mit der man eine Wohnung teilt"
+      },
+      {
+        "lemma": "die Gewohnheit",
+        "kind": "N",
+        "article": "die",
+        "plural": "Gewohnheiten",
+        "definition": "etwas, das man regelmäßig und ohne nachzudenken tut"
+      },
+      {
+        "lemma": "die Abwechslung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Abwechslungen",
+        "definition": "Veränderung, die den Alltag interessanter macht"
+      },
+      {
+        "lemma": "nachhaltig",
+        "kind": "Adj",
+        "definition": "so, dass Ressourcen langfristig erhalten bleiben"
+      },
+      {
+        "lemma": "die Nebenkosten",
+        "kind": "N",
+        "article": "die",
+        "pluralOnly": true,
+        "definition": "Kosten zusätzlich zur Miete, zum Beispiel für Heizung und Wasser"
+      }
+    ],
+    "C1-2": [
+      {
+        "lemma": "die Schlagfertigkeit",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Fähigkeit, schnell und witzig zu antworten"
+      },
+      {
+        "lemma": "schlagfertig",
+        "kind": "Adj",
+        "definition": "reagiert schnell und treffend mit Worten"
+      },
+      {
+        "lemma": "der Spracherwerb",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "natürliches Lernen einer Sprache, besonders als Kind"
+      },
+      {
+        "lemma": "der Dialekt",
+        "kind": "N",
+        "article": "der",
+        "plural": "Dialekte",
+        "definition": "regionale Form einer Sprache"
+      },
+      {
+        "lemma": "die Mundart",
+        "kind": "N",
+        "article": "die",
+        "plural": "Mundarten",
+        "definition": "anderes Wort für Dialekt"
+      },
+      {
+        "lemma": "die Redewendung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Redewendungen",
+        "definition": "feste Wortverbindung mit übertragener Bedeutung"
+      },
+      {
+        "lemma": "die Aussprache",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Art, wie man Wörter spricht"
+      },
+      {
+        "lemma": "die Ausdrucksweise",
+        "kind": "N",
+        "article": "die",
+        "plural": "Ausdrucksweisen",
+        "definition": "Art, wie sich jemand ausdrückt"
+      },
+      {
+        "lemma": "der Akzent",
+        "kind": "N",
+        "article": "der",
+        "plural": "Akzente",
+        "definition": "hörbare Färbung durch Herkunft oder Muttersprache"
+      },
+      {
+        "lemma": "sich verständigen",
+        "kind": "V",
+        "definition": "sich gegenseitig verständlich machen"
+      },
+      {
+        "lemma": "die Reizüberflutung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Reizüberflutungen",
+        "definition": "zu viele Eindrücke und Informationen auf einmal"
+      },
+      {
+        "lemma": "wiedergeben",
+        "kind": "V",
+        "definition": "mit eigenen Worten berichten, was jemand gesagt hat"
+      },
+      {
+        "lemma": "die Pointe",
+        "kind": "N",
+        "article": "die",
+        "plural": "Pointen",
+        "definition": "überraschender, witziger Schluss eines Witzes"
+      }
+    ],
+    "C1-3": [
+      {
+        "lemma": "die Qualifikation",
+        "kind": "N",
+        "article": "die",
+        "plural": "Qualifikationen",
+        "definition": "Fähigkeiten und Abschlüsse für eine bestimmte Tätigkeit"
+      },
+      {
+        "lemma": "der Quereinsteiger",
+        "kind": "N",
+        "article": "der",
+        "plural": "Quereinsteiger",
+        "definition": "Person, die ohne passende Ausbildung in einen Beruf wechselt"
+      },
+      {
+        "lemma": "die Belastbarkeit",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Fähigkeit, auch unter Druck gut zu arbeiten"
+      },
+      {
+        "lemma": "die Soft Skills",
+        "kind": "N",
+        "article": "die",
+        "pluralOnly": true,
+        "definition": "persönliche und soziale Fähigkeiten, zum Beispiel Teamfähigkeit"
+      },
+      {
+        "lemma": "das Multitasking",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "mehrere Aufgaben gleichzeitig erledigen"
+      },
+      {
+        "lemma": "die Konzentration",
+        "kind": "N",
+        "article": "die",
+        "plural": "Konzentrationen",
+        "definition": "volle Aufmerksamkeit auf eine Sache"
+      },
+      {
+        "lemma": "das Sabbatical",
+        "kind": "N",
+        "article": "das",
+        "plural": "Sabbaticals",
+        "definition": "längere berufliche Auszeit"
+      },
+      {
+        "lemma": "das Homeoffice",
+        "kind": "N",
+        "article": "das",
+        "plural": "Homeoffices",
+        "definition": "Arbeit von zu Hause aus"
+      },
+      {
+        "lemma": "die Ausbildung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Ausbildungen",
+        "definition": "Lernen eines Berufs in Betrieb und Berufsschule"
+      },
+      {
+        "lemma": "der Arbeitgeber",
+        "kind": "N",
+        "article": "der",
+        "plural": "Arbeitgeber",
+        "definition": "Firma oder Person, die Mitarbeiter beschäftigt"
+      },
+      {
+        "lemma": "sich weiterbilden",
+        "kind": "V",
+        "definition": "nach der Ausbildung Neues für den Beruf lernen"
+      },
+      {
+        "lemma": "die Eigeninitiative",
+        "kind": "N",
+        "article": "die",
+        "plural": "Eigeninitiativen",
+        "definition": "Handeln aus eigenem Antrieb, ohne Aufforderung"
+      },
+      {
+        "lemma": "die Lücke",
+        "kind": "N",
+        "article": "die",
+        "plural": "Lücken",
+        "definition": "leere Stelle; im Lebenslauf: Zeit ohne Ausbildung oder Arbeit"
+      }
+    ],
+    "C1-4": [
+      {
+        "lemma": "der Strukturwandel",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "grundlegende Veränderung der Wirtschaft einer Region"
+      },
+      {
+        "lemma": "die Globalisierung",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "weltweite Verflechtung von Wirtschaft und Gesellschaft"
+      },
+      {
+        "lemma": "der Rohstoff",
+        "kind": "N",
+        "article": "der",
+        "plural": "Rohstoffe",
+        "definition": "natürliches Material wie Kohle, Öl oder Erz"
+      },
+      {
+        "lemma": "die Konkurrenz",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Wettbewerb zwischen Firmen; auch: die Mitbewerber"
+      },
+      {
+        "lemma": "das Unternehmen",
+        "kind": "N",
+        "article": "das",
+        "plural": "Unternehmen",
+        "definition": "Firma"
+      },
+      {
+        "lemma": "der Standort",
+        "kind": "N",
+        "article": "der",
+        "plural": "Standorte",
+        "definition": "Ort, an dem eine Firma arbeitet oder produziert"
+      },
+      {
+        "lemma": "der Gewinn",
+        "kind": "N",
+        "article": "der",
+        "plural": "Gewinne",
+        "definition": "Geld, das nach Abzug der Kosten übrig bleibt"
+      },
+      {
+        "lemma": "die Investition",
+        "kind": "N",
+        "article": "die",
+        "plural": "Investitionen",
+        "definition": "Einsatz von Geld, um später Gewinn zu machen"
+      },
+      {
+        "lemma": "das Crowdfunding",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "Finanzierung eines Projekts durch viele kleine Beträge"
+      },
+      {
+        "lemma": "der Kredit",
+        "kind": "N",
+        "article": "der",
+        "plural": "Kredite",
+        "definition": "Geld, das man sich von einer Bank leiht"
+      },
+      {
+        "lemma": "das Gewissen",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "innere Stimme, die sagt, was richtig und falsch ist"
+      },
+      {
+        "lemma": "verlagern",
+        "kind": "V",
+        "definition": "an einen anderen Ort bringen, zum Beispiel die Produktion"
+      },
+      {
+        "lemma": "die Wirtschaftskrise",
+        "kind": "N",
+        "article": "die",
+        "plural": "Wirtschaftskrisen",
+        "definition": "Zeit, in der die Wirtschaft stark schrumpft"
+      }
+    ],
+    "C1-5": [
+      {
+        "lemma": "das Ziel",
+        "kind": "N",
+        "article": "das",
+        "plural": "Ziele",
+        "definition": "etwas, das man erreichen möchte"
+      },
+      {
+        "lemma": "der Vorsatz",
+        "kind": "N",
+        "article": "der",
+        "plural": "Vorsätze",
+        "definition": "feste Absicht, etwas zu tun oder zu ändern"
+      },
+      {
+        "lemma": "verwirklichen",
+        "kind": "V",
+        "definition": "einen Plan oder Traum Realität werden lassen"
+      },
+      {
+        "lemma": "die Motivation",
+        "kind": "N",
+        "article": "die",
+        "plural": "Motivationen",
+        "definition": "innerer Antrieb, etwas zu tun"
+      },
+      {
+        "lemma": "das Netzwerk",
+        "kind": "N",
+        "article": "das",
+        "plural": "Netzwerke",
+        "definition": "Verbindung vieler Personen; soziales Netzwerk: Plattform im Internet"
+      },
+      {
+        "lemma": "die Privatsphäre",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "persönlicher Bereich, der andere nichts angeht"
+      },
+      {
+        "lemma": "der Datenschutz",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "Schutz persönlicher Daten vor Missbrauch"
+      },
+      {
+        "lemma": "freiwillig",
+        "kind": "Adj",
+        "definition": "aus eigenem Willen, ohne Zwang"
+      },
+      {
+        "lemma": "der Ehrgeiz",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "starker Wille, Erfolg zu haben"
+      },
+      {
+        "lemma": "aufgeben",
+        "kind": "V",
+        "definition": "aufhören, etwas zu versuchen"
+      },
+      {
+        "lemma": "die Ausdauer",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Fähigkeit, lange durchzuhalten"
+      },
+      {
+        "lemma": "die Karriere",
+        "kind": "N",
+        "article": "die",
+        "plural": "Karrieren",
+        "definition": "beruflicher Aufstieg"
+      },
+      {
+        "lemma": "das Engagement",
+        "kind": "N",
+        "article": "das",
+        "plural": "Engagements",
+        "definition": "persönlicher Einsatz für eine Sache"
+      }
+    ],
+    "C1-6": [
+      {
+        "lemma": "der Placeboeffekt",
+        "kind": "N",
+        "article": "der",
+        "plural": "Placeboeffekte",
+        "definition": "Wirkung eines Mittels ohne Wirkstoff, weil man an es glaubt"
+      },
+      {
+        "lemma": "die Nebenwirkung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Nebenwirkungen",
+        "definition": "unerwünschte zusätzliche Wirkung eines Medikaments"
+      },
+      {
+        "lemma": "der Wirkstoff",
+        "kind": "N",
+        "article": "der",
+        "plural": "Wirkstoffe",
+        "definition": "Stoff, der in einem Medikament wirkt"
+      },
+      {
+        "lemma": "die Lebenserwartung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Lebenserwartungen",
+        "definition": "Zahl der Jahre, die ein Mensch durchschnittlich lebt"
+      },
+      {
+        "lemma": "die Vorsorge",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Maßnahmen, um Krankheiten früh zu erkennen oder zu verhindern"
+      },
+      {
+        "lemma": "der Schadstoff",
+        "kind": "N",
+        "article": "der",
+        "plural": "Schadstoffe",
+        "definition": "Stoff, der der Gesundheit oder der Umwelt schadet"
+      },
+      {
+        "lemma": "die Lebensmittelsicherheit",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Schutz vor gesundheitsschädlichen Lebensmitteln"
+      },
+      {
+        "lemma": "der Grenzwert",
+        "kind": "N",
+        "article": "der",
+        "plural": "Grenzwerte",
+        "definition": "höchste erlaubte Menge eines Stoffes"
+      },
+      {
+        "lemma": "der Schönheitswahn",
+        "kind": "N",
+        "article": "der",
+        "plural": null,
+        "definition": "übertriebener Wunsch, schön auszusehen"
+      },
+      {
+        "lemma": "die Ernährung",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "was und wie man isst"
+      },
+      {
+        "lemma": "sich erholen",
+        "kind": "V",
+        "definition": "wieder Kraft bekommen, sich ausruhen"
+      },
+      {
+        "lemma": "vorbeugen",
+        "kind": "V",
+        "definition": "etwas tun, damit etwas Negatives nicht passiert"
+      },
+      {
+        "lemma": "das Handout",
+        "kind": "N",
+        "article": "das",
+        "plural": "Handouts",
+        "definition": "schriftliche Zusammenfassung zu einem Referat"
+      }
+    ],
+    "C1-7": [
+      {
+        "lemma": "das Verbrechen",
+        "kind": "N",
+        "article": "das",
+        "plural": "Verbrechen",
+        "definition": "schwere Straftat"
+      },
+      {
+        "lemma": "der Verdächtige",
+        "kind": "N",
+        "article": "der",
+        "plural": "Verdächtigen",
+        "definition": "Person, von der man glaubt, dass sie eine Tat begangen hat"
+      },
+      {
+        "lemma": "die Straftat",
+        "kind": "N",
+        "article": "die",
+        "plural": "Straftaten",
+        "definition": "Handlung, die gegen das Gesetz verstößt"
+      },
+      {
+        "lemma": "ermitteln",
+        "kind": "V",
+        "definition": "als Polizei Informationen über eine Tat sammeln"
+      },
+      {
+        "lemma": "das Gericht",
+        "kind": "N",
+        "article": "das",
+        "plural": "Gerichte",
+        "definition": "Institution, die über Recht und Strafe entscheidet"
+      },
+      {
+        "lemma": "das Urteil",
+        "kind": "N",
+        "article": "das",
+        "plural": "Urteile",
+        "definition": "Entscheidung eines Gerichts"
+      },
+      {
+        "lemma": "die Strafe",
+        "kind": "N",
+        "article": "die",
+        "plural": "Strafen",
+        "definition": "Folge für jemanden, der gegen eine Regel verstoßen hat"
+      },
+      {
+        "lemma": "der Zeuge",
+        "kind": "N",
+        "article": "der",
+        "plural": "Zeugen",
+        "definition": "Person, die etwas gesehen hat und darüber berichtet"
+      },
+      {
+        "lemma": "die Vorschrift",
+        "kind": "N",
+        "article": "die",
+        "plural": "Vorschriften",
+        "definition": "offizielle Regel, an die man sich halten muss"
+      },
+      {
+        "lemma": "verstoßen",
+        "kind": "V",
+        "definition": "eine Regel oder ein Gesetz nicht beachten (gegen etwas verstoßen)"
+      },
+      {
+        "lemma": "der Einbruch",
+        "kind": "N",
+        "article": "der",
+        "plural": "Einbrüche",
+        "definition": "gewaltsames Eindringen in ein Gebäude, um zu stehlen"
+      },
+      {
+        "lemma": "der Anwalt",
+        "kind": "N",
+        "article": "der",
+        "plural": "Anwälte",
+        "definition": "Jurist, der jemanden vor Gericht vertritt"
+      },
+      {
+        "lemma": "das Delikt",
+        "kind": "N",
+        "article": "das",
+        "plural": "Delikte",
+        "definition": "Fachwort für Straftat"
+      }
+    ],
+    "C1-8": [
+      {
+        "lemma": "die Hirnforschung",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Wissenschaft, die das Gehirn untersucht"
+      },
+      {
+        "lemma": "das Verhalten",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "Art, wie jemand handelt und reagiert"
+      },
+      {
+        "lemma": "hochbegabt",
+        "kind": "Adj",
+        "definition": "mit weit überdurchschnittlicher Intelligenz"
+      },
+      {
+        "lemma": "die Begabung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Begabungen",
+        "definition": "natürliche Fähigkeit, ein Talent"
+      },
+      {
+        "lemma": "die Erziehung",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Begleitung und Förderung von Kindern zu selbstständigen Menschen"
+      },
+      {
+        "lemma": "die Persönlichkeit",
+        "kind": "N",
+        "article": "die",
+        "plural": "Persönlichkeiten",
+        "definition": "alle typischen Eigenschaften eines Menschen"
+      },
+      {
+        "lemma": "das Klischee",
+        "kind": "N",
+        "article": "das",
+        "plural": "Klischees",
+        "definition": "stark vereinfachte, weit verbreitete Vorstellung"
+      },
+      {
+        "lemma": "der Proband",
+        "kind": "N",
+        "article": "der",
+        "plural": "Probanden",
+        "definition": "Testperson in einer Studie"
+      },
+      {
+        "lemma": "die Intuition",
+        "kind": "N",
+        "article": "die",
+        "plural": "Intuitionen",
+        "definition": "Gefühl, das ohne Nachdenken zu einer Entscheidung führt"
+      },
+      {
+        "lemma": "fördern",
+        "kind": "V",
+        "definition": "jemanden unterstützen, damit er sich gut entwickelt"
+      },
+      {
+        "lemma": "die Unterforderung",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "wenn Aufgaben zu leicht sind und langweilen"
+      },
+      {
+        "lemma": "die Kindheit",
+        "kind": "N",
+        "article": "die",
+        "plural": "Kindheiten",
+        "definition": "Zeit, in der man ein Kind ist"
+      },
+      {
+        "lemma": "angeboren",
+        "kind": "Adj",
+        "definition": "von Geburt an vorhanden"
+      }
+    ],
+    "C1-9": [
+      {
+        "lemma": "die Kreativität",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Fähigkeit, Neues und Originelles zu schaffen"
+      },
+      {
+        "lemma": "der Einfall",
+        "kind": "N",
+        "article": "der",
+        "plural": "Einfälle",
+        "definition": "plötzliche Idee"
+      },
+      {
+        "lemma": "die Inspiration",
+        "kind": "N",
+        "article": "die",
+        "plural": "Inspirationen",
+        "definition": "Anregung, die zu einer kreativen Idee führt"
+      },
+      {
+        "lemma": "der Regisseur",
+        "kind": "N",
+        "article": "der",
+        "plural": "Regisseure",
+        "definition": "Person, die einen Film oder ein Theaterstück leitet"
+      },
+      {
+        "lemma": "die Verfilmung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Verfilmungen",
+        "definition": "Umsetzung eines Buches als Film"
+      },
+      {
+        "lemma": "brotlos",
+        "kind": "Adj",
+        "definition": "bringt kaum Geld, zum Beispiel brotlose Kunst"
+      },
+      {
+        "lemma": "das Atelier",
+        "kind": "N",
+        "article": "das",
+        "plural": "Ateliers",
+        "definition": "Arbeitsraum eines Künstlers"
+      },
+      {
+        "lemma": "die Vernissage",
+        "kind": "N",
+        "article": "die",
+        "plural": "Vernissagen",
+        "definition": "Eröffnung einer Kunstausstellung"
+      },
+      {
+        "lemma": "der Kritiker",
+        "kind": "N",
+        "article": "der",
+        "plural": "Kritiker",
+        "definition": "Person, die Kunst, Bücher oder Filme professionell beurteilt"
+      },
+      {
+        "lemma": "die Leseratte",
+        "kind": "N",
+        "article": "die",
+        "plural": "Leseratten",
+        "definition": "Person, die sehr gern und viel liest"
+      },
+      {
+        "lemma": "der Bestseller",
+        "kind": "N",
+        "article": "der",
+        "plural": "Bestseller",
+        "definition": "Buch, das sehr oft verkauft wird"
+      },
+      {
+        "lemma": "autobiografisch",
+        "kind": "Adj",
+        "definition": "beschreibt das eigene Leben des Autors"
+      },
+      {
+        "lemma": "das Publikum",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "Zuschauer oder Zuhörer"
+      }
+    ],
+    "C1-10": [
+      {
+        "lemma": "das Gedächtnis",
+        "kind": "N",
+        "article": "das",
+        "plural": "Gedächtnisse",
+        "definition": "Fähigkeit, sich an etwas zu erinnern"
+      },
+      {
+        "lemma": "das Langzeitgedächtnis",
+        "kind": "N",
+        "article": "das",
+        "plural": null,
+        "definition": "Teil des Gedächtnisses, der Informationen lange speichert"
+      },
+      {
+        "lemma": "die Erinnerung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Erinnerungen",
+        "definition": "Bild oder Wissen von etwas Vergangenem"
+      },
+      {
+        "lemma": "vergessen",
+        "kind": "V",
+        "definition": "sich nicht mehr erinnern"
+      },
+      {
+        "lemma": "verdrängen",
+        "kind": "V",
+        "definition": "unangenehme Erinnerungen unbewusst wegschieben"
+      },
+      {
+        "lemma": "die Gesichtsblindheit",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "Unfähigkeit, Gesichter wiederzuerkennen"
+      },
+      {
+        "lemma": "wiedererkennen",
+        "kind": "V",
+        "definition": "jemanden oder etwas erkennen, das man schon kennt"
+      },
+      {
+        "lemma": "die Nervenzelle",
+        "kind": "N",
+        "article": "die",
+        "plural": "Nervenzellen",
+        "definition": "Zelle im Gehirn, die Signale weitergibt"
+      },
+      {
+        "lemma": "nostalgisch",
+        "kind": "Adj",
+        "definition": "mit Sehnsucht an die Vergangenheit denkend"
+      },
+      {
+        "lemma": "speichern",
+        "kind": "V",
+        "definition": "Informationen aufbewahren"
+      },
+      {
+        "lemma": "der Erzähler",
+        "kind": "N",
+        "article": "der",
+        "plural": "Erzähler",
+        "definition": "Stimme, die in einem literarischen Text erzählt"
+      },
+      {
+        "lemma": "die Kindheitserinnerung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Kindheitserinnerungen",
+        "definition": "Erinnerung an die eigene Kindheit"
+      },
+      {
+        "lemma": "die Vergangenheit",
+        "kind": "N",
+        "article": "die",
+        "plural": null,
+        "definition": "die Zeit vor jetzt"
+      }
+    ]
+  }
+}

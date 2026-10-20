@@ -1,0 +1,1444 @@
+{
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  },
+  "categories": [
+    {
+      "id": "s_meinung",
+      "side": "S",
+      "title": "Meinung äußern",
+      "description": "Du sagst, was du denkst."
+    },
+    {
+      "id": "s_zust",
+      "side": "S",
+      "title": "Zustimmen",
+      "description": "Du bist einverstanden."
+    },
+    {
+      "id": "s_wider",
+      "side": "S",
+      "title": "Höflich widersprechen",
+      "description": "Du bist anderer Meinung, bleibst aber freundlich."
+    },
+    {
+      "id": "s_nachfr",
+      "side": "S",
+      "title": "Nachfragen & Verständnis sichern",
+      "description": "Du hast etwas nicht verstanden oder willst sicher sein."
+    },
+    {
+      "id": "s_zeit",
+      "side": "S",
+      "title": "Zeit gewinnen",
+      "description": "Du brauchst einen Moment zum Nachdenken."
+    },
+    {
+      "id": "s_plan",
+      "side": "S",
+      "title": "Gemeinsam planen",
+      "description": "Vorschläge machen, annehmen, ablehnen, Kompromiss finden (telc Sprechen Teil 3)."
+    },
+    {
+      "id": "s_bitte",
+      "side": "S",
+      "title": "Höflich bitten & fragen",
+      "description": "Am Amt, an der Uni, im Hotel."
+    },
+    {
+      "id": "s_small",
+      "side": "S",
+      "title": "Smalltalk & Reaktionen",
+      "description": "Locker ins Gespräch kommen und reagieren."
+    },
+    {
+      "id": "s_gefuehl",
+      "side": "S",
+      "title": "Gefühle & Mitgefühl",
+      "description": "Freude, Überraschung, Ärger, Mitgefühl zeigen."
+    },
+    {
+      "id": "s_praes",
+      "side": "S",
+      "title": "Präsentation",
+      "description": "Einstieg, Struktur und Abschluss eines Vortrags."
+    },
+    {
+      "id": "s_disk",
+      "side": "S",
+      "title": "Diskussion steuern",
+      "description": "Das Wort ergreifen, unterbrechen, zurückkommen."
+    },
+    {
+      "id": "s_tel",
+      "side": "S",
+      "title": "Telefonieren",
+      "description": "Anrufen, Termine, Rückfragen am Telefon."
+    },
+    {
+      "id": "s_dank",
+      "side": "S",
+      "title": "Danken & Verabschieden",
+      "description": "Sich bedanken und das Gespräch schön beenden."
+    },
+    {
+      "id": "s_problem",
+      "side": "S",
+      "title": "Problem schildern",
+      "description": "Ein Problem höflich, aber klar ansprechen."
+    },
+    {
+      "id": "s_redew",
+      "side": "S",
+      "title": "Redewendungen",
+      "description": "Umgangssprachliche Wendungen, die natürlich klingen."
+    },
+    {
+      "id": "w_einl",
+      "side": "W",
+      "title": "Einleitung",
+      "description": "Zum Thema hinführen und die Leitfrage stellen."
+    },
+    {
+      "id": "w_these",
+      "side": "W",
+      "title": "These & eigene Position",
+      "description": "Die eigene Meinung im Text formulieren."
+    },
+    {
+      "id": "w_begr",
+      "side": "W",
+      "title": "Begründen & Belegen",
+      "description": "Argumente stützen."
+    },
+    {
+      "id": "w_bsp",
+      "side": "W",
+      "title": "Beispiele anführen",
+      "description": "Ein Argument mit einem Beispiel konkret machen."
+    },
+    {
+      "id": "w_gegen",
+      "side": "W",
+      "title": "Gegenargument & Einschränkung",
+      "description": "Die andere Seite zeigen oder relativieren."
+    },
+    {
+      "id": "w_folge",
+      "side": "W",
+      "title": "Folgen & Konsequenzen",
+      "description": "Zeigen, was daraus folgt."
+    },
+    {
+      "id": "w_ueber",
+      "side": "W",
+      "title": "Strukturieren & Überleiten",
+      "description": "Den Text ordnen, von Punkt zu Punkt gehen."
+    },
+    {
+      "id": "w_vergl",
+      "side": "W",
+      "title": "Vergleichen",
+      "description": "Zwei Seiten gegenüberstellen."
+    },
+    {
+      "id": "w_fazit",
+      "side": "W",
+      "title": "Fazit & Schluss",
+      "description": "Zusammenfassen und abschließend bewerten."
+    },
+    {
+      "id": "w_brief_a",
+      "side": "W",
+      "title": "Brief: Anrede & Einstieg",
+      "description": "Formelle E-Mail oder Brief beginnen."
+    },
+    {
+      "id": "w_brief_b",
+      "side": "W",
+      "title": "Brief: Anfrage & Bitte",
+      "description": "Formell um etwas bitten oder etwas erfragen."
+    },
+    {
+      "id": "w_beschw",
+      "side": "W",
+      "title": "Brief: Beschwerde",
+      "description": "Sich schriftlich beschweren und eine Lösung fordern."
+    },
+    {
+      "id": "w_brief_c",
+      "side": "W",
+      "title": "Brief: Schluss & Gruß",
+      "description": "Formell abschließen."
+    },
+    {
+      "id": "w_grafik",
+      "side": "W",
+      "title": "Grafik beschreiben",
+      "description": "Zahlen, Trends und Statistiken beschreiben."
+    },
+    {
+      "id": "w_nvv",
+      "side": "W",
+      "title": "Nomen-Verb-Verbindungen",
+      "description": "Feste Verbindungen für den Nominalstil."
+    },
+    {
+      "id": "w_nuance",
+      "side": "W",
+      "title": "C1-Nuancen",
+      "description": "Feine Wörter, die Texte und Gespräche präziser machen."
+    }
+  ],
+  "items": [
+    {
+      "categoryId": "s_meinung",
+      "text": "[Meiner|Meine|Mein] Meinung nach ist das die beste Lösung."
+    },
+    {
+      "categoryId": "s_meinung",
+      "text": "Ich bin [der|die|das] Meinung, dass wir mehr Zeit brauchen."
+    },
+    {
+      "categoryId": "s_meinung",
+      "text": "Ich stehe auf [dem|den|der] Standpunkt, dass Bildung kostenlos sein sollte."
+    },
+    {
+      "categoryId": "s_meinung",
+      "text": "Ich bin fest [davon|darüber|dafür] überzeugt, dass sich das lohnt."
+    },
+    {
+      "categoryId": "s_meinung",
+      "text": "Soweit ich das beurteilen kann, ist das realistisch."
+    },
+    {
+      "categoryId": "s_meinung",
+      "text": "Mir scheint, dass das Problem tiefer liegt."
+    },
+    {
+      "categoryId": "s_meinung",
+      "text": "Aus meiner Sicht spricht vieles dafür."
+    },
+    {
+      "categoryId": "s_meinung",
+      "text": "Ich finde es [wichtig|wichtigen|Wichtigkeit], dass alle mitreden dürfen."
+    },
+    {
+      "categoryId": "s_meinung",
+      "text": "Ich halte das [für|als|zu] keine gute Idee."
+    },
+    {
+      "categoryId": "s_meinung",
+      "text": "Ehrlich gesagt sehe ich das ein bisschen kritisch."
+    },
+    {
+      "categoryId": "s_meinung",
+      "text": "Was mich angeht, ich würde lieber in einer kleinen Stadt leben."
+    },
+    {
+      "categoryId": "s_meinung",
+      "text": "Ich persönlich bin da eher skeptisch."
+    },
+    {
+      "categoryId": "s_zust",
+      "text": "Da stimme ich Ihnen voll und ganz [zu|bei|an]."
+    },
+    {
+      "categoryId": "s_zust",
+      "text": "Das sehe ich [genauso|gleich|ebenso so]."
+    },
+    {
+      "categoryId": "s_zust",
+      "text": "Da haben Sie völlig recht."
+    },
+    {
+      "categoryId": "s_zust",
+      "text": "Das ist ein sehr überzeugendes Argument."
+    },
+    {
+      "categoryId": "s_zust",
+      "text": "Da bin ich ganz [bei|mit|an] dir."
+    },
+    {
+      "categoryId": "s_zust",
+      "text": "Genau das wollte ich auch sagen."
+    },
+    {
+      "categoryId": "s_zust",
+      "text": "Das kannst du laut sagen!"
+    },
+    {
+      "categoryId": "s_zust",
+      "text": "Dem kann ich nur zustimmen."
+    },
+    {
+      "categoryId": "s_zust",
+      "text": "Da hast du den Nagel auf den Kopf getroffen."
+    },
+    {
+      "categoryId": "s_zust",
+      "text": "Auf jeden Fall!"
+    },
+    {
+      "categoryId": "s_wider",
+      "text": "Da muss ich Ihnen leider [widersprechen|widerstehen|entsprechen]."
+    },
+    {
+      "categoryId": "s_wider",
+      "text": "Das sehe ich etwas anders, weil …"
+    },
+    {
+      "categoryId": "s_wider",
+      "text": "Ich verstehe Ihren Punkt, jedoch …"
+    },
+    {
+      "categoryId": "s_wider",
+      "text": "Ich bezweifle, dass das in der Praxis funktioniert."
+    },
+    {
+      "categoryId": "s_wider",
+      "text": "Das ist zwar ein interessanter Aspekt, aber …"
+    },
+    {
+      "categoryId": "s_wider",
+      "text": "Da bin ich anderer [Meinung|Meinungen|Meinen]."
+    },
+    {
+      "categoryId": "s_wider",
+      "text": "So ganz kann ich dem nicht zustimmen."
+    },
+    {
+      "categoryId": "s_wider",
+      "text": "Ja, schon, aber man muss auch bedenken, dass …"
+    },
+    {
+      "categoryId": "s_wider",
+      "text": "Ich glaube, das ist nicht ganz richtig."
+    },
+    {
+      "categoryId": "s_wider",
+      "text": "Darf ich da kurz widersprechen?"
+    },
+    {
+      "categoryId": "s_nachfr",
+      "text": "Wie bitte? Das habe ich leider nicht verstanden."
+    },
+    {
+      "categoryId": "s_nachfr",
+      "text": "Könnten Sie das bitte etwas langsamer wiederholen?"
+    },
+    {
+      "categoryId": "s_nachfr",
+      "text": "Was genau meinen Sie [mit|von|über] …?"
+    },
+    {
+      "categoryId": "s_nachfr",
+      "text": "Habe ich das richtig verstanden, dass …?"
+    },
+    {
+      "categoryId": "s_nachfr",
+      "text": "Könnten Sie das bitte näher [erläutern|erleichtern|erlauben]?"
+    },
+    {
+      "categoryId": "s_nachfr",
+      "text": "Wie war das noch mal genau?"
+    },
+    {
+      "categoryId": "s_nachfr",
+      "text": "Könnten Sie das kurz aufschreiben?"
+    },
+    {
+      "categoryId": "s_nachfr",
+      "text": "Entschuldigung, ich habe mich missverständlich ausgedrückt."
+    },
+    {
+      "categoryId": "s_nachfr",
+      "text": "Ich meinte eigentlich [den|der|dem] Aufenthaltstitel."
+    },
+    {
+      "categoryId": "s_nachfr",
+      "text": "Wie schreibt man das?"
+    },
+    {
+      "categoryId": "s_zeit",
+      "text": "Moment, ich überlege kurz."
+    },
+    {
+      "categoryId": "s_zeit",
+      "text": "Wie soll ich sagen …"
+    },
+    {
+      "categoryId": "s_zeit",
+      "text": "Lassen Sie mich kurz nachdenken."
+    },
+    {
+      "categoryId": "s_zeit",
+      "text": "Das ist eine gute Frage."
+    },
+    {
+      "categoryId": "s_zeit",
+      "text": "Gute Frage, darüber habe ich noch nie nachgedacht."
+    },
+    {
+      "categoryId": "s_zeit",
+      "text": "Tja, das ist gar nicht so einfach zu beantworten."
+    },
+    {
+      "categoryId": "s_zeit",
+      "text": "Wie heißt das noch mal auf Deutsch …?"
+    },
+    {
+      "categoryId": "s_zeit",
+      "text": "Also, wenn ich ehrlich bin, …"
+    },
+    {
+      "categoryId": "s_plan",
+      "text": "Wie wäre es, wenn wir …?"
+    },
+    {
+      "categoryId": "s_plan",
+      "text": "Ich schlage vor, dass wir zuerst die Termine klären."
+    },
+    {
+      "categoryId": "s_plan",
+      "text": "Was hältst du [davon|darüber|dafür], wenn wir …?"
+    },
+    {
+      "categoryId": "s_plan",
+      "text": "Wir könnten doch auch …"
+    },
+    {
+      "categoryId": "s_plan",
+      "text": "Das ist eine gute Idee, so machen wir es."
+    },
+    {
+      "categoryId": "s_plan",
+      "text": "Einverstanden, das passt mir gut."
+    },
+    {
+      "categoryId": "s_plan",
+      "text": "Ich weiß nicht, ob das so eine gute Idee ist."
+    },
+    {
+      "categoryId": "s_plan",
+      "text": "Das finde ich keine so gute Idee, weil …"
+    },
+    {
+      "categoryId": "s_plan",
+      "text": "Könnten wir uns vielleicht [darauf|dafür|daran] einigen, dass …?"
+    },
+    {
+      "categoryId": "s_plan",
+      "text": "Ein möglicher Kompromiss wäre, dass …"
+    },
+    {
+      "categoryId": "s_plan",
+      "text": "Wer kümmert sich [um|für|an] die Getränke?"
+    },
+    {
+      "categoryId": "s_plan",
+      "text": "Dann übernehme ich die Einladungen und du kümmerst dich um das Essen."
+    },
+    {
+      "categoryId": "s_plan",
+      "text": "Lass uns noch einmal zusammenfassen: …"
+    },
+    {
+      "categoryId": "s_plan",
+      "text": "Dann machen wir es so."
+    },
+    {
+      "categoryId": "s_bitte",
+      "text": "Könnten Sie mir bitte helfen?"
+    },
+    {
+      "categoryId": "s_bitte",
+      "text": "Würden Sie mir bitte erklären, wie das funktioniert?"
+    },
+    {
+      "categoryId": "s_bitte",
+      "text": "Dürfte ich Sie bitten, das Formular zu [prüfen|geprüft|prüft]?"
+    },
+    {
+      "categoryId": "s_bitte",
+      "text": "Hätten Sie kurz Zeit für eine Frage?"
+    },
+    {
+      "categoryId": "s_bitte",
+      "text": "Wäre es möglich, den Termin zu [verschieben|verschoben|verschiebt]?"
+    },
+    {
+      "categoryId": "s_bitte",
+      "text": "Ich wollte fragen, ob Sie noch einen Termin frei haben."
+    },
+    {
+      "categoryId": "s_bitte",
+      "text": "Wissen Sie zufällig, wo das Sekretariat ist?"
+    },
+    {
+      "categoryId": "s_bitte",
+      "text": "Ich hätte eine kurze Frage [bezüglich|wegen dem|über] der Anmeldung."
+    },
+    {
+      "categoryId": "s_bitte",
+      "text": "Ich wende mich an Sie, weil …"
+    },
+    {
+      "categoryId": "s_bitte",
+      "text": "Es geht um Folgendes: …"
+    },
+    {
+      "categoryId": "s_bitte",
+      "text": "Ich hoffe, ich mache Ihnen keine Umstände."
+    },
+    {
+      "categoryId": "s_bitte",
+      "text": "Muss ich noch etwas nachreichen?"
+    },
+    {
+      "categoryId": "s_bitte",
+      "text": "Was muss ich als Nächstes tun?"
+    },
+    {
+      "categoryId": "s_bitte",
+      "text": "Bis wann muss ich das erledigen?"
+    },
+    {
+      "categoryId": "s_small",
+      "text": "Wie lange wohnen Sie schon hier?"
+    },
+    {
+      "categoryId": "s_small",
+      "text": "Was gefällt Ihnen an der Stadt am besten?"
+    },
+    {
+      "categoryId": "s_small",
+      "text": "Und Sie? Wie ist das bei Ihnen?"
+    },
+    {
+      "categoryId": "s_small",
+      "text": "Was machst du eigentlich beruflich?"
+    },
+    {
+      "categoryId": "s_small",
+      "text": "Sag mal, wie lange lernst du schon Deutsch?"
+    },
+    {
+      "categoryId": "s_small",
+      "text": "Ach, wirklich? Das wusste ich gar nicht."
+    },
+    {
+      "categoryId": "s_small",
+      "text": "Ach, jetzt verstehe ich."
+    },
+    {
+      "categoryId": "s_small",
+      "text": "Das leuchtet mir ein."
+    },
+    {
+      "categoryId": "s_small",
+      "text": "Na, wie war dein Wochenende?"
+    },
+    {
+      "categoryId": "s_small",
+      "text": "Das klingt spannend, erzähl mal!"
+    },
+    {
+      "categoryId": "s_small",
+      "text": "Vielen Dank der Nachfrage, mir geht es gut."
+    },
+    {
+      "categoryId": "s_small",
+      "text": "Wem sagen Sie das!"
+    },
+    {
+      "categoryId": "s_gefuehl",
+      "text": "Ich freue mich riesig!"
+    },
+    {
+      "categoryId": "s_gefuehl",
+      "text": "Ich bin schon sehr gespannt [auf|für|über] das Wochenende."
+    },
+    {
+      "categoryId": "s_gefuehl",
+      "text": "Mir fällt ein Stein vom Herzen."
+    },
+    {
+      "categoryId": "s_gefuehl",
+      "text": "Das tut mir wirklich leid."
+    },
+    {
+      "categoryId": "s_gefuehl",
+      "text": "Das kann ich gut nachvollziehen."
+    },
+    {
+      "categoryId": "s_gefuehl",
+      "text": "Das ist ja unglaublich!"
+    },
+    {
+      "categoryId": "s_gefuehl",
+      "text": "Damit habe ich überhaupt nicht gerechnet."
+    },
+    {
+      "categoryId": "s_gefuehl",
+      "text": "Ich habe die Nase voll [von|über|mit] dem ständigen Lärm."
+    },
+    {
+      "categoryId": "s_gefuehl",
+      "text": "Das geht mir echt auf die Nerven."
+    },
+    {
+      "categoryId": "s_gefuehl",
+      "text": "Ich drücke dir die Daumen!"
+    },
+    {
+      "categoryId": "s_gefuehl",
+      "text": "Kopf hoch, das wird schon!"
+    },
+    {
+      "categoryId": "s_gefuehl",
+      "text": "Ich bin total erleichtert."
+    },
+    {
+      "categoryId": "s_praes",
+      "text": "In meiner Präsentation geht es [um|über|von] das Thema …"
+    },
+    {
+      "categoryId": "s_praes",
+      "text": "Ich möchte Ihnen heute zeigen, wie …"
+    },
+    {
+      "categoryId": "s_praes",
+      "text": "Mein Vortrag besteht aus drei Teilen."
+    },
+    {
+      "categoryId": "s_praes",
+      "text": "Zuerst gehe ich [auf|an|über] die aktuelle Situation ein."
+    },
+    {
+      "categoryId": "s_praes",
+      "text": "Danach komme ich zu den Vor- und Nachteilen."
+    },
+    {
+      "categoryId": "s_praes",
+      "text": "Wie Sie auf dieser Folie sehen können, …"
+    },
+    {
+      "categoryId": "s_praes",
+      "text": "Damit komme ich zum nächsten Punkt."
+    },
+    {
+      "categoryId": "s_praes",
+      "text": "Ich möchte das an einem Beispiel aus meiner Heimat zeigen."
+    },
+    {
+      "categoryId": "s_praes",
+      "text": "In meinem Heimatland ist die Situation etwas anders."
+    },
+    {
+      "categoryId": "s_praes",
+      "text": "Zum Schluss möchte ich noch kurz zusammenfassen."
+    },
+    {
+      "categoryId": "s_praes",
+      "text": "Vielen Dank für Ihre Aufmerksamkeit."
+    },
+    {
+      "categoryId": "s_praes",
+      "text": "Gibt es noch Fragen?"
+    },
+    {
+      "categoryId": "s_disk",
+      "text": "Darf ich an dieser Stelle kurz einhaken?"
+    },
+    {
+      "categoryId": "s_disk",
+      "text": "Entschuldigung, wenn ich Sie unterbreche, aber …"
+    },
+    {
+      "categoryId": "s_disk",
+      "text": "Darf ich kurz etwas ergänzen?"
+    },
+    {
+      "categoryId": "s_disk",
+      "text": "Um noch einmal [auf|an|zu] Ihren Punkt zurückzukommen: …"
+    },
+    {
+      "categoryId": "s_disk",
+      "text": "Lassen Sie mich bitte ausreden."
+    },
+    {
+      "categoryId": "s_disk",
+      "text": "Ich würde gern noch einen Aspekt hinzufügen."
+    },
+    {
+      "categoryId": "s_disk",
+      "text": "Kommen wir zurück zum Thema."
+    },
+    {
+      "categoryId": "s_disk",
+      "text": "Was meinen Sie dazu?"
+    },
+    {
+      "categoryId": "s_disk",
+      "text": "Zunächst einmal möchte ich betonen, dass …"
+    },
+    {
+      "categoryId": "s_disk",
+      "text": "Ein weiterer wichtiger Punkt ist, dass …"
+    },
+    {
+      "categoryId": "s_tel",
+      "text": "Guten Tag, mein Name ist Lina Haddad."
+    },
+    {
+      "categoryId": "s_tel",
+      "text": "Ich wollte mich kurz [erkundigen|erkundet|erkunden], ob mein Schreiben angekommen ist."
+    },
+    {
+      "categoryId": "s_tel",
+      "text": "Es geht [um|über|für] meinen Termin am Freitag."
+    },
+    {
+      "categoryId": "s_tel",
+      "text": "Ich hätte eine Frage [zu|über|um] meiner Buchung."
+    },
+    {
+      "categoryId": "s_tel",
+      "text": "Ich würde gern einen Termin vereinbaren."
+    },
+    {
+      "categoryId": "s_tel",
+      "text": "Das passt bei mir leider nicht. Wäre Freitag um 10 Uhr möglich?"
+    },
+    {
+      "categoryId": "s_tel",
+      "text": "Entschuldigung, die Verbindung ist gerade sehr schlecht."
+    },
+    {
+      "categoryId": "s_tel",
+      "text": "Sind Sie noch dran?"
+    },
+    {
+      "categoryId": "s_tel",
+      "text": "Einen Moment, ich schaue kurz nach."
+    },
+    {
+      "categoryId": "s_tel",
+      "text": "Da muss ich kurz mit meiner Kollegin Rücksprache halten."
+    },
+    {
+      "categoryId": "s_tel",
+      "text": "Ich melde mich gleich noch einmal bei Ihnen."
+    },
+    {
+      "categoryId": "s_tel",
+      "text": "Können Sie mir das bitte noch einmal per E-Mail bestätigen?"
+    },
+    {
+      "categoryId": "s_tel",
+      "text": "Perfekt, dann verbleiben wir so."
+    },
+    {
+      "categoryId": "s_tel",
+      "text": "Alles klar, dann weiß ich Bescheid."
+    },
+    {
+      "categoryId": "s_dank",
+      "text": "Vielen Dank für Ihre Hilfe."
+    },
+    {
+      "categoryId": "s_dank",
+      "text": "Ich weiß Ihre Hilfe sehr zu [schätzen|schätzt|geschätzt]."
+    },
+    {
+      "categoryId": "s_dank",
+      "text": "Ich möchte mich ganz herzlich [bei|an|für] Ihnen bedanken."
+    },
+    {
+      "categoryId": "s_dank",
+      "text": "Ohne Ihre Unterstützung wäre das gar nicht möglich gewesen."
+    },
+    {
+      "categoryId": "s_dank",
+      "text": "Das ist wirklich nicht selbstverständlich."
+    },
+    {
+      "categoryId": "s_dank",
+      "text": "Vielen Dank, dass Sie sich die Zeit genommen haben."
+    },
+    {
+      "categoryId": "s_dank",
+      "text": "Das war sehr hilfreich, haben Sie vielen Dank."
+    },
+    {
+      "categoryId": "s_dank",
+      "text": "Ich wünsche Ihnen einen angenehmen Tag."
+    },
+    {
+      "categoryId": "s_dank",
+      "text": "Kommen Sie gut nach Hause!"
+    },
+    {
+      "categoryId": "s_dank",
+      "text": "Danke, gleichfalls!"
+    },
+    {
+      "categoryId": "s_dank",
+      "text": "Gern geschehen. / Nichts zu danken."
+    },
+    {
+      "categoryId": "s_dank",
+      "text": "Ich melde mich, falls ich etwas brauche."
+    },
+    {
+      "categoryId": "s_problem",
+      "text": "Ich habe leider ein Problem [mit|von|für] meiner Rechnung."
+    },
+    {
+      "categoryId": "s_problem",
+      "text": "Es tut mir leid, aber das Zimmer ist nicht so, wie es beschrieben war."
+    },
+    {
+      "categoryId": "s_problem",
+      "text": "Ich möchte mich ungern beschweren, aber …"
+    },
+    {
+      "categoryId": "s_problem",
+      "text": "Könnten Sie sich das bitte einmal ansehen?"
+    },
+    {
+      "categoryId": "s_problem",
+      "text": "Was können Sie mir in diesem Fall anbieten?"
+    },
+    {
+      "categoryId": "s_problem",
+      "text": "Ich erwarte, dass das Problem bis morgen gelöst wird."
+    },
+    {
+      "categoryId": "s_problem",
+      "text": "Das ist schon das zweite Mal, dass das passiert."
+    },
+    {
+      "categoryId": "s_problem",
+      "text": "Wie können wir das jetzt am besten lösen?"
+    },
+    {
+      "categoryId": "s_redew",
+      "text": "Das ist Geschmackssache."
+    },
+    {
+      "categoryId": "s_redew",
+      "text": "Unterm Strich hat sich der Aufwand gelohnt."
+    },
+    {
+      "categoryId": "s_redew",
+      "text": "Bei der Erklärung habe ich nur Bahnhof verstanden."
+    },
+    {
+      "categoryId": "s_redew",
+      "text": "Nach zwei Monaten hatte ich den Dreh raus."
+    },
+    {
+      "categoryId": "s_redew",
+      "text": "Man muss am Ball bleiben, auch wenn die Motivation fehlt."
+    },
+    {
+      "categoryId": "s_redew",
+      "text": "Aller Anfang ist schwer."
+    },
+    {
+      "categoryId": "s_redew",
+      "text": "Übung macht den Meister."
+    },
+    {
+      "categoryId": "s_redew",
+      "text": "Ich bin einfach ins kalte Wasser gesprungen."
+    },
+    {
+      "categoryId": "s_redew",
+      "text": "Reden wir nicht um den heißen Brei herum."
+    },
+    {
+      "categoryId": "s_redew",
+      "text": "Lange Rede, kurzer Sinn: Es hat alles geklappt."
+    },
+    {
+      "categoryId": "s_redew",
+      "text": "Joggen ist einfach nicht mein Ding."
+    },
+    {
+      "categoryId": "s_redew",
+      "text": "Ich bin Feuer und Flamme [für|auf|über] das Projekt."
+    },
+    {
+      "categoryId": "w_einl",
+      "text": "In unserer heutigen, sich rasant verändernden Welt …"
+    },
+    {
+      "categoryId": "w_einl",
+      "text": "Die Sorge um X ist keineswegs neu, sondern ein wiederkehrendes Muster."
+    },
+    {
+      "categoryId": "w_einl",
+      "text": "In den letzten Jahren hat sich die Art und Weise, wie wir arbeiten, grundlegend [gewandelt|gewechselt|gewandt]."
+    },
+    {
+      "categoryId": "w_einl",
+      "text": "Dieses Thema wird zurzeit [kontrovers|kontroverse|Kontroverse] diskutiert."
+    },
+    {
+      "categoryId": "w_einl",
+      "text": "Immer mehr Menschen stellen sich die Frage, ob …"
+    },
+    {
+      "categoryId": "w_einl",
+      "text": "Diese Entwicklung wirft jedoch die Frage [auf|an|ab], ob …"
+    },
+    {
+      "categoryId": "w_einl",
+      "text": "Vor diesem Hintergrund stellt sich die Frage, inwiefern …"
+    },
+    {
+      "categoryId": "w_einl",
+      "text": "Im Folgenden möchte ich die Vor- und Nachteile [abwägen|abwiegen|abgewogen]."
+    },
+    {
+      "categoryId": "w_einl",
+      "text": "Kaum ein Thema wird so leidenschaftlich diskutiert wie …"
+    },
+    {
+      "categoryId": "w_einl",
+      "text": "Laut einer aktuellen Studie …"
+    },
+    {
+      "categoryId": "w_these",
+      "text": "Ich vertrete den Standpunkt, dass …"
+    },
+    {
+      "categoryId": "w_these",
+      "text": "Meiner Ansicht nach überwiegen die Vorteile."
+    },
+    {
+      "categoryId": "w_these",
+      "text": "Es lässt sich nicht [bestreiten|bestritten|bestreitet], dass …"
+    },
+    {
+      "categoryId": "w_these",
+      "text": "Für mich steht außer Frage, dass …"
+    },
+    {
+      "categoryId": "w_these",
+      "text": "Meines Erachtens ist das der falsche Weg."
+    },
+    {
+      "categoryId": "w_these",
+      "text": "Ich bin davon überzeugt, dass …"
+    },
+    {
+      "categoryId": "w_these",
+      "text": "Es ist unbestritten, dass …"
+    },
+    {
+      "categoryId": "w_these",
+      "text": "Entscheidend ist dabei die Frage, wie …"
+    },
+    {
+      "categoryId": "w_begr",
+      "text": "Dafür spricht vor allem, dass …"
+    },
+    {
+      "categoryId": "w_begr",
+      "text": "Ein zentrales Argument [dafür|dazu|darum] ist, dass …"
+    },
+    {
+      "categoryId": "w_begr",
+      "text": "Dies liegt [daran|darauf|dazu], dass …"
+    },
+    {
+      "categoryId": "w_begr",
+      "text": "Studien zeigen, dass …"
+    },
+    {
+      "categoryId": "w_begr",
+      "text": "Der Grund dafür ist, dass …"
+    },
+    {
+      "categoryId": "w_begr",
+      "text": "Nicht zuletzt deshalb, weil …"
+    },
+    {
+      "categoryId": "w_begr",
+      "text": "Dies lässt sich damit erklären, dass …"
+    },
+    {
+      "categoryId": "w_begr",
+      "text": "Ein wesentliches Merkmal dieser Entwicklung ist …"
+    },
+    {
+      "categoryId": "w_begr",
+      "text": "Ein zentraler Vorteil ist zweifellos die Effizienz."
+    },
+    {
+      "categoryId": "w_bsp",
+      "text": "Ein gutes Beispiel dafür ist …"
+    },
+    {
+      "categoryId": "w_bsp",
+      "text": "So zeigt sich beispielsweise, dass …"
+    },
+    {
+      "categoryId": "w_bsp",
+      "text": "Dies wird [am|beim|im] Beispiel Deutschlands deutlich."
+    },
+    {
+      "categoryId": "w_bsp",
+      "text": "Man denke nur [an|auf|über] die Situation in den Großstädten."
+    },
+    {
+      "categoryId": "w_bsp",
+      "text": "Aus eigener Erfahrung kann ich sagen, dass …"
+    },
+    {
+      "categoryId": "w_bsp",
+      "text": "In meinem Heimatland Marokko ist es zum Beispiel üblich, dass …"
+    },
+    {
+      "categoryId": "w_bsp",
+      "text": "Dies gilt insbesondere für …"
+    },
+    {
+      "categoryId": "w_gegen",
+      "text": "Auf der anderen Seite darf man nicht vergessen, dass …"
+    },
+    {
+      "categoryId": "w_gegen",
+      "text": "Kritiker wenden [ein|an|auf], dass …"
+    },
+    {
+      "categoryId": "w_gegen",
+      "text": "Trotz dieser Vorteile gibt es erhebliche Nachteile."
+    },
+    {
+      "categoryId": "w_gegen",
+      "text": "Dem steht jedoch gegenüber, dass …"
+    },
+    {
+      "categoryId": "w_gegen",
+      "text": "Allerdings muss man bedenken, dass …"
+    },
+    {
+      "categoryId": "w_gegen",
+      "text": "Zwar ist das richtig, aber …"
+    },
+    {
+      "categoryId": "w_gegen",
+      "text": "Es wäre jedoch zu einfach, zu behaupten, dass …"
+    },
+    {
+      "categoryId": "w_gegen",
+      "text": "Gegner dieser Idee argumentieren, dass …"
+    },
+    {
+      "categoryId": "w_gegen",
+      "text": "Das gilt jedoch nur [unter|mit|bei] der Voraussetzung, dass …"
+    },
+    {
+      "categoryId": "w_folge",
+      "text": "Das führt dazu, dass …"
+    },
+    {
+      "categoryId": "w_folge",
+      "text": "Dadurch entstehen neue Möglichkeiten für …"
+    },
+    {
+      "categoryId": "w_folge",
+      "text": "Daraus [ergibt|gibt|entgibt] sich, dass …"
+    },
+    {
+      "categoryId": "w_folge",
+      "text": "Die Folge davon ist, dass …"
+    },
+    {
+      "categoryId": "w_folge",
+      "text": "Das hat zur Folge, dass …"
+    },
+    {
+      "categoryId": "w_folge",
+      "text": "Dies wirkt sich negativ [auf|an|über] die Gesundheit aus."
+    },
+    {
+      "categoryId": "w_folge",
+      "text": "Langfristig könnte das bedeuten, dass …"
+    },
+    {
+      "categoryId": "w_folge",
+      "text": "Dennoch hat diese Entwicklung einen hohen Preis."
+    },
+    {
+      "categoryId": "w_ueber",
+      "text": "Zunächst einmal möchte ich darauf eingehen, …"
+    },
+    {
+      "categoryId": "w_ueber",
+      "text": "Einerseits …, andererseits …"
+    },
+    {
+      "categoryId": "w_ueber",
+      "text": "Darüber hinaus spielt auch … eine wichtige Rolle."
+    },
+    {
+      "categoryId": "w_ueber",
+      "text": "Ein weiterer Aspekt ist …"
+    },
+    {
+      "categoryId": "w_ueber",
+      "text": "Hinzu kommt, dass …"
+    },
+    {
+      "categoryId": "w_ueber",
+      "text": "Nicht zu vergessen ist …"
+    },
+    {
+      "categoryId": "w_ueber",
+      "text": "Im Gegensatz dazu …"
+    },
+    {
+      "categoryId": "w_ueber",
+      "text": "Abschließend möchte ich noch auf … eingehen."
+    },
+    {
+      "categoryId": "w_ueber",
+      "text": "Schließlich darf man nicht außer Acht lassen, dass …"
+    },
+    {
+      "categoryId": "w_vergl",
+      "text": "Im Vergleich [zu|von|als] früher …"
+    },
+    {
+      "categoryId": "w_vergl",
+      "text": "Während in Deutschland …, ist es in Marokko …"
+    },
+    {
+      "categoryId": "w_vergl",
+      "text": "Im Gegensatz zu Großstädten bieten kleine Städte …"
+    },
+    {
+      "categoryId": "w_vergl",
+      "text": "Ähnlich wie in Deutschland …"
+    },
+    {
+      "categoryId": "w_vergl",
+      "text": "Ein wesentlicher Unterschied besteht [darin|daran|dabei], dass …"
+    },
+    {
+      "categoryId": "w_vergl",
+      "text": "Beide Modelle haben gemeinsam, dass …"
+    },
+    {
+      "categoryId": "w_fazit",
+      "text": "Zusammenfassend lässt sich sagen, dass …"
+    },
+    {
+      "categoryId": "w_fazit",
+      "text": "Aus all dem ziehe ich den Schluss, dass …"
+    },
+    {
+      "categoryId": "w_fazit",
+      "text": "Alles in allem überwiegen meiner Meinung nach die Vorteile."
+    },
+    {
+      "categoryId": "w_fazit",
+      "text": "Abschließend [lässt|lasst|ließ] sich festhalten, dass …"
+    },
+    {
+      "categoryId": "w_fazit",
+      "text": "Entscheidend ist vielmehr, wie die Gesellschaft damit umgeht."
+    },
+    {
+      "categoryId": "w_fazit",
+      "text": "Es kommt also darauf an, wie …"
+    },
+    {
+      "categoryId": "w_fazit",
+      "text": "Die Wirkung hängt [davon|darauf|daran] ab, wie … eingesetzt wird."
+    },
+    {
+      "categoryId": "w_fazit",
+      "text": "Entscheidend ist ein realistischer und kritischer Umgang, der Chancen nutzt, ohne Gefahren zu ignorieren."
+    },
+    {
+      "categoryId": "w_fazit",
+      "text": "Es bleibt abzuwarten, ob …"
+    },
+    {
+      "categoryId": "w_fazit",
+      "text": "Unterm Strich zeigt sich, dass …"
+    },
+    {
+      "categoryId": "w_brief_a",
+      "text": "Sehr geehrte Damen und Herren,"
+    },
+    {
+      "categoryId": "w_brief_a",
+      "text": "Sehr geehrte Frau Becker,"
+    },
+    {
+      "categoryId": "w_brief_a",
+      "text": "Sehr geehrter Herr Müller,"
+    },
+    {
+      "categoryId": "w_brief_a",
+      "text": "Bezugnehmend [auf|an|zu] Ihre E-Mail vom 3. Oktober …"
+    },
+    {
+      "categoryId": "w_brief_a",
+      "text": "Mit großem Interesse habe ich Ihre Anzeige gelesen."
+    },
+    {
+      "categoryId": "w_brief_a",
+      "text": "Ich wende mich an Sie, weil …"
+    },
+    {
+      "categoryId": "w_brief_a",
+      "text": "Vielen Dank für Ihre schnelle Antwort."
+    },
+    {
+      "categoryId": "w_brief_a",
+      "text": "Ich schreibe Ihnen [bezüglich|wegen dem|über] meiner Anmeldung."
+    },
+    {
+      "categoryId": "w_brief_b",
+      "text": "Ich wäre Ihnen sehr dankbar, wenn Sie mir weitere Informationen zusenden könnten."
+    },
+    {
+      "categoryId": "w_brief_b",
+      "text": "Könnten Sie mir bitte mitteilen, ob …?"
+    },
+    {
+      "categoryId": "w_brief_b",
+      "text": "Darüber hinaus würde mich interessieren, ob …"
+    },
+    {
+      "categoryId": "w_brief_b",
+      "text": "Ich bitte Sie, mir die Unterlagen bis Freitag zu [schicken|geschickt|schickt]."
+    },
+    {
+      "categoryId": "w_brief_b",
+      "text": "Für eine kurze Rückmeldung wäre ich Ihnen sehr dankbar."
+    },
+    {
+      "categoryId": "w_brief_b",
+      "text": "Anbei sende ich Ihnen die gewünschten Unterlagen."
+    },
+    {
+      "categoryId": "w_brief_b",
+      "text": "Bitte teilen Sie mir mit, welche Unterlagen ich noch einreichen muss."
+    },
+    {
+      "categoryId": "w_brief_b",
+      "text": "Ich würde mich freuen, wenn wir einen Termin [vereinbaren|vereinbart|vereinbarten] könnten."
+    },
+    {
+      "categoryId": "w_beschw",
+      "text": "Leider muss ich mich [über|auf|von] den Service beschweren."
+    },
+    {
+      "categoryId": "w_beschw",
+      "text": "Ich war sehr enttäuscht, als ich feststellen musste, dass …"
+    },
+    {
+      "categoryId": "w_beschw",
+      "text": "Entgegen Ihrer Ankündigung …"
+    },
+    {
+      "categoryId": "w_beschw",
+      "text": "Dies entspricht in keiner Weise meinen Erwartungen."
+    },
+    {
+      "categoryId": "w_beschw",
+      "text": "Ich fordere Sie daher auf, mir den Betrag zu [erstatten|erstattet|erstattest]."
+    },
+    {
+      "categoryId": "w_beschw",
+      "text": "Ich erwarte eine baldige Lösung des Problems."
+    },
+    {
+      "categoryId": "w_beschw",
+      "text": "Sollte ich bis zum 15. Mai keine Antwort erhalten, sehe ich mich gezwungen, weitere Schritte einzuleiten."
+    },
+    {
+      "categoryId": "w_beschw",
+      "text": "Ich bitte um eine angemessene Entschädigung."
+    },
+    {
+      "categoryId": "w_brief_c",
+      "text": "Ich freue mich auf Ihre Antwort."
+    },
+    {
+      "categoryId": "w_brief_c",
+      "text": "Für Rückfragen stehe ich Ihnen gern zur Verfügung."
+    },
+    {
+      "categoryId": "w_brief_c",
+      "text": "Vielen Dank im Voraus."
+    },
+    {
+      "categoryId": "w_brief_c",
+      "text": "Mit freundlichen Grüßen"
+    },
+    {
+      "categoryId": "w_brief_c",
+      "text": "Ich hoffe auf Ihr Verständnis."
+    },
+    {
+      "categoryId": "w_brief_c",
+      "text": "Ich danke Ihnen für Ihre Bemühungen."
+    },
+    {
+      "categoryId": "w_grafik",
+      "text": "Die Grafik zeigt, wie sich die Mieten zwischen 2015 und 2025 entwickelt haben."
+    },
+    {
+      "categoryId": "w_grafik",
+      "text": "Die Daten stammen [vom|von|aus] Statistischen Bundesamt."
+    },
+    {
+      "categoryId": "w_grafik",
+      "text": "Auf den ersten Blick fällt auf, dass …"
+    },
+    {
+      "categoryId": "w_grafik",
+      "text": "Die Zahl der Studierenden ist [um|auf|mit] 20 Prozent gestiegen, von 100 000 auf 120 000."
+    },
+    {
+      "categoryId": "w_grafik",
+      "text": "Die Zahl ist von 1,5 [auf|um|bis] 2 Millionen gestiegen."
+    },
+    {
+      "categoryId": "w_grafik",
+      "text": "Der Anteil liegt bei rund einem Drittel."
+    },
+    {
+      "categoryId": "w_grafik",
+      "text": "Im Vergleich zum Vorjahr ist die Zahl deutlich gesunken."
+    },
+    {
+      "categoryId": "w_grafik",
+      "text": "Den größten Anteil machen junge Menschen aus."
+    },
+    {
+      "categoryId": "w_grafik",
+      "text": "Die Kurve steigt kontinuierlich an."
+    },
+    {
+      "categoryId": "w_grafik",
+      "text": "Bemerkenswert ist, dass …"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "eine Entscheidung [treffen|machen|tun]"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "eine Frage [stellen|machen|geben]"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "einen Antrag [stellen|machen|tun]"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "Kritik [üben|machen|geben] an"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "in Frage [kommen|gehen|stehen]"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "zur Verfügung [stehen|liegen|sein]"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "Rücksicht [nehmen|machen|geben] auf"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "einen Beitrag [leisten|machen|geben] zu"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "in Anspruch [nehmen|machen|geben]"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "zum Ausdruck [bringen|machen|geben]"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "Stellung [nehmen|geben|machen] zu"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "Bescheid [geben|machen|tun]"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "eine Rolle [spielen|machen|haben]"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "Einfluss [nehmen|machen|geben] auf"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "in Kraft [treten|gehen|stehen]"
+    },
+    {
+      "categoryId": "w_nvv",
+      "text": "Abschied [nehmen|machen|geben] von"
+    },
+    {
+      "categoryId": "w_nuance",
+      "text": "Ich kann mir kein Auto leisten, geschweige denn ein Haus."
+    },
+    {
+      "categoryId": "w_nuance",
+      "text": "Seine Reaktion war geradezu peinlich."
+    },
+    {
+      "categoryId": "w_nuance",
+      "text": "Das ist durchaus möglich."
+    },
+    {
+      "categoryId": "w_nuance",
+      "text": "Ich möchte das Projekt verschieben, zumal wir noch keine Daten haben."
+    },
+    {
+      "categoryId": "w_nuance",
+      "text": "Das dürfte wohl kaum ausreichen."
+    },
+    {
+      "categoryId": "w_nuance",
+      "text": "Warum muss das ausgerechnet heute passieren?"
+    },
+    {
+      "categoryId": "w_nuance",
+      "text": "Gerade wenn du so viel arbeitest, musst du erst recht auf deine Gesundheit achten."
+    },
+    {
+      "categoryId": "w_nuance",
+      "text": "Wir haben die Arbeit quasi fertig."
+    },
+    {
+      "categoryId": "w_nuance",
+      "text": "Insbesondere im Bildungsbereich ist das besorgniserregend."
+    },
+    {
+      "categoryId": "w_nuance",
+      "text": "Es kommt vielmehr darauf an, wie …"
+    }
+  ]
+}

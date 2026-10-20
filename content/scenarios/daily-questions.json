@@ -1,0 +1,233 @@
+{
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  },
+  "questions": [
+    {
+      "level": "B2",
+      "question": "Was würdest du an deiner Stadt ändern, wenn du Bürgermeisterin wärst?",
+      "grammarHint": "Konjunktiv II: Ich würde …, Es wäre schön, wenn …"
+    },
+    {
+      "level": "B2",
+      "question": "Welche Gewohnheit aus deinem Herkunftsland möchtest du nie aufgeben?",
+      "grammarHint": "weil, denn, außerdem"
+    },
+    {
+      "level": "B2",
+      "question": "Beschreib den besten Tag der letzten Woche.",
+      "grammarHint": "Präteritum und Perfekt, Zeitangaben"
+    },
+    {
+      "level": "B2",
+      "question": "Was hat dich in Deutschland am meisten überrascht?",
+      "grammarHint": "Mich hat überrascht, dass …"
+    },
+    {
+      "level": "B2",
+      "question": "Ist es besser, in einer Großstadt oder auf dem Land zu leben?",
+      "grammarHint": "Vergleich: als, wie, je … desto"
+    },
+    {
+      "level": "B2",
+      "question": "Welches Buch, welchen Film oder welche Serie würdest du einer Freundin empfehlen und warum?",
+      "grammarHint": "Empfehlungen, Relativsätze"
+    },
+    {
+      "level": "B2",
+      "question": "Erzähl von einer Person, die dich geprägt hat.",
+      "grammarHint": "Relativsätze, Präteritum"
+    },
+    {
+      "level": "B2",
+      "question": "Was machst du, wenn du gestresst bist?",
+      "grammarHint": "wenn-Sätze, Reflexivverben"
+    },
+    {
+      "level": "B2",
+      "question": "Sollte man im Urlaub erreichbar sein?",
+      "grammarHint": "Meinung: Ich bin der Meinung, dass …"
+    },
+    {
+      "level": "B2",
+      "question": "Welche Fähigkeit würdest du gern sofort beherrschen?",
+      "grammarHint": "Konjunktiv II, um … zu"
+    },
+    {
+      "level": "B2",
+      "question": "Was ist für dich ein guter Freund oder eine gute Freundin?",
+      "grammarHint": "Relativsätze: jemand, der …"
+    },
+    {
+      "level": "B2",
+      "question": "Wie sieht dein perfektes Wochenende aus?",
+      "grammarHint": "Futur I, Zeitangaben"
+    },
+    {
+      "level": "B2",
+      "question": "Was war dein größter Fehler beim Deutschlernen, und was hast du daraus gelernt?",
+      "grammarHint": "Perfekt, Konnektoren"
+    },
+    {
+      "level": "B2",
+      "question": "Sollten Schulen Hausaufgaben abschaffen?",
+      "grammarHint": "zweiteilige Konnektoren: einerseits … andererseits"
+    },
+    {
+      "level": "B2",
+      "question": "Wie hast du das letzte Mal jemandem geholfen?",
+      "grammarHint": "Präteritum, Dativ"
+    },
+    {
+      "level": "B2",
+      "question": "Was bedeutet für dich Erfolg?",
+      "grammarHint": "Nominalisierung, Ich verstehe unter … "
+    },
+    {
+      "level": "B2",
+      "question": "Welche Erfindung hat dein Leben am meisten verändert?",
+      "grammarHint": "Passiv, Vergleich früher/heute"
+    },
+    {
+      "level": "B2",
+      "question": "Was würdest du tun, wenn du ein Jahr frei hättest?",
+      "grammarHint": "Konjunktiv II"
+    },
+    {
+      "level": "B2",
+      "question": "Beschreib dein Lieblingsessen so, dass man sofort Hunger bekommt.",
+      "grammarHint": "Adjektive, Passiv beim Kochen"
+    },
+    {
+      "level": "B2",
+      "question": "Was nervt dich im Alltag am meisten?",
+      "grammarHint": "Ich-Botschaften, es stört mich, dass …"
+    },
+    {
+      "level": "B2",
+      "question": "Wie gehst du mit Kritik um?",
+      "grammarHint": "wenn-Sätze, Erfahrungen"
+    },
+    {
+      "level": "B2",
+      "question": "Welche Rolle spielt Musik in deinem Leben?",
+      "grammarHint": "Nominalisierung: beim Lernen, zur Entspannung"
+    },
+    {
+      "level": "B2",
+      "question": "Was hast du in diesem Jahr Neues gelernt?",
+      "grammarHint": "Perfekt, Infinitiv mit zu"
+    },
+    {
+      "level": "B2",
+      "question": "Sollte Fleisch teurer werden?",
+      "grammarHint": "Argumente und Gegenargumente"
+    },
+    {
+      "level": "B2",
+      "question": "Wie stellst du dir dein Leben in zehn Jahren vor?",
+      "grammarHint": "Futur I, Konjunktiv II"
+    },
+    {
+      "level": "C1",
+      "question": "Ist es moralisch vertretbar, Billigmode zu kaufen?",
+      "grammarHint": "Konzessivsätze, Nominalstil"
+    },
+    {
+      "level": "C1",
+      "question": "Sollte das Wahlalter auf 16 Jahre gesenkt werden?",
+      "grammarHint": "Redewiedergabe, Argumentation"
+    },
+    {
+      "level": "C1",
+      "question": "Macht uns künstliche Intelligenz kreativer oder bequemer?",
+      "grammarHint": "Konnektoren: vielmehr, allerdings, folglich"
+    },
+    {
+      "level": "C1",
+      "question": "Welche Erinnerung aus deiner Kindheit ist dir besonders lebendig geblieben, und warum?",
+      "grammarHint": "anschauliche Sprache, Präteritum"
+    },
+    {
+      "level": "C1",
+      "question": "Brauchen wir ein Recht auf Nichterreichbarkeit nach Feierabend?",
+      "grammarHint": "Infinitivsätze, Nominalstil"
+    },
+    {
+      "level": "C1",
+      "question": "Was sagt die Art, wie eine Gesellschaft mit alten Menschen umgeht, über sie aus?",
+      "grammarHint": "Subjekt- und Objektsätze"
+    },
+    {
+      "level": "C1",
+      "question": "Ist Mehrsprachigkeit ein Vorteil oder eine Belastung für Kinder?",
+      "grammarHint": "Redewiedergabe mit laut, zufolge"
+    },
+    {
+      "level": "C1",
+      "question": "Sollten Museen geraubte Kunstwerke an ihre Herkunftsländer zurückgeben?",
+      "grammarHint": "Passiv, modales Partizip"
+    },
+    {
+      "level": "C1",
+      "question": "Was ist wichtiger: Talent oder Fleiß?",
+      "grammarHint": "je … desto, vielmehr"
+    },
+    {
+      "level": "C1",
+      "question": "Kann man Glück messen?",
+      "grammarHint": "subjektive Modalverben"
+    },
+    {
+      "level": "C1",
+      "question": "Wie verändert Tourismus die Orte, die wir lieben?",
+      "grammarHint": "Nominalisierung, Folge: folglich, infolgedessen"
+    },
+    {
+      "level": "C1",
+      "question": "Welche Verantwortung tragen Influencer für ihre Follower?",
+      "grammarHint": "Modalitätsverben: haben zu, sein zu"
+    },
+    {
+      "level": "C1",
+      "question": "Sollte man Dialekte in der Schule fördern?",
+      "grammarHint": "Konnektoren der Einschränkung"
+    },
+    {
+      "level": "C1",
+      "question": "Was verlieren wir, wenn wir nur noch digital lesen?",
+      "grammarHint": "Konditionalsätze ohne wenn"
+    },
+    {
+      "level": "C1",
+      "question": "Ist ein Leben ohne Auto auf dem Land realistisch?",
+      "grammarHint": "negative Konsekutivsätze: zu …, als dass"
+    },
+    {
+      "level": "C1",
+      "question": "Welche Rolle spielt Humor in schwierigen Situationen?",
+      "grammarHint": "weiterführende Nebensätze"
+    },
+    {
+      "level": "C1",
+      "question": "Wie würdest du einem Kind erklären, was Demokratie ist?",
+      "grammarHint": "einfach erklären, Beispiele"
+    },
+    {
+      "level": "C1",
+      "question": "Was macht einen Ort zur Heimat?",
+      "grammarHint": "Subjektsätze: Was mir Heimat gibt, ist …"
+    },
+    {
+      "level": "C1",
+      "question": "Sind Prüfungen ein gutes Mittel, um Wissen zu messen?",
+      "grammarHint": "Abwägen, Redewiedergabe"
+    },
+    {
+      "level": "C1",
+      "question": "Sollten Unternehmen eine Frauenquote in Führungspositionen einführen müssen?",
+      "grammarHint": "Passiv mit Modalverb, Argumentation"
+    }
+  ]
+}

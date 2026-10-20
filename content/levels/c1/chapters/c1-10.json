@@ -1,0 +1,412 @@
+{
+  "id": "C1-10",
+  "level": "C1",
+  "number": 10,
+  "title": "Erinnerungen",
+  "themes": "Gedächtnis, falsche Erinnerungen, Gesichtsblindheit, Literatur",
+  "intro": {
+    "summary": "Kurztexte und Ereignisse zeitlich einordnen: persönliche Erinnerungen, historische Momente, Kindheitsbilder. Man spricht darüber, warum manche Erinnerungen bleiben und andere verblassen.",
+    "words": [
+      {
+        "lemma": "verblassen",
+        "kind": "V",
+        "definition": "langsam schwächer werden (Farben, Erinnerungen)"
+      },
+      {
+        "lemma": "einordnen",
+        "kind": "V",
+        "definition": "etwas an die passende Stelle bringen"
+      },
+      {
+        "lemma": "die Kindheitserinnerung",
+        "kind": "N",
+        "article": "die",
+        "plural": "Kindheitserinnerungen",
+        "definition": "Erinnerung an die eigene Kindheit"
+      },
+      {
+        "lemma": "prägend",
+        "kind": "Adj",
+        "definition": "mit starkem, dauerhaftem Einfluss"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Erinnern und Vergessen",
+      "goal": "Informationen über die Funktion des Gedächtnisses geben",
+      "skills": ["L", "S"],
+      "summary": "Erinnern und Vergessen: Texte über die Funktion des Gedächtnisses, Kurz- und Langzeitgedächtnis, warum Vergessen sinnvoll ist und wie man sich Dinge besser merkt. Man gibt Informationen weiter. Dazu Besonderheiten von Konditionalsätzen (ohne wenn, Partizipialgruppen).",
+      "words": [
+        {
+          "lemma": "das Kurzzeitgedächtnis",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "Teil des Gedächtnisses, der Informationen nur kurz speichert"
+        },
+        {
+          "lemma": "das Langzeitgedächtnis",
+          "kind": "N",
+          "article": "das",
+          "plural": null,
+          "definition": "Teil des Gedächtnisses, der Informationen dauerhaft speichert"
+        },
+        {
+          "lemma": "abspeichern",
+          "kind": "V",
+          "definition": "Informationen im Gedächtnis aufbewahren"
+        },
+        {
+          "lemma": "abrufen",
+          "kind": "V",
+          "definition": "gespeicherte Informationen hervorholen"
+        },
+        {
+          "lemma": "die Eselsbrücke",
+          "kind": "N",
+          "article": "die",
+          "plural": "Eselsbrücken",
+          "definition": "Merkhilfe, mit der man sich etwas leichter merkt"
+        },
+        {
+          "lemma": "die Nervenzelle",
+          "kind": "N",
+          "article": "die",
+          "plural": "Nervenzellen",
+          "definition": "Zelle im Gehirn, die Signale weitergibt"
+        }
+      ],
+      "redemittel": ["w_zusammen", "s_begriff"],
+      "scenarioIds": ["c1-10-gedaechtnis"],
+      "reading": {
+        "title": "Warum Vergessen klug ist",
+        "text": "Vergessen gilt gemeinhin als Schwäche des Gedächtnisses. Hirnforscher sehen das inzwischen anders. Würden wir jede Einzelheit unseres Lebens speichern, wäre unser Gehirn mit unwichtigen Informationen überladen, und wir könnten kaum noch Entscheidungen treffen. Vergessen erfüllt somit eine Filterfunktion: Was wir selten brauchen, verblasst, während häufig Abgerufenes gestärkt wird. Grob vereinfacht gilt dabei: Wiederholt man eine Information in wachsenden Abständen, wird sie besonders dauerhaft im Langzeitgedächtnis verankert. Hinzu kommt, dass emotionale Erlebnisse deutlich besser behalten werden. Genau betrachtet ist das Gedächtnis also kein Archiv, sondern ein lebendiges System, das ständig ordnet, gewichtet und aussortiert.",
+        "questions": [
+          {
+            "q": "Wie sehen Hirnforscher das Vergessen heute?",
+            "answer": "als sinnvolle Filterfunktion",
+            "distractors": ["als Krankheit", "als reine Schwäche", "als Folge von Müdigkeit"]
+          },
+          {
+            "q": "Was würde passieren, wenn wir alles speichern würden?",
+            "answer": "Das Gehirn wäre überladen und Entscheidungen fielen schwer.",
+            "distractors": [
+              "Wir würden intelligenter.",
+              "Wir bräuchten keinen Schlaf mehr.",
+              "Wir könnten Fremdsprachen sofort lernen."
+            ]
+          },
+          {
+            "q": "Wie verankert man Informationen besonders dauerhaft?",
+            "answer": "durch Wiederholung in wachsenden Abständen",
+            "distractors": ["durch einmaliges intensives Lernen", "durch Lernen in der Nacht", "durch lautes Vorlesen"]
+          },
+          {
+            "q": "Welche Erlebnisse behalten wir besonders gut?",
+            "answer": "emotionale Erlebnisse",
+            "distractors": ["langweilige Routinen", "Zahlenreihen", "Gespräche mit Fremden"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Falsche Erinnerungen",
+      "goal": "einen Forumsbeitrag zu einer Radiosendung schreiben",
+      "skills": ["H", "W"],
+      "summary": "Falsche Erinnerungen: Eine Radiosendung darüber, wie leicht sich Erinnerungen verändern oder sogar erfinden lassen, mit Folgen etwa für Zeugenaussagen vor Gericht. Man schreibt einen Forumsbeitrag dazu.",
+      "words": [
+        {
+          "lemma": "die Zeugenaussage",
+          "kind": "N",
+          "article": "die",
+          "plural": "Zeugenaussagen",
+          "definition": "Bericht eines Zeugen, z. B. vor Gericht"
+        },
+        {
+          "lemma": "manipulieren",
+          "kind": "V",
+          "definition": "absichtlich beeinflussen oder verändern"
+        },
+        {
+          "lemma": "verzerren",
+          "kind": "V",
+          "definition": "so verändern, dass es nicht mehr der Wirklichkeit entspricht"
+        },
+        {
+          "lemma": "die Suggestion",
+          "kind": "N",
+          "article": "die",
+          "plural": "Suggestionen",
+          "definition": "Beeinflussung durch Andeutungen"
+        },
+        {
+          "lemma": "rekonstruieren",
+          "kind": "V",
+          "definition": "aus einzelnen Teilen wieder zusammensetzen"
+        },
+        {
+          "lemma": "unzuverlässig",
+          "kind": "Adj",
+          "definition": "so, dass man sich nicht darauf verlassen kann"
+        }
+      ],
+      "redemittel": ["w_forum", "s_erfahr"],
+      "scenarioIds": ["c1-10-falsch"],
+      "reading": {
+        "title": "Der Ballon, den es nie gab",
+        "text": "In einem bekannten Experiment zeigten Psychologen erwachsenen Versuchspersonen Kinderfotos, darunter ein manipuliertes Bild, auf dem sie scheinbar als Kind in einem Heißluftballon saßen. Nach mehreren Gesprächen gab ein erheblicher Teil der Teilnehmenden an, sich an die Ballonfahrt zu erinnern, und schmückte sie sogar mit Details aus. Solche Studien zeigen, dass Erinnerungen nicht wie Filme abgespeichert, sondern bei jedem Abruf neu rekonstruiert werden, wobei sich Fehler einschleichen können. Für die Justiz hat das weitreichende Folgen: Zeugenaussagen gelten zwar als wichtiges Beweismittel, können aber durch suggestive Fragen oder Gespräche mit anderen Zeugen unbewusst verzerrt werden. Juristen fordern daher, Zeugen möglichst früh und neutral zu befragen.",
+        "questions": [
+          {
+            "q": "Was zeigten die Psychologen den Versuchspersonen?",
+            "answer": "Kinderfotos, darunter ein manipuliertes Ballonbild",
+            "distractors": ["Filme über Ballonfahrten", "Fotos von Fremden", "Zeichnungen von Kindern"]
+          },
+          {
+            "q": "Was gab ein erheblicher Teil der Teilnehmenden an?",
+            "answer": "sich an die Ballonfahrt zu erinnern",
+            "distractors": [
+              "Angst vor Ballons zu haben",
+              "das Bild sofort als Fälschung zu erkennen",
+              "nie Kinderfotos gesehen zu haben"
+            ]
+          },
+          {
+            "q": "Wie werden Erinnerungen laut Text gespeichert?",
+            "answer": "Sie werden bei jedem Abruf neu rekonstruiert.",
+            "distractors": [
+              "Sie werden wie Filme gespeichert.",
+              "Sie werden nie verändert.",
+              "Sie werden nur im Schlaf gespeichert."
+            ]
+          },
+          {
+            "q": "Was fordern Juristen?",
+            "answer": "Zeugen früh und neutral zu befragen",
+            "distractors": [
+              "Zeugenaussagen abzuschaffen",
+              "nur Kinder als Zeugen zu befragen",
+              "Zeugen erst nach Jahren zu befragen"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Kennen wir uns …?",
+      "goal": "Fragen zu einem Artikel über Gesichtsblindheit stellen und beantworten",
+      "skills": ["L", "H"],
+      "summary": "Kennen wir uns …?: Ein Artikel über Gesichtsblindheit (Prosopagnosie): Menschen, die Gesichter nicht wiedererkennen, selbst die eigener Angehöriger, und wie sie im Alltag zurechtkommen. Man stellt und beantwortet Fragen. Dazu Modalitätsverben (scheinen, drohen, sein zu, haben zu).",
+      "words": [
+        {
+          "lemma": "die Gesichtsblindheit",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "Unfähigkeit, Gesichter wiederzuerkennen"
+        },
+        {
+          "lemma": "wiedererkennen",
+          "kind": "V",
+          "definition": "jemanden erkennen, den man schon kennt"
+        },
+        {
+          "lemma": "das Merkmal",
+          "kind": "N",
+          "article": "das",
+          "plural": "Merkmale",
+          "definition": "typische Eigenschaft, an der man etwas erkennt"
+        },
+        {
+          "lemma": "angeboren",
+          "kind": "Adj",
+          "definition": "von Geburt an vorhanden"
+        },
+        {
+          "lemma": "die Strategie",
+          "kind": "N",
+          "article": "die",
+          "plural": "Strategien",
+          "definition": "geplantes Vorgehen, um ein Ziel zu erreichen"
+        },
+        {
+          "lemma": "jemanden ansprechen",
+          "kind": "V",
+          "definition": "mit jemandem zu sprechen beginnen"
+        }
+      ],
+      "redemittel": ["s_nachfr", "s_begriff"],
+      "scenarioIds": ["c1-10-gesicht"],
+      "reading": {
+        "title": "Wer bist du?",
+        "text": "Rund zwei Prozent der Menschen haben Schätzungen zufolge eine angeborene Gesichtsblindheit. Sie sehen Augen, Nase und Mund durchaus, können daraus aber kein wiedererkennbares Ganzes bilden. Viele Betroffene scheinen ihre Schwäche jahrelang nicht zu bemerken, weil sie unbewusst andere Merkmale nutzen: Stimme, Gang, Frisur oder Kleidung. Schwierig wird es, wenn diese Merkmale sich ändern, etwa nach einem Friseurbesuch oder in einem anderen Umfeld. Die Kollegin, die man täglich im Büro sieht, ist im Supermarkt plötzlich nicht mehr zu erkennen. Betroffene berichten, dass ihnen ihr Verhalten oft als Arroganz ausgelegt werde. Viele gehen deshalb offen mit der Störung um und bitten Bekannte, sich bei Begegnungen mit Namen zu melden.",
+        "questions": [
+          {
+            "q": "Wie viele Menschen haben schätzungsweise eine angeborene Gesichtsblindheit?",
+            "answer": "rund zwei Prozent",
+            "distractors": ["etwa die Hälfte", "nur sehr wenige Einzelfälle", "zwanzig Prozent"]
+          },
+          {
+            "q": "Was können Betroffene nicht?",
+            "answer": "aus den einzelnen Teilen ein wiedererkennbares Gesicht bilden",
+            "distractors": ["Farben sehen", "Augen und Nase sehen", "sprechen"]
+          },
+          {
+            "q": "Warum bemerken manche die Störung lange nicht?",
+            "answer": "Sie nutzen unbewusst andere Merkmale wie Stimme oder Gang.",
+            "distractors": [
+              "Sie haben wenige Bekannte.",
+              "Sie tragen eine Brille.",
+              "Die Störung beginnt erst im Alter."
+            ]
+          },
+          {
+            "q": "Wie wird ihr Verhalten oft missverstanden?",
+            "answer": "als Arroganz",
+            "distractors": ["als Schüchternheit", "als Müdigkeit", "als Krankheit"]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Vergangene Tage",
+      "goal": "literarische Texte über Erinnerungen verstehen; über ein Lied sprechen",
+      "skills": ["H", "L", "S", "W"],
+      "summary": "Vergangene Tage: Ausschnitte aus einem literarischen Text über Kindheitserinnerungen, ein Text darüber, woran man sich in fünf Jahren erinnern wird, und ein Lied über Erinnerung. Strategie: literarische Texte erschließen.",
+      "words": [
+        {
+          "lemma": "der Erzähler",
+          "kind": "N",
+          "article": "der",
+          "plural": "Erzähler",
+          "definition": "Stimme, die in einem literarischen Text erzählt"
+        },
+        {
+          "lemma": "die Rückblende",
+          "kind": "N",
+          "article": "die",
+          "plural": "Rückblenden",
+          "definition": "Szene, die etwas aus der Vergangenheit zeigt"
+        },
+        {
+          "lemma": "nostalgisch",
+          "kind": "Adj",
+          "definition": "mit Sehnsucht an die Vergangenheit denkend"
+        },
+        {
+          "lemma": "die Wehmut",
+          "kind": "N",
+          "article": "die",
+          "plural": null,
+          "definition": "leichte Traurigkeit beim Gedanken an Vergangenes"
+        },
+        {
+          "lemma": "die Stimmung",
+          "kind": "N",
+          "article": "die",
+          "plural": "Stimmungen",
+          "definition": "Gefühlslage, die ein Text erzeugt"
+        },
+        {
+          "lemma": "heraufbeschwören",
+          "kind": "V",
+          "definition": "eine Erinnerung oder Stimmung wieder lebendig machen"
+        }
+      ],
+      "redemittel": ["w_erinner", "s_erfahr"],
+      "scenarioIds": ["c1-10-kindheit", "c1-10-fuenfjahre"],
+      "reading": {
+        "title": "Der Geruch von Orangen",
+        "text": "Jedes Mal, wenn ich im Winter eine Orange schäle, bin ich wieder acht Jahre alt. Ich sitze in der Küche meiner Großmutter, die Fenster sind beschlagen, und im Radio läuft ein Lied, dessen Text ich nicht verstehe. Meine Großmutter schält die Orangen in einem einzigen langen Band, ohne die Schale je zu zerreißen, und legt mir die Spirale auf den Teller wie ein Geschenk. Ich habe nie gelernt, das so zu machen. Vielleicht wollte ich es auch nicht lernen, damit es ihr Kunststück bliebe. Heute gibt es die Küche nicht mehr, das Haus wurde vor Jahren verkauft. Aber der Duft, der sich in den Händen festsetzt, bringt alles zurück: die Wärme, das Radio und ihre Stimme, die sagt, ich solle nicht so gierig essen.",
+        "questions": [
+          {
+            "q": "Was löst die Erinnerung aus?",
+            "answer": "der Duft beim Schälen einer Orange",
+            "distractors": ["ein altes Foto", "ein Brief der Großmutter", "ein Besuch im Haus"]
+          },
+          {
+            "q": "Was konnte die Großmutter besonders gut?",
+            "answer": "Orangen in einem einzigen langen Band schälen",
+            "distractors": ["Lieder im Radio singen", "Kuchen backen", "Geschichten erzählen"]
+          },
+          {
+            "q": "Warum hat die Erzählerin das Schälen vielleicht nie gelernt?",
+            "answer": "damit es das Kunststück der Großmutter bliebe",
+            "distractors": ["weil es zu schwer war", "weil sie keine Orangen mag", "weil die Großmutter es verbot"]
+          },
+          {
+            "q": "Welche Stimmung hat der Text?",
+            "answer": "nostalgisch und warm",
+            "distractors": ["spannend und bedrohlich", "lustig und ironisch", "sachlich und neutral"]
+          }
+        ]
+      }
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Besonderheiten von Konditionalsätzen",
+      "refId": "r_kondc1",
+      "practice": [
+        {
+          "topicId": "kondc1"
+        }
+      ]
+    },
+    {
+      "title": "Modalitätsverben",
+      "refId": "r_modalit",
+      "practice": [
+        {
+          "topicId": "modalit"
+        }
+      ]
+    }
+  ],
+  "portrait": {
+    "title": "Aleida und Jan Assmann",
+    "summary": "Das Forscherpaar – sie Anglistin und Kulturwissenschaftlerin (geboren 1947), er Ägyptologe (1938–2024) – entwickelte die Theorie des „kulturellen Gedächtnisses“: Gesellschaften erinnern sich über Texte, Rituale, Denkmäler und Feiertage an ihre Vergangenheit und gewinnen daraus Identität. 2018 erhielten beide den Friedenspreis des Deutschen Buchhandels."
+  },
+  "film": {
+    "title": "Es war einmal …",
+    "summary": "Ein Film über Geschichten, die von Generation zu Generation weitergegeben werden: Märchen, Familienerzählungen und Legenden. Warum erzählen wir sie immer wieder, und wie verändern sie sich dabei?",
+    "words": [
+      {
+        "lemma": "das Märchen",
+        "kind": "N",
+        "article": "das",
+        "plural": "Märchen",
+        "definition": "traditionelle Geschichte mit Wundern, oft für Kinder"
+      },
+      {
+        "lemma": "überliefern",
+        "kind": "V",
+        "definition": "von Generation zu Generation weitergeben"
+      },
+      {
+        "lemma": "die Legende",
+        "kind": "N",
+        "article": "die",
+        "plural": "Legenden",
+        "definition": "alte, oft ausgeschmückte Erzählung"
+      },
+      {
+        "lemma": "die Familiengeschichte",
+        "kind": "N",
+        "article": "die",
+        "plural": "Familiengeschichten",
+        "definition": "Geschichte und Erzählungen einer Familie"
+      }
+    ]
+  },
+  "exam": "Goethe C1 Lesen: literarischer Text (Modul 4) · Goethe C1 Schreiben Teil 1: Forumsbeitrag (Modul 2)",
+  "strategy": {
+    "title": "Literarische Texte erschließen",
+    "tip": "Wer erzählt? Wann und wo spielt es? Welche Stimmung entsteht, und durch welche Wörter? Beim ersten Lesen nur den Inhalt verstehen, beim zweiten auf Sprache achten."
+  },
+  "redemittel": ["w_erinner", "w_forum", "w_spannung"],
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}
