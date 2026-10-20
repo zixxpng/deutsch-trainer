@@ -1,0 +1,196 @@
+{
+  "scenarios": [
+    {
+      "id": "b2-2-gesten",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-2",
+      "type": "monolog",
+      "title": "Körpersprache in meinem Land",
+      "situation": "In einem interkulturellen Workshop sollst du erklären, welche Gesten und Körpersignale in deinem Herkunftsland anders verstanden werden als in Deutschland.",
+      "points": [
+        "Eine Geste und ihre Bedeutung bei dir",
+        "Blickkontakt und Abstand beim Sprechen",
+        "Begrüßung",
+        "Ein Missverständnis, das daraus entstehen kann"
+      ],
+      "redemittel": ["s_erfahr", "w_vergl"],
+      "grammarFocus": "Vergleiche: anders als, genauso … wie, je …, desto",
+      "minWords": 100,
+      "model": "In Marokko begrüßen sich Freunde oft mit Küsschen auf die Wangen, und zwar nicht nur zwei, sondern manchmal vier oder mehr. In Deutschland gibt man sich eher die Hand oder umarmt sich kurz. Beim Sprechen stehen wir näher beieinander, als es die meisten Deutschen gewohnt sind. Deshalb denken manche Deutsche vielleicht, wir seien aufdringlich, obwohl wir nur freundlich sein wollen. Beim Blickkontakt ist es umgekehrt: Gegenüber älteren Menschen schaut man bei uns aus Respekt nicht so lange in die Augen. In Deutschland kann das wirken, als wäre man unsicher. Je mehr man über solche Unterschiede weiß, desto weniger Missverständnisse gibt es.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-2-frueh",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-2",
+      "type": "text",
+      "title": "Antwort auf einen Kommentar: Englisch im Kindergarten?",
+      "situation": "Unter einem Artikel über frühes Fremdsprachenlernen schreibt jemand: „Englisch im Kindergarten ist keine natürliche Situation und für viele Kinder nur Stress.“ Antworte auf den Kommentar.",
+      "points": [
+        "Gib dem Kommentar teilweise recht oder widersprich",
+        "Nenne mindestens zwei Argumente",
+        "Berichte von einer eigenen Erfahrung",
+        "Schließe mit deiner Meinung"
+      ],
+      "redemittel": ["w_begr", "w_gegen", "s_zust", "s_erfahr"],
+      "grammarFocus": "Argumente verbinden: zwar … aber, einerseits … andererseits",
+      "minWords": 120,
+      "model": "Sie haben zwar recht damit, dass Englisch im Kindergarten keine natürliche Situation ist, trotzdem sehe ich darin keinen Stress, solange es spielerisch bleibt. Kleine Kinder lernen Lieder und Reime, ohne darüber nachzudenken. Dagegen spricht nur, wenn Erzieherinnen die Sprache selbst schlecht beherrschen oder die Kinder abfragen. In meiner Kindheit habe ich mit fünf Jahren französische Lieder gesungen, und noch heute erinnere ich mich an die Aussprache. Viel wichtiger als ein früher Start finde ich allerdings, dass Kinder Freude an Sprachen bekommen. Deshalb bin ich der Meinung: Ein bisschen Englisch im Kindergarten schadet nicht, aber es sollte freiwillig und ohne Druck sein.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-2-aufzug",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-2",
+      "type": "dialog",
+      "title": "Smalltalk im Aufzug mit der Chefin",
+      "situation": "Du steigst in den Aufzug und stehst plötzlich allein neben deiner Chefin. Die Fahrt dauert ein paar Stockwerke. Führe ein kurzes, freundliches Gespräch.",
+      "partnerRole": "Die Chefin, Frau Sommer: freundlich, etwas zurückhaltend, antwortet kurz und stellt auch selbst Fragen. Sie wechselt das Thema, wenn es zu persönlich wird.",
+      "opening": "Ah, guten Morgen! Na, auch schon so früh unterwegs heute?",
+      "points": [
+        "Locker auf die Begrüßung reagieren",
+        "Ein passendes Thema finden (Wetter, Wochenende, Projekt)",
+        "Eine offene Frage stellen",
+        "Das Gespräch freundlich beenden"
+      ],
+      "redemittel": ["s_small"],
+      "grammarFocus": "es-Wendungen: Es ist ganz schön kalt heute. Wie geht es …?",
+      "minWords": 0,
+      "example": "Guten Morgen, Frau Sommer! Ja, ich wollte heute etwas früher anfangen. Es ist ja ganz schön kalt geworden, finden Sie nicht?",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-2-essen",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-2",
+      "type": "dialog",
+      "title": "Zum ersten Mal beim Kollegen zum Essen",
+      "situation": "Du bist zum ersten Mal bei einem neuen Kollegen zum Abendessen eingeladen. Ihr steht noch im Flur und dann im Wohnzimmer.",
+      "partnerRole": "Der Kollege Jan, gastfreundlich und gesprächig. Er zeigt die Wohnung, erzählt vom Essen und fragt nach deinem Wochenende und deiner Herkunft.",
+      "opening": "Schön, dass du da bist! Komm rein. Hast du gut hergefunden?",
+      "points": [
+        "Dich für die Einladung bedanken",
+        "Etwas Nettes über die Wohnung sagen",
+        "Auf Fragen antworten und Gegenfragen stellen",
+        "Ein Thema finden, das euch beide interessiert"
+      ],
+      "redemittel": ["s_small", "s_dank"],
+      "grammarFocus": "Smalltalk-Fragen mit Modalpartikeln: Wohnst du denn schon lange hier?",
+      "minWords": 0,
+      "example": "Ja, danke, ich bin mit der Straßenbahn gekommen. Vielen Dank für die Einladung! Oh, eure Wohnung ist ja wirklich gemütlich. Wohnt ihr denn schon lange hier?",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-2-kritik",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-2",
+      "type": "monolog",
+      "title": "Wie gehst du mit Kritik um?",
+      "situation": "In einem Bewerbungsgespräch wirst du gefragt: „Wie gehen Sie mit Kritik um? Erzählen Sie von einer Situation.“",
+      "points": [
+        "Eine konkrete Situation aus Arbeit oder Studium",
+        "Wie du reagiert hast",
+        "Was du daraus gelernt hast",
+        "Wie du heute selbst Kritik übst"
+      ],
+      "redemittel": ["s_erfahr", "s_kritik"],
+      "grammarFocus": "Vergangenheit erzählen: Präteritum und Perfekt, Nebensätze mit als und nachdem",
+      "minWords": 100,
+      "model": "Als ich im Hotel an der Rezeption angefangen habe, hat sich ein Gast bei meiner Chefin beschwert, weil ich ihm die falsche Zimmerkategorie gegeben hatte. Im ersten Moment habe ich das sehr persönlich genommen und wollte mich rechtfertigen. Meine Chefin hat aber ruhig mit mir über den Fehler gesprochen und mir gezeigt, wie das Buchungssystem funktioniert. Seitdem kontrolliere ich Reservierungen doppelt. Ich habe gelernt, dass Kritik keine Schwäche zeigt, sondern eine Chance ist, besser zu werden. Wenn ich heute selbst Kritik übe, beginne ich mit etwas Positivem und spreche nur über das konkrete Problem.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-2-wg",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-2",
+      "type": "dialog",
+      "title": "Konflikt in der WG: Lärm am Abend",
+      "situation": "Dein Mitbewohner übt jeden Abend bis spät Schlagzeug auf einem elektronischen Set, und du hörst es trotzdem. Du hast morgen eine wichtige Prüfung und willst das Problem fair ansprechen.",
+      "partnerRole": "Der Mitbewohner Luca: Musiker, hat bald ein Konzert und braucht die Übungszeit. Er reagiert zuerst etwas defensiv, wird aber kompromissbereit, wenn man ihn nicht angreift.",
+      "opening": "Hey, was gibt's? Du siehst irgendwie gestresst aus.",
+      "points": [
+        "Das Problem mit einer Ich-Botschaft ansprechen",
+        "Seine Situation verstehen",
+        "Beim Thema bleiben",
+        "Einen Kompromiss finden"
+      ],
+      "redemittel": ["s_gefuehl", "s_kritik", "s_plan"],
+      "grammarFocus": "Gefühle und Wünsche: Ich würde mich freuen, wenn … Für mich ist wichtig, dass …",
+      "minWords": 0,
+      "example": "Ja, ein bisschen. Können wir kurz reden? Ich habe morgen eine wichtige Prüfung, und ich kann mich nicht konzentrieren, wenn ich abends das Schlagzeug höre.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-2-urlaub",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-2",
+      "type": "dialog",
+      "title": "Streit um den gemeinsamen Urlaub",
+      "situation": "Du willst im Urlaub wandern, Leute kennenlernen und viel erleben. Deine Partnerin möchte nach einem stressigen Jahr nur am Strand liegen. Findet eine Lösung.",
+      "partnerRole": "Die Partnerin Jolanta: hat einen sehr hektischen Alltag und möchte Ruhe. Sie fühlt sich oft übergangen und braucht Argumente, die auch ihre Wünsche ernst nehmen.",
+      "opening": "Also, ich habe schon mal nach Hotels am Meer geschaut. Zwei Wochen nur Strand und Ruhe, das wäre ein Traum, oder?",
+      "points": [
+        "Deine Wünsche ausdrücken",
+        "Ihre Wünsche anerkennen",
+        "Vorschläge und Gegenvorschläge machen",
+        "Sich auf einen Kompromiss einigen"
+      ],
+      "redemittel": ["s_gefuehl", "s_plan"],
+      "grammarFocus": "Vorschläge im Konjunktiv II: Wir könnten …, Wie wäre es, wenn …",
+      "minWords": 0,
+      "example": "Ich verstehe, dass du dich erholen willst. Für mich wäre es aber schwer, zwei Wochen nur am Strand zu liegen. Wie wäre es, wenn wir eine Woche ans Meer fahren und eine Woche in die Berge?",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-2-tagebuch",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-2",
+      "type": "text",
+      "title": "Tagebuch: schon wieder Stress in der WG",
+      "situation": "Schreib einen Tagebucheintrag weiter, der so beginnt: „Liebes Tagebuch, immer dieser Stress bei uns. Immer räume ich die Küche auf. Heute auch. Und …“",
+      "points": [
+        "Was ist heute passiert?",
+        "Was hast du gedacht und gefühlt?",
+        "Wie hast du reagiert?",
+        "Was nimmst du dir für morgen vor?"
+      ],
+      "redemittel": ["s_gefuehl"],
+      "grammarFocus": "Gefühle beschreiben, Vergangenheit, Konnektoren (trotzdem, deshalb, obwohl)",
+      "minWords": 100,
+      "model": "Liebes Tagebuch,\nimmer dieser Stress bei uns. Immer räume ich die Küche auf. Heute auch. Und als ich danach kurz einkaufen war, stand bei meiner Rückkehr schon wieder ein Berg Teller in der Spüle. Ich war so wütend, dass ich am liebsten alles stehen gelassen hätte. Trotzdem habe ich nichts gesagt, weil ich keinen Streit wollte. Jetzt ärgere ich mich darüber, denn so ändert sich nie etwas. Morgen beim Frühstück spreche ich das Thema ruhig an. Ich will keine Vorwürfe machen, sondern sagen, wie es mir geht, und einen Putzplan vorschlagen. Mal sehen, ob das klappt.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    }
+  ]
+}

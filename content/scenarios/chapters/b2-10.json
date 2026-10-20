@@ -1,0 +1,121 @@
+{
+  "scenarios": [
+    {
+      "id": "b2-10-roboter",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-10",
+      "type": "dialog",
+      "title": "Diskussion: Roboter in der Pflege?",
+      "situation": "Bei einem Familienessen sagt deine Tante, sie würde sich im Alter niemals von einem Roboter pflegen lassen. Ihr diskutiert.",
+      "partnerRole": "Die Tante Brigitte, 58: misstrauisch gegenüber Technik, findet, dass Pflege menschliche Wärme braucht. Sie hört zu und lässt sich bei manchen Punkten überzeugen.",
+      "opening": "Also, wenn ich mal alt bin und mich ein Roboter waschen soll, dann ziehe ich lieber zu euch! Das ist doch unmenschlich, oder nicht?",
+      "points": [
+        "Deine Meinung sagen",
+        "Vorteile von Robotern nennen (z. B. Personalmangel)",
+        "Ihre Bedenken ernst nehmen",
+        "Eine Lösung beschreiben, wie Mensch und Technik zusammenarbeiten"
+      ],
+      "redemittel": ["s_meinung", "s_zust", "s_wider"],
+      "grammarFocus": "Partizipien als Adjektive: die fehlenden Pflegekräfte, die überlasteten Heime",
+      "minWords": 0,
+      "example": "Ich verstehe dich, Waschen ist etwas sehr Persönliches. Aber denk mal an die fehlenden Pflegekräfte. Wenn ein Roboter schwere Arbeiten übernimmt, haben die Pflegerinnen mehr Zeit für Gespräche.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-10-gesundheit",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-10",
+      "type": "monolog",
+      "title": "Gesundheits-Apps: Hilfe oder Kontrolle?",
+      "situation": "Deine Krankenkasse bietet dir einen Rabatt an, wenn du eine App nutzt, die deine Schritte, deinen Schlaf und deinen Puls an sie schickt. Erkläre, wie du dich entscheidest.",
+      "points": [
+        "Was spricht dafür?",
+        "Was spricht dagegen?",
+        "Wie wichtig ist dir Datenschutz?",
+        "Deine Entscheidung mit Begründung"
+      ],
+      "redemittel": ["s_meinung", "w_begr", "w_gegen"],
+      "grammarFocus": "Präpositionen mit Genitiv: aufgrund, trotz, wegen, innerhalb",
+      "minWords": 100,
+      "model": "Auf den ersten Blick klingt das Angebot verlockend: Ich bekäme Geld zurück und würde vielleicht mehr auf meine Gesundheit achten. Trotz dieser Vorteile habe ich aber große Bedenken. Aufgrund der gesammelten Daten wüsste die Krankenkasse sehr genau, wie ich lebe. Was passiert, wenn ich krank werde und weniger laufe? Muss ich dann mehr bezahlen? Außerdem weiß niemand sicher, wer die Daten innerhalb der nächsten Jahre noch zu sehen bekommt. Deshalb habe ich mich gegen die App entschieden. Für meine Gesundheit kann ich auch ohne Überwachung etwas tun.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-10-beruf",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-10",
+      "type": "monolog",
+      "title": "Mein Beruf in zwanzig Jahren",
+      "situation": "In einem Workshop zur Berufsplanung wirst du gefragt, wie sich dein (Wunsch-)Beruf in den nächsten zwanzig Jahren verändern wird.",
+      "points": [
+        "Welcher Beruf?",
+        "Was wird sich durch Technik verändern?",
+        "Was können Maschinen nicht ersetzen?",
+        "Was willst du lernen, um vorbereitet zu sein?"
+      ],
+      "redemittel": ["s_vermut", "s_meinung"],
+      "grammarFocus": "Vermutungen mit werden und Futur I; während (Gegensatz)",
+      "minWords": 100,
+      "model": "Ich möchte im Hotelmanagement arbeiten. In zwanzig Jahren werden viele Routineaufgaben automatisch erledigt werden: Gäste werden online einchecken und ihr Zimmer mit dem Handy öffnen. Während einfache Tätigkeiten verschwinden, wird die persönliche Betreuung wahrscheinlich noch wichtiger werden. Eine Maschine kann einen verärgerten Gast nicht so beruhigen wie ein Mensch, der zuhört. Deshalb möchte ich nicht nur meine digitalen Kenntnisse verbessern, sondern auch weitere Sprachen lernen und mich in Konfliktmanagement weiterbilden.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-10-beschwerde",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-10",
+      "type": "text",
+      "title": "Beschwerdebrief: Das Gerät hält nicht, was es verspricht",
+      "situation": "Du hast einen teuren Saugroboter gekauft. Laut Werbung reinigt er „die ganze Wohnung selbstständig“. In Wirklichkeit bleibt er ständig hängen und die App stürzt ab. Schreib an den Hersteller.",
+      "points": [
+        "Was hast du wann gekauft?",
+        "Was hat die Werbung versprochen?",
+        "Welche Probleme gibt es?",
+        "Was forderst du? (Frist nennen)"
+      ],
+      "redemittel": ["w_beschw", "w_brief_a", "w_brief_c"],
+      "grammarFocus": "Passiv und Partizipien: das versprochene Ergebnis, das gelieferte Gerät",
+      "minWords": 150,
+      "model": "Sehr geehrte Damen und Herren,\nam 3. September habe ich in Ihrem Onlineshop den Saugroboter „CleanStar 5“ zum Preis von 499 Euro gekauft. In Ihrer Werbung schreiben Sie, das Gerät reinige die ganze Wohnung selbstständig und finde jedes Hindernis.\nLeider musste ich feststellen, dass diese Versprechen nicht erfüllt werden. Der Roboter bleibt fast täglich unter Stühlen oder an Teppichkanten hängen und muss von Hand befreit werden. Außerdem stürzt die App seit dem letzten Update bei jedem Start ab, sodass ich das Gerät nicht mehr programmieren kann.\nIch war sehr enttäuscht, da ich das Gerät gerade wegen der versprochenen Selbstständigkeit gekauft habe. Ich muss Sie daher bitten, das Gerät zurückzunehmen und mir den Kaufpreis bis zum 30. September zu erstatten. Andernfalls werde ich mich an die Verbraucherzentrale wenden.\nMit freundlichen Grüßen",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-10-2050",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-10",
+      "type": "monolog",
+      "title": "Ein Tag im Jahr 2050",
+      "situation": "Für einen Kreativwettbewerb sollst du beschreiben, wie ein ganz normaler Tag im Jahr 2050 aussehen könnte, positiv oder negativ.",
+      "points": [
+        "Morgens: Wohnen und Technik",
+        "Arbeit oder Studium",
+        "Kommunikation und Freizeit",
+        "Was ist besser, was schlechter als heute?"
+      ],
+      "redemittel": ["s_vermut"],
+      "grammarFocus": "Futur I, Konjunktiv II, Partizipien als Adjektive",
+      "minWords": 110,
+      "model": "Im Jahr 2050 werde ich wahrscheinlich nicht mehr von einem Wecker geweckt, sondern von einem Licht, das sich langsam an meinen Schlafrhythmus anpasst. Das Frühstück wird von einem Küchenroboter zubereitet, und ein selbstfahrendes Auto bringt mich ins Büro, wenn ich überhaupt noch ins Büro fahre. Viele Menschen werden nur noch zwei Tage pro Woche vor Ort arbeiten. Abends treffe ich Freunde vielleicht in virtuellen Räumen, obwohl ich hoffe, dass echte Treffen nicht verschwinden. Besser als heute wäre, dass Städte grüner und leiser sind. Schlechter fände ich, wenn wir ständig überwacht würden und niemand mehr ohne Technik zurechtkäme.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    }
+  ]
+}

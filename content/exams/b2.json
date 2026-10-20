@@ -1,0 +1,41 @@
+{
+  "id": "b2",
+  "kind": "grammar-check",
+  "title": "B2-Grammatik-Check",
+  "description": "Aufgaben aus allen Basis- und B2-Themen",
+  "legacyHistoryKey": "kt4-b2-hist",
+  "tiers": ["basis", "B2"],
+  "topicWeights": {
+    "konj2": 2,
+    "passiv": 2,
+    "vpraep": 2,
+    "ns": 2,
+    "rel": 2,
+    "konj1": 1,
+    "nvtk": 3,
+    "nvkf": 3,
+    "modsubj": 3
+  },
+  "defaultWeight": 1,
+  "extras": [
+    {
+      "pool": "kasus-exam",
+      "topicId": "kasus",
+      "count": 4
+    },
+    {
+      "pool": "pronouns",
+      "topicId": "pron",
+      "count": 2
+    }
+  ],
+  "pass": {
+    "minScore": 80,
+    "minArea": 70,
+    "areas": "category"
+  },
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "group": {
+    "id": "kasus",
+    "title": "Kasus und Wortformen"
+  },
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  },
+  "pages": [
+    {
+      "id": "r_signal",
+      "group": "kasus",
+      "level": "B1",
+      "basis": true,
+      "title": "Artikel: die Signale",
+      "keywords": "der die das den dem des Kasus Nominativ Akkusativ Dativ Genitiv",
+      "short": "Jeder Kasus hat ein Signal (r, e, s, n, m). Der bestimmte Artikel zeigt es immer.",
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th></th><th>mask.</th><th>fem.</th><th>neutr.</th><th>Plural</th></tr></thead><tbody><tr><th>Nom.</th><td>de<b>r</b></td><td>di<b>e</b></td><td>da<b>s</b></td><td>di<b>e</b></td></tr><tr><th>Akk.</th><td>de<b>n</b></td><td>di<b>e</b></td><td>da<b>s</b></td><td>di<b>e</b></td></tr><tr><th>Dat.</th><td>de<b>m</b></td><td>de<b>r</b></td><td>de<b>m</b></td><td>de<b>n</b> + Nomen -n</td></tr><tr><th>Gen.</th><td>de<b>s</b> + Nomen -(e)s</td><td>de<b>r</b></td><td>de<b>s</b> + Nomen -(e)s</td><td>de<b>r</b></td></tr></tbody></table></div><p>Genauso funktionieren dieser, jeder, welcher, alle (Plural): dies<b class=\"e\">er</b> Plan, mit jed<b class=\"e\">em</b> Kind, all<b class=\"e\">e</b> Gäste.</p>",
+      "topicIds": ["kasus"]
+    },
+    {
+      "id": "r_ein",
+      "group": "kasus",
+      "level": "B1",
+      "basis": true,
+      "title": "ein-Wörter und Possessivartikel",
+      "keywords": "ein kein mein dein sein ihr unser euer Ihr",
+      "short": "ein, kein und alle Possessivartikel haben dieselben Endungen. An drei Stellen sind sie „nackt“, ohne Signal.",
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th></th><th>mask.</th><th>fem.</th><th>neutr.</th><th>Plural</th></tr></thead><tbody><tr><th>Nom.</th><td>ein ◦</td><td>ein<b>e</b></td><td>ein ◦</td><td>kein<b>e</b></td></tr><tr><th>Akk.</th><td>ein<b>en</b></td><td>ein<b>e</b></td><td>ein ◦</td><td>kein<b>e</b></td></tr><tr><th>Dat.</th><td>ein<b>em</b></td><td>ein<b>er</b></td><td>ein<b>em</b></td><td>kein<b>en</b></td></tr><tr><th>Gen.</th><td>ein<b>es</b></td><td>ein<b>er</b></td><td>ein<b>es</b></td><td>kein<b>er</b></td></tr></tbody></table></div><p>◦ = nackt: Dann übernimmt das Adjektiv das Signal: ein neu<b class=\"e\">er</b> Plan, ein neu<b class=\"e\">es</b> Buch. Der Stamm zeigt den Besitzer: er/es → sein-, sie → ihr-, Sie → Ihr-, wir → unser-.</p>",
+      "topicIds": ["kasus"]
+    },
+    {
+      "id": "r_adj",
+      "group": "kasus",
+      "level": "B1",
+      "basis": true,
+      "title": "Adjektivdeklination",
+      "keywords": "Adjektivendung Adjektiv Endung schwach stark gemischt",
+      "short": "Das Signal steht nur einmal: im Artikel, wenn er es zeigen kann, sonst im Adjektiv. Wenn der Artikel es schon zeigt, bekommt das Adjektiv nur -e oder -en.",
+      "examples": [
+        "mit dem neu<b class=\"e\">en</b> Kollegen",
+        "ein neu<b class=\"e\">er</b> Kollege",
+        "mit gut<b class=\"e\">em</b> Kaffee"
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th></th><th>m: der / ein / –</th><th>f: die / eine / –</th><th>n: das / ein / –</th><th>Pl: die / –</th></tr></thead><tbody><tr><th>Nom.</th><td>-e / <b>-er</b> / <b>-er</b></td><td>-e / -e / -e</td><td>-e / <b>-es</b> / <b>-es</b></td><td>-en / -e</td></tr><tr><th>Akk.</th><td>-en / -en / -en</td><td>-e / -e / -e</td><td>-e / <b>-es</b> / <b>-es</b></td><td>-en / -e</td></tr><tr><th>Dat.</th><td>-en / -en / <b>-em</b></td><td>-en / -en / <b>-er</b></td><td>-en / -en / <b>-em</b></td><td>-en / -en</td></tr><tr><th>Gen.</th><td>-en / -en / -en</td><td>-en / -en / <b>-er</b></td><td>-en / -en / -en</td><td>-en / <b>-er</b></td></tr></tbody></table></div><ul class=\"rules\"><li><strong>Artikel trägt das Signal</strong> → Adjektiv -e nur im Nominativ Singular und im Akkusativ von die/das, sonst -en.</li><li><strong>Kein Träger</strong> (kein Artikel, Zahlen, viele, einige, nacktes ein) → Adjektiv kopiert die Endung von der/die/das/dem/den.</li><li>Artikel endet auf <strong>-n oder -m</strong> → Adjektiv immer -en.</li><li>Genitiv maskulin/neutral ohne Artikel → -en, weil das Nomen das -s trägt: wegen schlecht<b class=\"e\">en</b> Wetter<b class=\"e\">s</b>.</li><li>Adjektive als Nomen werden genauso dekliniert: ein Deutsch<b class=\"e\">er</b>, die Bekannt<b class=\"e\">en</b>, etwas Neu<b class=\"e\">es</b>.</li></ul>",
+      "topicIds": ["kasus"]
+    },
+    {
+      "id": "r_nomen",
+      "group": "kasus",
+      "level": "B1",
+      "basis": true,
+      "title": "Nomen: Plural, n-Deklination, Genitiv",
+      "keywords": "Plural n-Deklination Kollege Student Herr Dativ Plural Genitiv s",
+      "short": "Das Nomen ändert sich nur in drei Fällen: Dativ Plural (+n), Genitiv maskulin/neutral (+(e)s) und bei der n-Deklination.",
+      "bodyHtml": "<ul class=\"rules\"><li><strong>Dativ Plural:</strong> + n (mit den Kinder<b class=\"e\">n</b>), außer der Plural endet auf -n oder -s (mit den Autos).</li><li><strong>Genitiv m/n:</strong> + s / es (des Plan<b class=\"e\">s</b>, des Haus<b class=\"e\">es</b>).</li><li><strong>n-Deklination:</strong> maskuline Nomen auf -e (der Kollege, der Kunde), auf -ent, -ant, -ist, -at, -oge (der Student, der Praktikant, der Polizist, der Soldat, der Psychologe) und einige ohne Endung (der Mensch, der Herr, der Nachbar) → -(e)n in allen Fällen außer Nominativ Singular.</li><li>Mischformen mit Genitiv -ns: der Name → des Namens, der Glaube → des Glaubens, das Herz → des Herzens.</li></ul><div class=\"tbl\"><table><thead><tr><th>Plural</th><th>typisch für</th><th>Beispiel</th></tr></thead><tbody><tr><th>– / ¨</th><td>m/n auf -er, -en, -el, -chen, -lein</td><td>der Laden → die Läden</td></tr><tr><th>-(e)n</th><td>fast alle Feminina, n-Deklination</td><td>die Tafel → die Tafeln</td></tr><tr><th>-e / ¨e</th><td>viele Maskulina und Neutra</td><td>der Tag → die Tage</td></tr><tr><th>-er / ¨er</th><td>einsilbige Neutra, -tum</td><td>das Kind → die Kinder</td></tr><tr><th>-s</th><td>Fremdwörter, Abkürzungen, Vokal am Ende</td><td>das Auto → die Autos</td></tr></tbody></table></div>",
+      "topicIds": ["kasus"]
+    },
+    {
+      "id": "r_pron",
+      "group": "kasus",
+      "level": "B1",
+      "basis": true,
+      "title": "Personalpronomen und Possessiv",
+      "keywords": "ihr ihnen Ihnen sie Sie ihm ihn Pronomen",
+      "short": "Kein Nomen danach → Pronomen (ihr, ihnen, Ihnen). Nomen danach → Possessivartikel mit der Endung des Nomens (ihrer Schwester).",
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th></th><th>er</th><th>sie (Sg.)</th><th>es</th><th>wir</th><th>ihr</th><th>sie (Pl.)</th><th>Sie</th></tr></thead><tbody><tr><th>Nom.</th><td>er</td><td>sie</td><td>es</td><td>wir</td><td>ihr</td><td>sie</td><td>Sie</td></tr><tr><th>Akk.</th><td>ihn</td><td>sie</td><td>es</td><td>uns</td><td>euch</td><td>sie</td><td>Sie</td></tr><tr><th>Dat.</th><td>ihm</td><td><b>ihr</b></td><td>ihm</td><td>uns</td><td>euch</td><td><b>ihnen</b></td><td><b>Ihnen</b></td></tr></tbody></table></div><ul class=\"exs\"><li>Ich helfe <b class=\"e\">ihr</b>. Ich danke <b class=\"e\">ihnen</b>.</li><li>Ich helfe <b class=\"e\">ihrer</b> Schwester. Ich danke <b class=\"e\">ihren</b> Eltern.</li></ul>",
+      "topicIds": ["pron"]
+    },
+    {
+      "id": "r_indef",
+      "group": "kasus",
+      "level": "B2",
+      "title": "Indefinitpronomen",
+      "keywords": "jemand niemand man einer keiner irgendwo nirgends irgendwann nie etwas nichts",
+      "short": "Indefinitpronomen sprechen über Personen, Orte, Zeiten und Dinge, die nicht genauer bestimmt sind. Jedes hat eine verneinte Form.",
+      "examples": [
+        "Hat <b class=\"e\">jemand</b> angerufen? – Nein, <b class=\"e\">niemand</b>.",
+        "Ich brauche einen Stift. Hast du <b class=\"e\">einen</b>?"
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th></th><th>Nominativ</th><th>Akkusativ</th><th>Dativ</th></tr></thead><tbody><tr><th>man</th><td>man</td><td>einen</td><td>einem</td></tr><tr><th>jemand / niemand</th><td>jemand</td><td>jemanden</td><td>jemandem</td></tr><tr><th>irgendwer</th><td>irgendwer</td><td>irgendwen</td><td>irgendwem</td></tr><tr><th>einer (m / n / f)</th><td>einer / eins / eine</td><td>einen / eins / eine</td><td>einem / einem / einer</td></tr></tbody></table></div><div class=\"tbl\"><table><thead><tr><th></th><th>unbestimmt</th><th>verneint</th></tr></thead><tbody><tr><th>Person</th><td>man, jemand, einer, irgendwer</td><td>niemand, keiner</td></tr><tr><th>Ort</th><td>irgendwo, irgendwohin, irgendwoher</td><td>nirgendwo, nirgends</td></tr><tr><th>Zeit</th><td>irgendwann</td><td>nie, niemals</td></tr><tr><th>Sache</th><td>etwas, irgendwas, eins</td><td>nichts, keins</td></tr></tbody></table></div><p>Gesprochen hört man im Akkusativ und Dativ oft die Nominativform: Hast du jemand gesehen?</p>",
+      "topicIds": ["indef"],
+      "bookChapter": "B2 · Kapitel 5"
+    },
+    {
+      "id": "r_komp",
+      "group": "kasus",
+      "level": "B2",
+      "title": "Komparativ und Superlativ",
+      "keywords": "größer am besten mehr lieber Steigerung",
+      "short": "Komparativ: + er (oft mit Umlaut). Superlativ: am …sten oder der/die/das …ste. Vor einem Nomen gibt es die normale Adjektivendung.",
+      "examples": [
+        "Berlin ist <b class=\"e\">größer als</b> Freiberg.",
+        "gut → <b class=\"e\">besser</b> → <b class=\"e\">am besten</b>"
+      ],
+      "bodyHtml": "<div class=\"tbl\"><table><thead><tr><th>Grundform</th><th>Komparativ</th><th>Superlativ</th></tr></thead><tbody><tr><th>gut</th><td>besser</td><td>am besten</td></tr><tr><th>viel</th><td>mehr</td><td>am meisten</td></tr><tr><th>gern</th><td>lieber</td><td>am liebsten</td></tr><tr><th>hoch</th><td>höher</td><td>am höchsten</td></tr><tr><th>nah</th><td>näher</td><td>am nächsten</td></tr><tr><th>groß</th><td>größer</td><td>am größten</td></tr></tbody></table></div><ul class=\"exs\"><li>Berlin ist <b class=\"e\">größer als</b> Freiberg.</li><li>Wir suchen eine <b class=\"e\">größere</b> Wohnung.</li><li>Sie spricht <b class=\"e\">genauso gut wie</b> ihr Bruder.</li></ul>",
+      "topicIds": ["komp"],
+      "bookChapter": "B2 · Kapitel 2"
+    },
+    {
+      "id": "r_kette",
+      "group": "kasus",
+      "level": "B1",
+      "basis": true,
+      "title": "Die Entscheidungskette",
+      "keywords": "Strategie Kasus Endung finden",
+      "short": "Fünf Fragen, in dieser Reihenfolge, führen zu jeder richtigen Endung.",
+      "bodyHtml": "<ol class=\"rules\"><li>Welches Nomen? Genus und Zahl.</li><li>Welcher Kasus? Rolle im Satz, Verb oder Präposition.</li><li>Welcher Artikel? der-Wort, ein-Wort oder keiner.</li><li>Zeigt der Artikel das Signal? Dann Adjektiv -e/-en, sonst trägt das Adjektiv das Signal.</li><li>Braucht das Nomen etwas? Dativ Plural -n, Genitiv -s, n-Deklination.</li></ol>",
+      "topicIds": ["kasus"]
+    }
+  ]
+}

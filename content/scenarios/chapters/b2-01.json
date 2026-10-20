@@ -1,0 +1,163 @@
+{
+  "scenarios": [
+    {
+      "id": "b2-1-ausland",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-1",
+      "type": "monolog",
+      "title": "Von einer Zeit im Ausland erzählen",
+      "situation": "Eine Bekannte plant ein Jahr im Ausland und fragt dich nach deinen eigenen Erfahrungen mit einem Neuanfang in einem anderen Land oder einer anderen Stadt.",
+      "points": [
+        "Wo warst du und wie lange?",
+        "Was war am Anfang besonders schwer?",
+        "Was hat dir geholfen, dich einzuleben?",
+        "Was hast du dabei über dich gelernt?"
+      ],
+      "redemittel": ["s_erfahr"],
+      "grammarFocus": "Wortstellung: Zeit – Grund – Art – Ort (Ich bin letztes Jahr aus Neugier ganz spontan nach … gezogen.)",
+      "minWords": 100,
+      "model": "Vor zwei Jahren bin ich zum Studium nach Deutschland gezogen. Am Anfang war vor allem die Bürokratie schwer: Ich musste mich anmelden, ein Konto eröffnen und monatelang auf einen Termin bei der Ausländerbehörde warten. Außerdem verstand ich in den Vorlesungen nur einen Teil, weil alle so schnell sprachen. Geholfen hat mir, dass ich mich einer Lerngruppe angeschlossen habe. Dort habe ich nicht nur Fachbegriffe gelernt, sondern auch Freunde gefunden. Ich habe die Erfahrung gemacht, dass man am Anfang Geduld mit sich selbst haben muss. Heute weiß ich, dass ich mehr schaffe, als ich gedacht hatte, und dass es keine Schande ist, um Hilfe zu bitten.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-1-tipps",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-1",
+      "type": "text",
+      "title": "Tipps für jemanden, der in dein Land ziehen will",
+      "situation": "Ein deutscher Kollege möchte für zwei Jahre in dein Herkunftsland ziehen. Schreib ihm eine E-Mail mit den wichtigsten Tipps.",
+      "points": ["Arbeit und Bürokratie", "Wohnen", "Essen und Alltag", "Wie findet man Kontakte?"],
+      "redemittel": ["s_rat", "w_brief_a", "w_brief_c"],
+      "grammarFocus": "Ratschläge mit Konjunktiv II (Du solltest …, An deiner Stelle würde ich …)",
+      "minWords": 120,
+      "model": "Lieber Jonas,\nich freue mich sehr, dass du nach Marokko ziehen willst! Hier ein paar Tipps. Kümmere dich am besten früh um deine Aufenthaltsgenehmigung, denn die Behörden brauchen oft länger als in Deutschland. Bei der Wohnungssuche würde ich dir raten, nicht nur im Internet zu suchen: Viele Wohnungen werden über Bekannte vermittelt. Probier unbedingt das Essen auf den Märkten, aber gewöhn dich langsam an die Gewürze. Kontakte findest du am leichtesten, wenn du ein paar Wörter Darija lernst. Die Leute freuen sich riesig darüber und laden dich schnell zum Tee ein. Und noch etwas: Im Sommer ist es sehr heiß, deshalb solltest du wichtige Termine am Vormittag machen.\nMeld dich, wenn du Fragen hast!\nViele Grüße\nSalma",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-1-forum",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-1",
+      "type": "text",
+      "title": "Forumsbeitrag: Sprachen in meinem Land",
+      "situation": "Du hast einen Artikel über die Vielsprachigkeit in der Schweiz gelesen und schreibst einen Beitrag in einem Forum.",
+      "points": [
+        "Welche Sprachen braucht man in deinem Land wann und wozu?",
+        "Welche Sprachen sprichst du und warum?",
+        "Welche Sprachen werden in der Schule unterrichtet, welche sollte man lernen?",
+        "Welche Vor- und Nachteile hat Mehrsprachigkeit?"
+      ],
+      "redemittel": ["w_vergl", "s_meinung", "w_forum"],
+      "grammarFocus": "Vergleichen mit während, im Gegensatz zu, ähnlich wie",
+      "minWords": 150,
+      "model": "Ich habe mit großem Interesse gelesen, wie die Schweiz mit ihren vier Landessprachen umgeht. In meinem Land ist die Situation ähnlich, aber nicht ganz zu vergleichen: Im Alltag sprechen die meisten Menschen Arabisch oder Darija, viele auch Tamazight. In der Verwaltung und an den Universitäten spielt aber Französisch eine große Rolle. Ich selbst spreche Darija, Französisch, Englisch und inzwischen Deutsch, weil ich in Deutschland studiere. In der Schule lernt man Arabisch und Französisch, Englisch kommt später dazu. Meiner Meinung nach sollte man Englisch früher unterrichten, weil es für die Arbeit immer wichtiger wird. Ein großer Vorteil der Mehrsprachigkeit ist, dass man flexibler denkt und leichter neue Sprachen lernt. Ein Nachteil ist allerdings, dass Kinder, die zu Hause eine andere Sprache sprechen, in der Schule oft benachteiligt sind.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-1-missverst",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-1",
+      "type": "monolog",
+      "title": "Ein interkulturelles Missverständnis erzählen",
+      "situation": "In einer Gesprächsrunde erzählt jeder von einem Missverständnis zwischen Kulturen, das er selbst erlebt oder gehört hat.",
+      "points": [
+        "Wo und wann ist es passiert?",
+        "Was genau ist passiert?",
+        "Wie wurde das Missverständnis aufgeklärt?",
+        "Was hast du daraus gelernt?"
+      ],
+      "redemittel": ["s_erfahr"],
+      "grammarFocus": "Negation: nicht, kein, nie, niemand, noch nicht",
+      "minWords": 90,
+      "model": "Als ich das erste Mal in Deutschland bei einer Kommilitonin eingeladen war, ist mir etwas Peinliches passiert. Sie hatte mich um sieben Uhr eingeladen, und ich kam erst um halb neun, weil das bei uns ganz normal ist. Alle hatten schon gegessen und niemand sagte etwas, aber ich merkte, dass die Stimmung komisch war. Später hat sie mir erklärt, dass man in Deutschland pünktlich sein sollte und höchstens eine Viertelstunde später kommt. Ich hatte das nicht gewusst. Seitdem frage ich lieber nach, wenn ich mir nicht sicher bin. Ich habe gelernt, dass solche Regeln nicht richtig oder falsch sind, sondern einfach verschieden.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-1-diskussion",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-1",
+      "type": "dialog",
+      "title": "Diskussion: Kostenlose Sprachkurse für alle?",
+      "situation": "Ihr diskutiert in der Pause, ob Deutschkurse für Zugewanderte kostenlos sein sollten. Dein Gegenüber ist anderer Meinung als du.",
+      "partnerRole": "Ein Kurskollege, der findet, dass Sprachkurse etwas kosten sollten. Er argumentiert freundlich, aber hartnäckig, und reagiert auf jedes Argument.",
+      "opening": "Also, ich finde ehrlich gesagt nicht, dass Sprachkurse kostenlos sein müssen. Wer hier leben will, kann doch auch etwas dafür bezahlen. Was meinst du?",
+      "points": [
+        "Deine Meinung klar sagen und begründen",
+        "Auf seine Argumente eingehen",
+        "Ein Beispiel aus deiner Erfahrung nennen",
+        "Am Ende einen Kompromiss vorschlagen"
+      ],
+      "redemittel": ["s_meinung", "s_zust", "s_wider"],
+      "grammarFocus": "Meinung begründen mit weil, da, denn, deshalb",
+      "minWords": 0,
+      "example": "Da muss ich dir widersprechen. Viele Menschen, die neu ankommen, haben noch keine Arbeit und können sich teure Kurse gar nicht leisten. Ohne Sprache finden sie aber auch keine Arbeit.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-1-kommentar",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-1",
+      "type": "text",
+      "title": "Kommentar zu einem Integrationsprojekt",
+      "situation": "In der Lokalzeitung wird ein Projekt vorgestellt: Ehemalige Lehrkräfte und Handwerker im Ruhestand helfen Schulkindern aus zugewanderten Familien einmal pro Woche ehrenamtlich bei den Hausaufgaben. Schreib einen kurzen Kommentar.",
+      "points": [
+        "Wie findest du solche Projekte?",
+        "Welche Projekte findest du besonders sinnvoll?",
+        "Was würdest du selbst machen, hast du andere Vorschläge?"
+      ],
+      "redemittel": ["w_leser", "s_meinung", "s_vermut"],
+      "grammarFocus": "Konjunktiv II für Vorschläge (Man könnte …, Es wäre gut, wenn …)",
+      "minWords": 100,
+      "model": "Ich finde dieses Projekt ausgezeichnet, weil beide Seiten davon profitieren. Die Kinder bekommen Hilfe, die ihre Eltern oft nicht leisten können, und die Senioren haben eine sinnvolle Aufgabe und neue Kontakte. Besonders sinnvoll finde ich Projekte, bei denen Menschen sich regelmäßig treffen, denn nur so entsteht Vertrauen. Man könnte das Projekt noch erweitern, zum Beispiel mit gemeinsamen Ausflügen oder einem Kochabend, an dem die Familien Gerichte aus ihren Ländern vorstellen. Ich selbst würde gern einmal im Monat bei einer Hausaufgabengruppe helfen, weil ich weiß, wie schwer der Anfang in einer neuen Sprache ist.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b2-1-fest",
+      "level": "B2",
+      "group": "kapitel",
+      "chapterId": "B2-1",
+      "type": "dialog",
+      "title": "Gemeinsam planen: ein multikulturelles Fest",
+      "situation": "Deine Sprachschule feiert dieses Jahr ein multikulturelles Fest, das den ganzen Tag dauert. Du planst es mit einer Kursteilnehmerin. (telc Sprechen Teil 3)",
+      "partnerRole": "Eine Kursteilnehmerin, die viele eigene Ideen hat, manche Vorschläge ablehnt und Gegenvorschläge macht, aber kompromissbereit ist.",
+      "opening": "Hallo! Also, wir sollen das Fest planen. Ich hätte da schon eine Idee: Jeder könnte ein Gericht aus seinem Land mitbringen. Was hältst du davon?",
+      "points": [
+        "Programm: Was soll es geben?",
+        "Essen und Getränke",
+        "Wer übernimmt welche Aufgabe?",
+        "Werbung und Einladungen"
+      ],
+      "redemittel": ["s_plan"],
+      "grammarFocus": "Vorschläge machen: Wie wäre es, wenn …? Wir könnten doch …",
+      "minWords": 0,
+      "example": "Das hört sich gut an! Und wie wäre es, wenn wir am Nachmittag Musik aus verschiedenen Ländern spielen? Ich könnte mich um die Technik kümmern.",
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    }
+  ]
+}

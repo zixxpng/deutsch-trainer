@@ -1,0 +1,35 @@
+{
+  "source": {
+    "kind": "original",
+    "license": "proprietary-own"
+  },
+  "bands": [
+    {
+      "minScore": 95,
+      "minArea": 85,
+      "title": "Meisterhaft",
+      "text": "Du beherrschst diesen Bereich sicher, auch in schwierigen Fällen. Das entspricht C1-Niveau in diesem Bereich."
+    },
+    {
+      "minScore": 85,
+      "minArea": 70,
+      "title": "Sicher – bestanden",
+      "text": "Du wendest die Regeln zuverlässig an. Das entspricht solidem B2-Niveau. Jetzt geht es um Tempo beim Sprechen."
+    },
+    {
+      "minScore": 70,
+      "title": "Fast da",
+      "text": "Das Grundprinzip sitzt, aber einzelne Bereiche wackeln noch (B1+/B2−). Trainiere gezielt die Bereiche unten."
+    },
+    {
+      "minScore": 50,
+      "title": "Auf dem Weg",
+      "text": "Du verstehst die Ideen, wendest sie aber noch nicht zuverlässig an (B1). Lies die Regel im Thema, dann übe gezielt."
+    },
+    {
+      "minScore": 0,
+      "title": "Aufbauphase",
+      "text": "Die Regeln sind noch nicht verankert (A2–B1). Arbeite die Themen einzeln durch, mit der Regel-Box oben."
+    }
+  ]
+}
