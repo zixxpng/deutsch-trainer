@@ -98,3 +98,9 @@ test("the umlaut bar types into the answer field at the cursor", async ({ page }
   await expect(field).toHaveValue("Mädchen");
   await expect(field).toBeFocused();
 });
+
+test("external links keep their absolute URL; app links still go through the router", async ({ page }) => {
+  await openGallery(page);
+  await expect(page.getByRole("link", { name: /^Klexikon/ })).toHaveAttribute("href", "https://klexikon.zum.de");
+  await expect(page.getByRole("link", { name: "Grammatik nachschlagen" })).toHaveAttribute("href", "/grammatik");
+});

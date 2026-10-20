@@ -22,6 +22,8 @@ async function openComfort(page: Page) {
   await expect(page.getByRole("heading", { level: 1, name: "Darstellung ausprobieren" })).toBeVisible();
 }
 
+/** A Toggle row: the switch input is visually hidden, so the learner (and the test) presses the whole row. */
+const toggle = (page: Page, name: RegExp) => page.locator("label", { has: page.getByRole("switch", { name }) });
 const group = (page: Page, name: string) => page.getByRole("radiogroup", { name });
 const cssVar = (page: Page, name: string) =>
   page.evaluate((n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
@@ -98,11 +100,11 @@ for (const scheme of ["light", "dark"] as const) {
 
     test("Hoher Kontrast", async ({ page }) => {
       const before = await cssVar(page, "--color-ink-2");
-      await page.getByRole("switch", { name: /Hoher Kontrast/ }).click();
+      await toggle(page, /Hoher Kontrast/).click();
       await expect(html(page)).toHaveAttribute("data-contrast", "high");
       expect(await cssVar(page, "--color-ink-2")).not.toBe(before);
       await expectNoSeriousA11yViolations(page);
-      await page.getByRole("switch", { name: /Hoher Kontrast/ }).click();
+      await toggle(page, /Hoher Kontrast/).click();
       await expect(html(page)).not.toHaveAttribute("data-contrast");
       expect(await cssVar(page, "--color-ink-2")).toBe(before);
     });
@@ -111,7 +113,7 @@ for (const scheme of ["light", "dark"] as const) {
       const heading = page.getByRole("heading", { level: 1 });
       const spacing = () => heading.evaluate((el) => getComputedStyle(el).letterSpacing);
       const before = await spacing();
-      await page.getByRole("switch", { name: /Mehr Abstand/ }).click();
+      await toggle(page, /Mehr Abstand/).click();
       await expect(html(page)).toHaveAttribute("data-spacing", "wide");
       expect(await spacing()).not.toBe(before);
       await expectNoSeriousA11yViolations(page);
@@ -135,8 +137,8 @@ test("settings persist across a reload and apply before the app's code runs", as
   await group(page, "Farbschema").getByRole("radio", { name: "Dunkel" }).click();
   await group(page, "Schriftgröße").getByRole("radio", { name: "XL, sehr groß" }).click();
   await group(page, "Bewegung").getByRole("radio", { name: "Aus" }).click();
-  await page.getByRole("switch", { name: /Hoher Kontrast/ }).click();
-  await page.getByRole("switch", { name: /Mehr Abstand/ }).click();
+  await toggle(page, /Hoher Kontrast/).click();
+  await toggle(page, /Mehr Abstand/).click();
 
   const expected = {
     "data-theme": "dark",
@@ -162,7 +164,7 @@ test("settings persist across a reload and apply before the app's code runs", as
 test("the settings table is the source of truth when the mirror is gone", async ({ page }) => {
   await openComfort(page);
   await group(page, "Farbschema").getByRole("radio", { name: "Dunkel" }).click();
-  await page.getByRole("switch", { name: /Mehr Abstand/ }).click();
+  await toggle(page, /Mehr Abstand/).click();
   // Wait until the setting reached IndexedDB.
   await expect
     .poll(() =>

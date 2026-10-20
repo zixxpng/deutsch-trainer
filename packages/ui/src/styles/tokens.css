@@ -424,6 +424,13 @@
   }
 }
 
+/* `hc:` applies with the high-contrast comfort setting (<html data-contrast="high">): extra edges where tone alone marks a state. */
+@custom-variant hc {
+  &:where([data-contrast="high"] *) {
+    @slot;
+  }
+}
+
 /* `motion-reduce:` / `motion-safe:` also honour <html data-motion="reduce">. */
 @custom-variant motion-reduce {
   &:where([data-motion="reduce"], [data-motion="reduce"] *) {

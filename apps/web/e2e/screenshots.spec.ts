@@ -33,6 +33,8 @@ async function fullPage(page: Page, path: string, width: number, height: number)
 
 test("capture review screenshots", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "captured once; sizes are set per shot");
+  // Dozens of full-page captures; slow when the whole suite runs in parallel.
+  test.setTimeout(120_000);
   // The WS-01 gallery and session screen are not in the nav but are part of every UI review.
   const hrefs = [...FEATURE_PATHS, "/dev/ui", "/dev/session"];
 
@@ -77,6 +79,7 @@ test("capture shell screenshots at five widths", async ({ page }, testInfo) => {
 
 test("capture comfort settings screenshots", async ({ browser, baseURL }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "captured once; sizes are set per shot");
+  test.setTimeout(120_000);
   const variants: { name: string; prefs: Record<string, string> }[] = [
     { name: "standard", prefs: {} },
     { name: "high-contrast", prefs: { contrast: "high" } },

@@ -61,7 +61,7 @@ export function useComfort(): [ComfortPrefs, (next: ComfortPrefs) => void] {
 
 export interface ComfortSettingsProps {
   /** Heading level of the section title "Darstellung"; 2 on a settings page, 3 inside a group. */
-  level?: 2 | 3;
+  headingLevel?: 2 | 3;
   className?: string;
 }
 
@@ -69,14 +69,14 @@ export interface ComfortSettingsProps {
  * Theme, font size, motion, high contrast and wider spacing, applied instantly and kept on this device.
  * Place it in Profil → Einstellungen: `<ComfortSettings />`.
  */
-export function ComfortSettings({ level = 2, className }: ComfortSettingsProps) {
+export function ComfortSettings({ headingLevel = 2, className }: ComfortSettingsProps) {
   const [prefs, setPrefs] = useComfort();
   const systemReduces = useMediaQuery("(prefers-reduced-motion: reduce)");
   return (
     <Section
       title={uiStrings.comfort.title}
       description={uiStrings.comfort.description}
-      level={level}
+      level={headingLevel}
       {...(className ? { className } : {})}
     >
       <ComfortSettingsForm value={prefs} onChange={setPrefs} systemReducesMotion={systemReduces} />
