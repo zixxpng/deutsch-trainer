@@ -111,6 +111,13 @@ export {
 } from "./shell/Nav.js";
 export { ProfileMenu, type ProfileMenuProps } from "./shell/ProfileMenu.js";
 export {
+  InstallCard,
+  type InstallCardProps,
+  type InstallState,
+  OfflineBadge,
+  type OfflineBadgeProps,
+} from "./shell/Pwa.js";
+export {
   SearchDialog,
   type SearchDialogProps,
   type SearchResult,

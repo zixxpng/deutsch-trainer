@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "icons": "node scripts/icons.mjs"
   },
   "dependencies": {
     "@dt/ai": "workspace:*",
@@ -24,7 +25,8 @@
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",
     "react-aria-components": "^1.22.1",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "workbox-window": "^7.4.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

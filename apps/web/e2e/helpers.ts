@@ -13,12 +13,33 @@ export function recordExternalRequests(page: Page, allowed: (url: URL) => boolea
 
 /** WCAG 2.2 AA axe scan; serious and critical violations fail the test. */
 export async function expectNoSeriousA11yViolations(page: Page): Promise<void> {
+  // Let enter animations (dialogs fading in) finish, so contrast is measured on the final colours.
+  // Quiet means: no finite animation running for five frames in a row (an overlay's animation may start a frame late).
+  await page.evaluate(
+    () =>
+      new Promise<void>((done) => {
+        let quiet = 0;
+        const tick = () => {
+          const busy = document
+            .getAnimations()
+            .some(
+              (a) => a.playState === "running" && a.effect?.getComputedTiming().iterations !== Number.POSITIVE_INFINITY,
+            );
+          quiet = busy ? 0 : quiet + 1;
+          if (quiet >= 5) done();
+          else requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }),
+  );
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
   const serious = results.violations
     .filter((v) => v.impact === "serious" || v.impact === "critical")
-    .map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(" ")).join(", ")})`);
+    .map(
+      (v) => `${v.id}: ${v.help} (${v.nodes.map((n) => `${n.target.join(" ")} ${n.failureSummary ?? ""}`).join(", ")})`,
+    );
   expect(serious).toEqual([]);
 }
 
