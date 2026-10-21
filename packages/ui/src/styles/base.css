@@ -58,6 +58,37 @@
     padding-inline: 0.1em;
   }
 
+  /*
+   * Comfort settings (task 1.6, values in src/comfort/comfort.ts). Font size: type, spacing and touch targets are
+   * rem, so the root size scales the whole interface; the percentages multiply the browser's own setting. Media
+   * queries keep the browser's base size, so breakpoints do not move.
+   */
+  :root[data-font-size="s"] {
+    font-size: 93.75%;
+  }
+  :root[data-font-size="l"] {
+    font-size: 112.5%;
+  }
+  :root[data-font-size="xl"] {
+    font-size: 125%;
+  }
+
+  /*
+   * Wider letter and word spacing (dyslexia-friendly): about the British Dyslexia Association's recommendation, and
+   * within WCAG 1.4.12 text spacing (0.12em letters, 0.16em words). Important, so tight tracking utilities on
+   * headings give way to it.
+   */
+  :root[data-spacing="wide"] body,
+  :root[data-spacing="wide"] body * {
+    letter-spacing: 0.05em !important;
+    word-spacing: 0.16em !important;
+  }
+
+  /* High contrast: a thicker focus ring on top of the stronger palette in tokens.css. */
+  :root[data-contrast="high"] :focus-visible {
+    outline-width: 3px;
+  }
+
   /* Safety net for reduced motion: also catches animations that do not use the duration tokens. */
   @media (prefers-reduced-motion: reduce) {
     *,

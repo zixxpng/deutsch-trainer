@@ -8,7 +8,7 @@ export const BACKUP_ERROR_MESSAGES: Record<BackupErrorCode, string> = {
   unreadable: "Die Datei ist beschädigt und lässt sich nicht lesen. Es wurde nichts verändert.",
   not_a_backup: "Diese Datei ist keine Sicherung des Deutsch-Trainers. Es wurde nichts verändert.",
   legacy_v1:
-    "Diese Sicherung stammt aus der alten Version des Trainers. Übernimm sie unter „Alte Daten übernehmen“. Es wurde nichts verändert.",
+    "Diese Sicherung stammt aus der alten Version des Trainers. Übernimm sie weiter unten unter „Daten aus der alten Version übernehmen“. Es wurde nichts verändert.",
   newer_version:
     "Diese Sicherung stammt aus einer neueren Version der App. Aktualisiere die App und versuch es dann noch einmal. Es wurde nichts verändert.",
   invalid: "Die Sicherung ist unvollständig oder beschädigt und kann nicht geladen werden. Es wurde nichts verändert.",

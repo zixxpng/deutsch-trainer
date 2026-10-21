@@ -208,6 +208,7 @@ Template:
 - Affected workstreams: WS-02, WS-07, WS-10 (callers recording the event), WS-03
 - Additive or breaking: additive (convention)
 - Decision: pending
+- Decision: pending
 
 ## CCR-040: Optional adjective comparison and proper-noun flag on `LexEntry`, `LexEntrySchema` in core
 - Requested by: WS-12, 2026-10-19 (WS-12 numbers CCRs in its lane range CCR-040 to CCR-049)
@@ -220,5 +221,18 @@ Template:
   Workaround until decided: comparison forms are only in the inflection index (lookup of "größer" works, display does
   not); proper nouns are nouns without rank or level; plural-only nouns have no gender and `plural` equal to the lemma.
 - Affected workstreams: WS-12, WS-07 (adjective cards), WS-05 (glossary)
+- Additive or breaking: additive
+- Decision: pending
+
+## CCR-050: Learner profile schema in `@dt/core`
+- Requested by: WS-09, 2026-10-20
+- Change: add `LearnerProfile` and `LearnerProfileSchema` (`version: 1`, `level: Level | null`, `goals: ("alltag" |
+  "beruf" | "studium" | "pruefung")[]`, `interests: string[]`, `helperLang: HelperLang | null`, `dailyMinutes: number`)
+  plus the setting key `"learner.profile"` and the interest ids (`INTERESTS`) to `@dt/core`.
+- Why: Profil (WS-09) and onboarding (WS-10) write the profile; Heute's `PlanContext` (level, minutes, interests),
+  Lesen (WS-05) and Hören (WS-06, "Dein Thema") read it. Features should not import each other.
+- Workaround until decided: the schema and constants live in `apps/web/src/platform/profile.ts`, exported from
+  `apps/web/src/platform/index.ts`; after approval they move to core and that file re-exports them.
+- Affected workstreams: WS-09, WS-10, WS-05, WS-06
 - Additive or breaking: additive
 - Decision: pending
