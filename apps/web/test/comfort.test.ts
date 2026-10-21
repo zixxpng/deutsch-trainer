@@ -89,12 +89,12 @@ describe("comfort store", () => {
   });
 
   it("treats the settings table as the source of truth on load", async () => {
-    const { store, root, storage } = setup({ mirror: dark, stored: { ...DEFAULT_COMFORT, theme: "light" } });
+    const { store, root, storage } = setup({ mirror: dark, stored: { ...DEFAULT_COMFORT, theme: "system" } });
     await store.load();
-    expect(store.get().theme).toBe("light");
-    expect(root.attrs.get("data-theme")).toBe("light");
+    expect(store.get().theme).toBe("system");
+    expect(root.attrs.has("data-theme")).toBe(false);
     expect(root.attrs.has("data-font-size")).toBe(false);
-    expect(JSON.parse(storage.getItem(COMFORT_STORAGE_KEY) ?? "null")).toMatchObject({ theme: "light" });
+    expect(JSON.parse(storage.getItem(COMFORT_STORAGE_KEY) ?? "null")).toMatchObject({ theme: "system" });
   });
 
   it("restores the settings when only the table has them (cleared site storage, another device's backup)", async () => {
@@ -143,7 +143,8 @@ describe("comfort store", () => {
   it("resets everything for 'Alle Daten löschen'", async () => {
     const { store, root, storage, repo } = setup({ mirror: dark, stored: dark });
     await store.reset();
-    expect(root.attrs.size).toBe(0);
+    // Back to the defaults: only the light theme's attribute stays.
+    expect([...root.attrs]).toEqual([["data-theme", "light"]]);
     expect(storage.getItem(COMFORT_STORAGE_KEY)).toBeNull();
     expect(repo?.rows.has(COMFORT_SETTINGS_KEY)).toBe(false);
   });

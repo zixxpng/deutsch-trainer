@@ -42,6 +42,7 @@ Each workstream edits only its own row and adds to "Blocked". The coordinator up
 | 7 | Recommended Anki decks shown in the app | WS-07 proposes a list for approval | |
 | 8 | Personal claude.ai edition | Keep the current artifact; evaluate a new edition in WS-09 (9.10) | |
 | 9 | Impressum for the public web page | Owner checks; placeholders until then | |
+| 10 | Theme default and palette | Light by default ("System" and "Dunkel" stay as choices; stored choices are kept); a learning-platform palette: brand hue, a hue per section, a data hue, highlighter, green/red for feedback only (CLAUDE.md section 6) | yes (2026-10-21): light default and a learning-platform palette |
 
 ## Owner setup checklist (all free, all optional until the gate that needs them)
 

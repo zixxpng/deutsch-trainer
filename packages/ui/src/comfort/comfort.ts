@@ -18,8 +18,12 @@ export interface ComfortPrefs {
 
 export type ComfortKey = keyof ComfortPrefs;
 
+/**
+ * The defaults. Light is the default theme (owner decision 10, 2026-10-21): a learner whose device is dark still
+ * starts in light and can choose "System" or "Dunkel". Stored choices, "System" included, are kept as they are.
+ */
 export const DEFAULT_COMFORT: Readonly<ComfortPrefs> = Object.freeze({
-  theme: "system",
+  theme: "light",
   fontSize: "m",
   contrast: "standard",
   motion: "system",
@@ -36,8 +40,10 @@ export const COMFORT_VALUES: { readonly [K in ComfortKey]: readonly ComfortPrefs
 };
 
 /**
- * The attribute each setting sets on <html>, and its value per choice. A choice without a value (the default)
- * removes the attribute. `data-theme` and `data-motion` are the hooks tokens.css has had since task 1.1.
+ * The attribute each setting sets on <html>, and its value per choice. A choice without a value removes the
+ * attribute; for every setting but the theme that is the default. The theme's default, light, is the attribute
+ * `data-theme="light"` (index.html carries it too), because no attribute means "follow the system" in tokens.css.
+ * `data-theme` and `data-motion` are the hooks tokens.css has had since task 1.1.
  */
 export const COMFORT_ATTRIBUTES: {
   readonly [K in ComfortKey]: { readonly name: string; readonly values: Partial<Record<ComfortPrefs[K], string>> };
@@ -119,21 +125,24 @@ export function applyComfort(root: AttributeTarget, prefs: ComfortPrefs): void {
 
 /**
  * A tiny classic script for the top of <head>: reads the localStorage mirror synchronously and sets the attributes
- * before the stylesheet paints, so a stored "Dunkel" or "XL" never flashes the default first. It is generated from
- * COMFORT_ATTRIBUTES, so it cannot drift from applyComfort. Errors (no storage, private mode, bad JSON) are
- * swallowed: the page then starts with the defaults and the app's store applies the device settings once loaded.
+ * before the stylesheet paints, so a stored "Dunkel" or "XL" never flashes the default first. Every setting without a
+ * valid stored value gets its default, so the light default holds without storage too. It is generated from
+ * COMFORT_ATTRIBUTES and DEFAULT_COMFORT, so it cannot drift from applyComfort. Errors (no storage, private mode, bad
+ * JSON) are swallowed: the page then starts with the defaults and the app's store applies the device settings once
+ * loaded.
  */
 export function prepaintScript(): string {
   const spec = JSON.stringify(
-    COMFORT_KEYS.map((key) => [key, COMFORT_ATTRIBUTES[key].name, COMFORT_ATTRIBUTES[key].values]),
+    COMFORT_KEYS.map((key) => [key, COMFORT_ATTRIBUTES[key].name, COMFORT_ATTRIBUTES[key].values, COMFORT_VALUES[key]]),
   );
   return [
-    "(function(){try{",
-    `var s=localStorage.getItem(${JSON.stringify(COMFORT_STORAGE_KEY)});if(!s)return;`,
-    "var p=JSON.parse(s);if(!p||typeof p!=='object')return;",
-    `var r=document.documentElement,d=${spec};`,
+    "(function(){var p={},r=document.documentElement,",
+    `d=${spec},`,
+    `f=${JSON.stringify(DEFAULT_COMFORT)};`,
+    `try{var s=localStorage.getItem(${JSON.stringify(COMFORT_STORAGE_KEY)});if(s){s=JSON.parse(s);if(s&&typeof s==='object')p=s}}catch(e){}`,
     "for(var i=0;i<d.length;i++){var v=p[d[i][0]],m=d[i][2];",
-    "if(typeof v==='string'&&Object.prototype.hasOwnProperty.call(m,v))r.setAttribute(d[i][1],m[v])}",
-    "}catch(e){}})();",
+    "if(d[i][3].indexOf(v)<0)v=f[d[i][0]];",
+    "if(Object.prototype.hasOwnProperty.call(m,v))r.setAttribute(d[i][1],m[v]);else r.removeAttribute(d[i][1])}",
+    "})();",
   ].join("");
 }

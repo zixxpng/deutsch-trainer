@@ -46,8 +46,16 @@ afterEach(() => {
 });
 
 describe("comfort prefs", () => {
-  it("maps the defaults to no attributes at all", () => {
-    expect(Object.values(comfortAttributes(DEFAULT_COMFORT)).every((v) => v === null)).toBe(true);
+  it("defaults to the light theme and maps the other defaults to no attributes", () => {
+    expect(DEFAULT_COMFORT.theme).toBe("light");
+    expect(comfortAttributes(DEFAULT_COMFORT)).toEqual({
+      "data-theme": "light",
+      "data-font-size": null,
+      "data-contrast": null,
+      "data-motion": null,
+      "data-spacing": null,
+    });
+    expect(comfortAttributes({ ...DEFAULT_COMFORT, theme: "system" })["data-theme"]).toBeNull();
   });
 
   it("maps each choice to its attribute and keeps data-theme and data-motion as the token hooks", () => {
@@ -65,7 +73,7 @@ describe("comfort prefs", () => {
   it("applies and removes the attributes", () => {
     applyComfort(document.documentElement, { ...DEFAULT_COMFORT, theme: "light", fontSize: "s" });
     expect(rootAttributes()).toMatchObject({ "data-theme": "light", "data-font-size": "s", "data-contrast": null });
-    applyComfort(document.documentElement, DEFAULT_COMFORT);
+    applyComfort(document.documentElement, { ...DEFAULT_COMFORT, theme: "system" });
     expect(Object.values(rootAttributes()).every((v) => v === null)).toBe(true);
   });
 
@@ -103,14 +111,25 @@ describe("pre-paint script", () => {
     }
   });
 
-  it("does nothing without a stored value, with bad JSON, or with unknown values", () => {
+  it("applies the defaults (light) without a stored value, with bad JSON, or with unknown values", () => {
+    const defaults = comfortAttributes(DEFAULT_COMFORT);
     runPrepaint();
-    expect(Object.values(rootAttributes()).every((v) => v === null)).toBe(true);
+    expect(rootAttributes()).toEqual(defaults);
+    clearRoot();
     localStorage.setItem(COMFORT_STORAGE_KEY, "{not json");
     expect(runPrepaint).not.toThrow();
+    expect(rootAttributes()).toEqual(defaults);
+    clearRoot();
     localStorage.setItem(COMFORT_STORAGE_KEY, JSON.stringify({ theme: "hasOwnProperty", fontSize: 3 }));
     runPrepaint();
-    expect(Object.values(rootAttributes()).every((v) => v === null)).toBe(true);
+    expect(rootAttributes()).toEqual(defaults);
+  });
+
+  it("keeps a stored System choice: the theme then follows the device", () => {
+    document.documentElement.setAttribute("data-theme", "light");
+    localStorage.setItem(COMFORT_STORAGE_KEY, JSON.stringify({ theme: "system" }));
+    runPrepaint();
+    expect(rootAttributes()["data-theme"]).toBeNull();
   });
 
   it("survives blocked storage", () => {
@@ -118,6 +137,7 @@ describe("pre-paint script", () => {
       throw new DOMException("blocked", "SecurityError");
     });
     expect(runPrepaint).not.toThrow();
+    expect(rootAttributes()["data-theme"]).toBe("light");
   });
 
   it("is small enough to inline (under 1 KB)", () => {
@@ -147,7 +167,7 @@ describe("ComfortSettingsForm", () => {
     const { user } = renderDe(<Harness onChange={onChange} />);
 
     const theme = screen.getByRole("radiogroup", { name: "Farbschema" });
-    expect(within(theme).getByRole("radio", { name: "System", checked: true })).toBeInTheDocument();
+    expect(within(theme).getByRole("radio", { name: "Hell", checked: true })).toBeInTheDocument();
     await user.click(within(theme).getByRole("radio", { name: "Dunkel" }));
     expect(onChange).toHaveBeenLastCalledWith({ ...DEFAULT_COMFORT, theme: "dark" });
 
