@@ -124,6 +124,34 @@ export {
   type SearchResultGroup,
   type SearchStatus,
 } from "./shell/SearchDialog.js";
+export {
+  applyComfort,
+  type AttributeTarget,
+  COMFORT_ATTRIBUTES,
+  COMFORT_KEYS,
+  COMFORT_SETTINGS_KEY,
+  COMFORT_STORAGE_KEY,
+  COMFORT_VALUES,
+  type ComfortKey,
+  type ComfortPrefs,
+  comfortAttributes,
+  comfortValidator,
+  type ContrastChoice,
+  DEFAULT_COMFORT,
+  FONT_SIZE_PERCENT,
+  type FontSizeChoice,
+  type MotionChoice,
+  parseComfort,
+  prepaintScript,
+  sameComfort,
+  type SpacingChoice,
+  type ThemeChoice,
+} from "./comfort/comfort.js";
+export {
+  ComfortSettingsForm,
+  type ComfortSettingsFormProps,
+  type ComfortStrings,
+} from "./comfort/ComfortSettingsForm.js";
 export { cx } from "./lib/cx.js";
 export { countWords, formatTime, insertAtCursor } from "./lib/text.js";
 export { formatRate, uiStrings } from "./strings.js";

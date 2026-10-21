@@ -1,6 +1,12 @@
 import { createMemoryHistory } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
-import { DEV_FEEDBACK_PATH, DEV_GALLERY_PATH, DEV_SESSION_PATH, devRoutes } from "../src/dev-ui/routes.js";
+import {
+  DEV_COMFORT_PATH,
+  DEV_FEEDBACK_PATH,
+  DEV_GALLERY_PATH,
+  DEV_SESSION_PATH,
+  devRoutes,
+} from "../src/dev-ui/routes.js";
 import { buildNav, createAppRouter } from "../src/features/registry.js";
 import { flags } from "../src/flags.js";
 
@@ -10,6 +16,7 @@ describe("dev gallery route", () => {
     expect(devRoutes.map((r) => (r.options as { path?: string }).path)).toEqual([
       DEV_GALLERY_PATH,
       DEV_SESSION_PATH,
+      DEV_COMFORT_PATH,
       DEV_FEEDBACK_PATH,
     ]);
   });

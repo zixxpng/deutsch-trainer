@@ -4,13 +4,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { isHexColor, parseHex, relativeLuminance } from "../src/tokens/contrast.js";
-import { type TokenSheet, palette, readTokenSheet } from "../src/tokens/css.js";
+import { PALETTES, type TokenSheet, palette, readTokenSheet } from "../src/tokens/css.js";
 import { COLOR_TOKENS } from "../src/tokens/names.js";
 import { checkPairs, contrastReport } from "../src/tokens/report.js";
 
 const css = readFileSync(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
 const sheet = readTokenSheet(css);
-const THEMES = ["light", "dark"] as const;
+const THEMES = PALETTES;
 /** Overlay colours with alpha; they are never a text or control colour, so they have no contrast pair. */
 const TRANSLUCENT = new Set(["scrim", "shadow"]);
 
@@ -54,20 +54,54 @@ describe("colour tokens", () => {
     });
   }
 
+  it("declares both high-contrast dark blocks identically (system setting and data-theme)", () => {
+    expect([...sheet.highDarkSystem]).toEqual([...sheet.highDarkExplicit]);
+  });
+
+  it("gives every colour token a value in both high-contrast blocks, so light never leaks into dark", () => {
+    const colours = [...sheet.theme]
+      .filter(([k, v]) => k.startsWith("--color-") && !isAlias(v))
+      .map(([k]) => k)
+      .sort();
+    expect([...sheet.highLight.keys()].sort()).toEqual(colours);
+    expect([...sheet.highDarkExplicit.keys()].sort()).toEqual(colours);
+  });
+
+  for (const [high, standard] of [
+    ["light-high", "light"],
+    ["dark-high", "dark"],
+  ] as const) {
+    it(`raises contrast in high-contrast mode: 7:1 text, 4.5:1 non-text, never below standard (${high})`, () => {
+      const base = checkPairs(sheet, standard);
+      const failures = checkPairs(sheet, high).flatMap((r, i) => {
+        const strict = r.min === 4.5 ? 7 : 4.5;
+        const before = base[i]?.ratio ?? 0;
+        const out: string[] = [];
+        if (r.ratio < strict) out.push(`${r.fg} on ${r.bg}: ${r.ratio.toFixed(2)} < ${strict}`);
+        if (r.ratio + 0.005 < before)
+          out.push(`${r.fg} on ${r.bg}: ${r.ratio.toFixed(2)} < standard ${before.toFixed(2)}`);
+        return out;
+      });
+      expect(failures).toEqual([]);
+    });
+  }
+
   it("fails the check when a token loses contrast", () => {
     const broken: TokenSheet = readTokenSheet(css.replace("--color-ink-2: #4c515c;", "--color-ink-2: #a0a0a0;"));
     const failures = checkPairs(broken, "light").filter((r) => !r.pass);
     expect(failures.map((r) => `${r.fg} on ${r.bg}`)).toContain("ink-2 on surface");
   });
 
-  it("keeps the dark theme a soft slate, never black", () => {
-    const dark = palette(sheet, "dark");
-    const black = [...dark].filter(([, v]) => isHexColor(v) && parseHex(v).every((c) => c === 0));
-    expect(black).toEqual([]);
-    const bg = relativeLuminance(parseHex(get(dark, "bg")));
-    expect(bg).toBeGreaterThan(0.01);
-    expect(bg).toBeLessThan(0.05);
-  });
+  for (const theme of ["dark", "dark-high"] as const) {
+    it(`keeps the dark theme a soft slate, never black (${theme})`, () => {
+      const dark = palette(sheet, theme);
+      const black = [...dark].filter(([, v]) => isHexColor(v) && parseHex(v).every((c) => c === 0));
+      expect(black).toEqual([]);
+      const bg = relativeLuminance(parseHex(get(dark, "bg")));
+      expect(bg).toBeGreaterThan(0.01);
+      expect(bg).toBeLessThan(0.05);
+    });
+  }
 
   it("lists every colour token (except deprecated aliases) in COLOR_TOKENS for the gallery", () => {
     const own = [...sheet.theme]

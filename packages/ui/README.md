@@ -33,26 +33,42 @@ by themselves.
 | Export | File | Content |
 | --- | --- | --- |
 | `@dt/ui/styles.css` | `src/styles/index.css` | tokens + element defaults + `@source` for this package |
-| `@dt/ui/tokens.css` | `src/styles/tokens.css` | the token source of truth (`@theme static`, dark and motion overrides, variants, text styles) |
+| `@dt/ui/tokens.css` | `src/styles/tokens.css` | the token source of truth (`@theme static`, dark, high-contrast and motion overrides, variants, text styles) |
 | `@dt/ui/fonts.css` | `src/styles/fonts.css` | self-hosted fonts, latin + latin-ext, Literata italic |
 | `@dt/ui/fonts-latin.css` | `src/styles/fonts-latin.css` | latin upright faces only, for the single-file build |
 
-## Theme, motion and the settings hooks
+## Comfort settings: theme, size, contrast, motion, spacing (task 1.6)
 
-| Attribute on `<html>` | Effect |
-| --- | --- |
-| none | light, or dark when the system prefers dark |
-| `data-theme="light"` | light, whatever the system says |
-| `data-theme="dark"` | dark, whatever the system says |
-| `data-motion="reduce"` | reduced motion even if the system does not ask for it |
+Every comfort setting is one attribute on `<html>`; tokens.css and base.css do the rest, so components need nothing.
+Definitions in `src/comfort/comfort.ts` (`COMFORT_ATTRIBUTES`, `applyComfort`, `parseComfort`).
 
-The comfort settings (task 1.6) only set these attributes: "System / Hell / Dunkel" maps to no attribute / `light` /
-`dark`. `color-scheme` follows, so scrollbars and native controls match. The `dark:`, `motion-reduce:` and
-`motion-safe:` variants honour the attributes too. With reduced motion (system or attribute) every duration token is
-`0ms`, and a safety net in `base.css` stops animations that bypass the tokens.
+| Setting (German label) | Choices | Attribute on `<html>` | Effect |
+| --- | --- | --- | --- |
+| Farbschema | System, Hell, Dunkel | none / `data-theme="light"` / `data-theme="dark"` | palette and `color-scheme`; System follows `prefers-color-scheme` |
+| Schriftgröße | S, M, L, XL | `data-font-size="s"` / none / `"l"` / `"xl"` | root font size 93.75 / 100 / 112.5 / 125 % of the browser's; type, spacing and touch targets are `rem` and scale; breakpoints stay |
+| Bewegung | System, Aus | none / `data-motion="reduce"` | Aus zeroes every duration token like `prefers-reduced-motion` |
+| Hoher Kontrast | off, on | `data-contrast="high"` | high-contrast palettes in light and dark (below), 3 px focus ring, `hc:` variant for extra edges |
+| Mehr Abstand zwischen Buchstaben | off, on | `data-spacing="wide"` | letter spacing 0.05em, word spacing 0.16em on all text (within WCAG 1.4.12) |
 
-Font size scaling (task 1.6) can set `font-size` on `<html>`: type, spacing and touch targets are in `rem` and scale
-with it.
+`dark:`, `motion-reduce:`, `motion-safe:` and `hc:` honour the attributes. With reduced motion (system or attribute)
+every duration token is `0ms`, and a safety net in `base.css` stops animations that bypass the tokens.
+
+**Components.** `ComfortSettingsForm` (here) is the controlled form (`value`, `onChange`, `systemReducesMotion`).
+The app wraps it as `ComfortSettings` in `apps/web/src/app/ComfortSettings.tsx`, which applies and stores every
+change; WS-09 places that one in Profil → Einstellungen. Both are in the gallery and at `/dev/comfort`.
+
+**Storage and no flash.** The platform settings table (IndexedDB, key `comfort`) is the source of truth, so backups
+carry the settings. IndexedDB is asynchronous, so the app mirrors the values to `localStorage["dt-comfort"]` (wrapped
+in try/catch; a per-device convenience). `prepaintScript()` generates a tiny classic script that the
+`comfortPrepaint` Vite plugin (`apps/web/prepaint.ts`) puts at the top of `<head>` in both builds: it reads the mirror
+synchronously and sets the attributes before the first paint. After start the store loads the table; a different
+stored value wins and refreshes the mirror, a missing one is written back from the mirror, and a choice made while
+loading is never overwritten. Without storage (private windows) the settings still apply for the visit.
+
+**High contrast.** Same hues, stronger steps: secondary text near ink, darker lines and control borders, deeper
+feedback and article inks; dark stays a soft slate. The token test requires every allowed pair to reach 7:1 for
+text and 4.5:1 for focus, borders and fills in both high-contrast palettes, and never fall below the standard
+palette. `contrast-report.md` lists all four palettes.
 
 ## Colour
 
@@ -283,8 +299,8 @@ code is a route chunk instead of growing the initial bundle.
 ## Gallery
 
 `/dev/ui` (`apps/web/src/dev-ui`) shows every component and state, colour swatches with their current values, the
-text styles, and a theme switch (System / Hell / Dunkel) plus a reduced-motion switch that set the `<html>`
-attributes for the visit. It is part of the web build so the Playwright tests (which run against the production
+text styles, and the real comfort settings at the top (they persist on the device; `/dev/comfort` shows them above
+a smaller sample of actions and learning components). It is part of the web build so the Playwright tests (which run against the production
 build) reach it, but it is never linked, sets `noindex`, and its code is a separate chunk (about 81 KB gzip) loaded
 only when the URL is opened. `flags.devGallery` leaves it out of the single-file build.
 
@@ -293,7 +309,9 @@ only when the URL is opened. `flags.devGallery` leaves it out of the single-file
 `pnpm --filter @dt/ui test` runs the component tests (Testing Library, jsdom, German locale: roles, names, keyboard,
 states, callbacks) and `test/tokens.test.ts`, which parses `tokens.css` and fails when:
 
-- a pair in `src/tokens/pairs.ts` falls below WCAG 2.2 AA in light or dark (4.5:1 text, 3:1 focus/controls/fills);
+- a pair in `src/tokens/pairs.ts` falls below WCAG 2.2 AA in light or dark (4.5:1 text, 3:1 focus/controls/fills),
+  or below 7:1 / 4.5:1 (or the standard ratio) in the high-contrast palettes;
+- the high-contrast blocks miss a colour token or the two dark high-contrast blocks differ;
 - the two dark blocks (system and `data-theme`) differ, or a colour token has no dark value;
 - a colour other than the overlays is not opaque hex, or the dark palette contains black;
 - a duration leaves 120–280 ms, reduced motion does not zero it, or an animation ignores the duration tokens;
@@ -304,6 +322,10 @@ The Playwright spec `apps/web/e2e/design-tokens.spec.ts` checks the same rules i
 reduced motion, fonts from the app's own origin and from the offline single-file build. `apps/web/e2e/dev-ui.spec.ts`
 runs axe (no serious or critical violations) on the gallery in light and dark, also with a dialog and a sheet open,
 checks 360 px for horizontal scrolling, and drives a choice exercise and the umlaut bar by keyboard.
+`apps/web/e2e/comfort.spec.ts` tries every comfort option in light and dark with axe, the whole gallery in high
+contrast, persistence across reloads (also with every script file blocked, so only the pre-paint script runs), the
+settings table as source of truth, sync between tabs, the single file from `file://`, and XL text with wide spacing
+at 360 px on every page.
 
 ## From the legacy app
 

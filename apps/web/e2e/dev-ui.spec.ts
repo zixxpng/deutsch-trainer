@@ -62,11 +62,12 @@ test("the theme switch sets data-theme and the dark palette applies", async ({ p
   await openGallery(page);
   const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   const light = await bg();
-  await page.getByRole("radio", { name: "Dunkel" }).click();
+  const theme = page.getByRole("radiogroup", { name: "Farbschema" });
+  await theme.getByRole("radio", { name: "Dunkel" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   expect(await bg()).not.toBe(light);
   await expectNoSeriousA11yViolations(page);
-  await page.getByRole("radio", { name: "System" }).click();
+  await theme.getByRole("radio", { name: "System" }).click();
   await expect(page.locator("html")).not.toHaveAttribute("data-theme");
 });
 
@@ -96,4 +97,10 @@ test("the umlaut bar types into the answer field at the cursor", async ({ page }
   await page.getByRole("group", { name: "Sonderzeichen einfügen" }).getByRole("button", { name: "ä" }).click();
   await expect(field).toHaveValue("Mädchen");
   await expect(field).toBeFocused();
+});
+
+test("external links keep their absolute URL; app links still go through the router", async ({ page }) => {
+  await openGallery(page);
+  await expect(page.getByRole("link", { name: /^Klexikon/ })).toHaveAttribute("href", "https://klexikon.zum.de");
+  await expect(page.getByRole("link", { name: "Grammatik nachschlagen" })).toHaveAttribute("href", "/grammatik");
 });

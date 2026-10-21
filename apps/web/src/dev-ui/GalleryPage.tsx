@@ -1,8 +1,9 @@
 // /dev/ui: every @dt/ui component in its states, light and dark (WS-01, task 1.2). Development only: not linked,
-// noindex, and the theme switch here only affects this visit.
+// noindex. The comfort settings at the top are the real ones (task 1.6): they persist on this device.
 
-import { COLOR_TOKENS, SegmentedControl, Toggle } from "@dt/ui";
+import { COLOR_TOKENS } from "@dt/ui";
 import { useEffect, useState } from "react";
+import { ComfortSettings } from "../app/ComfortSettings.js";
 import { ActionsDemo } from "./demos/Actions.js";
 import { DataDemo } from "./demos/Data.js";
 import { InputsDemo } from "./demos/Inputs.js";
@@ -10,22 +11,6 @@ import { LayoutDemo } from "./demos/Layout.js";
 import { LearningDemo } from "./demos/Learning.js";
 import { TemplatesDemo } from "./demos/Templates.js";
 import { DemoGroup } from "./demos/parts.js";
-
-type ThemeChoice = "system" | "light" | "dark";
-
-/** Sets data-theme / data-motion on <html> while the gallery is open and restores them afterwards. */
-function useRootAttribute(name: string, value: string | null) {
-  useEffect(() => {
-    const root = document.documentElement;
-    const before = root.getAttribute(name);
-    if (value === null) root.removeAttribute(name);
-    else root.setAttribute(name, value);
-    return () => {
-      if (before === null) root.removeAttribute(name);
-      else root.setAttribute(name, before);
-    };
-  }, [name, value]);
-}
 
 function useNoIndex() {
   useEffect(() => {
@@ -54,7 +39,10 @@ function useTokenValues(): Record<string, string> {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     media.addEventListener("change", read);
     const observer = new MutationObserver(read);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "data-contrast"],
+    });
     return () => {
       media.removeEventListener("change", read);
       observer.disconnect();
@@ -101,10 +89,6 @@ const TEXT_SAMPLES = [
 ];
 
 export function GalleryPage() {
-  const [theme, setTheme] = useState<ThemeChoice>("system");
-  const [reduceMotion, setReduceMotion] = useState(false);
-  useRootAttribute("data-theme", theme === "system" ? null : theme);
-  useRootAttribute("data-motion", reduceMotion ? "reduce" : null);
   useNoIndex();
 
   return (
@@ -116,21 +100,7 @@ export function GalleryPage() {
             Alle Bausteine aus @dt/ui mit ihren Zuständen. Nur für die Entwicklung; diese Seite ist nicht verlinkt.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <SegmentedControl
-            aria-label="Farbschema"
-            options={[
-              { id: "system", label: "System" },
-              { id: "light", label: "Hell" },
-              { id: "dark", label: "Dunkel" },
-            ]}
-            value={theme}
-            onChange={setTheme}
-          />
-          <Toggle isSelected={reduceMotion} onChange={setReduceMotion}>
-            Bewegung reduzieren
-          </Toggle>
-        </div>
+        <ComfortSettings className="rounded-lg bg-surface p-4 md:p-5" />
       </header>
 
       <DemoGroup title="Farben" description="Die Tokens im aktuellen Farbschema.">
