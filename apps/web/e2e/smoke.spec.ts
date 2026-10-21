@@ -26,6 +26,8 @@ test("the shell links every placeholder route", async ({ page }, testInfo) => {
     .getByRole("link")
     .evaluateAll((l) => l.map((a) => a.getAttribute("href")))) {
     await page.goto(href ?? "/");
+    // Lazy routes render after the load event; read the sub-navigation once the page is there.
+    await expect(page.locator("main h1")).toBeVisible();
     for (const h of await navLinkHrefs(page)) all.add(h);
   }
   expect([...all].sort()).toEqual([...FEATURE_PATHS].sort());

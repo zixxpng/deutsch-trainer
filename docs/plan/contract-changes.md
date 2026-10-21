@@ -208,6 +208,7 @@ Template:
 - Affected workstreams: WS-02, WS-07, WS-10 (callers recording the event), WS-03
 - Additive or breaking: additive (convention)
 - Decision: pending
+- Decision: pending
 
 ## CCR-040: Optional adjective comparison and proper-noun flag on `LexEntry`, `LexEntrySchema` in core
 - Requested by: WS-12, 2026-10-19 (WS-12 numbers CCRs in its lane range CCR-040 to CCR-049)

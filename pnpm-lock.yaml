@@ -214,6 +214,9 @@ importers:
         specifier: ^3.24.0
         version: 3.25.76
     devDependencies:
+      '@dt/grader':
+        specifier: workspace:*
+        version: link:../grader
       '@types/node':
         specifier: ^22.20.5
         version: 22.20.5

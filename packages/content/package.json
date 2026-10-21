@@ -14,7 +14,9 @@
     },
     "./ts-hooks": "./scripts/ts-hooks.mjs",
     "./parity": "./src/parity/parity.ts",
-    "./legacy-runtime": "./src/parity/legacy-runtime.ts"
+    "./legacy-runtime": "./src/parity/legacy-runtime.ts",
+    "./source": "./src/source.ts",
+    "./exercise": "./src/generators/b2c1/exercise.ts"
   },
   "scripts": {
     "build": "node --import ./scripts/ts-hooks.mjs src/compiler/cli.ts",
