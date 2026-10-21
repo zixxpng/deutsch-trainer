@@ -1,13 +1,15 @@
+// Heute: interim page by WS-02 for Gate 1 (due reviews, last topic, last chapter, today's progress). WS-10 replaces
+// it with the learner model's plan. Page code loads lazily.
+
 import type { FeatureManifest } from "@dt/core";
-import { createRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "../../app/PlaceholderPage.js";
+import { createRoute, lazyRouteComponent } from "@tanstack/react-router";
 import { rootRoute } from "../../routes/__root.js";
 
-function HeutePage() {
-  return <PlaceholderPage title="Heute" lead="Dein persönlicher Tagesplan und tägliche Wiederholungen." />;
-}
-
-const route = createRoute({ getParentRoute: () => rootRoute, path: "/", component: HeutePage });
+const route = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/",
+  component: lazyRouteComponent(() => import("./HeutePage.js"), "HeutePage"),
+});
 
 export const heuteFeature: FeatureManifest = {
   id: "heute",

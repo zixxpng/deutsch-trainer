@@ -1,0 +1,32 @@
+// German UI copy of the interim Heute page (WS-02 until WS-10), ported from legacy 52-heute-view.js.
+
+export const t = {
+  title: "Heute",
+  morning: "Guten Morgen",
+  day: "Guten Tag",
+  evening: "Guten Abend",
+  lead: "Schön, dass du da bist. Schon 20 Minuten am Tag machen einen Unterschied.",
+  leadBack: "Schön, dass du wieder da bist. Mach weiter, wo du aufgehört hast.",
+  loading: "Dein Tag wird geladen …",
+  loadFailed: "Deine Übersicht konnte nicht geladen werden.",
+  retry: "Erneut versuchen",
+  review: "Wiederholen",
+  reviewDue: (n: number) =>
+    `${n} ${n === 1 ? "Aufgabe" : "Aufgaben"} fällig. Was du falsch hattest, kommt jetzt wieder, bevor du es vergisst.`,
+  reviewNone: "Heute ist nichts fällig. Neue Wiederholungen entstehen beim Üben.",
+  reviewStart: "Wiederholung starten",
+  continuePractice: "Weiter üben",
+  noLast: "Noch kein Thema geübt. Starte mit gemischten Aufgaben.",
+  mix: "Gemischt üben",
+  continueGo: "Weiter üben",
+  course: "Kurs fortsetzen",
+  chapter: (level: string, n: number, title: string) => `${level} · Kapitel ${n}: ${title}`,
+  courseEmpty: (level: string) => `Für ${level} gibt es noch keine Kapitel.`,
+  courseGo: "Kapitel öffnen",
+  courseOpen: "Zum Kurs",
+  today: "Heute",
+  answersToday: "Aufgaben heute",
+  correctToday: "davon richtig",
+  readingsToday: "Texte gelesen",
+  notKept: "Dein Browser erlaubt hier keine Speicherung. Du kannst üben, aber der Fortschritt bleibt nicht erhalten.",
+} as const;

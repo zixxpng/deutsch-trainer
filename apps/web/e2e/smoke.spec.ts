@@ -15,6 +15,7 @@ import {
 
 test("the shell links every placeholder route", async ({ page }, testInfo) => {
   await page.goto("/");
+  await expect(page.locator("main h1")).toBeVisible();
   const fromStart = new Set(await navLinkHrefs(page));
   if (testInfo.project.name === "desktop") {
     // The rail lists every section page; the Profil menu the rest.

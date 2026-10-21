@@ -14,3 +14,4 @@ export * from "./placement.js";
 export * from "./progress.js";
 export * from "./engine.js";
 export * from "./player.js";
+export * from "./course.js";

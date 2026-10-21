@@ -1,0 +1,83 @@
+/* The ported grammar HTML (legacy .refbody, .tbl, .rules, .exs, b.e), styled with the design tokens only.
+   Tables scroll inside their box on narrow screens, so the page never scrolls sideways. */
+
+.grammar-html {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+}
+
+.grammar-html p {
+  max-width: 68ch;
+}
+
+.grammar-html .tbl {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.grammar-html table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 26rem;
+  font-size: var(--text-sm);
+}
+
+.grammar-html th,
+.grammar-html td {
+  padding: 0.5rem 0.625rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.grammar-html thead th {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-ink-2);
+  background: var(--color-surface-2);
+}
+
+.grammar-html tbody th {
+  font-weight: var(--font-weight-bold);
+}
+
+.grammar-html tbody tr + tr th,
+.grammar-html tbody tr + tr td {
+  box-shadow: 0 -1px 0 var(--color-surface-2);
+}
+
+.grammar-html td b,
+.grammar-html b.e,
+.grammar-html-inline b.e {
+  background: var(--color-hl);
+  color: var(--color-hl-ink);
+  padding: 0 0.125rem;
+  border-radius: var(--radius-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.grammar-html .rules,
+.grammar-html ul,
+.grammar-html ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  list-style: disc;
+}
+
+.grammar-html ol {
+  list-style: decimal;
+}
+
+.grammar-html .exs {
+  font-family: var(--font-serif);
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.875rem;
+  list-style: none;
+}

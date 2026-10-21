@@ -26,7 +26,7 @@ export {
   type TileProps,
   type TileState,
 } from "./components/Exercise.js";
-export { FeedbackPanel, type FeedbackPanelProps, type Verdict } from "./components/FeedbackPanel.js";
+export { FeedbackPanel, type FeedbackPanelProps, feedbackMotion, type Verdict } from "./components/FeedbackPanel.js";
 export {
   fieldClass,
   SearchField,
@@ -38,7 +38,8 @@ export {
 } from "./components/Fields.js";
 export { Flashcard, type FlashcardProps } from "./components/Flashcard.js";
 export { Link, type LinkProps } from "./components/Link.js";
-export { List, ListItem, type ListItemProps } from "./components/ListItem.js";
+export { List, ListItem, type ListItemProps, type ListProps } from "./components/ListItem.js";
+export { resetStaggerKeys, STAGGER_WINDOW_MS, shouldStagger, useFirstLoadStagger } from "./motion/stagger.js";
 export { Popover, type PopoverProps } from "./components/Popover.js";
 export {
   ProgressBar,
