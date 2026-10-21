@@ -154,8 +154,8 @@ export interface FeedbackProps {
 }
 
 /**
- * The result of a check in the FeedbackPanel shell of @dt/ui. WS-03 builds the full feedback UI (error spans,
- * "Meine Antwort stimmt auch" with AI) in features/feedback; it can replace this mapping with the same props.
+ * The result of a check in the FeedbackPanel shell of @dt/ui, for choices, tiles and the self-assessed modes.
+ * Typed answers use WS-03's GradeFeedback (features/feedback), which marks the errors in the answer itself.
  */
 export function Feedback({ verdict, title, yourAnswer, solution, explanation, errors, children }: FeedbackProps) {
   const messages =

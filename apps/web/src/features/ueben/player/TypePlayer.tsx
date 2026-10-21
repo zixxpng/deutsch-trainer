@@ -3,12 +3,13 @@
 // check, here the grader's "partial"); otherwise wrong, with "Meine Antwort stimmt auch" for a variant the
 // accepted answers do not list (an honest self-assessment until WS-03's AI judge exists).
 
-import type { GradeResult } from "@dt/core";
+import type { GradeResult, GradeTask } from "@dt/core";
 import { gradeTaskFor, hasTwoParts, sentenceParts, solutionSegments, typeHint } from "@dt/engine/light";
 import { Button, ExerciseFrame, ExerciseSentence, TextField, UmlautBar } from "@dt/ui";
 import { useEffect, useRef, useState } from "react";
+import { GradeFeedback } from "../../feedback/GradeFeedback.js";
 import { t } from "../strings.js";
-import { AutoFocus, Feedback, GapSentence, Hints, SessionFooter, useShortcuts } from "./common.js";
+import { AutoFocus, Feedback, GapSentence, Hints, Segments, SessionFooter, useShortcuts } from "./common.js";
 import type { PlayerProps } from "./types.js";
 
 type Phase = "ask" | "confirm" | "shown";
@@ -23,6 +24,7 @@ export function TypePlayer({
   const [value, setValue] = useState("");
   const [phase, setPhase] = useState<Phase>("ask");
   const [result, setResult] = useState<GradeResult | null>(null);
+  const [task, setTask] = useState<GradeTask | null>(null);
   const [busy, setBusy] = useState(false);
   const startedAt = useRef(Date.now()).current;
   const inputRef = useRef<HTMLInputElement>(null);
@@ -39,6 +41,7 @@ export function TypePlayer({
     setBusy(true);
     const r = await grade(task, value, { mode: "type", startedAt });
     setBusy(false);
+    setTask(task);
     setResult(r);
     setPhase(r.verdict === "partial" ? "confirm" : "shown");
   };
@@ -87,15 +90,19 @@ export function TypePlayer({
               <p className="text-sm">{t.typoNote}</p>
             </Feedback>
           ) : (
-            <Feedback
-              verdict={result.verdict}
-              {...(right ? {} : { yourAnswer: value })}
-              solution={solution}
-              explanation={ex.explanation}
-              errors={result.errors}
+            // WS-03's feedback: error marks in the answer, the corrected version and "Warum?". The appeal stays
+            // the footer's "Meine Antwort stimmt auch"; "Fehler melden" waits for the public repository.
+            <GradeFeedback
+              result={result}
+              answer={value}
+              {...(task ? { task } : {})}
+              solution={<Segments parts={solution} />}
+              {...(ex.explanation ? { explanation: <p className="whitespace-pre-line">{ex.explanation}</p> } : {})}
+              appeal="never"
+              reportBaseUrl={null}
             >
               {articleNote && <p className="text-sm">{t.articleNote}</p>}
-            </Feedback>
+            </GradeFeedback>
           ))
         }
       >

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { supportsViewTransitions, tokenMs } from "../src/app/transitions.js";
+import { pageTransitionTypes, supportsViewTransitions, tokenMs } from "../src/app/transitions.js";
 
 describe("page transitions", () => {
   it("reads duration tokens in ms or s, with a fallback", () => {
@@ -12,5 +12,11 @@ describe("page transitions", () => {
   it("detects the View Transitions API", () => {
     expect(supportsViewTransitions({ startViewTransition: () => {} } as unknown as Document)).toBe(true);
     expect(supportsViewTransitions({} as Document)).toBe(false);
+  });
+
+  it("animates only a change of page, never the first render", () => {
+    expect(pageTransitionTypes({ pathChanged: true })).toBe(false);
+    expect(pageTransitionTypes({ fromLocation: {}, pathChanged: true })).toEqual(["page"]);
+    expect(pageTransitionTypes({ fromLocation: {}, pathChanged: false })).toBe(false);
   });
 });

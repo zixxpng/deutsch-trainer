@@ -3,6 +3,7 @@ import type { HelperLang, Level } from "@dt/core";
 import { Chip, ChipGroup, InstallCard, List, ListItem, ListPage, Section, SegmentedControl } from "@dt/ui";
 import { Database, FileText, Sparkles } from "lucide-react";
 import { type ReactNode, useEffect, useState } from "react";
+import { ComfortSettings } from "../../app/ComfortSettings.js";
 import { useInstallPrompt } from "../../app/install.js";
 import { usePlatform, useSetting } from "../../platform/PlatformProvider.js";
 import {
@@ -110,16 +111,7 @@ function ProfilBody() {
         </div>
       </Section>
 
-      <Section title={T.profil.display} description={T.profil.displayLead}>
-        {/*
-          SLOT for WS-01 task 1.6 (theme and comfort settings). WS-01 exports `ComfortSettings` (agreed name, see
-          docs/plan/STATUS.md) and replaces this placeholder with `<ComfortSettings headingLevel={3} />`.
-          WS-09 does not build its own theme switch.
-        */}
-        <div data-slot="comfort-settings" className="rounded-lg bg-surface p-4 text-ink-2 md:p-5">
-          {T.profil.displaySoon}
-        </div>
-      </Section>
+      <ComfortSettings headingLevel={2} />
 
       <Section title={T.profil.more}>
         <List>

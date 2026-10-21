@@ -19,6 +19,15 @@ export function prefersReducedMotion(): boolean {
   );
 }
 
+/**
+ * Which navigations get a view transition (RouterProvider `defaultViewTransition={{ types: pageTransitionTypes }}`):
+ * only a change of page. The first render has nothing to transition from, and during a view transition the page
+ * does not take taps, so animating it would only delay the first interaction; search and hash changes stay put.
+ */
+export function pageTransitionTypes(change: { fromLocation?: unknown; pathChanged: boolean }): string[] | false {
+  return change.fromLocation !== undefined && change.pathChanged ? ["page"] : false;
+}
+
 /** A duration token in ms ("180ms" or ".18s" after minification). */
 export function tokenMs(value: string, fallback: number): number {
   const match = /^([\d.]+)(ms|s)$/.exec(value.trim());

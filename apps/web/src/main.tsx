@@ -3,6 +3,7 @@ import { RouterProvider } from "@tanstack/react-router";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { startComfort } from "./app/ComfortSettings.js";
+import { pageTransitionTypes } from "./app/transitions.js";
 import { createAppRouter } from "./features/registry.js";
 import "@dt/ui/fonts.css";
 import "./styles/index.css";
@@ -24,7 +25,7 @@ if (rootElement) {
     <React.StrictMode>
       <QueryClientProvider client={queryClient}>
         {/* Page transitions through the View Transitions API where it exists (see app/transitions.ts). */}
-        <RouterProvider router={router} defaultViewTransition />
+        <RouterProvider router={router} defaultViewTransition={{ types: pageTransitionTypes }} />
       </QueryClientProvider>
     </React.StrictMode>,
   );
