@@ -195,6 +195,20 @@ Template:
 - Additive or breaking: additive
 - Decision: pending
 
+## CCR-031: Convention for appealed answers in `LearningEvent.meta`
+- Requested by: WS-03 (lane 3d), 2026-10-20
+- Change (documentation only, no type change): an answer the learner marked as right without AI ("Meine Antwort
+  stimmt auch") is logged with `outcome.verdict: "acceptable"`, `outcome.errors: []` and
+  `meta: { appeal: "self", originalVerdict: <grader verdict>, originalScore: <number> }`. An AI-upgraded appeal
+  (lane 3c) uses `meta.appeal: "ai"`. Section 5 of contracts.md would mention the keys.
+- Why: the learner model (WS-10) and the Fehlerheft should be able to leave self-accepted answers out of the error
+  profile or weigh them lower, and content maintainers can find frequently appealed items. `@dt/grader` exports
+  `selfAppeal()` that builds this outcome; `GradeFeedback` hands it to the caller via `onAppeal`.
+- Workaround until decided: WS-03 uses these keys; `meta` already allows them.
+- Affected workstreams: WS-02, WS-07, WS-10 (callers recording the event), WS-03
+- Additive or breaking: additive (convention)
+- Decision: pending
+
 ## CCR-040: Optional adjective comparison and proper-noun flag on `LexEntry`, `LexEntrySchema` in core
 - Requested by: WS-12, 2026-10-19 (WS-12 numbers CCRs in its lane range CCR-040 to CCR-049)
 - Change: additive optional fields on `LexEntry`: `comparison?: { comparative: string; superlative: string }` (adjectives
@@ -221,4 +235,3 @@ Template:
 - Affected workstreams: WS-09, WS-10, WS-05, WS-06
 - Additive or breaking: additive
 - Decision: pending
-
