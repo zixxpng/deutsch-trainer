@@ -52,7 +52,7 @@ export function LayoutDemo() {
           title="ListItem"
           note="Statisch, als Link oder als Button; Zeilen trennen sich durch Ton, nicht durch Linien."
         >
-          <List aria-label="Beispiele" className="max-w-xl">
+          <List aria-label="Beispiele" className="max-w-xl" stagger="gallery-list">
             <ListItem leading={<BookOpen />} title="Kapitel 1" subtitle="Arbeitswelt im Wandel" href="/kurs" />
             <ListItem leading={<MessageSquare />} title="Rollenspiel" subtitle="Beim Bürgeramt" href="/sprechen" />
             <ListItem leading={<Trash2 />} title="Verlauf löschen" onPress={() => {}} />
