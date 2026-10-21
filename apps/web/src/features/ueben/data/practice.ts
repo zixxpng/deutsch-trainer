@@ -48,6 +48,21 @@ export const SETTINGS_KEY = "ueben.settings";
 export const DECKS_KEY = "ueben.decks";
 export const SEEN_KEY = "ueben.seen";
 export const LAST_KEY = "ueben.last";
+export const COURSE_KEY = "kurs.settings";
+
+/** Kurs: the level shown and the chapter opened last (legacy `st.kursLv`, `st.lastCh`). */
+export interface CourseSettings {
+  level: "A1" | "A2" | "B1" | "B2" | "C1";
+  lastChapter: string | null;
+}
+const CourseSchema = z.object({
+  level: z.enum(["A1", "A2", "B1", "B2", "C1"]).catch("B2"),
+  lastChapter: z.string().nullable().catch(null),
+});
+export const parseCourse = (value: unknown): CourseSettings => {
+  const parsed = CourseSchema.safeParse(typeof value === "object" && value !== null ? value : {});
+  return parsed.success ? parsed.data : { level: "B2", lastChapter: null };
+};
 
 const flags = <K extends string>(keys: readonly [K, ...K[]]) =>
   z.object(Object.fromEntries(keys.map((k) => [k, z.boolean()])) as Record<K, z.ZodBoolean>);
@@ -121,6 +136,8 @@ export interface Practice {
   appendEvents(events: LearningEvent[]): Promise<void>;
   updateSettings(patch: Partial<PracticeSettings>): Promise<void>;
   setLast(last: Omit<LastPractice, "ts">): Promise<void>;
+  course(): CourseSettings;
+  setCourse(patch: Partial<CourseSettings>): Promise<void>;
   /** Every event of the log (reading results, today's work). */
   events(): readonly LearningEvent[];
 }
@@ -142,6 +159,7 @@ export function createPractice(input: {
   decks: unknown;
   seen: unknown;
   last: unknown;
+  course?: unknown;
 }): Practice {
   const topics = input.topics.topics;
   const engineTopics: readonly EngineTopic[] = topics;
@@ -161,6 +179,7 @@ export function createPractice(input: {
   const seen = SeenSchema.safeParse(input.seen);
   let state: EngineState = { ...engine.replay(log), seen: seen.success ? seen.data : {} };
   let last = parseLast(input.last);
+  let course = parseCourse(input.course);
   let version = 0;
   const listeners = new Set<() => void>();
   const changed = () => {
@@ -208,6 +227,12 @@ export function createPractice(input: {
       changed();
       await input.storage.setSetting(SETTINGS_KEY, settings);
     },
+    course: () => course,
+    async setCourse(patch) {
+      course = { ...course, ...patch };
+      changed();
+      await input.storage.setSetting(COURSE_KEY, course);
+    },
     async setLast(next) {
       last = { ...next, ts: Date.now() };
       changed();
@@ -231,12 +256,13 @@ export function loadPractice(): Promise<Practice> {
         content.load("vocab/C1"),
         practiceStorage(),
       ]);
-      const [events, settings, decks, seen, last] = await Promise.all([
+      const [events, settings, decks, seen, last, course] = await Promise.all([
         storage.events(),
         storage.getSetting(SETTINGS_KEY),
         storage.getSetting(DECKS_KEY),
         storage.getSetting(SEEN_KEY),
         storage.getSetting(LAST_KEY),
+        storage.getSetting(COURSE_KEY),
       ]);
       return createPractice({
         kit,
@@ -248,6 +274,7 @@ export function loadPractice(): Promise<Practice> {
         decks,
         seen,
         last,
+        course,
       });
     })();
     // A failed load (offline before the first visit, a storage error) is not cached: "Erneut versuchen" retries.
