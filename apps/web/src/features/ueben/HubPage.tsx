@@ -53,7 +53,7 @@ function ActionLink({
   title: string;
   sub: string;
   figure?: ReactNode;
-  /** A lucide icon element, drawn in the Üben hue (white on the primary block). */
+  /** A lucide icon element, drawn in the Üben hue (white on the primary block); a figure takes its place. */
   icon?: ReactNode;
   primary?: boolean;
   className?: string;
@@ -67,7 +67,7 @@ function ActionLink({
         className,
       )}
     >
-      {icon && (
+      {icon && !figure && (
         <span aria-hidden="true" className={cx("shrink-0 [&_svg]:size-6", !primary && "text-ueben")}>
           {icon}
         </span>

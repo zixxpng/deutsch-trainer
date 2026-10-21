@@ -5,9 +5,7 @@ web build (`pnpm dev`, then open http://localhost:5173/dev/ui).
 
 **Owning workstream:** [WS-01 (Design system, shell, navigation)](../../docs/plan/workstreams/ws-01-design-system.md)
 
-The identity is the legacy "workbook": paper surfaces, ink for actions and text, one highlighter for what matters
-(endings, the answer, the current step). Structure comes from tone steps, not lines. Light is the default; dark is a
-soft slate, never black.
+The identity is the legacy "workbook" (design v3): paper surfaces and ink text, the royal-blue ink of a school fountain pen as the brand hue for actions, links, focus and selection, one highlighter for what matters (endings, the answer, the current step, the wordmark), and a hue per section on its icon and data marks. Structure comes from tone steps, not lines. Light is the default for everyone (owner decision 10); dark is a soft slate, never black. Section hues: `toneClasses(tone)` and `sectionScope(tone)` in `src/lib/section.ts`; the shell sets `data-section` on `<main>`, so `bg-data`, meters, the week strip and step progress take the section's hue.
 
 ## Using it
 
@@ -81,21 +79,28 @@ Utilities: `bg-*`, `text-*`, `border-*`, `outline-*`, `fill-*`, `stroke-*` with 
 | `surface` | `#ffffff` | `#262a33` | cards, sheets, bars: one step up |
 | `surface-2` | `#efefea` | `#30353f` | controls, insets inside a surface; hover on surface |
 | `surface-3` | `#e3e3dc` | `#3a404c` | pressed, hover on surface-2, progress tracks |
-| `ink` | `#16181d` | `#f0f1f4` | text, primary actions, progress fill |
+| `ink` | `#16181d` | `#f0f1f4` | text, inverted chips and tooltips |
 | `ink-2` | `#4c515c` | `#bcc2cd` | secondary text, inactive nav |
 | `ink-3` | `#62676f` | `#a3aab6` | hints, placeholders (not on surface-3) |
-| `on-ink` | `#ffffff` | `#1d2027` | text on ink (primary button, selected chip) |
+| `on-ink` | `#ffffff` | `#1d2027` | text on ink (tooltip, toast action) |
 | `line` | `#d8d8d0` | `#434a57` | decorative dividers only |
 | `line-strong` | `#7a7f88` | `#7d8594` | boundaries of inputs and controls (3:1) |
 | `hl` | `#ffd84a` | `#f0cf55` | the highlighter: endings, the answer, the current step |
 | `hl-ink` | `#14161b` | `#1d2027` | text on `hl` (the only text colour allowed on it) |
 | `hl-soft` | `#fff4c2` | `#453b1c` | a softer highlight: tips, the learner's own chat bubble |
+| `brand` / `brand-soft` / `on-brand` | `#2b50d8` / `#e6ebfb` / `#ffffff` | `#8ea6ff` / `#2b3560` / `#1d2027` | primary buttons, links, focus, selection; soft: selected rows |
+| `heute` / `heute-soft` | = `brand` / `brand-soft` | = `brand` / `brand-soft` | section hue of Heute |
+| `kurs` / `kurs-soft` | `#c95a0a` / `#fbeadb` | `#f5a33a` / `#45301f` | section hue of Kurs (marks 3:1, never text) |
+| `ueben` / `ueben-soft` | `#0a7fa3` / `#dcf0f6` | `#4fbfdc` / `#1b3a45` | section hue of Üben |
+| `medien` / `medien-soft` | `#c43b72` / `#fae4ec` | `#f07fc0` / `#48253a` | section hue of Medien |
+| `sprechen` / `sprechen-soft` | `#5c55a8` / `#ebe9f6` | `#b4aed8` / `#35334e` | section hue of Sprechen |
+| `data` | = `brand`; the section hue under `data-section` | same | meters, week strip, current step, rings, charts |
 | `ok` / `ok-soft` / `on-ok` | `#11703d` / `#e0f1e6` / `#ffffff` | `#6fd99d` / `#1d3a2a` / `#1d2027` | correct answers only |
 | `bad` / `bad-soft` / `on-bad` | `#b3261e` / `#fbe6e3` / `#ffffff` | `#ff9a8f` / `#47221e` / `#1d2027` | wrong answers and errors only |
 | `der` / `der-ink` | `#dfe9fb` / `#1f4e96` | `#22324e` / `#a9c8ff` | masculine (blue) |
 | `die` / `die-ink` | `#f6e3f0` / `#8a2b6c` | `#43243b` / `#f4b2de` | feminine (plum) |
 | `das` / `das-ink` | `#dcf0ec` / `#0f6158` | `#183b37` / `#8fdccf` | neuter (teal) |
-| `focus` | `#16181d` | `#f0f1f4` | focus ring (2 px, 2 px offset) |
+| `focus` | = `brand` | = `brand` | focus ring (2 px, 2 px offset) |
 | `scrim` | `rgb(16 18 22 / 0.42)` | `rgb(8 9 12 / 0.6)` | behind dialogs and sheets |
 | `shadow` | `rgb(20 22 27 / 0.12)` | `rgb(0 0 0 / 0.36)` | colour of the overlay shadow |
 | `ink-muted` | = `ink-2` | = `ink-2` | deprecated alias from the WS-00 placeholder; removed at Gate 1 |

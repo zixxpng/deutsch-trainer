@@ -26,6 +26,7 @@ import {
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { type ReactNode, useEffect, useMemo } from "react";
+import { SectionIcon } from "../../app/SectionIcon.js";
 import { GrammarHtml } from "../grammatik/GrammarHtml.js";
 import type { CourseSettings, Practice } from "../ueben/data/practice.js";
 import { useChunk } from "../ueben/data/useChunk.js";
@@ -341,6 +342,7 @@ function ChapterView({
         back={{ href: "/kurs", label: t.allChapters }}
         meta={
           <>
+            <SectionIcon section="kurs" />
             <LevelBadge level={c.level} />
             <span>{t.chapterOf(c.number, list.length)}</span>
           </>
@@ -533,7 +535,7 @@ function ChapterView({
 
       {(c.portrait || c.film) && (
         <Section title={t.more}>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2 md:items-start">
             {c.portrait && (
               <Card tone="inset">
                 <p className="text-ink-2 text-sm">{t.portrait}</p>
