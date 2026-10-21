@@ -27,3 +27,8 @@ Requests go through `bridge.fetch` (CORS differences stay in `@dt/platform`); ke
 - Rate limits: a 429 blocks that client until `retry-after` passed (`RateLimitGate`); nothing loops.
 - OpenRouter one-click connect: `beginOpenRouterConnect` / `completeOpenRouterConnect` (OAuth PKCE).
 - Tests run against documentation-based fixtures (`test/fixtures/README.md`); live checks are pending (Gate 1).
+- Settings editing for the setup screen: `activeProvider`, `upsertProvider`, `removeProvider`, `setActiveProvider`,
+  `nextCustomId`.
+- AI task `translate` / `translateDetailed` (contracts section 9): cache → Chrome Translator → AI provider; prompt
+  `prompts/translate/v1.ts` (`@dt/ai/prompts/translate/v1`), output validated with `TranslateOutputSchema` plus a
+  length/untranslated check.
