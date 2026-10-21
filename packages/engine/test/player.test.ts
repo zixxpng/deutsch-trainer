@@ -171,6 +171,14 @@ describe("display", () => {
     const rewrite: Exercise = { ...tiles, kind: "rewrite", original: "a", instruction: "b", models: ["Satz."] };
     expect(solutionSegments(rewrite)).toEqual([{ text: "Satz.", hl: true }]);
     expect(writeTask(rewrite)).toEqual({ original: "a", instruction: "b", models: ["Satz."] });
+    const question: Exercise = {
+      ...tiles,
+      kind: "choice",
+      sentence: "„Er soll reich sein.“",
+      options: ["a"],
+      answer: "a",
+    };
+    expect(solutionSegments(question)).toEqual([{ text: "a", hl: true }]);
     const open: Exercise = { ...tiles, kind: "open", question: "?", rubricId: "short-answer" };
     expect(solutionSegments(open)).toEqual([]);
   });

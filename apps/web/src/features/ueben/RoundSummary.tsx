@@ -1,10 +1,10 @@
 // Round summary (legacy `renderRoundSummary`): score ring, heading and message, the topic's mastery with its change,
 // what comes back, and "Regel noch einmal lesen" below 70 %.
 
-import { ROUND_MESSAGE_TEXT, type RoundSummary, solutionSegments } from "@dt/engine";
+import { ROUND_MESSAGE_TEXT, type RoundSummary, solutionSegments } from "@dt/engine/light";
 import { Button, Link, ProgressBar, ProgressRing } from "@dt/ui";
 import type { Practice } from "./data/practice.js";
-import { Segments, SessionFooter } from "./player/common.js";
+import { AutoFocus, Segments, SessionFooter } from "./player/common.js";
 import { t } from "./strings.js";
 
 export function RoundSummaryView({
@@ -69,9 +69,11 @@ export function RoundSummaryView({
         <Button size="lg" variant="secondary" onPress={onFinish}>
           {t.finish}
         </Button>
-        <Button autoFocus size="lg" onPress={onNext}>
-          {t.nextRound}
-        </Button>
+        <AutoFocus>
+          <Button className="flex-1" size="lg" onPress={onNext}>
+            {t.nextRound}
+          </Button>
+        </AutoFocus>
       </SessionFooter>
     </>
   );

@@ -1,9 +1,10 @@
 // Kasus trainer settings (legacy settings sheet in 50-hub.js): contexts, cases, determiner groups, and what the
 // exercise shows. At least one entry of each group stays on. Applied when the sheet closes, like legacy.
 
-import { DEFAULT_KASUS_SETTINGS, type KasusSettings } from "@dt/content";
+import type { KasusSettings } from "@dt/content";
 import { Button, Chip, ChipGroup, Sheet, Toggle } from "@dt/ui";
 import { useEffect, useState } from "react";
+import { DEFAULT_KASUS_SETTINGS } from "./data/practice.js";
 import type { PracticeSettings } from "./data/practice.js";
 import { t } from "./strings.js";
 

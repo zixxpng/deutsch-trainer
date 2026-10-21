@@ -4,11 +4,11 @@
 // accepted answers do not list (an honest self-assessment until WS-03's AI judge exists).
 
 import type { GradeResult } from "@dt/core";
-import { gradeTaskFor, hasTwoParts, sentenceParts, solutionSegments, typeHint } from "@dt/engine";
+import { gradeTaskFor, hasTwoParts, sentenceParts, solutionSegments, typeHint } from "@dt/engine/light";
 import { Button, ExerciseFrame, ExerciseSentence, TextField, UmlautBar } from "@dt/ui";
 import { useEffect, useRef, useState } from "react";
 import { t } from "../strings.js";
-import { Feedback, GapSentence, Hints, SessionFooter, useShortcuts } from "./common.js";
+import { AutoFocus, Feedback, GapSentence, Hints, SessionFooter, useShortcuts } from "./common.js";
 import type { PlayerProps } from "./types.js";
 
 type Phase = "ask" | "confirm" | "shown";
@@ -141,7 +141,7 @@ export function TypePlayer({
       </ExerciseFrame>
       <SessionFooter>
         {phase === "ask" && (
-          <Button size="lg" isDisabled={!value.trim()} isPending={busy} onPress={() => void check()}>
+          <Button size="lg" isDisabled={!value.trim()} onPress={() => void check()}>
             {t.check}
           </Button>
         )}
@@ -150,9 +150,11 @@ export function TypePlayer({
             <Button size="lg" variant="secondary" onPress={() => finish("wrong")}>
               {t.typoNo}
             </Button>
-            <Button autoFocus size="lg" onPress={() => finish("partial")}>
-              {t.typoYes}
-            </Button>
+            <AutoFocus>
+              <Button className="flex-1" size="lg" onPress={() => finish("partial")}>
+                {t.typoYes}
+              </Button>
+            </AutoFocus>
           </>
         )}
         {phase === "shown" && result && (
@@ -162,9 +164,11 @@ export function TypePlayer({
                 {t.alsoRight}
               </Button>
             )}
-            <Button autoFocus size="lg" onPress={() => finish(result.verdict)}>
-              {t.next}
-            </Button>
+            <AutoFocus>
+              <Button className="flex-1" size="lg" onPress={() => finish(result.verdict)}>
+                {t.next}
+              </Button>
+            </AutoFocus>
           </>
         )}
       </SessionFooter>

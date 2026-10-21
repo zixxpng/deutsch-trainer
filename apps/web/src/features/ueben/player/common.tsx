@@ -2,7 +2,7 @@
 // the session screen, keyboard shortcuts and the mapping of a grade onto the FeedbackPanel shell of @dt/ui.
 
 import type { GradeError } from "@dt/core";
-import type { Segment } from "@dt/engine";
+import type { Segment } from "@dt/engine/light";
 import { FeedbackPanel, Gap, type Verdict } from "@dt/ui";
 import { type ReactNode, createContext, useContext, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -86,19 +86,19 @@ function isTyping(el: EventTarget | null): boolean {
 
 /**
  * Legacy shortcuts: 1–4 pick an option, Enter checks or continues. Ignored while typing (the field handles Enter),
- * on buttons and links (they act on Enter themselves), with modifier keys and while a dialog is open.
+ * with modifier keys and while a dialog is open; Enter is left to buttons and links, which act on it themselves.
  */
 export function useShortcuts(handlers: { onEnter?: () => void; onNumber?: (index: number) => void }): void {
   const ref = useRef(handlers);
   ref.current = handlers;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (isTyping(e.target)) return;
-      const target = e.target instanceof HTMLElement ? e.target : null;
-      if (target?.closest("button, a, summary, [role=button], [role=link]")) return;
       if (document.querySelector("[role=dialog]")) return;
-      if (e.key === "Enter" && ref.current.onEnter) {
+      const target = e.target instanceof HTMLElement ? e.target : null;
+      const onControl = !!target?.closest("button, a, summary, [role=button], [role=link]");
+      if (e.key === "Enter" && ref.current.onEnter && !onControl) {
         e.preventDefault();
         ref.current.onEnter();
         return;
@@ -109,9 +109,34 @@ export function useShortcuts(handlers: { onEnter?: () => void; onNumber?: (index
         ref.current.onNumber(n);
       }
     };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    // capture: React Aria handles Enter on a focused radio itself (and marks it handled) before it bubbles here
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
   }, []);
+}
+
+/** After a number key: focus the picked option, so Enter checks and arrow keys go on from there. */
+export function focusOption(value: string): void {
+  requestAnimationFrame(() =>
+    document.querySelector<HTMLInputElement>(`input[type=radio][value="${CSS.escape(value)}"]`)?.focus(),
+  );
+}
+
+/**
+ * Focuses the first button inside once mounted: the next action after a check ("Weiter"), as legacy did, so Enter
+ * goes on. Buttons inside need `className="flex-1"` (the wrapper has no box of its own).
+ */
+export function AutoFocus({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => ref.current?.querySelector("button")?.focus({ preventScroll: true }));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  return (
+    <span ref={ref} className="contents">
+      {children}
+    </span>
+  );
 }
 
 // ---------- feedback ----------

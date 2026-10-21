@@ -1,7 +1,7 @@
 // Üben hub (legacy `renderHub`): Gemischt, Wiederholen (due items), Prüfung, the weakest topics, a level filter and
 // every topic by category with its mastery.
 
-import { clockAt, masteryLabel, weakTopics } from "@dt/engine";
+import { clockAt, masteryLabel, weakTopics } from "@dt/engine/light";
 import { Button, EmptyState, ListPage, SegmentedControl, SkeletonText, cx } from "@dt/ui";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";

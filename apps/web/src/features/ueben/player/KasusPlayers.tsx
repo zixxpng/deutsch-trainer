@@ -17,7 +17,7 @@ import {
   kasusTypedWrong,
   sentenceParts,
   spotAnswer,
-} from "@dt/engine";
+} from "@dt/engine/light";
 import {
   Button,
   Chip,
@@ -34,7 +34,17 @@ import { Check, X } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { PracticeSettings } from "../data/practice.js";
 import { t } from "../strings.js";
-import { Feedback, GapSentence, Hints, NeutralPanel, Segments, SessionFooter, useShortcuts } from "./common.js";
+import {
+  AutoFocus,
+  Feedback,
+  GapSentence,
+  Hints,
+  NeutralPanel,
+  Segments,
+  SessionFooter,
+  focusOption,
+  useShortcuts,
+} from "./common.js";
 import type { PlayerProps } from "./types.js";
 
 const phraseOf = (p: PlayerProps): KasusPhraseData | null =>
@@ -221,9 +231,11 @@ export function KasusTapPlayer(props: PlayerProps) {
       </ExerciseFrame>
       <SessionFooter>
         {result ? (
-          <Button autoFocus size="lg" onPress={next}>
-            {t.next}
-          </Button>
+          <AutoFocus>
+            <Button className="flex-1" size="lg" onPress={next}>
+              {t.next}
+            </Button>
+          </AutoFocus>
         ) : (
           <Button size="lg" isDisabled={answer === null} onPress={() => void check()}>
             {t.check}
@@ -319,9 +331,11 @@ export function KasusTypePlayer(props: PlayerProps) {
       </ExerciseFrame>
       <SessionFooter>
         {result ? (
-          <Button autoFocus size="lg" onPress={next}>
-            {t.next}
-          </Button>
+          <AutoFocus>
+            <Button className="flex-1" size="lg" onPress={next}>
+              {t.next}
+            </Button>
+          </AutoFocus>
         ) : (
           <Button size="lg" isDisabled={!value.trim()} onPress={() => void check()}>
             {t.check}
@@ -352,7 +366,12 @@ export function KasusCasePlayer(props: PlayerProps) {
   const next = () => result && onDone(kasusInput(ok, 0, ["Kasus"], startedAt));
   useShortcuts({
     onEnter: () => (result ? next() : void check()),
-    onNumber: (i) => !result && KASUS_CASES[i] && setValue(KASUS_CASES[i].name),
+    onNumber: (i) => {
+      const c = KASUS_CASES[i];
+      if (!c || result) return;
+      setValue(c.name);
+      focusOption(c.name);
+    },
   });
 
   return (
@@ -407,9 +426,11 @@ export function KasusCasePlayer(props: PlayerProps) {
       </ExerciseFrame>
       <SessionFooter>
         {result ? (
-          <Button autoFocus size="lg" onPress={next}>
-            {t.next}
-          </Button>
+          <AutoFocus>
+            <Button className="flex-1" size="lg" onPress={next}>
+              {t.next}
+            </Button>
+          </AutoFocus>
         ) : (
           <Button size="lg" isDisabled={!value} onPress={() => void check()}>
             {t.check}
@@ -533,9 +554,11 @@ export function KasusSpotPlayer(props: PlayerProps & { spot: { alt: number; word
       </ExerciseFrame>
       <SessionFooter>
         {result && (
-          <Button autoFocus size="lg" onPress={next}>
-            {t.next}
-          </Button>
+          <AutoFocus>
+            <Button className="flex-1" size="lg" onPress={next}>
+              {t.next}
+            </Button>
+          </AutoFocus>
         )}
       </SessionFooter>
     </>
@@ -577,9 +600,11 @@ export function KasusSpeakPlayer(props: PlayerProps) {
       <SessionFooter>
         {shown ? (
           <>
-            <Button autoFocus size="lg" variant="secondary" onPress={() => finish(false)}>
-              {t.speakNo}
-            </Button>
+            <AutoFocus>
+              <Button className="flex-1" size="lg" variant="secondary" onPress={() => finish(false)}>
+                {t.speakNo}
+              </Button>
+            </AutoFocus>
             <Button size="lg" onPress={() => finish(true)}>
               {t.speakYes}
             </Button>

@@ -5,7 +5,8 @@
 // Grading goes through @dt/grader: `gradeTaskFor` builds the contract `GradeTask` (plus the optional CCR-030 fields
 // `context`, `pre`, `post`), `finalVerdict` applies the player's rules on top of the grader's result.
 
-import { type KasusPhraseData, type KasusRole, answerText, rewriteView } from "@dt/content";
+import type { KasusPhraseData, KasusRole } from "@dt/content";
+import { answerText, rewriteView } from "@dt/content/exercise";
 import type { Exercise, GradeResult, GradeTask, PresentationMode, Rng } from "@dt/core";
 
 /** A piece of text; `hl` marks what matters (the answer, an ending), shown with the highlighter. */
@@ -71,7 +72,9 @@ export function solutionSegments(ex: Exercise): Segment[] {
     case "choice":
     case "gap": {
       const a = expectedAnswer(ex);
-      if (ex.tags?.includes("full") || !ex.sentence) return [{ text: a, hl: true }];
+      // a sentence without a gap is the question ("Was bedeutet …?"), not the frame of the answer: show the answer
+      // (legacy filled nothing in and repeated the question)
+      if (ex.tags?.includes("full") || !ex.sentence?.includes(GAP)) return [{ text: a, hl: true }];
       return fillGap(ex.sentence, a);
     }
     case "rewrite":

@@ -3,7 +3,7 @@
 // /ueben/<topic id>, /ueben/mix (Gemischt) and /ueben/review (Wiederholen); ?sub=0,2&von=B2-3 for chapter practice.
 
 import type { Rng } from "@dt/core";
-import { type KasusSessionMode, type Pick, type Session, type Step, clockAt } from "@dt/engine";
+import { type KasusSessionMode, type Pick, type Session, type Step, clockAt } from "@dt/engine/light";
 import { createGrader } from "@dt/grader";
 import {
   Button,
@@ -309,7 +309,7 @@ function Session_({
                 </Chip>
               ))}
             </ChipGroup>
-            <p className="text-ink-2 text-sm">{t.kmodes[settings.kmode].d}</p>
+            {settings.kmode === "auto" && <p className="text-ink-2 text-sm">{t.kmodes.auto.d}</p>}
           </div>
         )}
         {topic && !topic.special && (

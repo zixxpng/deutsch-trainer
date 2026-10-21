@@ -1,11 +1,11 @@
 // Tiles presentation (legacy `renderItem` with t:"tl"): build the sentence from word tiles, decoys included.
 
 import type { GradeResult } from "@dt/core";
-import { finalVerdict, gradeTaskFor, solutionSegments } from "@dt/engine";
+import { finalVerdict, gradeTaskFor, solutionSegments } from "@dt/engine/light";
 import { Button, ExerciseFrame, Tile, TileGroup } from "@dt/ui";
 import { useMemo, useRef, useState } from "react";
 import { t } from "../strings.js";
-import { Feedback, SessionFooter, useShortcuts } from "./common.js";
+import { AutoFocus, Feedback, SessionFooter, useShortcuts } from "./common.js";
 import type { PlayerProps } from "./types.js";
 
 export function TilesPlayer({ exercise: ex, meta, rng, grade, onDone }: PlayerProps) {
@@ -101,9 +101,11 @@ export function TilesPlayer({ exercise: ex, meta, rng, grade, onDone }: PlayerPr
       </ExerciseFrame>
       <SessionFooter>
         {result ? (
-          <Button autoFocus size="lg" onPress={next}>
-            {t.next}
-          </Button>
+          <AutoFocus>
+            <Button className="flex-1" size="lg" onPress={next}>
+              {t.next}
+            </Button>
+          </AutoFocus>
         ) : (
           <>
             <Button
@@ -114,7 +116,7 @@ export function TilesPlayer({ exercise: ex, meta, rng, grade, onDone }: PlayerPr
             >
               {t.undo}
             </Button>
-            <Button size="lg" isDisabled={!chosen.length} isPending={busy} onPress={() => void check()}>
+            <Button size="lg" isDisabled={!chosen.length} onPress={() => void check()}>
               {t.check}
             </Button>
           </>

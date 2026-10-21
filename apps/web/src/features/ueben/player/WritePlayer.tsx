@@ -3,11 +3,11 @@
 // model answer and judges honestly (legacy behaviour, until WS-03's AI judge exists). The grader's notes help.
 
 import type { GradeResult } from "@dt/core";
-import { gradeTaskFor, sentenceParts, solutionSegments, wordDiff, writeTask } from "@dt/engine";
+import { gradeTaskFor, sentenceParts, solutionSegments, wordDiff, writeTask } from "@dt/engine/light";
 import { Button, ExerciseFrame, ExerciseSentence, TextArea, UmlautBar } from "@dt/ui";
 import { useEffect, useRef, useState } from "react";
 import { t } from "../strings.js";
-import { Feedback, GapSentence, SessionFooter, useShortcuts } from "./common.js";
+import { AutoFocus, Feedback, GapSentence, SessionFooter, useShortcuts } from "./common.js";
 import type { PlayerProps } from "./types.js";
 
 type Phase = "ask" | "compare" | "shown";
@@ -136,24 +136,28 @@ export function WritePlayer({
       </ExerciseFrame>
       <SessionFooter>
         {phase === "ask" && (
-          <Button size="lg" isDisabled={!value.trim()} isPending={busy} onPress={() => void check()}>
+          <Button size="lg" isDisabled={!value.trim()} onPress={() => void check()}>
             {t.check}
           </Button>
         )}
         {phase === "compare" && (
           <>
-            <Button autoFocus size="lg" variant="secondary" onPress={() => finish("wrong")}>
-              {t.writeNo}
-            </Button>
+            <AutoFocus>
+              <Button className="flex-1" size="lg" variant="secondary" onPress={() => finish("wrong")}>
+                {t.writeNo}
+              </Button>
+            </AutoFocus>
             <Button size="lg" onPress={() => finish("acceptable")}>
               {t.writeYes}
             </Button>
           </>
         )}
         {phase === "shown" && result && (
-          <Button autoFocus size="lg" onPress={() => finish(result.verdict)}>
-            {t.next}
-          </Button>
+          <AutoFocus>
+            <Button className="flex-1" size="lg" onPress={() => finish(result.verdict)}>
+              {t.next}
+            </Button>
+          </AutoFocus>
         )}
       </SessionFooter>
     </>

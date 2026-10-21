@@ -1,7 +1,7 @@
 // Chooses the renderer for the engine's pick: the presentation (`mode:*` tags, chosen by the engine) for generic
 // items, the trainer mode for Kasus phrases and the pronoun drill.
 
-import type { Pick } from "@dt/engine";
+import type { Pick } from "@dt/engine/light";
 import { useState } from "react";
 import { ChoicePlayer } from "./ChoicePlayer.js";
 import { KasusCasePlayer, KasusSpeakPlayer, KasusSpotPlayer, KasusTapPlayer, KasusTypePlayer } from "./KasusPlayers.js";

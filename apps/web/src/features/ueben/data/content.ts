@@ -4,7 +4,7 @@
 // The web app fetches the hashed chunk files next to the app (the service worker precaches them); the single file
 // cannot fetch from file:// and embeds the whole bundle instead (see packages/content/README.md).
 
-import { type ContentSource, createFetchContentSource, createInlineContentSource } from "@dt/content";
+import { type ContentSource, createFetchContentSource, createInlineContentSource } from "@dt/content/source";
 
 /** Set per build by vite.config.ts and vite.singlefile.config.ts (see src/target.ts). */
 declare const __BUILD_TARGET__: string | undefined;

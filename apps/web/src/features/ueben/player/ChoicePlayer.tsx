@@ -8,11 +8,11 @@ import {
   gradeTaskFor,
   sentenceParts,
   solutionSegments,
-} from "@dt/engine";
+} from "@dt/engine/light";
 import { Button, ChoiceGroup, ChoiceOption, ExerciseFrame, ExerciseSentence } from "@dt/ui";
 import { useMemo, useRef, useState } from "react";
 import { t } from "../strings.js";
-import { Feedback, GapSentence, SessionFooter, useShortcuts } from "./common.js";
+import { AutoFocus, Feedback, GapSentence, SessionFooter, focusOption, useShortcuts } from "./common.js";
 import type { PlayerProps } from "./types.js";
 
 export function ChoicePlayer({
@@ -54,7 +54,9 @@ export function ChoicePlayer({
     onEnter: () => (result ? next() : void check()),
     onNumber: (i) => {
       const o = options[i];
-      if (o !== undefined && !result) setValue(o);
+      if (o === undefined || result) return;
+      setValue(o);
+      focusOption(o);
     },
   });
 
@@ -96,11 +98,13 @@ export function ChoicePlayer({
       </ExerciseFrame>
       <SessionFooter>
         {result ? (
-          <Button autoFocus size="lg" onPress={next}>
-            {t.next}
-          </Button>
+          <AutoFocus>
+            <Button className="flex-1" size="lg" onPress={next}>
+              {t.next}
+            </Button>
+          </AutoFocus>
         ) : (
-          <Button size="lg" isDisabled={!value} isPending={busy} onPress={() => void check()}>
+          <Button size="lg" isDisabled={!value} onPress={() => void check()}>
             {t.check}
           </Button>
         )}

@@ -1,4 +1,4 @@
-import { tierOf } from "@dt/engine";
+import { tierOf } from "@dt/engine/light";
 import { LevelBadge } from "@dt/ui";
 import type { HubTier, TopicEntry } from "./data/practice.js";
 

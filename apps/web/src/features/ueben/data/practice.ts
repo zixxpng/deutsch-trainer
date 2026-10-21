@@ -5,28 +5,21 @@
 // settings next to it, as the legacy app kept them in localStorage: the recently drawn keys (`seen`, legacy
 // `kt4-seen`) and the deck positions of the banks (legacy `kt4-decks`).
 
-import {
-  DEFAULT_KASUS_SETTINGS,
-  type DeckStates,
-  type GeneratorSet,
-  type KasusSettings,
-  type TopicsChunk,
-  createGenerators,
-} from "@dt/content";
+import type { DeckStates, GeneratorSet, KasusSettings, TopicsChunk, VocabSourceEntry } from "@dt/content";
 import { type LearningEvent, type Rng, createRng } from "@dt/core";
-import {
-  type Engine,
-  type EngineState,
-  type EngineTopic,
-  type KasusSessionMode,
-  type LeitnerReview,
-  type Tier,
-  createEngine,
-  createItemSource,
-} from "@dt/engine";
+import type { Engine, EngineState, EngineTopic, KasusSessionMode, LeitnerReview, Tier } from "@dt/engine/light";
 import { z } from "zod";
 import { contentSource } from "./content.js";
+import type * as Kit from "./kit.js";
 import { type PracticeStorage, practiceStorage } from "./storage.js";
+
+/** Legacy Kasus defaults (DEF in legacy 20-state.js; same as DEFAULT_KASUS_SETTINGS in @dt/content, tested). */
+export const DEFAULT_KASUS_SETTINGS: KasusSettings = {
+  cases: { N: true, A: true, D: true, G: true },
+  dets: { der: true, ein: true, null: true },
+  ctx: { wohnen: true, uni: true, amt: true, job: true, text: true },
+  traps: false,
+};
 
 export type TopicEntry = TopicsChunk["topics"][number];
 export type HubTier = Extract<Tier, "G" | "B2" | "C1">;
@@ -140,8 +133,9 @@ function seedNumber(): number {
 
 /** Builds the runtime from loaded parts (exported for tests). */
 export function createPractice(input: {
+  kit: typeof Kit;
   topics: TopicsChunk;
-  vocabulary: Parameters<typeof createGenerators>[0]["vocabulary"];
+  vocabulary: readonly VocabSourceEntry[];
   storage: PracticeStorage;
   events: LearningEvent[];
   settings: unknown;
@@ -153,6 +147,7 @@ export function createPractice(input: {
   const engineTopics: readonly EngineTopic[] = topics;
   let settings = parseSettings(input.settings);
   const decks = DeckStatesSchema.safeParse(input.decks);
+  const { createGenerators, createEngine, createItemSource } = input.kit;
   const set = createGenerators({
     topics,
     vocabulary: input.vocabulary,
@@ -229,7 +224,8 @@ export function loadPractice(): Promise<Practice> {
   if (!loading) {
     const pending = (async () => {
       const content = contentSource();
-      const [topics, b2, c1, storage] = await Promise.all([
+      const [kit, topics, b2, c1, storage] = await Promise.all([
+        import("./kit.js"),
         content.load("topics"),
         content.load("vocab/B2"),
         content.load("vocab/C1"),
@@ -243,6 +239,7 @@ export function loadPractice(): Promise<Practice> {
         storage.getSetting(LAST_KEY),
       ]);
       return createPractice({
+        kit,
         topics,
         vocabulary: [...b2.entries, ...c1.entries],
         storage,

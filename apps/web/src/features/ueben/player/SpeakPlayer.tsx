@@ -1,11 +1,11 @@
 // Laut-Modus (legacy `renderSpeakItem`): say the whole sentence aloud, then compare with the solution and judge
 // honestly. No answer text, so nothing to grade: the learner's own judgement is recorded.
 
-import { sentenceParts, solutionSegments } from "@dt/engine";
+import { sentenceParts, solutionSegments } from "@dt/engine/light";
 import { Button, ExerciseFrame, ExerciseSentence } from "@dt/ui";
 import { useRef, useState } from "react";
 import { t } from "../strings.js";
-import { GapSentence, Hints, NeutralPanel, Segments, SessionFooter, useShortcuts } from "./common.js";
+import { AutoFocus, GapSentence, Hints, NeutralPanel, Segments, SessionFooter, useShortcuts } from "./common.js";
 import type { PlayerProps } from "./types.js";
 
 export function SpeakPlayer({ exercise: ex, meta, rng, onDone }: PlayerProps) {
@@ -49,9 +49,11 @@ export function SpeakPlayer({ exercise: ex, meta, rng, onDone }: PlayerProps) {
       <SessionFooter>
         {shown ? (
           <>
-            <Button autoFocus size="lg" variant="secondary" onPress={() => done(false)}>
-              {t.speakNo}
-            </Button>
+            <AutoFocus>
+              <Button className="flex-1" size="lg" variant="secondary" onPress={() => done(false)}>
+                {t.speakNo}
+              </Button>
+            </AutoFocus>
             <Button size="lg" onPress={() => done(true)}>
               {t.speakYes}
             </Button>
