@@ -70,7 +70,7 @@ export function SegmentedControl<K extends Key>({
             "inline-flex min-h-touch min-w-0 items-center justify-center rounded-sm border-2 border-transparent px-3",
             "font-semibold text-ink-2 hc:data-selected:border-ink",
             "transition-[background-color,color] duration-fast data-hovered:text-ink",
-            "data-selected:bg-surface data-selected:text-ink data-selected:shadow-xs",
+            "data-selected:bg-surface data-selected:text-brand data-selected:shadow-xs",
             "data-disabled:cursor-default data-disabled:opacity-40",
           )}
         >

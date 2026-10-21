@@ -8,6 +8,7 @@ import { pathToFileURL } from "node:url";
 import { type Page, expect, test } from "@playwright/test";
 import {
   FEATURE_PATHS,
+  emulateScheme,
   expectNoHorizontalScroll,
   expectNoSeriousA11yViolations,
   recordExternalRequests,
@@ -46,7 +47,7 @@ async function presetMirror(page: Page, prefs: Record<string, string>) {
 for (const scheme of ["light", "dark"] as const) {
   test.describe(`every option (${scheme})`, () => {
     test.beforeEach(async ({ page }) => {
-      await page.emulateMedia({ colorScheme: scheme, reducedMotion: "no-preference" });
+      await emulateScheme(page, scheme, { reducedMotion: "no-preference" });
       await openComfort(page);
     });
 
@@ -122,8 +123,8 @@ for (const scheme of ["light", "dark"] as const) {
   });
 
   test(`high contrast passes axe on the whole gallery (${scheme})`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: scheme });
-    await presetMirror(page, { contrast: "high" });
+    await emulateScheme(page, scheme);
+    await presetMirror(page, { contrast: "high", theme: "system" });
     await page.goto("/dev/ui");
     await expect(page.getByRole("heading", { level: 1, name: "Komponenten" })).toBeVisible();
     await expect(html(page)).toHaveAttribute("data-contrast", "high");

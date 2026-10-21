@@ -3,7 +3,7 @@
 
 import { clockAt, masteryLabel, weakTopics } from "@dt/engine/light";
 import { Button, EmptyState, ListPage, Meter, SegmentedControl, SkeletonText, cx } from "@dt/ui";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, GraduationCap, RotateCcw, Shuffle } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link as AriaLink } from "react-aria-components";
 import type { HubTier, Practice, TopicEntry } from "./data/practice.js";
@@ -36,12 +36,16 @@ export function HubPage() {
   );
 }
 
-/** A start block: the primary one in ink (Gemischt), the others on the surface; a figure when there is one. */
+/**
+ * A start block: the primary one in the brand hue (Gemischt), the others on the surface with their icon in the Üben
+ * hue; a figure when there is one.
+ */
 function ActionLink({
   href,
   title,
   sub,
   figure,
+  icon,
   primary,
   className,
 }: {
@@ -49,6 +53,8 @@ function ActionLink({
   title: string;
   sub: string;
   figure?: ReactNode;
+  /** A lucide icon element, drawn in the Üben hue (white on the primary block); a figure takes its place. */
+  icon?: ReactNode;
   primary?: boolean;
   className?: string;
 }) {
@@ -57,10 +63,15 @@ function ActionLink({
       href={href}
       className={cx(
         "flex min-h-touch items-center gap-3 rounded-lg px-5 py-4 transition-colors duration-fast data-focus-visible:outline-2 data-focus-visible:outline-focus data-focus-visible:outline-offset-2",
-        primary ? "bg-ink text-on-ink data-hovered:bg-ink/85" : "bg-surface text-ink data-hovered:bg-surface-2",
+        primary ? "bg-brand text-on-brand data-hovered:bg-brand/90" : "bg-surface text-ink data-hovered:bg-surface-2",
         className,
       )}
     >
+      {icon && !figure && (
+        <span aria-hidden="true" className={cx("shrink-0 [&_svg]:size-6", !primary && "text-ueben")}>
+          {icon}
+        </span>
+      )}
       {figure}
       <span className="flex min-w-0 flex-1 flex-col">
         <strong className="font-semibold">{title}</strong>
@@ -71,7 +82,7 @@ function ActionLink({
   );
 }
 
-/** Mastery as data: a thin ink meter at its true ratio and the percent in tabular figures; "neu" before 5 answers. */
+/** Mastery as data: a thin meter in the Üben hue at its true ratio and the percent in tabular figures; "neu" before 5 answers. */
 function Mastery({ practice, topicId }: { practice: Practice; topicId: string }) {
   const engine = practice.engine();
   const m = masteryLabel(practice.state(), engine.topics, topicId);
@@ -162,6 +173,7 @@ function Hub({ practice }: { practice: Practice }) {
           href="/ueben/mix"
           title={t.mixTitle(levelName)}
           sub={t.mixSub(levelName)}
+          icon={<Shuffle />}
           className="md:col-span-6"
         />
         {due > 0 && (
@@ -169,6 +181,7 @@ function Hub({ practice }: { practice: Practice }) {
             href="/ueben/review"
             title={t.review}
             sub={t.reviewSub(due)}
+            icon={<RotateCcw />}
             figure={
               <span aria-hidden="true" className="type-figure-sm">
                 {due}
@@ -181,6 +194,7 @@ function Hub({ practice }: { practice: Practice }) {
           href="/pruefung"
           title={t.exam}
           sub={t.examSub}
+          icon={<GraduationCap />}
           className={due > 0 ? "md:col-span-3" : "md:col-span-6"}
         />
       </div>

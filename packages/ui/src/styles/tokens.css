@@ -32,10 +32,39 @@
     --color-line: #d8d8d0;
     --color-line-strong: #7a7f88;
 
-    /* ---- Colour: the one accent, a highlighter ---- */
+    /* ---- Colour: the highlighter (endings, the answer, the current step, the wordmark) ---- */
     --color-hl: #ffd84a;
     --color-hl-ink: #14161b;
     --color-hl-soft: #fff4c2;
+
+    /*
+     * ---- Colour: the brand hue (design v3), royal blue: the fountain-pen ink of the German school workbook, next to
+     * its highlighter. Primary buttons, links, focus and selection. `brand` reads as text (4.5:1) on every ground;
+     * `brand-soft` is the selection tint behind ink text.
+     */
+    --color-brand: #2b50d8;
+    --color-brand-soft: #e6ebfb;
+    --color-on-brand: #ffffff;
+
+    /*
+     * ---- Colour: section hues (design v3). Identity only: the section's icon, its progress and data marks and a
+     * leading stripe; never a large field behind text. Each mark reaches 3:1 on bg, surface, surface-2, its own soft
+     * tint and the surface-3 track. Heute shares the brand hue. Kurs, Üben and Medien show articles, so their hues
+     * keep clear of der/die/das; all keep clear of ok and bad (test/tokens.test.ts measures the distance).
+     */
+    --color-heute: var(--color-brand);
+    --color-heute-soft: var(--color-brand-soft);
+    --color-kurs: #c95a0a;
+    --color-kurs-soft: #fbeadb;
+    --color-ueben: #0a7fa3;
+    --color-ueben-soft: #dcf0f6;
+    --color-medien: #c43b72;
+    --color-medien-soft: #fae4ec;
+    --color-sprechen: #5c55a8;
+    --color-sprechen-soft: #ebe9f6;
+
+    /* ---- Colour: the data hue (meters, week strip, current step marks); a section's screens set it to its own hue ---- */
+    --color-data: var(--color-brand);
 
     /* ---- Colour: feedback only ---- */
     --color-ok: #11703d;
@@ -53,8 +82,8 @@
     --color-das: #dcf0ec;
     --color-das-ink: #0f6158;
 
-    /* ---- Colour: focus, overlays ---- */
-    --color-focus: #16181d;
+    /* ---- Colour: focus (the brand hue), overlays ---- */
+    --color-focus: var(--color-brand);
     --color-scrim: rgb(16 18 22 / 0.42);
     --color-shadow: rgb(20 22 27 / 0.12);
 
@@ -289,6 +318,17 @@
       --color-hl: #f0cf55;
       --color-hl-ink: #1d2027;
       --color-hl-soft: #453b1c;
+      --color-brand: #8ea6ff;
+      --color-brand-soft: #2b3560;
+      --color-on-brand: #1d2027;
+      --color-kurs: #f5a33a;
+      --color-kurs-soft: #45301f;
+      --color-ueben: #4fbfdc;
+      --color-ueben-soft: #1b3a45;
+      --color-medien: #f07fc0;
+      --color-medien-soft: #48253a;
+      --color-sprechen: #b4aed8;
+      --color-sprechen-soft: #35334e;
       --color-ok: #6fd99d;
       --color-ok-soft: #1d3a2a;
       --color-on-ok: #1d2027;
@@ -301,7 +341,6 @@
       --color-die-ink: #f4b2de;
       --color-das: #183b37;
       --color-das-ink: #8fdccf;
-      --color-focus: #f0f1f4;
       --color-scrim: rgb(8 9 12 / 0.6);
       --color-shadow: rgb(0 0 0 / 0.36);
     }
@@ -323,6 +362,17 @@
     --color-hl: #f0cf55;
     --color-hl-ink: #1d2027;
     --color-hl-soft: #453b1c;
+    --color-brand: #8ea6ff;
+    --color-brand-soft: #2b3560;
+    --color-on-brand: #1d2027;
+    --color-kurs: #f5a33a;
+    --color-kurs-soft: #45301f;
+    --color-ueben: #4fbfdc;
+    --color-ueben-soft: #1b3a45;
+    --color-medien: #f07fc0;
+    --color-medien-soft: #48253a;
+    --color-sprechen: #b4aed8;
+    --color-sprechen-soft: #35334e;
     --color-ok: #6fd99d;
     --color-ok-soft: #1d3a2a;
     --color-on-ok: #1d2027;
@@ -335,7 +385,6 @@
     --color-die-ink: #f4b2de;
     --color-das: #183b37;
     --color-das-ink: #8fdccf;
-    --color-focus: #f0f1f4;
     --color-scrim: rgb(8 9 12 / 0.6);
     --color-shadow: rgb(0 0 0 / 0.36);
   }
@@ -360,6 +409,17 @@
     --color-hl: #ffd84a;
     --color-hl-ink: #0c0d10;
     --color-hl-soft: #fff1b0;
+    --color-brand: #1a39a8;
+    --color-brand-soft: #e3e8fb;
+    --color-on-brand: #ffffff;
+    --color-kurs: #9e4700;
+    --color-kurs-soft: #fbe6d4;
+    --color-ueben: #065f7d;
+    --color-ueben-soft: #d8edf4;
+    --color-medien: #a3245e;
+    --color-medien-soft: #f9e0e9;
+    --color-sprechen: #4f3f8f;
+    --color-sprechen-soft: #e8e6f4;
     --color-ok: #0a5129;
     --color-ok-soft: #dcefe2;
     --color-on-ok: #ffffff;
@@ -372,7 +432,6 @@
     --color-die-ink: #661c4f;
     --color-das: #d7eee9;
     --color-das-ink: #08443e;
-    --color-focus: #0c0d10;
     --color-scrim: rgb(12 13 16 / 0.6);
     --color-shadow: rgb(12 13 16 / 0.2);
   }
@@ -392,6 +451,17 @@
       --color-hl: #f7da60;
       --color-hl-ink: #191c22;
       --color-hl-soft: #40371a;
+      --color-brand: #a9bcff;
+      --color-brand-soft: #242c4c;
+      --color-on-brand: #191c22;
+      --color-kurs: #ffad55;
+      --color-kurs-soft: #45301e;
+      --color-ueben: #5fd0ee;
+      --color-ueben-soft: #1a3b47;
+      --color-medien: #ff93d2;
+      --color-medien-soft: #4a2439;
+      --color-sprechen: #e4bcff;
+      --color-sprechen-soft: #33314f;
       --color-ok: #8ff0b8;
       --color-ok-soft: #1a3a28;
       --color-on-ok: #191c22;
@@ -404,7 +474,6 @@
       --color-die-ink: #fcd2ed;
       --color-das: #163f3a;
       --color-das-ink: #b0efe3;
-      --color-focus: #fafbfc;
       --color-scrim: rgb(6 7 9 / 0.7);
       --color-shadow: rgb(0 0 0 / 0.5);
     }
@@ -424,6 +493,17 @@
     --color-hl: #f7da60;
     --color-hl-ink: #191c22;
     --color-hl-soft: #40371a;
+    --color-brand: #a9bcff;
+    --color-brand-soft: #242c4c;
+    --color-on-brand: #191c22;
+    --color-kurs: #ffad55;
+    --color-kurs-soft: #45301e;
+    --color-ueben: #5fd0ee;
+    --color-ueben-soft: #1a3b47;
+    --color-medien: #ff93d2;
+    --color-medien-soft: #4a2439;
+    --color-sprechen: #e4bcff;
+    --color-sprechen-soft: #33314f;
     --color-ok: #8ff0b8;
     --color-ok-soft: #1a3a28;
     --color-on-ok: #191c22;
@@ -436,7 +516,6 @@
     --color-die-ink: #fcd2ed;
     --color-das: #163f3a;
     --color-das-ink: #b0efe3;
-    --color-focus: #fafbfc;
     --color-scrim: rgb(6 7 9 / 0.7);
     --color-shadow: rgb(0 0 0 / 0.5);
   }
@@ -453,6 +532,23 @@
     --transition-duration-fast: 0ms;
     --transition-duration-base: 0ms;
     --transition-duration-slow: 0ms;
+  }
+
+  /* The data hue follows the section on its own screens (the shell sets data-section on <main>). */
+  [data-section="heute"] {
+    --color-data: var(--color-heute);
+  }
+  [data-section="kurs"] {
+    --color-data: var(--color-kurs);
+  }
+  [data-section="ueben"] {
+    --color-data: var(--color-ueben);
+  }
+  [data-section="medien"] {
+    --color-data: var(--color-medien);
+  }
+  [data-section="sprechen"] {
+    --color-data: var(--color-sprechen);
   }
 }
 

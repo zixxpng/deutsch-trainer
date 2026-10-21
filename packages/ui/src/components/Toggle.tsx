@@ -30,7 +30,7 @@ export function Toggle({ description, className, children, ...props }: TogglePro
             aria-hidden="true"
             className={cx(
               "flex h-[1.75rem] w-[3rem] shrink-0 items-center rounded-full border-2 transition-colors duration-fast",
-              renderProps.isSelected ? "border-ink bg-ink" : "border-line-strong bg-surface-2",
+              renderProps.isSelected ? "border-brand bg-brand" : "border-line-strong bg-surface-2",
               renderProps.isFocusVisible && "outline-2 outline-focus outline-offset-2",
             )}
           >
@@ -38,7 +38,7 @@ export function Toggle({ description, className, children, ...props }: TogglePro
               className={cx(
                 "block rounded-full transition-[transform,width,height,background-color] duration-fast",
                 renderProps.isSelected
-                  ? "size-5 translate-x-[1.375rem] bg-on-ink"
+                  ? "size-5 translate-x-[1.375rem] bg-on-brand"
                   : "size-3.5 translate-x-[0.3125rem] bg-ink-2",
               )}
             />

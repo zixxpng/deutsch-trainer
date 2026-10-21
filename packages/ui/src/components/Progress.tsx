@@ -6,7 +6,11 @@ import {
 } from "react-aria-components";
 import { cx } from "../lib/cx.js";
 
-export type ProgressTone = "ink" | "ok";
+/** `data` (default) is the data hue: the brand, or the section hue on a section's screens. */
+export type ProgressTone = "data" | "ink" | "ok";
+
+const BAR_TONE: Record<ProgressTone, string> = { data: "bg-data", ink: "bg-ink", ok: "bg-ok" };
+const RING_TONE: Record<ProgressTone, string> = { data: "stroke-data", ink: "stroke-ink", ok: "stroke-ok" };
 
 export interface ProgressBarProps extends Omit<AriaProgressBarProps, "children" | "className"> {
   /** Visible label; without it pass `aria-label`. */
@@ -19,7 +23,7 @@ export interface ProgressBarProps extends Omit<AriaProgressBarProps, "children" 
 }
 
 /** A linear progress indicator (round progress, daily goal). Indeterminate without `value`. */
-export function ProgressBar({ label, showValue = true, tone = "ink", className, ...props }: ProgressBarProps) {
+export function ProgressBar({ label, showValue = true, tone = "data", className, ...props }: ProgressBarProps) {
   return (
     <AriaProgressBar {...props} className={cx("flex w-full flex-col gap-1.5", className)}>
       {({ percentage, valueText, isIndeterminate }) => (
@@ -34,7 +38,7 @@ export function ProgressBar({ label, showValue = true, tone = "ink", className, 
             <span
               className={cx(
                 "block h-full rounded-full",
-                tone === "ok" ? "bg-ok" : "bg-ink",
+                BAR_TONE[tone],
                 isIndeterminate ? "w-1/3 animate-indeterminate" : "transition-[width] duration-slow",
               )}
               style={isIndeterminate ? undefined : { width: `${percentage ?? 0}%` }}
@@ -60,7 +64,7 @@ export interface StepProgressProps extends Omit<AriaProgressBarProps, "children"
 
 /**
  * Progress through a round as one segment per step: right answers filled, wrong ones hollow (shape, not only
- * colour, tells them apart), the current step under the highlighter, the rest on the track. A progressbar for
+ * colour, tells them apart), the current step in the data hue, the rest on the track. A progressbar for
  * assistive technology; pass the counts in words as `valueLabel` ("3 von 10, 2 richtig").
  */
 export function StepProgress({ total, results, showCurrent = true, className, ...props }: StepProgressProps) {
@@ -89,7 +93,7 @@ export function StepProgress({ total, results, showCurrent = true, className, ..
                 : r === "wrong"
                   ? "bg-transparent ring-[1.5px] ring-bad ring-inset"
                   : current
-                    ? "bg-hl"
+                    ? "bg-data"
                     : "bg-surface-3",
             )}
           />
@@ -114,7 +118,7 @@ const R = 20;
 const C = 2 * Math.PI * R;
 
 /** A circular progress indicator (daily goal in the header, chapter progress). */
-export function ProgressRing({ size = "md", tone = "ink", children, className, ...props }: ProgressRingProps) {
+export function ProgressRing({ size = "md", tone = "data", children, className, ...props }: ProgressRingProps) {
   return (
     <AriaProgressBar
       {...props}
@@ -135,7 +139,7 @@ export function ProgressRing({ size = "md", tone = "ink", children, className, .
               strokeDashoffset={C * (1 - (percentage ?? 0) / 100)}
               className={cx(
                 "transition-[stroke-dashoffset] duration-slow",
-                tone === "ok" ? "stroke-ok" : "stroke-ink",
+                RING_TONE[tone],
                 (percentage ?? 0) === 0 && "opacity-0",
               )}
             />

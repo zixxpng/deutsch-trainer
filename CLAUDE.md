@@ -58,8 +58,19 @@
 ## 6. Design rules
 
 - Design tokens only (colours, spacing, radii, type, motion). No raw hex values in components.
-- Light theme is the default; dark is a soft slate, never pure black (the owner finds harsh dark themes discouraging).
-- One accent colour (highlighter yellow) for what matters: endings, the answer, the current step. Green and red only for feedback.
+- Light is the default theme everywhere, including for learners whose device is dark (owner decision 10, 2026-10-21);
+  "System" and "Dunkel" stay as choices and stored choices are kept. Dark is a soft slate, never pure black (the owner
+  finds harsh dark themes discouraging).
+- Colour has fixed roles (tokens in `packages/ui/src/styles/tokens.css`; every pair is checked by the token tests):
+  - **Brand hue** (royal blue, `brand`, `brand-soft`, `on-brand`): primary buttons, links, focus and selection.
+  - **Section hues** (`heute` = brand, `kurs`, `ueben`, `medien`, `sprechen`, each with a `-soft` tint): the section's
+    icon, its progress and data marks and a leading stripe. Identity only: never a large saturated field behind text.
+  - **Data hue** (`data`): meters, week strip, current step. It is the brand hue, and the section hue on that section's
+    screens.
+  - **Highlighter yellow** (`hl`): endings, the answer, the current step and the wordmark.
+  - **Green and red** (`ok`, `bad`): right and wrong feedback only; every section hue keeps a measured distance from them.
+  - **Article colours** (`der`, `die`, `das`): always with the article text; the hues of sections that show articles
+    (Kurs, Üben, Medien) keep a measured distance from them.
 - Structure through tone steps, not borders everywhere. No emoji, no all-caps eyebrows, no monospace micro-labels, no gradient blobs.
 - Fonts: Atkinson Hyperlegible Next (UI) and Literata (German texts), **self-hosted** woff2 files (both OFL). No Google Fonts requests.
 - Motion is subtle and purposeful; respect `prefers-reduced-motion`.

@@ -179,6 +179,14 @@ export {
   type ComfortStrings,
 } from "./comfort/ComfortSettingsForm.js";
 export { cx } from "./lib/cx.js";
+export {
+  SECTION_TONES,
+  type SectionTone,
+  TONE_CLASSES,
+  type ToneClasses,
+  sectionScope,
+  toneClasses,
+} from "./lib/section.js";
 export { countWords, formatTime, insertAtCursor } from "./lib/text.js";
 export { formatRate, uiStrings } from "./strings.js";
 export { COLOR_TOKENS, type ColorToken, TEXT_STYLES } from "./tokens/names.js";

@@ -62,6 +62,8 @@ export function useComfort(): [ComfortPrefs, (next: ComfortPrefs) => void] {
 export interface ComfortSettingsProps {
   /** Heading level of the section title "Darstellung"; 2 on a settings page, 3 inside a group. */
   headingLevel?: 2 | 3;
+  /** The settings layout of Section (heading beside the panel from 1024 px). */
+  aside?: boolean;
   className?: string;
 }
 
@@ -69,7 +71,7 @@ export interface ComfortSettingsProps {
  * Theme, font size, motion, high contrast and wider spacing, applied instantly and kept on this device.
  * Place it in Profil → Einstellungen: `<ComfortSettings />`.
  */
-export function ComfortSettings({ headingLevel = 2, className }: ComfortSettingsProps) {
+export function ComfortSettings({ headingLevel = 2, aside, className }: ComfortSettingsProps) {
   const [prefs, setPrefs] = useComfort();
   const systemReduces = useMediaQuery("(prefers-reduced-motion: reduce)");
   return (
@@ -77,9 +79,12 @@ export function ComfortSettings({ headingLevel = 2, className }: ComfortSettings
       title={uiStrings.comfort.title}
       description={uiStrings.comfort.description}
       level={headingLevel}
+      {...(aside ? { aside } : {})}
       {...(className ? { className } : {})}
     >
-      <ComfortSettingsForm value={prefs} onChange={setPrefs} systemReducesMotion={systemReduces} />
+      <div className="rounded-lg bg-surface p-4 md:p-5">
+        <ComfortSettingsForm value={prefs} onChange={setPrefs} systemReducesMotion={systemReduces} />
+      </div>
     </Section>
   );
 }

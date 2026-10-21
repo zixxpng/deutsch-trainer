@@ -4,6 +4,7 @@
 import { htmlToText } from "@dt/content/html";
 import {
   Button,
+  ButtonLink,
   Card,
   EmptyState,
   LevelBadge,
@@ -18,6 +19,7 @@ import {
 } from "@dt/ui";
 import { useParams } from "@tanstack/react-router";
 import { useState } from "react";
+import { SectionIcon } from "../../app/SectionIcon.js";
 import { useChunk } from "../ueben/data/useChunk.js";
 import { GrammarHtml } from "./GrammarHtml.js";
 import { type GrammarFilter, type GrammarPage, courseChapters, filterPages, findPage, tierOfPage } from "./grammar.js";
@@ -82,7 +84,8 @@ export function GrammarListPage() {
       )}
       {groups.map(({ group, pages }) => (
         <section key={group.id} aria-labelledby={`gr-${group.id}`} className="flex flex-col gap-3">
-          <h2 id={`gr-${group.id}`} className="type-heading">
+          <h2 id={`gr-${group.id}`} className="type-heading flex items-center gap-2">
+            <SectionIcon section="ueben" />
             {group.title}
           </h2>
           <List>
@@ -162,18 +165,9 @@ export function GrammarRefPage() {
             <h2 className="type-subheading">{t.practice}</h2>
             <div className="flex flex-wrap gap-2">
               {practice.map((id, i) => (
-                <Link
-                  key={id}
-                  href={`/ueben/${id}`}
-                  variant="quiet"
-                  className={
-                    i === 0
-                      ? "inline-flex min-h-touch items-center rounded-md bg-ink px-4 font-semibold text-on-ink no-underline"
-                      : "inline-flex min-h-touch items-center rounded-md bg-surface px-4 font-semibold no-underline"
-                  }
-                >
+                <ButtonLink key={id} href={`/ueben/${id}`} variant={i === 0 ? "primary" : "raised"}>
                   {practice.length > 1 ? t.practiceTopic(titleOf(id) ?? id) : t.practiceOne}
-                </Link>
+                </ButtonLink>
               ))}
             </div>
           </Card>
@@ -181,7 +175,7 @@ export function GrammarRefPage() {
       }
     >
       {page.examples && page.examples.length > 0 && (
-        <ul aria-label={t.examples} className="flex flex-col gap-1 rounded-md bg-surface p-4">
+        <ul aria-label={t.examples} className="flex flex-col gap-1 rounded-md border-ueben border-l-4 bg-surface p-4">
           {page.examples.map((x) => (
             <li key={x}>
               <GrammarHtml inline html={x} />

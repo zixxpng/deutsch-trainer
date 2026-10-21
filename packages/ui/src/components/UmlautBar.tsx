@@ -73,7 +73,7 @@ export function UmlautBar({
         isSelected={shift}
         onChange={setShift}
         {...(isDisabled ? { isDisabled } : {})}
-        className={cx(key, "font-sans data-selected:bg-ink data-selected:text-on-ink")}
+        className={cx(key, "font-sans data-selected:bg-brand data-selected:text-on-brand")}
       >
         <ArrowBigUp aria-hidden="true" className="size-5" />
       </ToggleButton>

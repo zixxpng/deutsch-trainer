@@ -46,7 +46,7 @@ export function OptionCards<K extends string>({
           className={({ isSelected, isFocusVisible, isHovered }) =>
             cx(
               "flex min-h-touch cursor-pointer items-start gap-3 rounded-md px-3.5 py-3 transition-colors duration-fast",
-              isSelected ? "bg-surface-2" : isHovered ? "bg-surface-2" : "bg-surface",
+              isSelected ? "bg-brand-soft" : isHovered ? "bg-surface-2" : "bg-surface",
               isFocusVisible && "outline-2 outline-focus outline-offset-2",
               "data-disabled:cursor-default data-disabled:opacity-40",
             )
@@ -58,10 +58,10 @@ export function OptionCards<K extends string>({
                 aria-hidden="true"
                 className={cx(
                   "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2",
-                  isSelected ? "border-ink bg-ink" : "border-line-strong bg-surface",
+                  isSelected ? "border-brand bg-brand" : "border-line-strong bg-surface",
                 )}
               >
-                {isSelected && <span className="size-2 rounded-full bg-on-ink" />}
+                {isSelected && <span className="size-2 rounded-full bg-on-brand" />}
               </span>
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="flex flex-wrap items-center gap-2 font-semibold leading-snug">

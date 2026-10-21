@@ -5,7 +5,7 @@
 
 import { resolve } from "node:path";
 import { type Page, test } from "@playwright/test";
-import { FEATURE_PATHS } from "./helpers.js";
+import { FEATURE_PATHS, emulateScheme } from "./helpers.js";
 
 const outDir = resolve(import.meta.dirname, "../screenshots");
 const sizes = [
@@ -41,7 +41,7 @@ test("capture review screenshots", async ({ page }, testInfo) => {
   for (const size of sizes) {
     await page.setViewportSize({ width: size.width, height: size.height });
     for (const scheme of ["light", "dark"] as const) {
-      await page.emulateMedia({ colorScheme: scheme });
+      await emulateScheme(page, scheme);
       for (const href of hrefs) {
         await page.goto(href);
         await page.getByRole("heading", { level: 1 }).waitFor();
@@ -96,7 +96,7 @@ test("capture comfort settings screenshots", async ({ browser, baseURL }, testIn
         });
         await context.addInitScript((prefs) => localStorage.setItem("dt-comfort", prefs), JSON.stringify(v.prefs));
         const page = await context.newPage();
-        await page.emulateMedia({ colorScheme: scheme });
+        await emulateScheme(page, scheme);
         await page.goto("/dev/comfort");
         await page.getByRole("heading", { level: 1 }).waitFor();
         await fullPage(page, `${outDir}/comfort-${v.name}-${size.name}-${scheme}.png`, size.width, size.height);

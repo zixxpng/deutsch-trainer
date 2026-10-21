@@ -63,7 +63,7 @@ export function BackupReminder({ level = 2, onBackup }: { level?: 2 | 3; onBacku
             ) : (
               <Link
                 href="/profil/daten"
-                className="inline-flex min-h-touch items-center rounded-md bg-ink px-4 font-semibold text-on-ink data-hovered:bg-ink/85 data-focus-visible:outline-2 data-focus-visible:outline-focus data-focus-visible:outline-offset-2"
+                className="inline-flex min-h-touch items-center rounded-md bg-brand px-4 font-semibold text-on-brand data-hovered:bg-brand/90 data-focus-visible:outline-2 data-focus-visible:outline-focus data-focus-visible:outline-offset-2"
               >
                 {T.reminder.now}
               </Link>

@@ -3,6 +3,7 @@
 
 import { ROUND_MESSAGE_TEXT, type RoundSummary, solutionSegments } from "@dt/engine/light";
 import { Button, Link, ProgressBar, ProgressRing } from "@dt/ui";
+import { RotateCcw } from "lucide-react";
 import type { Practice } from "./data/practice.js";
 import { AutoFocus, Segments, SessionFooter } from "./player/common.js";
 import { t } from "./strings.js";
@@ -24,46 +25,57 @@ export function RoundSummaryView({
 
   return (
     <>
-      <section aria-labelledby="round-summary" className="flex flex-col gap-5 rounded-lg bg-surface p-4 md:p-6">
-        <p className="text-ink-2 text-sm">{t.roundDone}</p>
-        <div className="flex items-center gap-4">
-          <ProgressRing aria-label={t.roundScore(s.correct, s.answered)} value={s.percent} size="lg">
-            <span className="font-bold">
+      <section aria-labelledby="round-summary" className="flex flex-col overflow-hidden rounded-lg bg-surface">
+        {/* The result as the card's head: a band in the Üben tint, the score ring in the section's hue. */}
+        <div className="flex items-center gap-4 bg-ueben-soft p-4 md:gap-6 md:p-6">
+          <ProgressRing
+            aria-label={t.roundScore(s.correct, s.answered)}
+            value={s.percent}
+            size="lg"
+            className="rounded-full bg-surface"
+          >
+            <span className="font-bold text-xl tabular-nums">
               {s.correct}/{s.answered}
             </span>
           </ProgressRing>
           <div className="flex min-w-0 flex-col gap-1">
-            <h2 id="round-summary" className="type-heading">
+            <p className="text-ink-2 text-sm">{t.roundDone}</p>
+            <h2 id="round-summary" className="type-title">
               {s.heading}
             </h2>
             <p className="text-ink-2">{ROUND_MESSAGE_TEXT[s.message]}</p>
           </div>
         </div>
-        {topic && after !== null && (
-          <ProgressBar
-            label={t.masteryOf(topic.title)}
-            value={after}
-            valueLabel={`${after} %${delta ? ` (${delta > 0 ? "+" : ""}${delta})` : ""}`}
-            aria-valuetext={`${after} %${delta ? `, ${delta > 0 ? t.deltaUp(delta) : t.deltaDown(-delta)}` : ""}`}
-          />
-        )}
-        {s.missed.length > 0 && (
-          <div className="flex flex-col gap-2">
-            <h3 className="type-subheading">{t.comesBackTitle}</h3>
-            <ul className="flex flex-col gap-2">
-              {s.missed.map((ex) => (
-                <li key={ex.key} className="rounded-md bg-surface-2 px-3 py-2 font-serif">
-                  <Segments parts={solutionSegments(ex)} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        {s.suggestRule && topic?.refId && (
-          <p>
-            <Link href={`/grammatik/${topic.refId}`}>{t.readRule}</Link>
-          </p>
-        )}
+        <div className="flex flex-col gap-5 p-4 md:p-6">
+          {topic && after !== null && (
+            <ProgressBar
+              label={t.masteryOf(topic.title)}
+              value={after}
+              valueLabel={`${after} %${delta ? ` (${delta > 0 ? "+" : ""}${delta})` : ""}`}
+              aria-valuetext={`${after} %${delta ? `, ${delta > 0 ? t.deltaUp(delta) : t.deltaDown(-delta)}` : ""}`}
+            />
+          )}
+          {s.missed.length > 0 && (
+            <div className="flex flex-col gap-2">
+              <h3 className="type-subheading">{t.comesBackTitle}</h3>
+              <ul className="flex flex-col gap-2">
+                {s.missed.map((ex) => (
+                  <li key={ex.key} className="flex items-start gap-3 rounded-md bg-surface-2 px-3 py-2 font-serif">
+                    <RotateCcw aria-hidden="true" className="mt-1 size-4 shrink-0 text-ueben" />
+                    <span className="min-w-0">
+                      <Segments parts={solutionSegments(ex)} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {s.suggestRule && topic?.refId && (
+            <p>
+              <Link href={`/grammatik/${topic.refId}`}>{t.readRule}</Link>
+            </p>
+          )}
+        </div>
       </section>
       <SessionFooter>
         <Button size="lg" variant="secondary" onPress={onFinish}>

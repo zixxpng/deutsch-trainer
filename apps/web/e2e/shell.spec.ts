@@ -2,7 +2,13 @@
 // back and scroll restoration, session mode, global search, the Profil menu and the insets the tab bar reserves.
 
 import { type Locator, type Page, expect, test } from "@playwright/test";
-import { FEATURE_PATHS, expectNoHorizontalScroll, expectNoSeriousA11yViolations, mainNav } from "./helpers.js";
+import {
+  FEATURE_PATHS,
+  emulateScheme,
+  expectNoHorizontalScroll,
+  expectNoSeriousA11yViolations,
+  mainNav,
+} from "./helpers.js";
 
 const isPhone = (name: string) => name === "phone";
 const press = (locator: Locator, phone: boolean) => (phone ? locator.tap() : locator.click());
@@ -208,7 +214,7 @@ test("the tab bar reserves its height; the rail does not need to", async ({ page
 for (const scheme of ["light", "dark"] as const) {
   test(`search and Profil menu: German empty state, axe clean (${scheme})`, async ({ page }, testInfo) => {
     const phone = isPhone(testInfo.project.name);
-    await page.emulateMedia({ colorScheme: scheme });
+    await emulateScheme(page, scheme);
     await page.goto("/");
     await h1(page).waitFor();
 

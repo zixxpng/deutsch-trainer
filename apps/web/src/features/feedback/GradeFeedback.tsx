@@ -535,10 +535,10 @@ function SelfCheck({
         aria-hidden="true"
         className={cx(
           "flex size-6 items-center justify-center rounded-xs border-2 border-line-strong bg-surface transition-colors duration-fast",
-          "group-data-selected:border-ink group-data-selected:bg-ink group-data-focus-visible:focus-ring",
+          "group-data-selected:border-brand group-data-selected:bg-brand group-data-focus-visible:focus-ring",
         )}
       >
-        <Check className="size-4 text-on-ink opacity-0 group-data-selected:opacity-100" />
+        <Check className="size-4 text-on-brand opacity-0 group-data-selected:opacity-100" />
       </span>
       {t.rubricSelfCheck}
     </Checkbox>

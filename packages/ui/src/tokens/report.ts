@@ -1,6 +1,6 @@
-import { contrastRatio } from "./contrast.js";
+import { colourDistance, contrastRatio } from "./contrast.js";
 import { PALETTES, type PaletteName, type TokenSheet, palette } from "./css.js";
-import { CONTRAST_PAIRS, type ContrastPair } from "./pairs.js";
+import { CONTRAST_PAIRS, type ContrastPair, DISTINCT_PAIRS, type DistinctPair } from "./pairs.js";
 
 export type Theme = PaletteName;
 
@@ -27,6 +27,26 @@ export function checkPairs(sheet: TokenSheet, theme: Theme, pairs: readonly Cont
   });
 }
 
+export interface DistinctResult extends DistinctPair {
+  theme: Theme;
+  distance: number;
+  pass: boolean;
+}
+
+/** OKLab distance of every pair of hues that must stay apart, in one palette. */
+export function checkDistinct(sheet: TokenSheet, theme: Theme, pairs: readonly DistinctPair[] = DISTINCT_PAIRS) {
+  const colours = palette(sheet, theme);
+  const value = (name: string) => {
+    const v = colours.get(name);
+    if (v === undefined) throw new Error(`Distinct pair uses unknown colour token "${name}"`);
+    return v;
+  };
+  return pairs.map((pair): DistinctResult => {
+    const distance = colourDistance(value(pair.a), value(pair.b));
+    return { ...pair, theme, distance, pass: distance >= pair.min };
+  });
+}
+
 const fmt = (r: number) => `${(Math.floor(r * 100) / 100).toFixed(2)}:1`;
 
 /** Markdown report of every allowed pair in both themes; kept in the repository as contrast-report.md. */
@@ -41,6 +61,14 @@ export function contrastReport(sheet: TokenSheet): string {
     const ratios = results.map((r) => fmt(r.ratio)).join(" | ");
     return `| \`${l.fg}\` | \`${l.bg}\` | ${ratios} | ${l.min}:1 | ${status} | ${l.use} |`;
   });
+  const [lightD, ...othersD] = PALETTES.map((p) => checkDistinct(sheet, p));
+  if (!lightD) throw new Error("no palettes");
+  const distinct = lightD.map((l, i) => {
+    const results = [l, ...othersD.map((o) => o[i])] as DistinctResult[];
+    const status = results.every((r) => r?.pass) ? "pass" : "FAIL";
+    const d = results.map((r) => (Math.floor(r.distance * 1000) / 1000).toFixed(3)).join(" | ");
+    return `| \`${l.a}\` | \`${l.b}\` | ${d} | ${l.min.toFixed(3)} | ${status} | ${l.use} |`;
+  });
   return [
     "# Contrast report",
     "",
@@ -53,6 +81,15 @@ export function contrastReport(sheet: TokenSheet): string {
     "| Foreground | Background | Light | Dark | Light HC | Dark HC | Required | Result | Use |",
     "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ...rows,
+    "",
+    "## Hues that stay apart",
+    "",
+    "OKLab distance between hues that must not be taken for each other (section hues against feedback, the highlighter",
+    "and, on the screens that show articles, the article colours). About 0.02 is a just-noticeable step.",
+    "",
+    "| Hue | Against | Light | Dark | Light HC | Dark HC | Required | Result | Why |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    ...distinct,
     "",
   ].join("\n");
 }

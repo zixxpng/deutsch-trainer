@@ -18,6 +18,7 @@ import {
   SubNav,
   TabBar,
   ToastRegion,
+  sectionScope,
 } from "@dt/ui";
 import { useRouter, useRouterState } from "@tanstack/react-router";
 import { type ReactNode, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -149,6 +150,7 @@ export function Shell({ nav, search, children }: ShellProps) {
     label: s.label,
     href: tabHref(s, lastVisited.current),
     icon: <Icon name={s.icon} />,
+    tone: s.id,
     current: tabCurrent(s, place),
   }));
   const rail: ShellNavItem[] = shellNav.sections.map((s) => ({
@@ -156,6 +158,7 @@ export function Shell({ nav, search, children }: ShellProps) {
     label: s.label,
     href: tabHref(s, lastVisited.current),
     icon: <Icon name={s.icon} />,
+    tone: s.id,
     current: railCurrent(s, place),
     children: railChildren(s).map((e) => toItem(e, entryCurrent(e, place))),
   }));
@@ -203,6 +206,7 @@ export function Shell({ nav, search, children }: ShellProps) {
             {subNavSection && (
               <SubNav
                 label={subNavSection.label}
+                tone={subNavSection.id}
                 items={subNavSection.entries.map((e) => toItem(e, entryCurrent(e, place)))}
               />
             )}
@@ -211,6 +215,7 @@ export function Shell({ nav, search, children }: ShellProps) {
         <main
           id={MAIN_ID}
           tabIndex={-1}
+          {...sectionScope(place.section?.id)}
           className="min-w-0 flex-1 pb-[calc(var(--app-bottom-inset,0px)+env(safe-area-inset-bottom))] focus-visible:outline-none"
         >
           {children}

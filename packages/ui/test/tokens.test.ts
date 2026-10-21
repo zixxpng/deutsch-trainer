@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { isHexColor, parseHex, relativeLuminance } from "../src/tokens/contrast.js";
 import { PALETTES, type TokenSheet, palette, readTokenSheet } from "../src/tokens/css.js";
 import { COLOR_TOKENS } from "../src/tokens/names.js";
-import { checkPairs, contrastReport } from "../src/tokens/report.js";
+import { checkDistinct, checkPairs, contrastReport } from "../src/tokens/report.js";
 
 const css = readFileSync(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
 const sheet = readTokenSheet(css);
@@ -50,6 +50,17 @@ describe("colour tokens", () => {
       const failures = results
         .filter((r) => !r.pass)
         .map((r) => `${r.fg} (${r.fgValue}) on ${r.bg} (${r.bgValue}): ${r.ratio.toFixed(2)} < ${r.min}`);
+      expect(failures).toEqual([]);
+    });
+  }
+
+  for (const theme of THEMES) {
+    it(`keeps section hues apart from feedback, the highlighter and the article colours (${theme})`, () => {
+      const results = checkDistinct(sheet, theme);
+      expect(results.length).toBeGreaterThan(20);
+      const failures = results
+        .filter((r) => !r.pass)
+        .map((r) => `${r.a} vs ${r.b}: ${r.distance.toFixed(3)} < ${r.min}`);
       expect(failures).toEqual([]);
     });
   }

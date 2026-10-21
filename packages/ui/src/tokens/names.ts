@@ -1,5 +1,5 @@
 // Token names for code that needs them as data (the /dev/ui gallery). test/tokens.test.ts keeps this list equal to
-// the colour tokens in tokens.css.
+// the colour tokens in tokens.css that have their own value (aliases such as focus, heute and data are left out).
 
 export const COLOR_TOKENS = [
   "bg",
@@ -15,6 +15,17 @@ export const COLOR_TOKENS = [
   "hl",
   "hl-ink",
   "hl-soft",
+  "brand",
+  "brand-soft",
+  "on-brand",
+  "kurs",
+  "kurs-soft",
+  "ueben",
+  "ueben-soft",
+  "medien",
+  "medien-soft",
+  "sprechen",
+  "sprechen-soft",
   "ok",
   "ok-soft",
   "on-ok",
@@ -27,7 +38,6 @@ export const COLOR_TOKENS = [
   "die-ink",
   "das",
   "das-ink",
-  "focus",
   "scrim",
   "shadow",
 ] as const;
