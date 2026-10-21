@@ -15,3 +15,4 @@ export * from "./progress.js";
 export * from "./engine.js";
 export * from "./legacy-import/index.js";
 export * from "./player.js";
+export * from "./course.js";
