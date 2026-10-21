@@ -15,6 +15,7 @@ import {
   SessionLayout,
   Sheet,
   SkeletonText,
+  type StepResult,
   cx,
   showToast,
   useAppChrome,
@@ -102,6 +103,8 @@ function Session_({
   const isKasus = topic?.special === "kasus";
   const speakable = kind === "topic" && !!topic && !topic.special;
   const [run, setRun] = useState<Run | null>(null);
+  /** Right or wrong for each answer of the current round, in order (the header's step progress). */
+  const [results, setResults] = useState<StepResult[]>([]);
   const [ruleOpen, setRuleOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [footer, setFooter] = useState<HTMLDivElement | null>(null);
@@ -144,6 +147,7 @@ function Session_({
     );
     const step = engine.selectNext(session, state, rng, clock) as Step<unknown>;
     setRun({ session: step.session, step, rng, key: 0 });
+    setResults([]);
     save(step, null);
     if (kind !== "review") void practice.setLast({ topicId, sub: sub ?? undefined, from: search.von });
   }, [practice, topicId, sub, search.von]);
@@ -163,6 +167,9 @@ function Session_({
     const engine = practice.engine();
     const clock = clockAt(Date.now());
     const a = engine.answer(run.step.session, run.step.state as never, pick, input, clock);
+    const okBefore = run.step.session.round?.ok ?? 0;
+    const okAfter = a.session.round?.ok ?? okBefore;
+    if (a.session.round) setResults((r) => [...r, okAfter > okBefore ? "ok" : "wrong"]);
     const step = engine.selectNext(a.session, a.state, run.rng, clock) as Step<unknown>;
     setRun({ ...run, session: step.session, step, key: run.key + 1 });
     save(step, a.event);
@@ -174,6 +181,7 @@ function Session_({
     const engine = practice.engine();
     const clock = clockAt(Date.now());
     const session = engine.nextRound(run.session, practice.state(), clock);
+    setResults([]);
     redraw(session);
   };
 
@@ -203,6 +211,9 @@ function Session_({
         value: run?.step.type === "item" ? Math.min(round.n, round.size) : round.size,
         max: round.size,
         label: t.progress(Math.min(round.n + (run?.step.type === "item" ? 1 : 0), round.size), round.size),
+        // the step strip only while its results match the engine's count (they always do within one visit)
+        ...(results.length === round.n ? { steps: results } : {}),
+        srLabel: t.progressSr(Math.min(round.n, round.size), round.size, round.ok),
       }
     : undefined;
 

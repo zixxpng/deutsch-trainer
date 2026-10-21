@@ -53,6 +53,7 @@ export const uiStrings = {
   /** Read after "Deutsch-Trainer" on the brand link. */
   brandHomeSuffix: ", zu Heute",
   profile: "Profil",
+  inProgress: "Entsteht gerade",
   dailyGoal: "Tagesziel",
   goalValue: (done: number, target: number) => `${done} von ${target} Minuten`,
   streak: (days: number) => (days === 1 ? "1 Tag in Folge" : `${days} Tage in Folge`),

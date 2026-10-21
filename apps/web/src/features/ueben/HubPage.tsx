@@ -2,13 +2,13 @@
 // every topic by category with its mastery.
 
 import { clockAt, masteryLabel, weakTopics } from "@dt/engine/light";
-import { Button, EmptyState, ListPage, SegmentedControl, SkeletonText, cx } from "@dt/ui";
+import { Button, EmptyState, ListPage, Meter, SegmentedControl, SkeletonText, cx } from "@dt/ui";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link as AriaLink } from "react-aria-components";
 import type { HubTier, Practice, TopicEntry } from "./data/practice.js";
 import { usePractice } from "./data/usePractice.js";
-import { TopicLevel, tierName } from "./labels.js";
+import { tierName } from "./labels.js";
 import { t } from "./strings.js";
 
 type Filter = "all" | HubTier;
@@ -36,16 +36,32 @@ export function HubPage() {
   );
 }
 
-/** A large link with a title and a line under it (legacy `mixbtn`). */
-function ActionLink({ href, title, sub, primary }: { href: string; title: string; sub: string; primary?: boolean }) {
+/** A start block: the primary one in ink (Gemischt), the others on the surface; a figure when there is one. */
+function ActionLink({
+  href,
+  title,
+  sub,
+  figure,
+  primary,
+  className,
+}: {
+  href: string;
+  title: string;
+  sub: string;
+  figure?: ReactNode;
+  primary?: boolean;
+  className?: string;
+}) {
   return (
     <AriaLink
       href={href}
       className={cx(
-        "flex min-h-touch items-center gap-3 rounded-lg px-4 py-3.5 transition-colors duration-fast data-focus-visible:outline-2 data-focus-visible:outline-focus data-focus-visible:outline-offset-2",
+        "flex min-h-touch items-center gap-3 rounded-lg px-5 py-4 transition-colors duration-fast data-focus-visible:outline-2 data-focus-visible:outline-focus data-focus-visible:outline-offset-2",
         primary ? "bg-ink text-on-ink data-hovered:bg-ink/85" : "bg-surface text-ink data-hovered:bg-surface-2",
+        className,
       )}
     >
+      {figure}
       <span className="flex min-w-0 flex-1 flex-col">
         <strong className="font-semibold">{title}</strong>
         <span className={cx("text-sm", primary ? "opacity-85" : "text-ink-2")}>{sub}</span>
@@ -55,44 +71,63 @@ function ActionLink({ href, title, sub, primary }: { href: string; title: string
   );
 }
 
+/** Mastery as data: a thin ink meter at its true ratio and the percent in tabular figures; "neu" before 5 answers. */
 function Mastery({ practice, topicId }: { practice: Practice; topicId: string }) {
   const engine = practice.engine();
   const m = masteryLabel(practice.state(), engine.topics, topicId);
-  if (m.isNew) return <span className="text-ink-2 text-sm">{t.isNew}</span>;
   const n = practice.state().ratings[topicId]?.n ?? 0;
   return (
-    <span className="flex items-center gap-2 text-sm" title={t.masteryLong(m.percent, n)}>
-      <span aria-hidden="true" className="block h-1.5 w-12 overflow-hidden rounded-full bg-surface-3">
-        <span className="block h-full rounded-full bg-ink" style={{ width: `${m.percent}%` }} />
+    <span
+      className="flex w-20 shrink-0 flex-col items-end gap-1.5"
+      title={m.isNew ? undefined : t.masteryLong(m.percent, n)}
+    >
+      <span className={cx("text-sm tabular-nums", m.isNew ? "text-ink-2" : "font-semibold text-ink")}>
+        {!m.isNew && <span className="sr-only">Sicherheit </span>}
+        {m.isNew ? t.isNew : t.masteryShort(m.percent)}
       </span>
-      <span>
-        <span className="sr-only">Sicherheit </span>
-        {t.masteryShort(m.percent)}
-      </span>
+      {!m.isNew && <Meter value={m.percent} className="w-full" />}
     </span>
   );
 }
 
-function TopicTile({ topic, practice }: { topic: TopicEntry; practice: Practice }) {
+function TopicRow({ topic, practice }: { topic: TopicEntry; practice: Practice }) {
   return (
     <li className="min-w-0">
       <AriaLink
         href={`/ueben/${topic.id}`}
-        className="flex h-full min-h-touch flex-col gap-1 rounded-lg bg-surface p-4 transition-colors duration-fast data-hovered:bg-surface-2 data-pressed:bg-surface-3 data-focus-visible:outline-2 data-focus-visible:outline-focus data-focus-visible:outline-offset-2"
+        className="flex min-h-16 items-center gap-4 rounded-md px-3 py-2.5 transition-colors duration-fast data-hovered:bg-surface-2 data-pressed:bg-surface-3 data-focus-visible:outline-2 data-focus-visible:outline-focus data-focus-visible:outline-offset-2"
       >
-        <span className="font-semibold leading-snug">{topic.title}</span>
-        <span className="text-ink-2 text-sm">{topic.subtitle}</span>
-        <span className="mt-auto flex items-center justify-between gap-2 pt-2">
-          <TopicLevel topic={topic} />
-          <Mastery practice={practice} topicId={topic.id} />
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="font-semibold leading-snug">{topic.title}</span>
+          <span className="line-clamp-2 text-ink-2 text-sm">
+            <span className="sr-only">Niveau </span>
+            {topic.basis ? tierName("G") : topic.level} · {topic.subtitle}
+          </span>
         </span>
+        <Mastery practice={practice} topicId={topic.id} />
       </AriaLink>
     </li>
   );
 }
 
-function TopicGrid({ children }: { children: ReactNode }) {
-  return <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">{children}</ul>;
+/** Topic rows on one panel; two columns from 1024 px when there are at least two rows (no orphan half). */
+function TopicList({ children, count }: { children: ReactNode; count: number }) {
+  return (
+    <ul className={cx("grid grid-cols-1 gap-x-4 rounded-lg bg-surface p-2", count > 1 && "lg:grid-cols-2")}>
+      {children}
+    </ul>
+  );
+}
+
+function SectionHead({ id, title, sub }: { id: string; title: string; sub: string }) {
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <h2 id={id} className="type-heading">
+        {title}
+      </h2>
+      <span className="text-ink-2 text-sm">{sub}</span>
+    </div>
+  );
 }
 
 function Hub({ practice }: { practice: Practice }) {
@@ -104,11 +139,12 @@ function Hub({ practice }: { practice: Practice }) {
   const levelName = tier ? tierName(tier) : "";
   const due = engine.dueCount(state, clockAt(Date.now()));
   const weak = weakTopics(state, engine.topics).map((id) => practice.topic(id) as TopicEntry);
+  const practised = (ts: readonly TopicEntry[]) => ts.filter((x) => (state.ratings[x.id]?.n ?? 0) > 0).length;
 
   return (
     <ListPage
       title={t.hubTitle}
-      lead={t.hubLead(visible.length, levelName)}
+      lead={t.hubLead(visible.length, levelName, practised(visible))}
       width="wide"
       toolbar={
         <SegmentedControl
@@ -120,21 +156,42 @@ function Hub({ practice }: { practice: Practice }) {
       }
     >
       {!practice.storage.persistent && <output className="block rounded-md bg-hl-soft p-3 text-sm">{t.notKept}</output>}
-      <div className="grid gap-3 md:grid-cols-3">
-        <ActionLink primary href="/ueben/mix" title={t.mixTitle(levelName)} sub={t.mixSub(levelName)} />
-        {due > 0 && <ActionLink href="/ueben/review" title={t.review} sub={t.reviewSub(due)} />}
-        <ActionLink href="/pruefung" title={t.exam} sub={t.examSub} />
+      <div className="grid gap-4 md:grid-cols-12">
+        <ActionLink
+          primary
+          href="/ueben/mix"
+          title={t.mixTitle(levelName)}
+          sub={t.mixSub(levelName)}
+          className="md:col-span-6"
+        />
+        {due > 0 && (
+          <ActionLink
+            href="/ueben/review"
+            title={t.review}
+            sub={t.reviewSub(due)}
+            figure={
+              <span aria-hidden="true" className="type-figure-sm">
+                {due}
+              </span>
+            }
+            className="md:col-span-3"
+          />
+        )}
+        <ActionLink
+          href="/pruefung"
+          title={t.exam}
+          sub={t.examSub}
+          className={due > 0 ? "md:col-span-3" : "md:col-span-6"}
+        />
       </div>
       {weak.length > 0 && (
         <section aria-labelledby="hub-weak" className="flex flex-col gap-3">
-          <h2 id="hub-weak" className="type-heading">
-            {t.weak} <small className="font-normal text-base text-ink-2">{t.weakSub}</small>
-          </h2>
-          <TopicGrid>
+          <SectionHead id="hub-weak" title={t.weak} sub={t.weakSub} />
+          <TopicList count={weak.length}>
             {weak.map((topic) => (
-              <TopicTile key={topic.id} topic={topic} practice={practice} />
+              <TopicRow key={topic.id} topic={topic} practice={practice} />
             ))}
-          </TopicGrid>
+          </TopicList>
         </section>
       )}
       {practice.categories.map((c) => {
@@ -142,14 +199,12 @@ function Hub({ practice }: { practice: Practice }) {
         if (!ts.length) return null;
         return (
           <section key={c.id} aria-labelledby={`hub-${c.id}`} className="flex flex-col gap-3">
-            <h2 id={`hub-${c.id}`} className="type-heading">
-              {c.title} <small className="font-normal text-base text-ink-2">{t.topicsCount(ts.length)}</small>
-            </h2>
-            <TopicGrid>
+            <SectionHead id={`hub-${c.id}`} title={c.title} sub={t.categorySummary(ts.length, practised(ts))} />
+            <TopicList count={ts.length}>
               {ts.map((topic) => (
-                <TopicTile key={topic.id} topic={topic} practice={practice} />
+                <TopicRow key={topic.id} topic={topic} practice={practice} />
               ))}
-            </TopicGrid>
+            </TopicList>
           </section>
         );
       })}

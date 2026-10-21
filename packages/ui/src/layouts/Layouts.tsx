@@ -4,7 +4,7 @@
 import { ChevronLeft, X } from "lucide-react";
 import { type HTMLAttributes, type ReactNode, useEffect } from "react";
 import { Button, IconButton } from "../components/Button.js";
-import { ProgressBar } from "../components/Progress.js";
+import { ProgressBar, StepProgress, type StepResult } from "../components/Progress.js";
 import { cx } from "../lib/cx.js";
 import { useAppChrome } from "../shell/chrome.js";
 import { uiStrings } from "../strings.js";
@@ -183,8 +183,11 @@ export function ReaderLayout({
 export interface SessionLayoutProps {
   /** What the session is ("Konjunktiv II", "Beim Bürgeramt"); the page heading. */
   title: ReactNode;
-  /** Round progress in the header, e.g. `{ value: 3, max: 10, label: "3 von 10" }`. */
-  progress?: { value: number; max: number; label?: string };
+  /**
+   * Round progress in the header, e.g. `{ value: 3, max: 10, label: "3 von 10" }`. With `steps` (the results so far)
+   * it shows one segment per step (StepProgress) instead of a bar; `srLabel` is then its spoken value.
+   */
+  progress?: { value: number; max: number; label?: string; steps?: readonly StepResult[]; srLabel?: string };
   /** Leaves the session. Without it, "Beenden" goes back (AppChrome.goBack) or to `exitHref`. */
   onExit?: () => void;
   exitHref?: string;
@@ -231,7 +234,7 @@ export function SessionLayout({
           <IconButton label={exitLabel} icon={<X />} onPress={exit} tooltip={false} />
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <H className="truncate font-semibold text-base leading-snug">{title}</H>
-            {progress && (
+            {progress && !progress.steps && (
               <ProgressBar
                 aria-label={uiStrings.sessionProgress}
                 value={progress.value}
@@ -242,12 +245,30 @@ export function SessionLayout({
             )}
           </div>
           {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}
-          {progress?.label && (
+          {progress?.label && !progress.steps && (
             <span aria-hidden="true" className="shrink-0 font-semibold text-ink-2 text-sm">
               {progress.label}
             </span>
           )}
         </div>
+        {progress?.steps && (
+          // The round as one segment per step, on its own row so every step is wide enough to read at 360 px.
+          <div className="mx-auto flex max-w-page items-center gap-3 px-gutter pb-2.5">
+            <StepProgress
+              aria-label={uiStrings.sessionProgress}
+              total={progress.max}
+              results={progress.steps}
+              showCurrent={progress.value < progress.max}
+              {...(progress.srLabel || progress.label ? { valueLabel: progress.srLabel ?? progress.label } : {})}
+              className="flex-1"
+            />
+            {progress.label && (
+              <span aria-hidden="true" className="shrink-0 font-semibold text-ink-2 text-sm tabular-nums">
+                {progress.label}
+              </span>
+            )}
+          </div>
+        )}
       </header>
       <div className="mx-auto flex w-full max-w-page flex-1 flex-col gap-4 px-gutter py-6">{children}</div>
       {footer && (

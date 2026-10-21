@@ -42,6 +42,9 @@ export const TEXT_STYLES = [
   "type-body",
   "type-small",
   "type-label",
+  "type-meta",
+  "type-figure",
+  "type-figure-sm",
   "type-sentence",
   "type-reading",
 ] as const;

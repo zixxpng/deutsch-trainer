@@ -63,26 +63,39 @@
       sans-serif;
     --font-serif: "Literata", "Iowan Old Style", Charter, Georgia, serif;
 
-    /* Fluid scale: minimum at a 360 px viewport, maximum at 1280 px; rem-based so browser and app font size scale it. */
+    /*
+     * Fluid scale: minimum at a 360 px viewport, maximum at 1280 px; rem-based so browser and app font size scale it.
+     * Every step carries its own leading and tracking (design v2): small text opens up a little (Atkinson's counters
+     * stay clear at 13-15 px), large text tightens and its leading closes, so headings and figures read as one shape.
+     */
     --text-xs: 0.8125rem;
     --text-xs--line-height: 1.4;
+    --text-xs--letter-spacing: 0.01em;
     --text-sm: clamp(0.875rem, 0.8505rem + 0.109vw, 0.9375rem);
     --text-sm--line-height: 1.45;
+    --text-sm--letter-spacing: 0.005em;
     --text-base: clamp(1rem, 0.9755rem + 0.109vw, 1.0625rem);
     --text-base--line-height: 1.55;
+    --text-base--letter-spacing: 0em;
     --text-lg: clamp(1.125rem, 1.1005rem + 0.109vw, 1.1875rem);
-    --text-lg--line-height: 1.5;
+    --text-lg--line-height: 1.45;
+    --text-lg--letter-spacing: -0.005em;
     --text-xl: clamp(1.25rem, 1.2011rem + 0.217vw, 1.375rem);
     --text-xl--line-height: 1.3;
+    --text-xl--letter-spacing: -0.01em;
     --text-2xl: clamp(1.375rem, 1.2772rem + 0.435vw, 1.625rem);
-    --text-2xl--line-height: 1.25;
+    --text-2xl--line-height: 1.2;
+    --text-2xl--letter-spacing: -0.015em;
     --text-3xl: clamp(1.625rem, 1.4783rem + 0.652vw, 2rem);
-    --text-3xl--line-height: 1.15;
+    --text-3xl--line-height: 1.1;
+    --text-3xl--letter-spacing: -0.02em;
     --text-4xl: clamp(1.875rem, 1.6304rem + 1.087vw, 2.5rem);
-    --text-4xl--line-height: 1.1;
+    --text-4xl--line-height: 1.05;
+    --text-4xl--letter-spacing: -0.025em;
     /* German example sentence in an exercise (serif). */
     --text-sentence: clamp(1.3125rem, 1.2391rem + 0.326vw, 1.5rem);
-    --text-sentence--line-height: 1.5;
+    --text-sentence--line-height: 1.45;
+    --text-sentence--letter-spacing: -0.005em;
 
     --font-weight-normal: 400;
     --font-weight-medium: 500;
@@ -484,43 +497,69 @@
   font-size: var(--text-4xl);
   line-height: var(--text-4xl--line-height);
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-tighter);
+  letter-spacing: var(--text-4xl--letter-spacing);
 }
 @utility type-title {
   font-size: var(--text-3xl);
   line-height: var(--text-3xl--line-height);
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-tighter);
+  letter-spacing: var(--text-3xl--letter-spacing);
 }
 @utility type-heading {
   font-size: var(--text-xl);
   line-height: var(--text-xl--line-height);
   font-weight: var(--font-weight-bold);
-  letter-spacing: var(--tracking-tight);
+  letter-spacing: var(--text-xl--letter-spacing);
 }
 @utility type-subheading {
   font-size: var(--text-base);
   line-height: var(--leading-snug);
   font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-base--letter-spacing);
 }
 @utility type-body {
   font-size: var(--text-base);
   line-height: var(--text-base--line-height);
+  letter-spacing: var(--text-base--letter-spacing);
 }
 @utility type-small {
   font-size: var(--text-sm);
   line-height: var(--text-sm--line-height);
+  letter-spacing: var(--text-sm--letter-spacing);
 }
 @utility type-label {
   font-size: var(--text-sm);
   line-height: var(--leading-snug);
   font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--text-sm--letter-spacing);
+}
+/* Small grey-able context under a figure or a row title (date, count, level): never uppercase, never tracked wide. */
+@utility type-meta {
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  letter-spacing: var(--text-xs--letter-spacing);
+}
+/* The answer figure of a screen (due reviews, today's tasks): large, regular weight, tabular so it never jitters. */
+@utility type-figure {
+  font-size: var(--text-4xl);
+  line-height: 1;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--text-4xl--letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+/* A sibling figure beside it (accuracy, streak): about two thirds of the lead, same weight and figures. */
+@utility type-figure-sm {
+  font-size: var(--text-2xl);
+  line-height: 1.1;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--text-2xl--letter-spacing);
+  font-variant-numeric: tabular-nums;
 }
 @utility type-sentence {
   font-family: var(--font-serif);
   font-size: var(--text-sentence);
   line-height: var(--text-sentence--line-height);
-  letter-spacing: -0.005em;
+  letter-spacing: var(--text-sentence--letter-spacing);
 }
 @utility type-reading {
   font-family: var(--font-serif);

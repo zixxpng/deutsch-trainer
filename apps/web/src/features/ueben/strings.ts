@@ -3,19 +3,22 @@
 
 export const t = {
   hubTitle: "Üben",
-  hubLead: (n: number, level: string) =>
-    `${n} Themen${level ? ` auf Niveau ${level}` : ""}. Jede Übung passt sich an: Was du sicher kannst, wird schwerer, vom Auswählen über das Selbstschreiben bis zum ganzen Satz.`,
+  hubLead: (n: number, level: string, practised: number) =>
+    `${n} Themen${level ? ` auf Niveau ${level}` : ""}, ${practised} davon geübt`,
+  hubWhy: "Jede Übung passt sich an: Was du sicher kannst, wird schwerer.",
   mix: "Gemischt üben",
-  mixSub: (level: string) => `Aufgaben aus allen ${level ? `${level}-` : ""}Themen, unsichere öfter`,
+  mixSub: (level: string) => `Alle ${level ? `${level}-` : ""}Themen, unsichere öfter`,
   review: "Wiederholen",
   reviewSub: (n: number) => `${n} ${n === 1 ? "Aufgabe" : "Aufgaben"} fällig`,
   exam: "Prüfung simulieren",
-  examSub: "ohne Hilfe, mit Auswertung",
+  examSub: "Ohne Hilfe, mit Auswertung",
   weak: "Jetzt dran",
-  weakSub: "deine schwächsten Themen",
+  weakSub: "Deine schwächsten Themen",
   levelFilter: "Niveau filtern",
   levels: { all: "Alle", G: "Basis", B2: "B2", C1: "C1" },
   topicsCount: (n: number) => (n === 1 ? "1 Thema" : `${n} Themen`),
+  categorySummary: (n: number, practised: number) =>
+    `${n === 1 ? "1 Thema" : `${n} Themen`}${practised ? `, ${practised} geübt` : ""}`,
   isNew: "neu",
   masteryShort: (p: number) => `${p} %`,
   masteryLong: (p: number, n: number) => `Sicherheit ${p} % nach ${n} Aufgaben`,
@@ -32,6 +35,7 @@ export const t = {
   mixTitle: (level: string) => `Gemischt üben${level ? ` · ${level}` : ""}`,
   reviewTitle: "Wiederholen",
   progress: (n: number, size: number) => `${n} von ${size}`,
+  progressSr: (done: number, size: number, ok: number) => `${done} von ${size} beantwortet, ${ok} richtig`,
   ruleButton: "Regel",
   ruleTitle: "Die Regel",
   ruleLink: "Ganze Regel mit Tabellen",

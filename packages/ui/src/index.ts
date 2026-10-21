@@ -4,13 +4,35 @@
 
 export { AudioPlayerBar, type AudioPlayerBarProps } from "./components/AudioPlayerBar.js";
 export { type Article, ArticleTag, LevelBadge, type LevelBadgeProps } from "./components/Badges.js";
-export { Button, type ButtonProps, type ButtonVariant, IconButton, type IconButtonProps } from "./components/Button.js";
+export {
+  Button,
+  ButtonLink,
+  type ButtonLinkProps,
+  type ButtonProps,
+  type ButtonVariant,
+  IconButton,
+  type IconButtonProps,
+} from "./components/Button.js";
 export { Card, type CardProps, type CardTone } from "./components/Card.js";
 export { Bars, type BarsProps, type Datum, Sparkline, type SparklineProps } from "./components/Charts.js";
 export { ChatBubble, type ChatBubbleProps, ChatLog } from "./components/Chat.js";
 export { Chip, ChipGroup } from "./components/Chip.js";
 export { Dialog, DialogTrigger, type OverlayProps } from "./components/Dialog.js";
-export { EmptyState, type EmptyStateProps } from "./components/EmptyState.js";
+export {
+  EmptyState,
+  type EmptyStateProps,
+  InProgressState,
+  type InProgressStateProps,
+} from "./components/EmptyState.js";
+export {
+  Figure,
+  type FigureProps,
+  Meter,
+  type MeterProps,
+  type WeekDay,
+  WeekStrip,
+  type WeekStripProps,
+} from "./components/DataMarks.js";
 export {
   type AnswerStatus,
   ChoiceGroup,
@@ -47,6 +69,9 @@ export {
   ProgressRing,
   type ProgressRingProps,
   type ProgressTone,
+  StepProgress,
+  type StepProgressProps,
+  type StepResult,
 } from "./components/Progress.js";
 export { Section, type SectionProps } from "./components/Section.js";
 export {

@@ -46,6 +46,59 @@ export function ProgressBar({ label, showValue = true, tone = "ink", className, 
   );
 }
 
+export type StepResult = "ok" | "wrong";
+
+export interface StepProgressProps extends Omit<AriaProgressBarProps, "children" | "className" | "isIndeterminate"> {
+  /** Steps in the round (10 in an exercise round). */
+  total: number;
+  /** Results of the steps done so far, in order; the next step is the current one. */
+  results: readonly StepResult[];
+  /** Mark the step after the results as current (false once the round is over). */
+  showCurrent?: boolean;
+  className?: string;
+}
+
+/**
+ * Progress through a round as one segment per step: right answers filled, wrong ones hollow (shape, not only
+ * colour, tells them apart), the current step under the highlighter, the rest on the track. A progressbar for
+ * assistive technology; pass the counts in words as `valueLabel` ("3 von 10, 2 richtig").
+ */
+export function StepProgress({ total, results, showCurrent = true, className, ...props }: StepProgressProps) {
+  const done = Math.min(results.length, total);
+  return (
+    <AriaProgressBar
+      {...props}
+      value={done}
+      minValue={0}
+      maxValue={Math.max(1, total)}
+      className={cx("grid w-full gap-1", className)}
+      style={{ gridTemplateColumns: `repeat(${Math.max(1, total)}, minmax(0, 1fr))` }}
+    >
+      {Array.from({ length: total }, (_, i) => {
+        const r = results[i];
+        const current = showCurrent && i === done;
+        return (
+          <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: steps are positions
+            key={i}
+            aria-hidden="true"
+            className={cx(
+              "block h-1.5 rounded-full",
+              r === "ok"
+                ? "bg-ok"
+                : r === "wrong"
+                  ? "bg-transparent ring-[1.5px] ring-bad ring-inset"
+                  : current
+                    ? "bg-hl"
+                    : "bg-surface-3",
+            )}
+          />
+        );
+      })}
+    </AriaProgressBar>
+  );
+}
+
 export interface ProgressRingProps extends Omit<AriaProgressBarProps, "children" | "className" | "isIndeterminate"> {
   /** Accessible name; a ring has no visible label. */
   "aria-label": string;

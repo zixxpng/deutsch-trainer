@@ -117,17 +117,21 @@ Families: `font-sans` (Atkinson Hyperlegible Next, UI) and `font-serif` (Literat
 
 The scale is fluid: the size grows linearly from a 360 px to a 1280 px viewport, inside `rem` bounds.
 
-| Token | 360 px | 1280 px | Line height |
-| --- | --- | --- | --- |
-| `text-xs` | 13 px | 13 px | 1.4 |
-| `text-sm` | 14 px | 15 px | 1.45 |
-| `text-base` | 16 px | 17 px | 1.55 |
-| `text-lg` | 18 px | 19 px | 1.5 |
-| `text-xl` | 20 px | 22 px | 1.3 |
-| `text-2xl` | 22 px | 26 px | 1.25 |
-| `text-3xl` | 26 px | 32 px | 1.15 |
-| `text-4xl` | 30 px | 40 px | 1.1 |
-| `text-sentence` | 21 px | 24 px | 1.5 |
+| Token | 360 px | 1280 px | Line height | Tracking |
+| --- | --- | --- | --- | --- |
+| `text-xs` | 13 px | 13 px | 1.4 | +0.01em |
+| `text-sm` | 14 px | 15 px | 1.45 | +0.005em |
+| `text-base` | 16 px | 17 px | 1.55 | 0 |
+| `text-lg` | 18 px | 19 px | 1.45 | -0.005em |
+| `text-xl` | 20 px | 22 px | 1.3 | -0.01em |
+| `text-2xl` | 22 px | 26 px | 1.2 | -0.015em |
+| `text-3xl` | 26 px | 32 px | 1.1 | -0.02em |
+| `text-4xl` | 30 px | 40 px | 1.05 | -0.025em |
+| `text-sentence` | 21 px | 24 px | 1.45 | -0.005em |
+
+Design v2: every step carries its own leading and tracking (`--text-*--letter-spacing`), so `text-2xl` alone sets
+size, leading and tracking. Small text opens up slightly, large text tightens and closes its leading. The comfort
+setting "Mehr Abstand zwischen Buchstaben" still overrides all of it.
 
 Weights `font-normal` 400, `font-medium` 500, `font-semibold` 600, `font-bold` 700. Tracking `tracking-tighter`
 (-0.02em), `tracking-tight` (-0.01em). Leading `leading-none`, `-tight` 1.15, `-snug` 1.3, `-normal` 1.55, `-relaxed` 1.7.
@@ -141,7 +145,10 @@ Text styles set size, weight, leading and tracking together; prefer them over lo
 | `type-heading` | section heading (h2) |
 | `type-subheading` | card or group heading (h3) |
 | `type-body`, `type-small` | running text, secondary text |
-| `type-label` | form labels, compact buttons |
+| `type-label` | form labels, compact buttons, row titles |
+| `type-meta` | small context under a figure or a row (13 px, never uppercase) |
+| `type-figure` | the screen's answer figure (due reviews): 30-40 px, medium weight, tabular digits |
+| `type-figure-sm` | sibling figures beside it (accuracy, streak): 22-26 px, same weight and digits |
 | `type-sentence` | a German sentence in an exercise (serif) |
 | `type-reading` | German reading text (serif, 1.7 leading); combine with `max-w-reader` |
 
@@ -233,10 +240,10 @@ and styled only with the tokens. Features compose these; when two features need 
 
 | Group | Components | Notes |
 | --- | --- | --- |
-| Actions | `Button` (primary, secondary, raised, ghost, danger; md 44 px, lg 50 px; `isPending`), `IconButton`, `Link`, `SegmentedControl`, `Toggle`, `Chip`, `ChipGroup` | `IconButton` needs `label` (name + tooltip). `raised` is the secondary action on tinted panels. `Toggle` is a switch. `SegmentedControl` is a radio group. |
+| Actions | `Button` (primary, secondary, raised, ghost, danger; md 44 px, lg 50 px; `isPending`), `ButtonLink` (a link styled as a Button, for "Wiederholung starten"), `IconButton`, `Link`, `SegmentedControl`, `Toggle`, `Chip`, `ChipGroup` | `IconButton` needs `label` (name + tooltip). `raised` is the secondary action on tinted panels. `Toggle` is a switch. `SegmentedControl` is a radio group. |
 | Layout | `Card` (surface, inset, highlight), `List` + `ListItem` (static, `href`, `onPress`), `Section` | `Section` is a region named by its h2/h3. |
 | Overlays | `Dialog`, `Sheet`, `DialogTrigger`, `Popover`, `Tooltip` + `TooltipTrigger`, `ToastRegion` + `showToast` | `Sheet` is a bottom drawer below 768 px and a side panel above. Toasts: the shell mounts one `ToastRegion` (task 1.3); `showToast({ title, description, tone })` from anywhere. |
-| Data | `Tabs`/`TabList`/`Tab`/`TabPanel`, `ProgressBar`, `ProgressRing`, `LevelBadge`, `ArticleTag`, `StatTile`, `Bars`, `Sparkline`, `EmptyState`, `Skeleton`, `SkeletonText`, `Loading` | Charts: one series, thin marks, hover and keyboard tooltip, a hidden table with every value. |
+| Data | `Tabs`/`TabList`/`Tab`/`TabPanel`, `ProgressBar`, `ProgressRing`, `StepProgress`, `LevelBadge`, `ArticleTag`, `StatTile`, `Bars`, `Sparkline`, `Figure`, `Meter`, `WeekStrip`, `EmptyState`, `InProgressState`, `Skeleton`, `SkeletonText`, `Loading` | Charts: one series, thin marks, hover and keyboard tooltip, a hidden table with every value. Design v2 data marks (`DataMarks.tsx`): `Figure` (value, grey unit, label; `missing` for a small grey dash), `Meter` (thin ink bar at the true ratio, no stub at zero), `WeekStrip` (days as columns, today in ink under the highlighter, values written above). `StepProgress`: one segment per step of a round, right filled, wrong hollow, current under the highlighter (`SessionLayout` uses it when `progress.steps` is set). `InProgressState`: the one honest state of a feature still being built (dashed slot, one sentence, the nearest thing that works); `PlaceholderPage` uses it. |
 | Input | `TextField` (`variant="answer"` for German answers), `TextArea` (word counter, `minWords`/`maxWords`), `UmlautBar`, `SearchField` | `UmlautBar` inserts at the caret of `targetRef` and fires the field's `onChange`; shift is one-shot. |
 | Learning | `ExerciseFrame`, `ExerciseSentence`, `Gap`, `ChoiceGroup` + `ChoiceOption`, `Tile` + `TileGroup`, `ChatLog` + `ChatBubble`, `Flashcard`, `AudioPlayerBar`, `WordPopover`, `FeedbackPanel` | Shells for later lanes: `AudioPlayerBar` (the caller owns playback), `WordPopover` (content from WS-12), `FeedbackPanel` (error list from WS-03). |
 

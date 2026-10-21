@@ -14,7 +14,11 @@ export interface OptionCard<K extends string> {
   isDisabled?: boolean;
 }
 
-/** One choice out of a few, as cards with a title and a description (a radio group: arrows move, one is chosen). */
+/**
+ * One choice out of a few (a radio group: arrows move, one is chosen), as compact rows on one panel: the title of
+ * every option, the description only for the chosen one (screen readers hear every description), and the tag
+ * ("Gerade aktiv") written out next to its title.
+ */
 export function OptionCards<K extends string>({
   label,
   options,
@@ -27,7 +31,12 @@ export function OptionCards<K extends string>({
   onChange: (value: K) => void;
 }) {
   return (
-    <RadioGroup value={value} onChange={(v) => onChange(v as K)} className="flex flex-col gap-2" aria-label={label}>
+    <RadioGroup
+      value={value}
+      onChange={(v) => onChange(v as K)}
+      className="flex flex-col gap-0.5 rounded-lg bg-surface p-1.5"
+      aria-label={label}
+    >
       <Label className="sr-only">{label}</Label>
       {options.map((o) => (
         <Radio
@@ -36,8 +45,8 @@ export function OptionCards<K extends string>({
           {...(o.isDisabled ? { isDisabled: true } : {})}
           className={({ isSelected, isFocusVisible, isHovered }) =>
             cx(
-              "flex min-h-touch cursor-pointer items-start gap-3 rounded-lg p-4 transition-colors duration-fast",
-              isSelected ? "bg-surface ring-2 ring-ink" : isHovered ? "bg-surface-2" : "bg-surface",
+              "flex min-h-touch cursor-pointer items-start gap-3 rounded-md px-3.5 py-3 transition-colors duration-fast",
+              isSelected ? "bg-surface-2" : isHovered ? "bg-surface-2" : "bg-surface",
               isFocusVisible && "outline-2 outline-focus outline-offset-2",
               "data-disabled:cursor-default data-disabled:opacity-40",
             )
@@ -54,12 +63,12 @@ export function OptionCards<K extends string>({
               >
                 {isSelected && <span className="size-2 rounded-full bg-on-ink" />}
               </span>
-              <span className="flex min-w-0 flex-col gap-0.5">
-                <span className="flex flex-wrap items-center gap-2 font-semibold">
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="flex flex-wrap items-center gap-2 font-semibold leading-snug">
                   {o.title}
                   {o.tag && <span className="rounded-xs bg-hl px-1.5 font-semibold text-hl-ink text-xs">{o.tag}</span>}
                 </span>
-                <span className="text-ink-2 text-sm">{o.description}</span>
+                <span className={isSelected ? "text-ink-2 text-sm" : "sr-only"}>{o.description}</span>
               </span>
             </>
           )}
