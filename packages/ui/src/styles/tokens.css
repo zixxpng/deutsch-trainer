@@ -161,9 +161,6 @@
     --animate-spin: spin 0.9s linear infinite;
     --animate-pulse: pulse 1.6s var(--ease-in-out) infinite;
     --animate-indeterminate: indeterminate 1.4s var(--ease-in-out) infinite;
-    /* Feedback micro-interactions (task 1.4): a short pop for a correct answer, a small sideways nudge for a wrong one. */
-    --animate-pop: pop var(--transition-duration-slow) var(--ease-out) both;
-    --animate-nudge: nudge var(--transition-duration-slow) var(--ease-in-out) both;
 
     @keyframes fade-in {
       from {
@@ -215,34 +212,6 @@
     @keyframes pulse {
       50% {
         opacity: 0.55;
-      }
-    }
-    @keyframes pop {
-      0% {
-        opacity: 0;
-        transform: scale(0.6);
-      }
-      60% {
-        opacity: 1;
-        transform: scale(1.12);
-      }
-      100% {
-        transform: scale(1);
-      }
-    }
-    @keyframes nudge {
-      0%,
-      100% {
-        transform: translateX(0);
-      }
-      20% {
-        transform: translateX(-6px);
-      }
-      45% {
-        transform: translateX(5px);
-      }
-      70% {
-        transform: translateX(-3px);
       }
     }
     @keyframes indeterminate {
@@ -526,38 +495,6 @@
   font-family: var(--font-serif);
   font-size: var(--text-lg);
   line-height: var(--leading-relaxed);
-}
-
-/*
- * List stagger (task 1.4): children rise in one after another, 30 ms apart (a quarter of duration-fast, so reduced
- * motion makes it 0), capped at the eighth child so long lists never wait. Components set it on first load only
- * (List `stagger`).
- */
-@utility stagger {
-  & > * {
-    animation: var(--animate-rise-in);
-  }
-  & > :nth-child(2) {
-    animation-delay: calc(var(--transition-duration-fast) * 0.25);
-  }
-  & > :nth-child(3) {
-    animation-delay: calc(var(--transition-duration-fast) * 0.5);
-  }
-  & > :nth-child(4) {
-    animation-delay: calc(var(--transition-duration-fast) * 0.75);
-  }
-  & > :nth-child(5) {
-    animation-delay: var(--transition-duration-fast);
-  }
-  & > :nth-child(6) {
-    animation-delay: calc(var(--transition-duration-fast) * 1.25);
-  }
-  & > :nth-child(7) {
-    animation-delay: calc(var(--transition-duration-fast) * 1.5);
-  }
-  & > :nth-child(n + 8) {
-    animation-delay: calc(var(--transition-duration-fast) * 1.75);
-  }
 }
 
 /* Visible focus for custom controls (React Aria sets data-focus-visible). */

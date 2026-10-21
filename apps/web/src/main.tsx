@@ -23,8 +23,7 @@ if (rootElement) {
   ReactDOM.createRoot(rootElement).render(
     <React.StrictMode>
       <QueryClientProvider client={queryClient}>
-        {/* Page transitions through the View Transitions API where it exists (see app/transitions.ts). */}
-        <RouterProvider router={router} defaultViewTransition />
+        <RouterProvider router={router} />
       </QueryClientProvider>
     </React.StrictMode>,
   );

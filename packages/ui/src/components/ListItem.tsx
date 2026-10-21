@@ -2,26 +2,10 @@ import { ChevronRight } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 import { Button, Link, type LinkProps } from "react-aria-components";
 import { cx } from "../lib/cx.js";
-import { useFirstLoadStagger } from "../motion/stagger.js";
 
 /** A list of rows on one surface; rows are separated by tone, not lines. */
-export interface ListProps extends HTMLAttributes<HTMLUListElement> {
-  /**
-   * Rows rise in one after another on first load (task 1.4). `true` staggers on this mount; a string key staggers
-   * only the first time a list with that key mounts in this visit, so coming back to the page shows it at once.
-   */
-  stagger?: boolean | string;
-}
-
-export function List({ className, stagger, ...props }: ListProps) {
-  const staggering = useFirstLoadStagger(stagger);
-  return (
-    <ul
-      {...props}
-      data-stagger={staggering || undefined}
-      className={cx("flex flex-col gap-1 rounded-lg bg-surface p-1", staggering && "stagger", className)}
-    />
-  );
+export function List({ className, ...props }: HTMLAttributes<HTMLUListElement>) {
+  return <ul {...props} className={cx("flex flex-col gap-1 rounded-lg bg-surface p-1", className)} />;
 }
 
 export interface ListItemProps {

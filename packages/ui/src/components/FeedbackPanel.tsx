@@ -27,19 +27,7 @@ export interface FeedbackPanelProps {
   children?: ReactNode;
   /** Slot for actions such as "Meine Antwort stimmt auch". */
   actions?: ReactNode;
-  /**
-   * The micro-interaction when the panel appears (task 1.4): a short pop of the check for a correct answer, a small
-   * sideways nudge for a wrong one, a plain rise for "fast richtig". It plays once on mount and never with reduced
-   * motion. Pass false when re-showing an earlier result (history, review).
-   */
-  animate?: boolean;
   className?: string;
-}
-
-/** Which feedback micro-interaction a verdict gets. */
-export function feedbackMotion(verdict: Verdict): "pop" | "nudge" | "rise" {
-  if (verdict === "correct" || verdict === "acceptable") return "pop";
-  return verdict === "wrong" ? "nudge" : "rise";
 }
 
 /**
@@ -54,28 +42,14 @@ export function FeedbackPanel({
   explanation,
   children,
   actions,
-  animate = true,
   className,
 }: FeedbackPanelProps) {
   const tone = TONE[verdict];
   const struck = verdict === "wrong" || verdict === "partial";
-  const motion = animate ? feedbackMotion(verdict) : undefined;
   return (
-    <div
-      data-feedback-motion={motion}
-      className={cx(
-        "flex flex-col gap-2.5 rounded-md p-4",
-        (motion === "pop" || motion === "rise") && "motion-safe:animate-rise-in",
-        motion === "nudge" && "motion-safe:animate-nudge",
-        tone.box,
-        className,
-      )}
-    >
+    <div className={cx("flex flex-col gap-2.5 rounded-md p-4 motion-safe:animate-rise-in", tone.box, className)}>
       <p className={cx("flex items-center gap-2 font-bold", tone.text)}>
-        <tone.Icon
-          aria-hidden="true"
-          className={cx("size-5 shrink-0", motion === "pop" && "motion-safe:animate-pop")}
-        />
+        <tone.Icon aria-hidden="true" className="size-5 shrink-0" />
         {title ?? uiStrings.verdict[verdict]}
       </p>
       {yourAnswer !== undefined && (

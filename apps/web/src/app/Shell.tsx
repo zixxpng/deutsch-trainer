@@ -41,7 +41,6 @@ import type { NavGroups } from "./nav.js";
 import { useOnline } from "./online.js";
 import type { SearchSource } from "./search.js";
 import { useDailyStatus } from "./status.js";
-import { prefersReducedMotion, usePageTransitions } from "./transitions.js";
 import { DESKTOP_QUERY, useMediaQuery } from "./useMediaQuery.js";
 
 /** Loaded on the first search, so React Aria's autocomplete stays out of the initial bundle. */
@@ -61,6 +60,13 @@ function toItem(entry: ShellEntry, current: ShellNavItem["current"]): ShellNavIt
 const isApple = () =>
   typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
 
+function prefersReducedMotion(): boolean {
+  return (
+    document.documentElement.dataset.motion === "reduce" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
 export interface ShellProps {
   nav: NavGroups;
   search: readonly SearchSource[];
@@ -76,7 +82,6 @@ export function Shell({ nav, search, children }: ShellProps) {
   const status = useDailyStatus();
   const online = useOnline();
   useRouteFocus();
-  usePageTransitions();
   // Catch the one-time install event early; the Profil screen (WS-09) offers it with useInstallPrompt().
   useEffect(() => {
     installStore();
