@@ -4,7 +4,7 @@
 // and the pages say that progress is not kept.
 
 import type { LearningEvent } from "@dt/core";
-import { buildTarget } from "../../../target.js";
+import { getPlatform } from "../../../platform/platform.js";
 
 export interface PracticeStorage {
   /** False when nothing survives a reload (IndexedDB unavailable). */
@@ -42,9 +42,8 @@ let storage: Promise<PracticeStorage> | null = null;
 export function practiceStorage(): Promise<PracticeStorage> {
   storage ??= (async () => {
     try {
-      const { createWebPlatform } = await import("@dt/platform");
-      const platform = await createWebPlatform({ target: buildTarget });
-      const { store } = platform;
+      // The app's one platform connection (WS-09), shared with Profil, backup and restore.
+      const { store } = await getPlatform();
       return {
         persistent: true,
         append: (e) => store.append(e),

@@ -13,6 +13,7 @@ import {
 import { Button, Dialog, ListPage, Section, SegmentedControl, TextArea, TextField, Toggle, showToast } from "@dt/ui";
 import { FileUp, HardDrive, Trash2 } from "lucide-react";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { comfortStore } from "../../app/ComfortSettings.js";
 import { usePlatform } from "../../platform/PlatformProvider.js";
 import type { WebPlatform } from "../../platform/platform.js";
 import { notifySettingsChanged } from "../../platform/settings.js";
@@ -262,6 +263,7 @@ function RestoreSection({ platform, onRestored }: { platform: WebPlatform; onRes
       setMessage({ tone: "ok", title: D.restored, lines });
       setFile(null);
       notifySettingsChanged(null);
+      void comfortStore.load();
       onRestored();
     } catch (e) {
       setMessage({ tone: "bad", title: D.restoreFailed, lines: [isBackupError(e) ? e.message : D.restoreFailed] });
@@ -400,6 +402,7 @@ function DeleteSection({ platform, onDeleted }: { platform: WebPlatform; onDelet
     setBusy(true);
     try {
       await platform.deleteAllData();
+      await comfortStore.reset();
       try {
         sessionStorage.removeItem(PKCE_STORAGE_KEY);
       } catch {

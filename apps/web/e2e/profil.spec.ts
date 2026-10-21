@@ -96,7 +96,7 @@ test.describe("Profil", () => {
     await page.getByRole("toolbar", { name: "Ziele" }).getByRole("button", { name: "Beruf" }).click();
     await page.getByRole("radiogroup", { name: "Minuten pro Tag" }).getByRole("radio", { name: "20" }).click();
     await page.getByRole("toolbar", { name: "Interessen" }).getByRole("button", { name: "Technik" }).click();
-    await expect(page.locator('[data-slot="comfort-settings"]')).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Darstellung" })).toBeVisible();
 
     await page.reload();
     await expect(page.getByRole("radiogroup", { name: "Niveau" }).getByRole("radio", { name: "B1" })).toBeChecked();
@@ -223,7 +223,10 @@ test.describe("Profil", () => {
     await expect(page.getByRole("radiogroup", { name: "Niveau" }).getByRole("radio", { checked: true })).toHaveCount(1);
   });
 
-  test("Alle Daten löschen needs a typed confirmation", async ({ page }) => {
+  test("Alle Daten löschen needs a typed confirmation and resets the comfort settings", async ({ page }) => {
+    await page.goto("/profil");
+    await page.getByRole("radiogroup", { name: "Farbschema" }).getByRole("radio", { name: "Dunkel" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await openData(page);
     await importLegacy(page);
     await page.getByRole("button", { name: "Alle Daten löschen" }).click();
@@ -237,6 +240,7 @@ test.describe("Profil", () => {
     expect(db.events).toEqual([]);
     expect(db.settings).toEqual([]);
     await expect(page.getByText("Du hast noch keine Sicherung gemacht.")).toBeVisible();
+    await expect(page.locator("html")).not.toHaveAttribute("data-theme");
   });
 });
 
