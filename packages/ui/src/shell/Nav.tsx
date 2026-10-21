@@ -44,7 +44,7 @@ export function TabBar({ items, onReselect, label = uiStrings.mainNav, className
       data-app-tabbar=""
       className={cx(
         "fixed inset-x-0 bottom-0 z-40 bg-surface shadow-[0_-1px_0_var(--color-line)]",
-        "pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]",
+        "pr-[max(0.5rem,env(safe-area-inset-right))] pb-[env(safe-area-inset-bottom)] pl-[max(0.5rem,env(safe-area-inset-left))]",
         className,
       )}
     >

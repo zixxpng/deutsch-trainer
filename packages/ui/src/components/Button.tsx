@@ -3,7 +3,10 @@ import type { ReactNode } from "react";
 import {
   Button as AriaButton,
   type ButtonProps as AriaButtonProps,
+  Link as AriaLink,
+  type LinkProps as AriaLinkProps,
   type ButtonRenderProps,
+  type LinkRenderProps,
   composeRenderProps,
 } from "react-aria-components";
 import { cx, withBase } from "../lib/cx.js";
@@ -85,5 +88,30 @@ export function IconButton({ label, icon, variant = "ghost", tooltip = true, cla
       {button}
       <Tooltip>{label}</Tooltip>
     </TooltipTrigger>
+  );
+}
+
+export interface ButtonLinkProps extends AriaLinkProps {
+  variant?: Exclude<ButtonVariant, "danger">;
+  size?: "md" | "lg";
+  fullWidth?: boolean;
+}
+
+/** A link that looks like a Button: the main way into a place ("Wiederholung starten"). It navigates, so it is a link. */
+export function ButtonLink({ variant = "primary", size = "md", fullWidth, className, ...props }: ButtonLinkProps) {
+  return (
+    <AriaLink
+      {...props}
+      className={withBase<LinkRenderProps>(
+        className,
+        cx(
+          base,
+          variants[variant],
+          "no-underline outline-none data-focus-visible:focus-ring",
+          size === "lg" ? "min-h-[3.125rem] px-5 text-base" : "min-h-touch px-4 text-base",
+          fullWidth && "w-full",
+        ),
+      )}
+    />
   );
 }

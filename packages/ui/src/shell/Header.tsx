@@ -41,7 +41,11 @@ export function BrandLink({ href = "/", name = "always" }: BrandLinkProps) {
       <BrandMark />
       <span className={cx("font-bold text-lg tracking-tight", name === "sm" && "sr-only sm:not-sr-only")}>
         Deutsch-
-        <span className="bg-[linear-gradient(transparent_72%,var(--color-hl)_72%)] px-px">Trainer</span>
+        {/* The highlighter stroke under the lower part of "Trainer": a flat bar behind the letters. */}
+        <span className="relative isolate px-px">
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-[28%] bg-hl" />
+          Trainer
+        </span>
         <span className="sr-only">{uiStrings.brandHomeSuffix}</span>
       </span>
     </Link>

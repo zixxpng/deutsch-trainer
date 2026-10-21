@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cx } from "../lib/cx.js";
+import { uiStrings } from "../strings.js";
 
 export interface EmptyStateProps {
   title: ReactNode;
@@ -29,6 +30,43 @@ export function EmptyState({ title, description, icon, action, level = 2, classN
       <Heading className="type-subheading">{title}</Heading>
       {description && <p className="max-w-sm text-ink-2 text-sm">{description}</p>}
       {action && <div className="mt-1 flex flex-wrap justify-center gap-2">{action}</div>}
+    </div>
+  );
+}
+
+export interface InProgressStateProps {
+  /** Heading of the state; defaults to "Entsteht gerade". */
+  title?: ReactNode;
+  /** One sentence: what this place will offer. */
+  description: ReactNode;
+  /** Something that already works and fits this place (a Link). */
+  action?: ReactNode;
+  level?: 2 | 3;
+  className?: string;
+}
+
+/**
+ * The honest state of a feature still being built: its frame kept as a dashed slot (the place exists, the content
+ * is not there yet), one sentence on what will be here and the nearest thing that already works.
+ */
+export function InProgressState({
+  title = uiStrings.inProgress,
+  description,
+  action,
+  level = 2,
+  className,
+}: InProgressStateProps) {
+  const Heading = level === 2 ? "h2" : "h3";
+  return (
+    <div
+      className={cx(
+        "flex flex-col items-start gap-2 rounded-lg border border-line-strong border-dashed px-5 py-6 md:px-6",
+        className,
+      )}
+    >
+      <Heading className="type-subheading">{title}</Heading>
+      <p className="max-w-reader text-ink-2">{description}</p>
+      {action && <div className="mt-2 flex flex-wrap gap-2">{action}</div>}
     </div>
   );
 }
