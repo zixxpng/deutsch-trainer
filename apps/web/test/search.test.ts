@@ -25,8 +25,9 @@ const karten = fake("karteikarten", "Karteikarten", async () => [
 ]);
 
 describe("global search", () => {
-  it("no placeholder feature offers search yet; sources come from manifests that do", () => {
-    expect(searchSources(features)).toEqual([]);
+  it("sources come from the manifests that offer search", () => {
+    // Grammatik (WS-02) is the first feature with a search; placeholders offer none.
+    expect(searchSources(features).map((s) => s.id)).toEqual(["grammatik"]);
     const sources = searchSources([kurs, { id: "heute", routes: [] }, karten]);
     expect(sources.map((s) => [s.id, s.label])).toEqual([
       ["kurs", "Kurs"],
