@@ -102,7 +102,15 @@ export interface TokenSheet {
   /** Reduced-motion overrides from the system setting and from <html data-motion="reduce">. */
   motionSystem: Map<string, string>;
   motionExplicit: Map<string, string>;
+  /** High-contrast palettes (comfort setting, <html data-contrast="high">): light, dark by system, dark by choice. */
+  highLight: Map<string, string>;
+  highDarkSystem: Map<string, string>;
+  highDarkExplicit: Map<string, string>;
 }
+
+/** The four palettes: light and dark, each in standard and high contrast. */
+export type PaletteName = "light" | "dark" | "light-high" | "dark-high";
+export const PALETTES: readonly PaletteName[] = ["light", "dark", "light-high", "dark-high"];
 
 export function readTokenSheet(css: string): TokenSheet {
   const block = (path: string[]) => {
@@ -116,13 +124,26 @@ export function readTokenSheet(css: string): TokenSheet {
     darkExplicit: block(["@layer theme", ':root[data-theme="dark"]']),
     motionSystem: block(["@layer theme", "@media (prefers-reduced-motion: reduce)", ":root"]),
     motionExplicit: block(["@layer theme", ':root[data-motion="reduce"]']),
+    highLight: block(["@layer theme", ':root[data-contrast="high"]']),
+    highDarkSystem: block([
+      "@layer theme",
+      "@media (prefers-color-scheme: dark)",
+      ':root[data-contrast="high"]:not([data-theme="light"])',
+    ]),
+    highDarkExplicit: block(["@layer theme", ':root[data-contrast="high"][data-theme="dark"]']),
   };
 }
 
-/** Colour tokens (without the `--color-` prefix) for one theme, aliases resolved. */
-export function palette(sheet: TokenSheet, theme: "light" | "dark"): Map<string, string> {
+/**
+ * Colour tokens (without the `--color-` prefix) for one palette, aliases resolved. The layers stack as the cascade
+ * does: defaults, then dark, then high contrast (light), then high contrast (dark), each more specific.
+ */
+export function palette(sheet: TokenSheet, theme: PaletteName): Map<string, string> {
+  const dark = theme === "dark" || theme === "dark-high";
+  const high = theme === "light-high" || theme === "dark-high";
   const merged = new Map(sheet.theme);
-  if (theme === "dark") for (const [k, v] of sheet.darkExplicit) merged.set(k, v);
+  const layers = [dark && sheet.darkExplicit, high && sheet.highLight, dark && high && sheet.highDarkExplicit];
+  for (const layer of layers) if (layer) for (const [k, v] of layer) merged.set(k, v);
   const out = new Map<string, string>();
   for (const name of merged.keys()) {
     if (name.startsWith("--color-")) out.set(name.slice("--color-".length), resolveToken(merged, name));

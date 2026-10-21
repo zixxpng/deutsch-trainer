@@ -4,10 +4,11 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
 import { defineBuildTarget } from "./build-target.js";
+import { comfortPrepaint } from "./prepaint.js";
 import { headTags } from "./pwa.config.js";
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), headTags({ icons: "inline" }), viteSingleFile()],
+  plugins: [react(), tailwindcss(), comfortPrepaint(), headTags({ icons: "inline" }), viteSingleFile()],
   // Everything the file needs is inlined; a copy of public/ (icons, content chunks) next to it would go unused.
   publicDir: false,
   resolve: {

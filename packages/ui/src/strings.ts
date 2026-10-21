@@ -87,6 +87,29 @@ export const uiStrings = {
       description: "Du nutzt den Deutsch-Trainer als App. Er funktioniert auch ohne Internet.",
     },
   },
+  // Comfort settings (task 1.6)
+  comfort: {
+    title: "Darstellung",
+    description: "Gilt sofort und bleibt auf diesem Gerät gespeichert.",
+    theme: "Farbschema",
+    themeOptions: { system: "System", light: "Hell", dark: "Dunkel" },
+    fontSize: "Schriftgröße",
+    /** Visible label and accessible name; the name starts with the visible letters (WCAG 2.5.3). */
+    fontSizeOptions: {
+      s: { label: "S", name: "S, klein" },
+      m: { label: "M", name: "M, normal" },
+      l: { label: "L", name: "L, groß" },
+      xl: { label: "XL", name: "XL, sehr groß" },
+    },
+    motion: "Bewegung",
+    motionOptions: { system: "System", reduce: "Aus" },
+    motionSystemReduces: "Dein Gerät reduziert Bewegung bereits.",
+    motionHint: "„Aus“ stoppt Übergänge und Animationen in der App.",
+    contrast: "Hoher Kontrast",
+    contrastHint: "Kräftigere Schrift, Linien und Rahmen.",
+    spacing: "Mehr Abstand zwischen Buchstaben",
+    spacingHint: "Weitere Buchstaben- und Wortabstände. Hilft vielen beim Lesen, etwa bei Legasthenie.",
+  },
   /** The shortcut hint: "⌘ K" on Apple devices, "Strg K" elsewhere. */
   searchShortcut: (apple: boolean) => (apple ? "⌘ K" : "Strg K"),
 } as const;
