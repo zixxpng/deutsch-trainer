@@ -42,3 +42,11 @@ The declension tables are ported from the legacy Kasus engine (`german/kasus.ts`
 (`test/gold.test.ts`), once with L0–L2 and once with L0–L3 and the fixture lexicon (`test/fixtures/lexicon.ts`).
 Both runs must keep verdict accuracy ≥ 98 % and false "wrong" on correct answers ≤ 1 %; the L3 run also tag accuracy ≥ 95 %.
 `GOLD_VERBOSE=1` lists tag mismatches, `GOLD_FILTER=<task id part>` prints the results of matching tasks.
+
+## Feedback view model (lane 3d)
+
+`feedback/index.ts` turns a `GradeResult` into what the feedback UI (`apps/web/src/features/feedback`) renders:
+`answerHighlights` (marks in learner-answer coordinates, overlaps merged, insertion points for missing words),
+`wordDiff` (word-level diff to `corrected`, the changed ending of a similar word), `rubricView` (measured vs.
+self-assessed criteria), `canAppeal`, `selfAppeal` (the no-AI "Meine Antwort stimmt auch" as an `AppealEvent`:
+`acceptable` with `meta.appeal = "self"`) and `expectedAnswers`.

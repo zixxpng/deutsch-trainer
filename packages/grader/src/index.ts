@@ -32,3 +32,21 @@ export {
   wordCount,
 } from "./writing/index.js";
 export type { StructureId, WritingAnalysis, WritingOptions } from "./writing/index.js";
+export {
+  APPEAL_SCORE,
+  answerHighlights,
+  canAppeal,
+  expectedAnswers,
+  rubricView,
+  selfAppeal,
+  wordDiff,
+} from "./feedback/index.js";
+export type {
+  AnswerHighlights,
+  AnswerSegment,
+  AppealEvent,
+  DiffToken,
+  MarkSegment,
+  RubricItemView,
+  TextSegment,
+} from "./feedback/index.js";
