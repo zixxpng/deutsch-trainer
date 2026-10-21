@@ -1,6 +1,12 @@
 import { createMemoryHistory } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
-import { DEV_COMFORT_PATH, DEV_GALLERY_PATH, DEV_SESSION_PATH, devRoutes } from "../src/dev-ui/routes.js";
+import {
+  DEV_COMFORT_PATH,
+  DEV_FEEDBACK_PATH,
+  DEV_GALLERY_PATH,
+  DEV_SESSION_PATH,
+  devRoutes,
+} from "../src/dev-ui/routes.js";
 import { buildNav, createAppRouter } from "../src/features/registry.js";
 import { flags } from "../src/flags.js";
 
@@ -11,10 +17,11 @@ describe("dev gallery route", () => {
       DEV_GALLERY_PATH,
       DEV_SESSION_PATH,
       DEV_COMFORT_PATH,
+      DEV_FEEDBACK_PATH,
     ]);
   });
 
-  for (const path of [DEV_GALLERY_PATH, DEV_SESSION_PATH]) {
+  for (const path of [DEV_GALLERY_PATH, DEV_SESSION_PATH, DEV_FEEDBACK_PATH]) {
     it(`resolves ${path} but stays out of every nav group`, async () => {
       const router = createAppRouter({ history: createMemoryHistory({ initialEntries: [path] }) });
       await router.load();
