@@ -4,7 +4,12 @@
 
 import { resolve } from "node:path";
 import { type Page, expect, test } from "@playwright/test";
-import { expectNoHorizontalScroll, expectNoSeriousA11yViolations, recordExternalRequests } from "./helpers.js";
+import {
+  emulateScheme,
+  expectNoHorizontalScroll,
+  expectNoSeriousA11yViolations,
+  recordExternalRequests,
+} from "./helpers.js";
 
 const PATH = "/dev/feedback";
 const outDir = resolve(import.meta.dirname, "../screenshots");
@@ -19,7 +24,7 @@ const section = (page: Page, name: string) => page.getByRole("region", { name })
 for (const scheme of ["light", "dark"] as const) {
   test(`renders every case and passes axe (${scheme})`, async ({ page, baseURL }) => {
     const external = recordExternalRequests(page, (url) => url.origin === new URL(baseURL ?? "").origin);
-    await page.emulateMedia({ colorScheme: scheme });
+    await emulateScheme(page, scheme);
     await openDemo(page);
     for (const name of [
       "Richtig",
@@ -40,7 +45,7 @@ for (const scheme of ["light", "dark"] as const) {
   });
 
   test(`a finding opens by keyboard and its popover passes axe (${scheme})`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: scheme });
+    await emulateScheme(page, scheme);
     await openDemo(page);
     const mark = section(page, "Wortstellung").getByRole("button", { name: "Fehler 1: kommt" });
     await mark.focus();
@@ -92,7 +97,7 @@ test("capture feedback screenshots", async ({ page }, testInfo) => {
   ]) {
     for (const scheme of ["light", "dark"] as const) {
       await page.setViewportSize({ width, height });
-      await page.emulateMedia({ colorScheme: scheme });
+      await emulateScheme(page, scheme);
       await openDemo(page);
       const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
       await page.setViewportSize({ width, height: Math.max(height, pageHeight) });

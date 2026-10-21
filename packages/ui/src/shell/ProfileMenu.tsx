@@ -63,7 +63,7 @@ export function ProfileMenu({ items, variant = "icon", label = uiStrings.profile
           "flex min-h-touch shrink-0 items-center gap-3 rounded-md outline-none transition-colors duration-fast",
           "data-focus-visible:focus-ring data-pressed:bg-surface-3",
           variant === "icon" ? "size-touch justify-center" : "w-full px-3",
-          current ? "bg-hl text-hl-ink" : "text-ink-2 data-hovered:bg-surface-2 data-hovered:text-ink",
+          current ? "bg-brand-soft text-ink" : "text-ink-2 data-hovered:bg-surface-2 data-hovered:text-ink",
           current && variant === "row" && "font-semibold",
         )}
       >
@@ -107,7 +107,7 @@ export function ProfileMenu({ items, variant = "icon", label = uiStrings.profile
                   aria-hidden="true"
                   className={cx(
                     "grid size-8 shrink-0 place-items-center rounded-sm [&_svg]:size-5",
-                    item.current === "page" ? "bg-hl text-hl-ink" : "text-ink-2",
+                    item.current === "page" ? "bg-brand-soft text-brand" : "text-ink-2",
                   )}
                 >
                   {item.icon}

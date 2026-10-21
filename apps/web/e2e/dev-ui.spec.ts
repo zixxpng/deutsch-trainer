@@ -2,7 +2,12 @@
 // and sheets open), fits 360 px, stays out of the main navigation and talks to nobody but its own origin.
 
 import { type Page, expect, test } from "@playwright/test";
-import { expectNoHorizontalScroll, expectNoSeriousA11yViolations, recordExternalRequests } from "./helpers.js";
+import {
+  emulateScheme,
+  expectNoHorizontalScroll,
+  expectNoSeriousA11yViolations,
+  recordExternalRequests,
+} from "./helpers.js";
 
 const PATH = "/dev/ui";
 
@@ -23,7 +28,7 @@ test("the gallery is not linked from the main navigation", async ({ page }) => {
 for (const scheme of ["light", "dark"] as const) {
   test(`renders every group and passes axe (${scheme})`, async ({ page, baseURL }) => {
     const external = recordExternalRequests(page, (url) => url.origin === new URL(baseURL ?? "").origin);
-    await page.emulateMedia({ colorScheme: scheme });
+    await emulateScheme(page, scheme);
     await openGallery(page);
     for (const group of ["Farben", "Schrift", "Aktionen", "Layout", "Überlagerungen", "Daten", "Eingabe", "Lernen"]) {
       await expect(page.getByRole("heading", { level: 2, name: group })).toBeVisible();
@@ -35,7 +40,7 @@ for (const scheme of ["light", "dark"] as const) {
   });
 
   test(`dialog and sheet pass axe and return focus (${scheme})`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: scheme });
+    await emulateScheme(page, scheme);
     await openGallery(page);
 
     const trigger = page.getByRole("button", { name: "Fortschritt löschen …" });

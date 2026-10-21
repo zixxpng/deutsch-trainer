@@ -12,9 +12,23 @@
 import type { LevelsChunk } from "@dt/content";
 import type { Clock } from "@dt/engine/light";
 import { chapterRefProgress, clockAt, continueChapter, masteryLabel, todayWork } from "@dt/engine/light";
-import { Button, ButtonLink, EmptyState, Figure, Link, Meter, PageHeader, SkeletonText, WeekStrip, cx } from "@dt/ui";
+import {
+  Button,
+  ButtonLink,
+  EmptyState,
+  Figure,
+  Link,
+  Meter,
+  PageHeader,
+  type SectionTone,
+  SkeletonText,
+  WeekStrip,
+  cx,
+  sectionScope,
+} from "@dt/ui";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { type ReactNode, useEffect } from "react";
+import { SectionIcon } from "../../app/SectionIcon.js";
 import { reportStreak } from "../../app/status.js";
 import type { Practice } from "../ueben/data/practice.js";
 import { useChunk } from "../ueben/data/useChunk.js";
@@ -63,21 +77,26 @@ function Frame({ children }: { children: ReactNode }) {
 function Lead({
   id,
   title,
+  tone,
   children,
   action,
 }: {
   id: string;
   title: string;
+  /** The section the step leads into: its icon and hue mark the block, and its meter takes the hue. */
+  tone: SectionTone;
   children: ReactNode;
   action: ReactNode;
 }) {
   return (
     <section
       aria-labelledby={id}
+      {...sectionScope(tone)}
       className="flex flex-col justify-between gap-6 rounded-lg bg-surface p-5 md:col-span-7 md:p-6"
     >
       <div className="flex flex-col gap-4">
-        <h2 id={id} className="type-subheading">
+        <h2 id={id} className="type-subheading flex items-center gap-2">
+          <SectionIcon section={tone} />
           {title}
         </h2>
         {children}
@@ -94,6 +113,7 @@ function Row({
   detail,
   href,
   action,
+  tone,
   className,
 }: {
   id: string;
@@ -102,6 +122,8 @@ function Row({
   /** Without a target the row only reports (nothing due). */
   href?: string;
   action?: string;
+  /** The section the row leads into. */
+  tone: SectionTone;
   className?: string;
 }) {
   return (
@@ -112,6 +134,7 @@ function Row({
         className,
       )}
     >
+      <SectionIcon section={tone} />
       <div className="flex min-w-0 flex-1 flex-col">
         <h2 id={id} className="type-label">
           {title}
@@ -141,7 +164,8 @@ function Day({ practice, clock }: { practice: Practice; clock: Clock }) {
   useEffect(() => reportStreak(streak), [streak]);
   return (
     <section aria-labelledby="h-today" className="flex flex-col gap-5 rounded-lg bg-surface p-5 md:col-span-5 md:p-6">
-      <h2 id="h-today" className="type-subheading">
+      <h2 id="h-today" className="type-subheading flex items-center gap-2">
+        <SectionIcon section="heute" />
         {t.today}
       </h2>
       <div className="grid grid-cols-3 gap-4">
@@ -190,6 +214,7 @@ function Heute({ practice, levels }: { practice: Practice; levels: LevelsChunk |
     <Lead
       id="h-review"
       title={t.review}
+      tone="ueben"
       action={
         <ButtonLink size="lg" href="/ueben/review">
           {t.reviewStart}
@@ -205,6 +230,7 @@ function Heute({ practice, levels }: { practice: Practice; levels: LevelsChunk |
     <Lead
       id="h-continue"
       title={t.continuePractice}
+      tone="ueben"
       action={
         <ButtonLink size="lg" href={lastHref}>
           {isMix ? t.mix : t.continueGo}
@@ -230,6 +256,7 @@ function Heute({ practice, levels }: { practice: Practice; levels: LevelsChunk |
       detail={chapter ? t.chapter(course.level, chapter.number, chapter.title) : t.courseEmpty(course.level)}
       href={chapter ? `/kurs/${chapter.id}` : "/kurs"}
       action={chapter ? t.courseGo : t.courseOpen}
+      tone="kurs"
       className="md:col-span-5"
     />
   );
@@ -247,10 +274,11 @@ function Heute({ practice, levels }: { practice: Practice; levels: LevelsChunk |
             detail={isMix ? (last ? t.mix : t.noLast) : (lastTopic?.title ?? "")}
             href={lastHref}
             action={isMix ? t.mix : t.continueGo}
+            tone="ueben"
             className="md:col-span-7"
           />
         ) : (
-          <Row id="h-review" title={t.review} detail={t.reviewNone} className="md:col-span-7" />
+          <Row id="h-review" title={t.review} detail={t.reviewNone} tone="ueben" className="md:col-span-7" />
         )}
         {courseRow}
       </div>

@@ -172,7 +172,7 @@ export function Bars({
             const x = i * slot + (slot - barWidth) / 2;
             const y = height - h;
             const r = Math.min(BAR_RADIUS, barWidth / 2, h);
-            const tone = i === active ? "fill-ink-2" : i === highlight ? "fill-ink" : "fill-ink-3";
+            const tone = i === active ? "fill-ink-2" : i === highlight ? "fill-data" : "fill-data opacity-45";
             return h === 0 ? (
               <rect key={d.label} x={x} y={height - 2} width={barWidth} height={2} className="fill-line" />
             ) : (
@@ -260,7 +260,7 @@ export function Sparkline({
               <>
                 <path
                   d={`M${xAt(0)},${height - pad}L${points.join("L")}L${xAt(lastIndex)},${height - pad}Z`}
-                  className="fill-ink-3 opacity-15"
+                  className="fill-data opacity-15"
                 />
                 <polyline
                   points={points.join(" ")}
@@ -268,7 +268,7 @@ export function Sparkline({
                   strokeWidth={2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="stroke-ink-3"
+                  className="stroke-data"
                 />
               </>
             )}
@@ -281,7 +281,7 @@ export function Sparkline({
                 cy={yAt(focused.value)}
                 r={4}
                 strokeWidth={2}
-                className="fill-ink stroke-surface"
+                className="fill-data stroke-surface"
               />
             )}
           </svg>

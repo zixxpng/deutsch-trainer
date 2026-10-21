@@ -1,6 +1,7 @@
 // Data marks of design v2: the figures and small charts that carry a screen's answer (Heute's day, a topic's
-// mastery, a round's progress). Ink on tone steps; the highlighter marks only the current step; every value is also
-// written out, so nothing depends on colour or on seeing the bars.
+// mastery, a round's progress). Marks in the data hue (design v3: the brand, or the section's hue on its screens) on
+// tone steps; the highlighter marks only today; every value is also written out, so nothing depends on colour or on
+// seeing the bars.
 
 import type { ReactNode } from "react";
 import { cx } from "../lib/cx.js";
@@ -50,7 +51,7 @@ export interface MeterProps {
 }
 
 /**
- * A plain horizontal meter in ink on a tone-step track. Decorative by itself: put the value in words next to it
+ * A plain horizontal meter in the data hue on a tone-step track. Decorative by itself: put the value in words next to it
  * (the component is aria-hidden).
  */
 export function Meter({ value, weight = "thin", className }: MeterProps) {
@@ -64,7 +65,7 @@ export function Meter({ value, weight = "thin", className }: MeterProps) {
         className,
       )}
     >
-      {pct > 0 && <span className="block h-full rounded-full bg-ink" style={{ width: `${pct}%` }} />}
+      {pct > 0 && <span className="block h-full rounded-full bg-data" style={{ width: `${pct}%` }} />}
     </span>
   );
 }
@@ -93,7 +94,7 @@ export interface WeekStripProps {
 
 /**
  * Days as columns on one baseline (Heute: tasks per day, the streak as unbroken columns). Past days in a lighter
- * ink, today in ink with the highlighter under its label; a day without practice is a flat 2 px mark, not a gap.
+ * step of the data hue, today in the full hue with the highlighter under its label; a day without practice is a flat 2 px mark, not a gap.
  * Values above the columns, so the scale never has to be guessed.
  */
 export function WeekStrip({ title, days, formatValue, todayLabel = "Heute", height = 56, className }: WeekStripProps) {
@@ -128,7 +129,7 @@ export function WeekStrip({ title, days, formatValue, todayLabel = "Heute", heig
               <span
                 className={cx(
                   "block w-full max-w-7 rounded-t-xs",
-                  d.value === 0 ? "bg-line" : d.isToday ? "bg-ink" : "bg-ink-3",
+                  d.value === 0 ? "bg-line" : d.isToday ? "bg-data" : "bg-data opacity-45",
                 )}
                 style={{ height: h }}
               />

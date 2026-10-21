@@ -6,7 +6,12 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { type BrowserContext, type Page, type Route, expect, test } from "@playwright/test";
-import { expectNoHorizontalScroll, expectNoSeriousA11yViolations, recordExternalRequests } from "./helpers.js";
+import {
+  emulateScheme,
+  expectNoHorizontalScroll,
+  expectNoSeriousA11yViolations,
+  recordExternalRequests,
+} from "./helpers.js";
 
 const LEGACY = readFileSync(resolve(import.meta.dirname, "fixtures/legacy-backup.txt"), "utf8");
 const outDir = resolve(import.meta.dirname, "../screenshots");
@@ -108,7 +113,7 @@ test.describe("Profil", () => {
     expect(profile).toMatchObject({ level: "B1", goals: ["beruf"], interests: ["technik"], dailyMinutes: 20 });
 
     for (const scheme of ["light", "dark"] as const) {
-      await page.emulateMedia({ colorScheme: scheme });
+      await emulateScheme(page, scheme);
       for (const [path, title] of [
         ["/profil", "Profil"],
         ["/profil/ki", "KI einrichten"],
@@ -240,7 +245,8 @@ test.describe("Profil", () => {
     expect(db.events).toEqual([]);
     expect(db.settings).toEqual([]);
     await expect(page.getByText("Du hast noch keine Sicherung gemacht.")).toBeVisible();
-    await expect(page.locator("html")).not.toHaveAttribute("data-theme");
+    // Back to the defaults: the light theme (owner decision 10).
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   });
 });
 
@@ -404,7 +410,7 @@ test("capture Profil screenshots", async ({ page }, testInfo) => {
   ]) {
     await page.setViewportSize({ width: size.width, height: size.height });
     for (const scheme of ["light", "dark"] as const) {
-      await page.emulateMedia({ colorScheme: scheme });
+      await emulateScheme(page, scheme);
       for (const [path, file] of [
         ["/profil", "profil"],
         ["/profil/ki", "profil-ki"],

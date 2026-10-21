@@ -3,7 +3,7 @@
 // returns to the chapter, and global search finds grammar pages.
 
 import { type Page, expect, test } from "@playwright/test";
-import { expectNoHorizontalScroll, expectNoSeriousA11yViolations } from "./helpers.js";
+import { emulateScheme, expectNoHorizontalScroll, expectNoSeriousA11yViolations } from "./helpers.js";
 
 async function readingEvents(page: Page): Promise<number> {
   return page.evaluate(
@@ -24,7 +24,7 @@ async function readingEvents(page: Page): Promise<number> {
 
 for (const scheme of ["light", "dark"] as const) {
   test(`Kurs, Grammatik and Heute pass axe and fit 360 px (${scheme})`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: scheme });
+    await emulateScheme(page, scheme);
     const pages: [string, RegExp | string][] = [
       ["/", "Heute"],
       ["/kurs", "Kurs"],
@@ -134,7 +134,7 @@ test("capture Kurs and Grammatik screenshots", async ({ page }, testInfo) => {
   for (const width of [390, 1280]) {
     for (const scheme of ["light", "dark"] as const) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 800 });
-      await page.emulateMedia({ colorScheme: scheme });
+      await emulateScheme(page, scheme);
       for (const href of ["/kurs/B2-1", "/grammatik/r_signal", "/grammatik", "/"]) {
         await page.goto(href);
         await page.getByRole("heading", { level: 1 }).waitFor();

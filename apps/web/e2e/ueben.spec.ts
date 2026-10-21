@@ -5,7 +5,7 @@
 // imported progress: rating events (as the legacy import writes them) go straight into the app's event log.
 
 import { type Page, expect, test } from "@playwright/test";
-import { expectNoHorizontalScroll, expectNoSeriousA11yViolations } from "./helpers.js";
+import { emulateScheme, expectNoHorizontalScroll, expectNoSeriousA11yViolations } from "./helpers.js";
 
 /** Adds rating snapshots to the event log (IndexedDB "deutsch-trainer", table "events") and reloads. */
 async function seedRatings(page: Page, ratings: Record<string, number>) {
@@ -156,7 +156,7 @@ test.describe("Üben", () => {
 
   for (const scheme of ["light", "dark"] as const) {
     test(`hub and session pass axe and fit 360 px (${scheme})`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme: scheme });
+      await emulateScheme(page, scheme);
       await page.goto("/ueben");
       await expect(page.getByRole("link", { name: /Gemischt üben/ })).toBeVisible();
       await expectNoSeriousA11yViolations(page);
@@ -218,7 +218,7 @@ test("capture Üben session screenshots", async ({ page }, testInfo) => {
   for (const width of [390, 1280]) {
     for (const scheme of ["light", "dark"] as const) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 800 });
-      await page.emulateMedia({ colorScheme: scheme });
+      await emulateScheme(page, scheme);
       for (const shot of ["passersatz", "ws", "kasus-case", "kasus-tap"]) {
         await page.goto(`/ueben/${shot.split("-")[0]}`);
         if (shot === "kasus-case") await kasusMode("Kasus?");

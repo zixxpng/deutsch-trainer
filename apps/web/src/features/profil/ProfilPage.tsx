@@ -25,7 +25,7 @@ import { GOAL_LABELS, HELPER_OPTIONS, INTEREST_LABELS, LEVEL_OPTIONS, T } from "
 export function ProfilPage() {
   const p = usePlatform();
   return (
-    <ListPage title={T.profil.title} lead={T.profil.lead}>
+    <ListPage title={T.profil.title} lead={T.profil.lead} width="wide">
       {p.status === "error" ? (
         <StatusMessage tone="bad" title={T.storageError}>
           {p.error.message}
@@ -49,7 +49,7 @@ function ProfilBody() {
     <>
       <BackupReminder />
 
-      <Section title={T.profil.learning} description={T.profil.learningLead}>
+      <Section aside title={T.profil.learning} description={T.profil.learningLead}>
         <div className="flex flex-col gap-6 rounded-lg bg-surface p-4 md:p-5">
           <Field label={T.profil.level} hint={v.level === null ? T.profil.levelNone : undefined}>
             <SegmentedControl<Level>
@@ -111,15 +111,15 @@ function ProfilBody() {
         </div>
       </Section>
 
-      <ComfortSettings headingLevel={2} />
+      <ComfortSettings headingLevel={2} aside />
 
-      <Section title={T.profil.more}>
+      <Section aside title={T.profil.more}>
         <List>
           <AIRow />
           <DataRow />
           <ListItem
             href="/profil/lizenzen"
-            leading={<FileText />}
+            leading={<FileText className="text-brand" />}
             title={T.profil.licenses}
             subtitle={T.profil.licensesSub}
           />
@@ -147,7 +147,7 @@ function AIRow() {
   return (
     <ListItem
       href="/profil/ki"
-      leading={<Sparkles />}
+      leading={<Sparkles className="text-brand" />}
       title={T.profil.ai}
       subtitle={active ? T.aiStatus.connected(providerName(active)) : T.aiStatus.none}
     />
@@ -164,7 +164,7 @@ function DataRow() {
   return (
     <ListItem
       href="/profil/daten"
-      leading={<Database />}
+      leading={<Database className="text-brand" />}
       title={T.profil.data}
       subtitle={last === undefined ? undefined : last === null ? T.data.noBackup : T.data.lastBackup(formatDate(last))}
     />

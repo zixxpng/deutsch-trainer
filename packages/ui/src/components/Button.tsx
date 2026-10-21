@@ -16,7 +16,7 @@ import { Tooltip, TooltipTrigger } from "./Tooltip.js";
 export type ButtonVariant = "primary" | "secondary" | "raised" | "ghost" | "danger";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-ink text-on-ink data-hovered:bg-ink/85",
+  primary: "bg-brand text-on-brand data-hovered:bg-brand/90",
   secondary: "bg-surface-2 text-ink data-hovered:bg-surface-3",
   ghost: "bg-transparent text-ink data-hovered:bg-surface-2",
   raised: "bg-surface text-ink data-hovered:bg-surface-3",

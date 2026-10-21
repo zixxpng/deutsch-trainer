@@ -6,6 +6,7 @@ import { expect, test } from "@playwright/test";
 import {
   FEATURE_PATHS,
   PROFILE_PATHS,
+  emulateScheme,
   expectNoHorizontalScroll,
   expectNoSeriousA11yViolations,
   mainNav,
@@ -36,7 +37,7 @@ test("the shell links every placeholder route", async ({ page }, testInfo) => {
 
 for (const scheme of ["light", "dark"] as const) {
   test(`every feature route renders and passes axe (${scheme})`, async ({ page, baseURL }) => {
-    await page.emulateMedia({ colorScheme: scheme });
+    await emulateScheme(page, scheme);
     const origin = new URL(baseURL ?? "").origin;
     const external = recordExternalRequests(page, (url) => url.origin === origin);
 

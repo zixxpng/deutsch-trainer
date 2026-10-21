@@ -30,10 +30,10 @@ export function Link({
       className={withBase<LinkRenderProps>(
         className,
         cx(
-          "rounded-xs font-medium text-ink underline-offset-3 transition-colors duration-fast",
+          "rounded-xs font-medium text-brand underline-offset-3 transition-colors duration-fast",
           "data-disabled:cursor-default data-disabled:opacity-40",
           variant === "inline"
-            ? "underline decoration-line-strong data-hovered:decoration-ink"
+            ? "underline decoration-brand/45 data-hovered:decoration-brand"
             : "no-underline data-hovered:underline",
         ),
       )}

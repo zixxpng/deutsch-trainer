@@ -9,6 +9,7 @@ import { chapterRefProgress, continueChapter, masteryLabel, readingKey, readingR
 import {
   ArticleTag,
   Button,
+  ButtonLink,
   Card,
   EmptyState,
   LevelBadge,
@@ -16,13 +17,14 @@ import {
   List,
   ListItem,
   MasterDetail,
+  Meter,
   PageHeader,
   Section,
   SegmentedControl,
   SkeletonText,
 } from "@dt/ui";
 import { useNavigate, useParams } from "@tanstack/react-router";
-import { ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { type ReactNode, useEffect, useMemo } from "react";
 import { GrammarHtml } from "../grammatik/GrammarHtml.js";
 import type { CourseSettings, Practice } from "../ueben/data/practice.js";
@@ -97,6 +99,37 @@ export function KursPage() {
   );
 }
 
+const RING_R = 20;
+const RING_C = 2 * Math.PI * RING_R;
+
+/**
+ * The chapter number inside a ring of its progress, in the data hue (Kurs on these screens). Decorative: the row
+ * says the number and the percentage in words.
+ */
+function NumberRing({ n, percent }: { n: number; percent: number }) {
+  return (
+    <span aria-hidden="true" className="relative grid size-10 shrink-0 place-items-center">
+      <svg viewBox="0 0 48 48" aria-hidden="true" className="absolute inset-0 size-full! -rotate-90">
+        <circle cx="24" cy="24" r={RING_R} fill="none" strokeWidth="4" className="stroke-surface-3" />
+        {percent > 0 && (
+          <circle
+            cx="24"
+            cy="24"
+            r={RING_R}
+            fill="none"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeDasharray={RING_C}
+            strokeDashoffset={RING_C * (1 - percent / 100)}
+            className="stroke-data"
+          />
+        )}
+      </svg>
+      <span className="relative font-bold text-ink text-sm tabular-nums">{n}</span>
+    </span>
+  );
+}
+
 function progressOf(practice: Practice | null, c: Summary): number {
   if (!practice) return 0;
   return chapterRefProgress(practice.state(), practice.engine().topics, c);
@@ -143,19 +176,19 @@ function ChapterList({
         />
       )}
       {entry && next && (
-        <Card tone="highlight">
+        <Card className="border-kurs border-l-4">
           <p className="font-semibold">
             {next.id === last ? t.continueWith(next.number, next.title) : t.startWith(next.number, next.title)}
           </p>
           <p className="text-ink-2 text-sm">{next.grammar.join(" · ")}</p>
-          <Link
-            href={`/kurs/${next.id}`}
-            variant="quiet"
-            className="inline-flex min-h-touch items-center gap-1 self-start rounded-md bg-ink px-4 font-semibold text-on-ink no-underline"
-          >
+          <span className="flex items-center gap-3 text-ink-2 text-sm">
+            <Meter value={Math.round(100 * progressOf(practice, next))} weight="regular" className="w-24" />
+            {t.practised(Math.round(100 * progressOf(practice, next)))}
+          </span>
+          <ButtonLink href={`/kurs/${next.id}`} className="self-start">
             {t.open}
-            <ChevronRight aria-hidden="true" className="size-4" />
-          </Link>
+            <ChevronRight aria-hidden="true" />
+          </ButtonLink>
         </Card>
       )}
       {entry && (
@@ -166,12 +199,8 @@ function ChapterList({
               <ListItem
                 key={c.id}
                 href={`/kurs/${c.id}`}
-                {...(c.id === current ? { className: "rounded-md bg-surface-2" } : {})}
-                leading={
-                  <span aria-hidden="true" className="font-bold text-ink text-lg">
-                    {c.number}
-                  </span>
-                }
+                {...(c.id === current ? { className: "rounded-md bg-kurs-soft" } : {})}
+                leading={<NumberRing n={c.number} percent={pc} />}
                 title={
                   <>
                     <span className="sr-only">{t.chapterN(c.number)}: </span>
@@ -181,12 +210,7 @@ function ChapterList({
                 subtitle={
                   <span className="flex flex-col gap-1">
                     <span>{c.themes}</span>
-                    <span className="flex items-center gap-2">
-                      <span aria-hidden="true" className="block h-1.5 w-16 overflow-hidden rounded-full bg-surface-3">
-                        <span className="block h-full rounded-full bg-ink" style={{ width: `${pc}%` }} />
-                      </span>
-                      {t.practised(pc)}
-                    </span>
+                    <span>{t.practised(pc)}</span>
                   </span>
                 }
               />
@@ -248,9 +272,6 @@ function practiceHref(topicId: string, chapterId: string, sub?: number[], title?
   }
   return `/ueben/${topicId}?${q.toString()}`;
 }
-
-const buttonLink =
-  "inline-flex min-h-touch items-center rounded-md px-4 font-semibold no-underline transition-colors duration-fast";
 
 function ChapterView({
   chapterId,
@@ -327,11 +348,14 @@ function ChapterView({
         title={c.title}
         lead={c.themes}
       />
-      <dl className="-mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm">
-        <div className="flex gap-1.5">
+      <dl className="-mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+        <div className="flex items-center gap-2">
           <dt className="sr-only">{t.statsProgress}</dt>
-          <dd>
-            <b>{progress} %</b> {t.statsProgress}
+          <dd className="flex items-center gap-2">
+            <Meter value={progress} weight="regular" className="w-24" />
+            <span>
+              <b className="tabular-nums">{progress} %</b> {t.statsProgress}
+            </span>
           </dd>
         </div>
         {nReadAll > 0 && (
@@ -369,7 +393,7 @@ function ChapterView({
             <div className="flex items-start gap-3">
               <span
                 aria-hidden="true"
-                className="grid size-9 shrink-0 place-items-center rounded-full bg-hl font-bold text-hl-ink"
+                className="grid size-9 shrink-0 place-items-center rounded-full bg-kurs-soft font-bold text-ink"
               >
                 {i + 1}
               </span>
@@ -465,23 +489,22 @@ function ChapterView({
               )}
               <div className="flex flex-wrap gap-2">
                 {g.practice.map((pr, pi) => (
-                  <Link
+                  <ButtonLink
                     key={`${pr.topicId}-${pi}`}
                     href={practiceHref(pr.topicId, c.id, pr.generatorIdx, g.title)}
-                    variant="quiet"
-                    className={`${buttonLink} ${pi ? "bg-surface-2 text-ink" : "bg-ink text-on-ink"}`}
+                    variant={pi ? "secondary" : "primary"}
                   >
                     {pi
                       ? t.practiceMore(topicTitle(pr.topicId))
                       : g.practice.length > 1
                         ? t.practiceFirst(topicTitle(pr.topicId))
                         : t.practiceOne}
-                  </Link>
+                  </ButtonLink>
                 ))}
                 {g.refId && (
-                  <Link href={`/grammatik/${g.refId}`} variant="quiet" className={`${buttonLink} text-ink`}>
+                  <ButtonLink href={`/grammatik/${g.refId}`} variant="ghost">
                     {t.rulePage}
-                  </Link>
+                  </ButtonLink>
                 )}
               </div>
               {page?.bodyHtml && (
@@ -500,13 +523,7 @@ function ChapterView({
           description={[t.vocabCount(c.vocabulary.length), hasWsTopic ? levelWord(wsTopic) : null]
             .filter(Boolean)
             .join(" · ")}
-          actions={
-            hasWsTopic && (
-              <Link href={practiceHref(wsTopic, c.id)} variant="quiet" className={`${buttonLink} bg-ink text-on-ink`}>
-                {t.practiseWords}
-              </Link>
-            )
-          }
+          actions={hasWsTopic && <ButtonLink href={practiceHref(wsTopic, c.id)}>{t.practiseWords}</ButtonLink>}
         >
           <Disclosure summary={t.allWords}>
             <Vocab words={c.vocabulary} />
@@ -567,16 +584,18 @@ function ChapterView({
 
       <nav aria-label={t.prevNext} className="flex flex-wrap justify-between gap-2">
         {prev ? (
-          <Link href={`/kurs/${prev.id}`} variant="quiet" className={`${buttonLink} bg-surface text-ink`}>
+          <ButtonLink href={`/kurs/${prev.id}`} variant="raised">
+            <ChevronLeft aria-hidden="true" />
             {t.chapterN(prev.number)}: {prev.title}
-          </Link>
+          </ButtonLink>
         ) : (
           <span />
         )}
         {next && (
-          <Link href={`/kurs/${next.id}`} variant="quiet" className={`${buttonLink} bg-surface text-ink`}>
+          <ButtonLink href={`/kurs/${next.id}`} variant="raised" className="ml-auto">
             {t.chapterN(next.number)}: {next.title}
-          </Link>
+            <ChevronRight aria-hidden="true" />
+          </ButtonLink>
         )}
       </nav>
     </article>

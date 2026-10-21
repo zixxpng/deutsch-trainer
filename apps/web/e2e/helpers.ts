@@ -84,3 +84,26 @@ export async function expectNoHorizontalScroll(page: Page): Promise<void> {
   );
   expect(overflow).toBeLessThanOrEqual(0);
 }
+
+/**
+ * Light is the app's default theme (owner decision 10), so emulating a dark system alone no longer shows the dark
+ * palette. This emulates the colour scheme and lets the page follow it, as for a learner who chose "System": the
+ * comfort mirror gets `theme: "system"` before the app starts, unless a theme is stored there already.
+ */
+export async function emulateScheme(
+  page: Page,
+  colorScheme: "light" | "dark",
+  extra: { reducedMotion?: "reduce" | "no-preference" } = {},
+): Promise<void> {
+  await page.emulateMedia({ colorScheme, ...extra });
+  await page.addInitScript(() => {
+    try {
+      const raw = localStorage.getItem("dt-comfort");
+      const prefs = raw ? JSON.parse(raw) : {};
+      if (prefs && typeof prefs === "object" && !prefs.theme)
+        localStorage.setItem("dt-comfort", JSON.stringify({ ...prefs, theme: "system" }));
+    } catch {
+      // about:blank or blocked storage: nothing to set
+    }
+  });
+}
