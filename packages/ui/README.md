@@ -178,9 +178,33 @@ translucent sticky header.
 | `animate-fade-in`, `-fade-out`, `-rise-in`, `-scale-in` | built from the tokens above | enter and exit (feedback, popovers, dialogs) |
 | `animate-slide-up`, `-slide-down`, `-slide-in-end`, `-slide-out-end` | built from the tokens above | sheets: bottom drawer on phones, side panel from 768 px |
 | `animate-spin`, `-pulse`, `-indeterminate` | loaders | stopped by the reduced-motion safety net |
+| `animate-pop`, `animate-nudge` | 280 ms | feedback: the check pops for a correct answer, the panel nudges sideways for a wrong one |
+| `stagger` (utility) | 30 ms steps, capped at the 8th child | children rise in one after another; set by `List stagger` on first load only |
 
 Motion is subtle and purposeful; with reduced motion all durations are 0 (see above). Use `transition` with the
 default duration rather than raw `duration-150`.
+
+### Where things move (task 1.4)
+
+| Motion | Where | Notes |
+| --- | --- | --- |
+| Page transition | `apps/web/src/app/transitions.ts`, `shell.css` | View Transitions API through the router (`defaultViewTransition`); only `<main>` (`view-transition-name: page`) fades out (120 ms) and rises in (180 ms), the chrome stays. Without the API: a 180 ms fade on `<main>` |
+| List stagger | `List stagger` (`true` or a key) | first mount only; with a key only the first time in a visit, so returning to a page shows it at once; rows added later never animate |
+| Feedback | `FeedbackPanel` (`animate`, default on) | correct/acceptable: check pops; wrong: panel nudges; partial: rises. Plays on mount; key the panel by attempt to replay it after a new check. `feedbackMotion(verdict)` says which |
+| Flashcard flip | `Flashcard` | 3D turn over `duration-slow` (280 ms), transform only |
+| Sheet drag-to-dismiss | `Sheet` on phones (handle strip, `touch-action: none`) | follows the finger via an inline transform (no React render per frame); closes past 30 % of its height or on a flick (≥ 0.5 px/ms over ≥ 24 px), otherwise springs back. Keyboard and screen readers: Escape or the close button |
+
+**Reduced motion** (system or comfort setting "Bewegung: Aus") zeroes the duration tokens, and the safety net in
+`base.css` also zeroes animation and transition delays (a stagger never holds content back) and removes the
+view-transition animations. The sheet does not follow the finger then, but a long pull still closes it.
+`apps/web/e2e/motion.spec.ts` checks with `document.getAnimations()` that nothing runs longer than 0.01 ms or with a
+delay on load, after a wrong answer, a flip, opening and closing the sheet and a page change, for both sources.
+
+**Performance note.** Everything animates `transform` and `opacity` only. Lab numbers from the e2e note (headless
+Chrome, 4× CPU throttling, software rendering, phone viewport): sheet open 25 frames in 400 ms, average 16.1 ms,
+p95 16.7 ms; flashcard flip average 22.6 ms with one long first frame (the click and React commit, about 100 ms),
+then on frame. The 60 fps target on a mid-range Android phone (Chrome DevTools performance trace on the device)
+is a manual check still to do.
 
 ## Focus
 
@@ -226,8 +250,8 @@ Conventions:
   feedback says the verdict in words, the article is always written next to its tint.
 - **Live regions**: `ExerciseFrame` announces its feedback slot, `ChatLog` is a log, `Flashcard` announces the back on
   the first flip, `Loading` says "Wird geladen …" once.
-- **Choices made**: Sheet uses React Aria's stable `Modal` (the new React Aria `Sheet` with swipe and snap points can
-  replace it with the motion work in 1.4); Toast wraps React Aria's `UNSTABLE_Toast*` API in one file; the audio
+- **Choices made**: Sheet uses React Aria's stable `Modal` with our own drag-to-dismiss on the handle (task 1.4;
+  React Aria's newer `Sheet` with snap points was not needed); Toast wraps React Aria's `UNSTABLE_Toast*` API in one file; the audio
   position is a native range input because React Aria's slider cannot say "1:23 von 4:56".
 
 ## App shell (task 1.3)

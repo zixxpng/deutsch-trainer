@@ -25,3 +25,23 @@
     --app-bottom-inset: 4rem;
   }
 }
+
+/*
+ * Page transitions (task 1.4, app/transitions.ts): only the page content takes part; header, tab bar and rail
+ * swap without animation. Old page fades out (120 ms), new page rises in (180 ms), from the motion tokens. Reduced
+ * motion removes these animations (base.css in @dt/ui), so the swap is instant.
+ */
+#main {
+  view-transition-name: page;
+}
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-group(page) {
+  animation: none;
+}
+::view-transition-old(page) {
+  animation: var(--animate-fade-out);
+}
+::view-transition-new(page) {
+  animation: var(--animate-rise-in);
+}
