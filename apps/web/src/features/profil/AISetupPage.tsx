@@ -22,6 +22,7 @@ import {
 } from "@dt/ai";
 import type { AIProviderConfig } from "@dt/core";
 import { Button, Card, Link, ListPage, Section, SegmentedControl, TextField, Toggle } from "@dt/ui";
+import { CircleAlert, CircleCheck } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { type SettingHandle, usePlatform, useSetting } from "../../platform/PlatformProvider.js";
 import type { WebPlatform } from "../../platform/platform.js";
@@ -160,36 +161,35 @@ function AISetup({ platform }: { platform: WebPlatform }) {
             setMessage(null);
           }}
         />
+        {choice === "none" && (
+          <Card>
+            <p>{AI.noneText}</p>
+            {active ? (
+              <Button
+                className="self-start"
+                onPress={() => void save(setActiveProvider(settings.value, null), AI.noneDone)}
+              >
+                {AI.noneAction}
+              </Button>
+            ) : null}
+          </Card>
+        )}
+        {choice === "local" && <LocalPanel platform={platform} settings={settings} onSaved={setMessage} />}
+        {choice === "openrouter" && (
+          <OpenRouterPanel platform={platform} settings={settings} connecting={connecting} onSaved={setMessage} />
+        )}
+        {choice === "key" && <KeyPanel platform={platform} settings={settings} onSaved={setMessage} />}
       </Section>
-
-      {choice === "none" && (
-        <Card>
-          <p>{AI.noneText}</p>
-          {active ? (
-            <Button
-              className="self-start"
-              onPress={() => void save(setActiveProvider(settings.value, null), AI.noneDone)}
-            >
-              {AI.noneAction}
-            </Button>
-          ) : null}
-        </Card>
-      )}
-      {choice === "local" && <LocalPanel platform={platform} settings={settings} onSaved={setMessage} />}
-      {choice === "openrouter" && (
-        <OpenRouterPanel platform={platform} settings={settings} connecting={connecting} onSaved={setMessage} />
-      )}
-      {choice === "key" && <KeyPanel platform={platform} settings={settings} onSaved={setMessage} />}
 
       <TranslatorToggle settings={settings} />
 
-      <Card tone="inset" as="section" aria-labelledby="ai-privacy">
-        <h2 id="ai-privacy" className="type-subheading">
+      <section aria-labelledby="ai-privacy" className="flex flex-col gap-2 px-1">
+        <h2 id="ai-privacy" className="type-label">
           {AI.privacyTitle}
         </h2>
-        <p className="text-sm">{AI.privacy}</p>
-        <p className="text-ink-2 text-sm">{AI.keyNote}</p>
-      </Card>
+        <p className="max-w-reader text-ink-2 text-sm">{AI.privacy}</p>
+        <p className="max-w-reader text-ink-2 text-sm">{AI.keyNote}</p>
+      </section>
     </>
   );
 }
@@ -225,15 +225,24 @@ function ActiveCard({
 
   return (
     <Card as="section" aria-labelledby="ai-active">
-      <h2 id="ai-active" className="type-subheading">
-        {keyMissing ? T.aiStatus.keyMissing(name) : T.aiStatus.connected(name)}
-      </h2>
-      {config.model && <p className="break-all text-ink-2 text-sm">{`${AI.pickModel}: ${config.model}`}</p>}
+      <div className="flex items-start gap-3">
+        {keyMissing ? (
+          <CircleAlert aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-ink-2" />
+        ) : (
+          <CircleCheck aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-ok" />
+        )}
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <h2 id="ai-active" className="type-subheading">
+            {keyMissing ? T.aiStatus.keyMissing(name) : T.aiStatus.connected(name)}
+          </h2>
+          {config.model && <p className="break-all text-ink-2 text-sm">{`${AI.pickModel}: ${config.model}`}</p>}
+        </div>
+      </div>
       {keyMissing && <StatusMessage tone="info" title={AI.missingKeyHere} />}
       <div aria-live="polite" className="empty:hidden">
         {result && <StatusMessage tone={result.tone} title={result.title} />}
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 pl-9">
         {!keyMissing && (
           <Button variant="secondary" isPending={busy} onPress={() => void test()}>
             {AI.test}

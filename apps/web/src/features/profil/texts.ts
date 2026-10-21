@@ -242,8 +242,7 @@ export const AI = {
     openrouter: { title: "OpenRouter", description: "Mit einem Klick verbinden, auch auf dem Handy." },
     key: { title: "Eigener Schlüssel", description: "Ein kostenloser Schlüssel, zum Beispiel von Google." },
   },
-  noneText:
-    "Alles funktioniert auch ohne KI: Übungen, Karteikarten, Lesen, Hören. Rollenspiele laufen dann als geführte Gespräche.",
+  noneText: "Übungen, Karteikarten, Lesen und Hören brauchen keine KI. Rollenspiele laufen als geführte Gespräche.",
   noneAction: "Ohne KI lernen",
   noneDone: "Du lernst jetzt ohne KI.",
   privacyTitle: "Datenschutz",
