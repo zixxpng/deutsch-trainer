@@ -1,6 +1,7 @@
 import type { Level, Scenario, SearchHit } from "@dt/core";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { contentSource } from "../../ueben/data/content.js";
+import { FREE_PREFIX, dailyQuestionFor, freeTalkScenario } from "./extras.js";
 
 export interface ScenarioGroupMeta {
   id: string;
@@ -155,14 +156,25 @@ export function useScenarios(): ScenariosStatus {
   return state.status === "error" ? { status: "error", retry } : state;
 }
 
-export function useScenario(scenarioId: string): {
+/** One scenario by id; "frei-…" ids are free conversations built on the device at `level`. */
+export function useScenario(
+  scenarioId: string,
+  level: Level = "B1",
+): {
   status: "loading" | "error" | "ready";
   scenario?: Scenario | undefined;
   retry?: (() => void) | undefined;
 } {
   const all = useScenarios();
+  const data = all.status === "ready" ? all.data : null;
+  const scenario = useMemo(() => {
+    if (!data) return undefined;
+    if (scenarioId.startsWith(FREE_PREFIX)) {
+      return freeTalkScenario(scenarioId.slice(FREE_PREFIX.length), level, dailyQuestionFor(data.dailyQuestions));
+    }
+    return data.scenarioMap.get(scenarioId);
+  }, [data, scenarioId, level]);
   if (all.status === "loading") return { status: "loading" };
   if (all.status === "error") return { status: "error", retry: all.retry };
-  const scenario = all.data.scenarioMap.get(scenarioId);
   return { status: "ready", ...(scenario ? { scenario } : {}) };
 }

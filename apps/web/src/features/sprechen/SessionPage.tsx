@@ -1,618 +1,665 @@
-import {
-  executeScriptedTurn,
-  getRecommendedCoachingMode,
-  getScriptedDialogue,
-  roleplayCoach,
-  roleplayTurn,
-  runGuidedTurn,
-} from "@dt/ai";
-import type { AIClient, GradeError, LearningEvent } from "@dt/core";
-import { Button, ChatBubble, ChatLog, SessionLayout, UmlautBar, showToast } from "@dt/ui";
-import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
-import { Bot, Check, ChevronDown, ChevronUp, Lightbulb, Send, Sparkles, Volume2, VolumeX } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { getAIClient, usePlatformReady } from "../../platform/index.js";
-import { RoleplayReport } from "./components/RoleplayReport.js";
-import { useScenario } from "./data/useScenarios.js";
+// A role-play: chat with the partner (AI, scripted or guided), goals in the header, help at the composer, and the
+// report at the end. "Nochmal üben" remounts the run, so every attempt starts clean.
 
-interface MessageItem {
-  id: string;
-  from: "partner" | "learner";
-  name?: string | undefined;
-  text: string;
-  corrections?: GradeError[] | undefined;
-  naturalAlternative?: string | undefined;
+import { type Difficulty, getRecommendedCoachingMode, presetOf } from "@dt/ai";
+import type { GradeError, LearningEvent, Level, Scenario } from "@dt/core";
+import {
+  Button,
+  ChatBubble,
+  ChatLog,
+  EmptyState,
+  IconButton,
+  LevelBadge,
+  SessionLayout,
+  Sheet,
+  SkeletonText,
+  UmlautBar,
+  cx,
+  sectionScope,
+  showToast,
+} from "@dt/ui";
+import { useParams, useSearch } from "@tanstack/react-router";
+import { ArrowUp, Bot, Check, Lightbulb, ListChecks, Square, Volume2, VolumeX, WifiOff } from "lucide-react";
+import { type KeyboardEvent, type RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { getHighVolumeClients, usePlatformReady } from "../../platform/index.js";
+import { useChunk } from "../ueben/data/useChunk.js";
+import { GoalList } from "./components/GoalList.js";
+import { type ReportState, RoleplayReport } from "./components/RoleplayReport.js";
+import { offlineHints } from "./data/extras.js";
+import { useScenario } from "./data/useScenarios.js";
+import { type CoachingMode, type Msg, type RoleplayAI, useRoleplay } from "./session/useRoleplay.js";
+import { t } from "./strings.js";
+
+const LEVELS: readonly Level[] = ["A1", "A2", "B1", "B2", "C1"];
+const MAX_CHARS = 600;
+const TRANSCRIPTS_KEY = "sprechen.transcripts";
+const KEEP_TRANSCRIPTS = 20;
+
+interface SessionSearch {
+  diff?: Difficulty;
+  mode?: CoachingMode;
+  level?: Level;
+}
+
+interface AIState {
+  ai: RoleplayAI | null;
+  providerId: string | undefined;
+  providerLabel: string;
+  lite: boolean;
+}
+
+/** Short provider names for the session ("Gemini" rather than "Google AI Studio (Gemini)"). */
+function providerName(id: string | undefined): string {
+  if (!id) return "";
+  if (id === "gemini") return "Gemini";
+  return presetOf({ id }).label;
 }
 
 export function SessionPage() {
   const { scenarioId = "" } = useParams({ strict: false }) as { scenarioId?: string };
-  const search = useSearch({ strict: false }) as {
-    diff?: "einfach" | "normal" | "herausfordernd";
-    mode?: "turn" | "session";
-  };
-  const _navigate = useNavigate();
-  const platform = usePlatformReady();
-
-  const { status, scenario } = useScenario(scenarioId);
-
-  const [messages, setMessages] = useState<MessageItem[]>([]);
-  const [completedGoalIds, setCompletedGoalIds] = useState<string[]>([]);
-  const [activeStageId, setActiveStageId] = useState<string>("");
-  const [hints, setHints] = useState<string[]>([]);
-  const [isTyping, setIsTyping] = useState(false);
-  const [isFinished, setIsFinished] = useState(false);
-  const [scriptedNodeId, setScriptedNodeId] = useState<string>("start");
-  const [guidedStepIndex, setGuidedStepIndex] = useState(0);
-  const [inputVal, setInputVal] = useState("");
-  const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null);
-  const [expandedCorrectionMsgId, setExpandedCorrectionMsgId] = useState<string | null>(null);
-  const [showGoalsChecklist, setShowGoalsChecklist] = useState(false);
-
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
-
-  const [aiClient, setAiClient] = useState<AIClient | null>(null);
-  const [aiReady, setAiReady] = useState(false);
+  const search = useSearch({ strict: false }) as SessionSearch;
+  const level = search.level && LEVELS.includes(search.level) ? search.level : "B1";
+  const { status, scenario, retry } = useScenario(scenarioId, level);
+  const [ai, setAi] = useState<AIState | null>(null);
+  const [run, setRun] = useState(0);
 
   useEffect(() => {
     let live = true;
-    getAIClient().then((c) => {
-      if (live) {
-        setAiClient(c);
-        setAiReady(true);
-      }
-    });
+    getHighVolumeClients()
+      .then(({ client, fallback, lite }) => {
+        if (!live) return;
+        const id = client.provider()?.id;
+        setAi({
+          ai: client.configured() ? { client, fallback } : null,
+          providerId: id,
+          providerLabel: providerName(id),
+          lite,
+        });
+      })
+      .catch(() => live && setAi({ ai: null, providerId: undefined, providerLabel: "", lite: false }));
     return () => {
       live = false;
     };
   }, []);
 
-  const hasAI = Boolean(aiClient?.configured());
-  const scriptedTree = useMemo(() => getScriptedDialogue(scenarioId), [scenarioId]);
-
-  // Initial setup on mount
-  useEffect(() => {
-    if (!scenario || !aiReady) return;
-
-    setActiveStageId(scenario.stages?.[0]?.id || "");
-
-    const partnerName = scenario.persona?.name || "Partner";
-
-    if (hasAI) {
-      const opening = scenario.persona?.opening || "Guten Tag.";
-      setMessages([
-        {
-          id: "m-0",
-          from: "partner",
-          name: partnerName,
-          text: opening,
-        },
-      ]);
-      setHints(["Guten Tag!", "Ich freue mich auf das Gespräch.", "Können wir direkt anfangen?"]);
-    } else if (scriptedTree) {
-      const startNode = scriptedTree.nodes[scriptedTree.startNodeId];
-      const opening = startNode?.partnerLines[0] || scenario.persona?.opening || "Guten Tag.";
-      setMessages([
-        {
-          id: "m-0",
-          from: "partner",
-          name: partnerName,
-          text: opening,
-        },
-      ]);
-      setScriptedNodeId(scriptedTree.startNodeId);
-      setHints(startNode?.helpHints || []);
-    } else {
-      // Guided mode
-      const opening = scenario.persona?.opening || `Willkommen zum Szenario „${scenario.title}“.`;
-      setMessages([
-        {
-          id: "m-0",
-          from: "partner",
-          name: partnerName,
-          text: `${opening}\n\nSchritt 1: ${scenario.goals[0]?.text || "Gespräch beginnen."}`,
-        },
-      ]);
-      setHints([scenario.goals[0]?.text || "Guten Tag."]);
-    }
-  }, [scenario, aiReady, hasAI, scriptedTree]);
-
-  // Scroll to bottom on new messages
-  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll triggered by message additions
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, isTyping]);
-
-  // TTS playback
-  const handleSpeak = useCallback(
-    (msgId: string, text: string) => {
-      if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-        showToast({ title: "Sprachausgabe wird in diesem Browser nicht unterstützt.", tone: "neutral" });
-        return;
-      }
-
-      if (speakingMsgId === msgId) {
-        window.speechSynthesis.cancel();
-        setSpeakingMsgId(null);
-        return;
-      }
-
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "de-DE";
-      utterance.rate = search.diff === "einfach" ? 0.85 : 0.95;
-
-      utterance.onend = () => setSpeakingMsgId(null);
-      utterance.onerror = () => setSpeakingMsgId(null);
-
-      setSpeakingMsgId(msgId);
-      window.speechSynthesis.speak(utterance);
-    },
-    [speakingMsgId, search.diff],
-  );
-
-  // Handle Send Message
-  const handleSend = async () => {
-    const text = inputVal.trim();
-    if (!text || isTyping || !scenario) return;
-
-    setInputVal("");
-    const partnerName = scenario.persona?.name || "Partner";
-
-    const learnerMsgId = `m-${Date.now()}`;
-    const newLearnerMsg: MessageItem = {
-      id: learnerMsgId,
-      from: "learner",
-      text,
-    };
-
-    const nextMessages = [...messages, newLearnerMsg];
-    setMessages(nextMessages);
-    setIsTyping(true);
-
-    try {
-      let streamSucceeded = false;
-      let streamText = "";
-
-      if (hasAI && aiClient) {
-        // AI Mode: streaming response
-        const partnerMsgId = `p-${Date.now()}`;
-        const chatMessages = nextMessages.map((m) => ({
-          role: (m.from === "learner" ? "user" : "assistant") as "user" | "assistant",
-          content: m.text,
-        }));
-
-        let streamError: string | null = null;
-        try {
-          const stream = roleplayTurn(aiClient, {
-            scenario,
-            messages: chatMessages,
-            level: scenario.level,
-            state: {
-              goalsDone: completedGoalIds,
-              stageId: activeStageId,
-            },
-            difficulty: search.diff || "normal",
-          });
-
-          for await (const event of stream) {
-            if (event.type === "delta") {
-              streamText += event.text;
-              setMessages((prev) => {
-                const exists = prev.some((msg) => msg.id === partnerMsgId);
-                if (!exists) {
-                  return [...prev, { id: partnerMsgId, from: "partner", name: partnerName, text: streamText }];
-                }
-                return prev.map((msg) => (msg.id === partnerMsgId ? { ...msg, text: streamText } : msg));
-              });
-            } else if (event.type === "error") {
-              streamError = event.message || "KI-Modell nicht erreichbar";
-              break;
-            }
-          }
-        } catch (err) {
-          streamError = err instanceof Error ? err.message : "Verbindungsfehler";
-        }
-
-        if (streamText.trim().length > 0 && !streamError) {
-          streamSucceeded = true;
-          setIsTyping(false);
-
-          // Turn-by-turn coach if enabled
-          const coachingMode = search.mode || getRecommendedCoachingMode(aiClient.provider()?.id);
-          if (coachingMode === "turn") {
-            roleplayCoach(aiClient, {
-              scenario,
-              messages: [...chatMessages, { role: "assistant", content: streamText }],
-              level: scenario.level,
-              mode: "turn",
-            })
-              .then((coachResult) => {
-                if (coachResult.goalsDone?.length) {
-                  setCompletedGoalIds((prev) => Array.from(new Set([...prev, ...coachResult.goalsDone])));
-                }
-                if (coachResult.stageId) {
-                  setActiveStageId(coachResult.stageId);
-                }
-                if (coachResult.hints?.length) {
-                  setHints(coachResult.hints);
-                }
-                if (coachResult.corrections?.length || coachResult.naturalAlternative) {
-                  setMessages((prev) =>
-                    prev.map((m) =>
-                      m.id === learnerMsgId
-                        ? {
-                            ...m,
-                            ...(coachResult.corrections ? { corrections: coachResult.corrections } : {}),
-                            ...(coachResult.naturalAlternative
-                              ? { naturalAlternative: coachResult.naturalAlternative }
-                              : {}),
-                          }
-                        : m,
-                    ),
-                  );
-                }
-              })
-              .catch(() => {
-                // Non-blocking coach error
-              });
-          }
-        } else {
-          // If the AI model failed, clean up any partial or empty partner bubble
-          setMessages((prev) => prev.filter((msg) => msg.id !== partnerMsgId));
-          if (streamError) {
-            showToast({
-              title: "KI vorübergehend überlastet. Geführter Dialog antwortet.",
-              tone: "neutral",
-            });
-          }
-        }
-      }
-
-      // If AI mode was not active OR AI stream failed, fall back seamlessly:
-      if (!streamSucceeded) {
-        if (scriptedTree) {
-          // Offline Scripted Dialogue Mode
-          const res = executeScriptedTurn(scriptedTree, scriptedNodeId, text);
-          setScriptedNodeId(res.nextNodeId);
-
-          if (res.goalsCompleted?.length) {
-            setCompletedGoalIds((prev) => Array.from(new Set([...prev, ...res.goalsCompleted])));
-          }
-          if (res.hints?.length) {
-            setHints(res.hints);
-          }
-
-          // Realistic conversational response time
-          await new Promise((resolve) => setTimeout(resolve, 400));
-          setIsTyping(false);
-
-          const partnerMsgId = `p-${Date.now()}`;
-          setMessages((prev) => [
-            ...prev,
-            {
-              id: partnerMsgId,
-              from: "partner",
-              name: partnerName,
-              text: res.partnerMessage,
-            },
-          ]);
-
-          if (res.isEnd) {
-            showToast({ title: "Gesprächsziel erreicht!", tone: "ok" });
-          }
-        } else {
-          // Offline Guided Mode (universal for all 152 scenarios)
-          const res = runGuidedTurn(scenario, guidedStepIndex, text);
-          if (res.completedGoalId) {
-            const goalId = res.completedGoalId;
-            setCompletedGoalIds((prev) => Array.from(new Set([...prev, goalId])));
-          }
-          setGuidedStepIndex(res.nextStepIndex);
-
-          await new Promise((resolve) => setTimeout(resolve, 350));
-          setIsTyping(false);
-
-          const nextGoal = scenario.goals[res.nextStepIndex];
-          const partnerMsgId = `p-${Date.now()}`;
-          setMessages((prev) => [
-            ...prev,
-            {
-              id: partnerMsgId,
-              from: "partner",
-              name: partnerName,
-              text: `${res.partnerFeedback}\n\n${
-                res.isFinished
-                  ? "Ausgezeichnet! Du hast alle Schritte des Szenarios durchlaufen."
-                  : `Nächster Schritt (${res.nextStepIndex + 1}/${scenario.goals.length}): ${nextGoal?.text}`
-              }`,
-            },
-          ]);
-
-          if (res.isFinished) {
-            showToast({ title: "Alle Schritte abgeschlossen!", tone: "ok" });
-          }
-        }
-      }
-    } catch {
-      setIsTyping(false);
-      showToast({ title: "Die Antwort konnte nicht geladen werden. Bitte erneut versuchen.", tone: "bad" });
-    }
-  };
-
-  const handleFinish = async () => {
-    setIsFinished(true);
-
-    // Save learning event
-    if (scenario && platform) {
-      try {
-        const event: LearningEvent = {
-          id: `rp-${Date.now()}`,
-          ts: Date.now(),
-          feature: "sprechen",
-          skill: "sprechen",
-          itemKey: scenario.id,
-          level: scenario.level,
-          mode: "chat",
-          outcome: {
-            verdict: completedGoalIds.length >= scenario.goals.length ? "correct" : "acceptable",
-            score: completedGoalIds.length / Math.max(1, scenario.goals.length),
-          },
-        };
-        await platform.store.append(event);
-      } catch {
-        // Non-critical event save
-      }
-    }
-  };
-
-  if (status === "loading" || !scenario) {
+  if (status === "error") {
     return (
-      <SessionLayout title="Lade Szenario..." exitHref="/sprechen">
-        <div className="flex h-64 items-center justify-center">
-          <span className="text-sm text-ink-3">Lade Rollenspiel...</span>
+      <SessionLayout title={t.hubTitle} exitHref="/sprechen">
+        <EmptyState title={t.loadFailed} action={<Button onPress={() => retry?.()}>{t.retry}</Button>} />
+      </SessionLayout>
+    );
+  }
+  if (status === "ready" && !scenario) {
+    return (
+      <SessionLayout title={t.hubTitle} exitHref="/sprechen">
+        <EmptyState title={t.unknownScenario} />
+      </SessionLayout>
+    );
+  }
+  if (!scenario || !ai) {
+    return (
+      <SessionLayout title={scenario?.title ?? t.hubTitle} exitHref="/sprechen">
+        <div aria-busy="true" className="flex flex-col gap-3">
+          <output className="sr-only">{t.sessionLoading}</output>
+          <SkeletonText lines={4} />
         </div>
       </SessionLayout>
     );
   }
-
-  // All extracted corrections from the session
-  const allCorrections = messages.flatMap((m) => m.corrections || []);
-
-  if (isFinished) {
-    return (
-      <SessionLayout title={scenario.title} exitHref="/sprechen">
-        <RoleplayReport
-          scenario={scenario}
-          completedGoalIds={completedGoalIds}
-          corrections={allCorrections}
-          transcript={messages.map((m) => ({
-            role: m.from,
-            content: m.text,
-            name: m.name,
-          }))}
-          onRestart={() => {
-            setIsFinished(false);
-            setMessages([]);
-            setCompletedGoalIds([]);
-            setInputVal("");
-          }}
-        />
-      </SessionLayout>
-    );
-  }
-
-  const persona = scenario.persona;
-  const goalsTotal = scenario.goals.length;
-  const goalsDone = scenario.goals.filter((g) => completedGoalIds.includes(g.id)).length;
 
   return (
-    <SessionLayout
-      title={scenario.title}
-      exitHref="/sprechen"
-      actions={
-        <div className="flex items-center gap-2">
-          {/* Goals dropdown trigger */}
-          <button
-            type="button"
-            onClick={() => setShowGoalsChecklist((v) => !v)}
-            className="flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-semibold text-ink hover:bg-surface-2 transition-colors cursor-pointer"
-            aria-label="Gesprächsziele einsehen"
-          >
-            <span className="flex size-4 items-center justify-center rounded-full bg-brand-soft text-brand text-[10px]">
-              {goalsDone}/{goalsTotal}
-            </span>
-            <span className="hidden sm:inline">Ziele</span>
-            {showGoalsChecklist ? (
-              <ChevronUp className="size-3.5 text-ink-3" />
-            ) : (
-              <ChevronDown className="size-3.5 text-ink-3" />
-            )}
-          </button>
+    <RoleplaySession
+      key={run}
+      scenario={scenario}
+      aiState={ai}
+      difficulty={search.diff ?? "normal"}
+      coaching={search.mode ?? getRecommendedCoachingMode(ai.providerId)}
+      onRestart={() => setRun((n) => n + 1)}
+    />
+  );
+}
 
-          {/* Finish session button */}
-          <Button variant="ghost" onPress={handleFinish}>
-            Beenden
-          </Button>
-        </div>
+/** A recurring error once in the report (the per-turn coach flags it every time). */
+function uniqueCorrections(list: readonly GradeError[]): GradeError[] {
+  const seen = new Set<string>();
+  return list.filter((c) => {
+    const key = `${c.text}→${c.suggestion ?? ""}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function prefersReducedMotion(): boolean {
+  return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+}
+
+function RoleplaySession({
+  scenario,
+  aiState,
+  difficulty,
+  coaching,
+  onRestart,
+}: {
+  scenario: Scenario;
+  aiState: AIState;
+  difficulty: Difficulty;
+  coaching: CoachingMode;
+  onRestart: () => void;
+}) {
+  const platform = usePlatformReady();
+  const rp = useRoleplay({ scenario, ai: aiState.ai, difficulty, coaching });
+  const redemittel = useChunk("redemittel");
+  const [input, setInput] = useState("");
+  const [showTips, setShowTips] = useState(false);
+  const [showUmlauts, setShowUmlauts] = useState(false);
+  const [showGoals, setShowGoals] = useState(false);
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const [report, setReport] = useState<ReportState | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const endRef = useRef<HTMLDivElement>(null);
+
+  const partner = scenario.persona?.name ?? "Gegenüber";
+  const total = scenario.goals.length;
+  const done = scenario.goals.filter((g) => rp.goalsDone.includes(g.id)).length;
+  const allDone = total > 0 && done === total;
+  const lastPartnerId = [...rp.messages].reverse().find((m) => m.from === "partner")?.id;
+  const streaming = rp.messages.some((m) => m.streaming);
+
+  // Keep the newest message in view, above the sticky composer: a new message, streamed text, the typing dots, a
+  // notice, or help opening under it.
+  const scrollKey = `${rp.messages.length}:${rp.messages.at(-1)?.text.length ?? 0}:${rp.busy}:${rp.notice?.text ?? ""}:${showTips}:${showUmlauts}`;
+  useEffect(() => {
+    void scrollKey;
+    const end = endRef.current;
+    if (!end) return;
+    const footer = end.closest("[data-session-layout]")?.lastElementChild;
+    end.style.scrollMarginBottom = footer instanceof HTMLElement ? `${footer.offsetHeight + 12}px` : "";
+    end.scrollIntoView({ block: "end", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }, [scrollKey]);
+
+  useEffect(() => () => window.speechSynthesis?.cancel(), []);
+
+  useEffect(() => {
+    if (rp.usedFallback) showToast({ title: t.switchedToChosen, tone: "neutral" });
+  }, [rp.usedFallback]);
+
+  const hints = useMemo(() => {
+    if (rp.aiHints.length > 0) return rp.aiHints;
+    const step = Math.max(
+      0,
+      scenario.goals.findIndex((g) => !rp.goalsDone.includes(g.id)),
+    );
+    const isStart = !rp.messages.some((m) => m.from === "learner");
+    return offlineHints(scenario, redemittel.status === "ready" ? redemittel.data : null, step, isStart);
+  }, [rp.aiHints, rp.goalsDone, rp.messages, scenario, redemittel]);
+
+  const speak = useCallback(
+    (msg: Msg) => {
+      const synth = typeof window !== "undefined" ? window.speechSynthesis : undefined;
+      if (!synth) {
+        showToast({ title: t.noSpeech, tone: "neutral" });
+        return;
       }
-    >
-      <div className="relative mx-auto flex h-[calc(100vh-8.5rem)] w-full max-w-2xl flex-col">
-        {/* Floating Goals Checklist Banner (expandable) */}
-        {showGoalsChecklist && (
-          <div className="absolute top-0 inset-x-0 z-30 rounded-xl border border-line bg-surface p-4 shadow-overlay space-y-2">
-            <div className="flex items-center justify-between border-b border-line pb-2">
-              <span className="font-bold text-xs uppercase tracking-wider text-ink">Gesprächsziele</span>
-              <span className="text-xs text-brand font-semibold">
-                {goalsDone} von {goalsTotal} erreicht
-              </span>
-            </div>
-            <ul className="space-y-1.5 max-h-48 overflow-y-auto">
-              {scenario.goals.map((g) => {
-                const done = completedGoalIds.includes(g.id);
-                return (
-                  <li key={g.id} className="flex items-start gap-2 text-xs">
-                    <span
-                      className={`mt-0.5 flex size-3.5 shrink-0 items-center justify-center rounded-full ${done ? "bg-ok text-white" : "border border-ink-3"}`}
-                    >
-                      {done && <Check className="size-2.5 stroke-[3]" />}
-                    </span>
-                    <span className={done ? "text-ink font-medium" : "text-ink-3"}>{g.text}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
+      synth.cancel();
+      if (speakingId === msg.id) {
+        setSpeakingId(null);
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(msg.text);
+      u.lang = "de-DE";
+      u.rate = difficulty === "einfach" || scenario.level === "A1" ? 0.85 : 0.95;
+      u.onend = () => setSpeakingId(null);
+      u.onerror = () => setSpeakingId(null);
+      setSpeakingId(msg.id);
+      synth.speak(u);
+    },
+    [speakingId, difficulty, scenario.level],
+  );
 
-        {/* Chat Conversation Area */}
-        <div className="flex-1 overflow-y-auto px-2 py-4">
-          <ChatLog label={`Gespräch mit ${persona?.name || "Partner"}`}>
-            {messages.map((msg) => (
-              <div key={msg.id} className="flex flex-col gap-1 w-full">
-                <div className={`flex items-end gap-1.5 ${msg.from === "learner" ? "justify-end" : "justify-start"}`}>
-                  <ChatBubble from={msg.from} {...(msg.name ? { name: msg.name } : {})}>
-                    <span className="whitespace-pre-line">{msg.text}</span>
-                  </ChatBubble>
+  const submit = () => {
+    const text = input.trim();
+    if (!text || rp.busy) return;
+    setInput("");
+    setShowTips(false);
+    if (textareaRef.current) textareaRef.current.style.height = "";
+    void rp.send(text);
+  };
 
-                  {/* Audio TTS button for partner messages */}
-                  {msg.from === "partner" && msg.text && (
-                    <button
-                      type="button"
-                      onClick={() => handleSpeak(msg.id, msg.text)}
-                      className="mb-2 p-1 text-ink-3 hover:text-brand transition-colors rounded-md focus-visible:outline-brand"
-                      aria-label="Nachricht anhören"
-                    >
-                      {speakingMsgId === msg.id ? (
-                        <VolumeX className="size-4 text-brand animate-pulse" />
-                      ) : (
-                        <Volume2 className="size-4" />
-                      )}
-                    </button>
-                  )}
-                </div>
+  const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+      e.preventDefault();
+      submit();
+    }
+  };
 
-                {/* Inline feedback under learner bubble */}
-                {msg.from === "learner" && (msg.corrections?.length || msg.naturalAlternative) && (
-                  <div className="self-end max-w-[86%] space-y-1 text-xs mt-0.5">
-                    {msg.naturalAlternative && (
-                      <div className="flex items-start gap-1 text-[11px] text-ink-2 bg-surface-2 border border-line/60 rounded-md px-2 py-1">
-                        <Sparkles className="size-3 text-brand shrink-0 mt-0.5" />
-                        <span>Natürlicher: „{msg.naturalAlternative}“</span>
-                      </div>
-                    )}
+  const grow = (el: HTMLTextAreaElement) => {
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
+  };
 
-                    {msg.corrections && msg.corrections.length > 0 && (
-                      <div className="border border-line rounded-lg bg-surface p-2 space-y-1.5 shadow-2xs">
-                        <div className="flex items-center justify-between text-[11px] font-semibold text-ink-2">
-                          <span className="text-bad">{msg.corrections.length} Korrektur(en)</span>
-                          <button
-                            type="button"
-                            onClick={() => setExpandedCorrectionMsgId((curr) => (curr === msg.id ? null : msg.id))}
-                            className="text-brand hover:underline"
-                          >
-                            {expandedCorrectionMsgId === msg.id ? "Weniger" : "Details"}
-                          </button>
-                        </div>
-                        {expandedCorrectionMsgId === msg.id && (
-                          <div className="space-y-1 pt-1 border-t border-line/60">
-                            {msg.corrections.map((c, ci) => (
-                              // biome-ignore lint/suspicious/noArrayIndexKey: ephemeral turn corrections
-                              <div key={ci} className="space-y-0.5">
-                                <span className="line-through text-bad font-mono text-[11px]">{c.text}</span>
-                                <span className="text-ink-3 text-[11px]"> → </span>
-                                <span className="text-ok font-mono font-semibold text-[11px]">{c.suggestion}</span>
-                                <p className="text-ink-3 text-[10px]">{c.message}</p>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            ))}
+  const finish = async () => {
+    rp.stop();
+    window.speechSynthesis?.cancel();
+    setReport({ status: "busy" });
+    let corrections = rp.messages.flatMap((m) => m.corrections ?? []);
+    let checked = rp.mode === "ai" && coaching === "turn" && rp.messages.some((m) => m.corrections);
+    let coachFailed = false;
+    if (rp.mode === "ai" && coaching === "session") {
+      try {
+        const res = await rp.evaluate();
+        if (res) {
+          corrections = res.corrections;
+          checked = true;
+        }
+      } catch {
+        coachFailed = true;
+      }
+    }
+    setReport({ status: "ready", corrections: uniqueCorrections(corrections), checked, coachFailed });
+    void save();
+  };
 
-            {/* Typing Indicator */}
-            {isTyping && <ChatBubble from="partner" name={persona?.name || "Partner"} isTyping />}
+  const save = async () => {
+    if (!platform) return;
+    const learnerTurns = rp.messages.filter((m) => m.from === "learner").length;
+    if (learnerTurns === 0) return;
+    const reached = scenario.goals.filter((g) => rp.goalsDone.includes(g.id)).length;
+    const event: LearningEvent = {
+      id: `rp-${Date.now()}`,
+      ts: Date.now(),
+      feature: "sprechen",
+      skill: "sprechen",
+      itemKey: scenario.id,
+      level: scenario.level,
+      mode: "chat",
+      outcome: {
+        verdict: reached === total ? "correct" : reached > 0 ? "acceptable" : "wrong",
+        score: reached / Math.max(1, total),
+      },
+    };
+    try {
+      await platform.store.append(event);
+      const prev = await platform.store.settings.get(TRANSCRIPTS_KEY);
+      const list = Array.isArray(prev) ? prev : [];
+      const entry = {
+        scenarioId: scenario.id,
+        title: scenario.title,
+        ts: Date.now(),
+        mode: rp.mode,
+        goalsDone: rp.goalsDone,
+        messages: rp.messages.filter((m) => m.from !== "coach").map((m) => ({ from: m.from, text: m.text })),
+      };
+      await platform.store.settings.set(TRANSCRIPTS_KEY, [entry, ...list].slice(0, KEEP_TRANSCRIPTS));
+    } catch {
+      // Saving the history is a convenience; the report is still shown.
+    }
+  };
 
-            <div ref={messagesEndRef} />
-          </ChatLog>
-        </div>
-
-        {/* Suggestion Chips Bar */}
-        {hints.length > 0 && !isTyping && (
-          <div className="flex items-center gap-1.5 overflow-x-auto py-1 px-2 border-t border-line/50">
-            <span className="text-[11px] font-semibold text-ink-3 shrink-0 flex items-center gap-1">
-              <Lightbulb className="size-3 text-hl" /> Vorschlag:
-            </span>
-            {hints.map((hint) => (
-              <button
-                key={hint}
-                type="button"
-                onClick={() => {
-                  setInputVal(hint);
-                  textareaRef.current?.focus();
-                }}
-                className="shrink-0 rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink-2 hover:border-brand hover:text-ink transition-colors cursor-pointer"
-              >
-                {hint}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Input Bar */}
-        <div className="border-t border-line bg-surface p-2 space-y-1.5">
-          <UmlautBar
-            targetRef={textareaRef}
-            onInsert={(char) => {
-              setInputVal((prev) => prev + char);
-              textareaRef.current?.focus();
-            }}
+  if (report) {
+    return (
+      <div {...sectionScope("sprechen")}>
+        <SessionLayout title={scenario.title} exitHref="/sprechen">
+          <RoleplayReport
+            scenario={scenario}
+            goalsDone={rp.goalsDone}
+            report={report}
+            hasAI={rp.mode === "ai"}
+            transcript={rp.messages.filter((m) => m.from !== "coach")}
+            partnerName={partner}
+            onRestart={onRestart}
           />
-
-          <div className="flex items-end gap-2">
-            <textarea
-              ref={textareaRef}
-              rows={2}
-              value={inputVal}
-              onChange={(e) => setInputVal(e.target.value.slice(0, 600))}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey) {
-                  e.preventDefault();
-                  handleSend();
-                }
-              }}
-              placeholder={`Antwort an ${persona?.name || "Partner"} eingeben (Enter zum Senden)...`}
-              className="flex-1 resize-none rounded-xl border border-line bg-surface-2 px-3.5 py-2 text-sm text-ink placeholder:text-ink-3 focus:border-brand focus:outline-none"
-            />
-            <Button
-              variant="primary"
-              onPress={handleSend}
-              isDisabled={!inputVal.trim() || isTyping}
-              className="size-10 !p-0 flex items-center justify-center shrink-0 rounded-xl"
-              aria-label="Nachricht senden"
-            >
-              <Send className="size-4" />
-            </Button>
-          </div>
-
-          <div className="flex items-center justify-between text-[11px] text-ink-3 px-1">
-            <span>
-              {hasAI ? (
-                <span className="flex items-center gap-1">
-                  <Bot className="size-3 text-brand" /> {aiClient?.provider()?.id ?? "KI aktiv"}
-                </span>
-              ) : (
-                <span>Offline-Modus</span>
-              )}
-            </span>
-            <span>{inputVal.length}/600</span>
-          </div>
-        </div>
+        </SessionLayout>
       </div>
-    </SessionLayout>
+    );
+  }
+
+  const modeLine =
+    rp.mode === "ai"
+      ? t.modeAi(aiState.providerLabel, aiState.lite && !rp.usedFallback)
+      : rp.mode === "scripted"
+        ? t.modeScripted
+        : t.modeGuided;
+
+  return (
+    <div {...sectionScope("sprechen")}>
+      <SessionLayout
+        title={scenario.title}
+        exitHref="/sprechen"
+        progress={{
+          value: done,
+          max: Math.max(1, total),
+          label: t.goalsProgress(done, total),
+        }}
+        actions={
+          <>
+            <IconButton label={t.goalsButton} icon={<ListChecks />} onPress={() => setShowGoals(true)} />
+            <Button
+              variant="secondary"
+              onPress={() => void finish()}
+              isDisabled={!rp.messages.some((m) => m.from === "learner")}
+            >
+              {t.finish}
+            </Button>
+          </>
+        }
+        footer={
+          <Composer
+            input={input}
+            setInput={setInput}
+            textareaRef={textareaRef}
+            partner={partner}
+            busy={rp.busy}
+            streaming={streaming}
+            hints={hints}
+            showTips={showTips}
+            setShowTips={setShowTips}
+            showUmlauts={showUmlauts}
+            setShowUmlauts={setShowUmlauts}
+            onKeyDown={onKeyDown}
+            grow={grow}
+            onSubmit={submit}
+            onStop={rp.stop}
+          />
+        }
+      >
+        <section aria-label={t.situation} className="flex flex-col gap-2 rounded-lg bg-surface p-4">
+          <div className="flex flex-wrap items-center gap-2 text-ink-2 text-sm">
+            <LevelBadge level={scenario.level} />
+            <span className="flex items-center gap-1.5">
+              {rp.mode === "ai" ? (
+                <Bot aria-hidden="true" className="size-4 text-sprechen" />
+              ) : (
+                <WifiOff aria-hidden="true" className="size-4 text-sprechen" />
+              )}
+              {modeLine}
+            </span>
+          </div>
+          <p className="text-ink-2">{scenario.situation}</p>
+          <p className="text-sm">
+            <span className="font-semibold">{t.yourRole}:</span> {scenario.learnerRole}
+          </p>
+        </section>
+
+        <ChatLog label={t.conversationWith(partner)} className="py-2">
+          {rp.messages.map((m) => (
+            <MessageItem
+              key={m.id}
+              msg={m}
+              partner={partner}
+              speaking={speakingId === m.id}
+              onSpeak={() => speak(m)}
+              canSimplify={rp.mode === "ai" && m.id === lastPartnerId && !m.streaming && !rp.busy}
+              simplifying={rp.simplifyingId === m.id}
+              onSimplify={() => void rp.simplify(m.id)}
+            />
+          ))}
+          {rp.busy && !streaming && !rp.simplifyingId && <ChatBubble from="partner" name={partner} isTyping />}
+        </ChatLog>
+
+        {rp.notice && (
+          <div role="alert" className="flex flex-col gap-3 rounded-lg bg-hl-soft p-4">
+            <p>{rp.notice.text}</p>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="raised" onPress={() => void rp.retry()} isDisabled={rp.busy}>
+                {t.retrySend}
+              </Button>
+              <Button variant="raised" onPress={rp.continueOffline}>
+                {t.continueOffline}
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {(allDone || rp.ended) && !rp.busy && (
+          <output className="flex flex-col gap-3 rounded-lg bg-sprechen-soft p-4 sm:flex-row sm:items-center">
+            <span className="flex-1">{rp.ended && !allDone ? t.scriptEnd : t.allGoalsDone}</span>
+            <Button onPress={() => void finish()}>{t.showReport}</Button>
+          </output>
+        )}
+        <div ref={endRef} />
+      </SessionLayout>
+
+      <Sheet isOpen={showGoals} onOpenChange={setShowGoals} title={t.goalsButton}>
+        <div className="flex flex-col gap-5">
+          <p className="text-ink-2">{scenario.situation}</p>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+            <dt className="font-semibold">{t.yourRole}</dt>
+            <dd>{scenario.learnerRole}</dd>
+            {scenario.persona && (
+              <>
+                <dt className="font-semibold">{t.partner}</dt>
+                <dd>
+                  {scenario.persona.name}, {scenario.persona.role}
+                </dd>
+              </>
+            )}
+          </dl>
+          <section aria-labelledby="rp-goals" className="flex flex-col gap-2">
+            <h3 id="rp-goals" className="font-semibold">
+              {t.yourGoals} <span className="font-normal text-ink-2">({t.goalsProgress(done, total)})</span>
+            </h3>
+            <GoalList scenario={scenario} goalsDone={rp.goalsDone} />
+          </section>
+          <p className="text-ink-2 text-sm">{modeLine}</p>
+        </div>
+      </Sheet>
+    </div>
+  );
+}
+
+function MessageItem({
+  msg,
+  partner,
+  speaking,
+  onSpeak,
+  canSimplify,
+  simplifying,
+  onSimplify,
+}: {
+  msg: Msg;
+  partner: string;
+  speaking: boolean;
+  onSpeak: () => void;
+  canSimplify: boolean;
+  simplifying: boolean;
+  onSimplify: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  if (msg.from === "coach") {
+    return (
+      <ChatBubble from="coach" name={t.coachName}>
+        {msg.text}
+      </ChatBubble>
+    );
+  }
+  if (msg.from === "learner") {
+    const n = msg.corrections?.length ?? 0;
+    return (
+      <ChatBubble from="learner">
+        <span className="whitespace-pre-line">{msg.text}</span>
+        {msg.corrections && (
+          <span className="mt-2 flex flex-col gap-2 border-ink/10 border-t pt-2 font-sans text-base">
+            {n === 0 ? (
+              <span className="flex items-center gap-1.5 text-sm">
+                <Check aria-hidden="true" className="size-4 text-ok" />
+                {t.noCorrections}
+              </span>
+            ) : (
+              <Button
+                variant="ghost"
+                aria-expanded={open}
+                onPress={() => setOpen((v) => !v)}
+                className="-mx-2 justify-start self-start px-2 text-sm"
+              >
+                {open ? t.hide : t.corrections(n)}
+              </Button>
+            )}
+            {open &&
+              msg.corrections.map((c) => (
+                <span key={`${c.start}-${c.text}`} className="flex flex-col gap-0.5 text-sm">
+                  <span>
+                    <span className="text-bad line-through">{c.text}</span>
+                    <span aria-hidden="true"> → </span>
+                    <span className="sr-only"> richtig: </span>
+                    <strong className="text-ok">{c.suggestion}</strong>
+                  </span>
+                  <span className="text-ink-2">{c.message}</span>
+                </span>
+              ))}
+            {msg.natural && (
+              <span className="text-sm">
+                <span className="font-semibold">{t.natural}:</span> <span lang="de">„{msg.natural}“</span>
+              </span>
+            )}
+          </span>
+        )}
+      </ChatBubble>
+    );
+  }
+  return (
+    <ChatBubble from="partner" name={partner}>
+      {/* While a reply streams in, screen readers wait for the finished text instead of hearing every word. */}
+      <span lang="de" className="whitespace-pre-line" aria-hidden={msg.streaming ? true : undefined}>
+        {msg.text}
+      </span>
+      {!msg.streaming && (
+        <span className="-mb-1.5 -ml-2.5 mt-1 flex flex-wrap items-center gap-1 font-sans">
+          <IconButton
+            label={speaking ? t.stopListening : t.listen}
+            icon={speaking ? <VolumeX /> : <Volume2 />}
+            onPress={onSpeak}
+            className="text-ink-2"
+          />
+          {(canSimplify || simplifying) && (
+            <Button variant="ghost" onPress={onSimplify} isDisabled={simplifying} className="px-2.5 text-ink-2 text-sm">
+              {simplifying ? t.simplerBusy : t.simpler}
+            </Button>
+          )}
+        </span>
+      )}
+    </ChatBubble>
+  );
+}
+
+function Composer({
+  input,
+  setInput,
+  textareaRef,
+  partner,
+  busy,
+  streaming,
+  hints,
+  showTips,
+  setShowTips,
+  showUmlauts,
+  setShowUmlauts,
+  onKeyDown,
+  grow,
+  onSubmit,
+  onStop,
+}: {
+  input: string;
+  setInput: (v: string) => void;
+  textareaRef: RefObject<HTMLTextAreaElement | null>;
+  partner: string;
+  busy: boolean;
+  streaming: boolean;
+  hints: readonly string[];
+  showTips: boolean;
+  setShowTips: (v: boolean) => void;
+  showUmlauts: boolean;
+  setShowUmlauts: (v: boolean) => void;
+  onKeyDown: (e: KeyboardEvent<HTMLTextAreaElement>) => void;
+  grow: (el: HTMLTextAreaElement) => void;
+  onSubmit: () => void;
+  onStop: () => void;
+}) {
+  const pick = (hint: string) => {
+    setInput(hint);
+    setShowTips(false);
+    const el = textareaRef.current;
+    if (el) {
+      el.focus();
+      requestAnimationFrame(() => grow(el));
+    }
+  };
+  return (
+    <div className="flex min-w-0 flex-col gap-2">
+      {showTips && (
+        <fieldset aria-labelledby="rp-tips" className="flex min-w-0 flex-col gap-1.5 rounded-lg bg-surface p-2">
+          <span id="rp-tips" className="px-2 pt-1 font-semibold text-ink-2 text-sm">
+            {t.tipTitle}
+          </span>
+          {hints.length === 0 && <p className="px-2 pb-1 text-ink-2 text-sm">{t.tipEmpty}</p>}
+          {hints.map((h) => (
+            <Button
+              key={h}
+              variant="ghost"
+              onPress={() => pick(h)}
+              className="h-auto min-h-touch justify-start whitespace-normal px-2 py-2 text-left font-normal font-serif"
+            >
+              <span lang="de">{h}</span>
+            </Button>
+          ))}
+        </fieldset>
+      )}
+      {showUmlauts && <UmlautBar targetRef={textareaRef} />}
+      <div className="flex items-end gap-2">
+        <textarea
+          ref={textareaRef}
+          rows={1}
+          lang="de"
+          value={input}
+          maxLength={MAX_CHARS}
+          aria-label={t.inputLabel(partner)}
+          placeholder={t.inputPlaceholder}
+          onChange={(e) => {
+            setInput(e.target.value);
+            grow(e.target);
+          }}
+          onKeyDown={onKeyDown}
+          className={cx(
+            "min-h-touch flex-1 resize-none rounded-md border-2 border-line-strong bg-surface px-3 py-2 font-serif text-lg text-ink leading-snug",
+            "outline-none transition-[border-color,box-shadow] duration-fast placeholder:text-ink-3",
+            "hover:border-ink-2 focus:border-focus focus:ring-1 focus:ring-focus",
+          )}
+        />
+        {streaming ? (
+          <IconButton label={t.stop} icon={<Square />} variant="secondary" onPress={onStop} />
+        ) : (
+          <IconButton
+            label={t.send}
+            icon={<ArrowUp />}
+            variant="primary"
+            onPress={onSubmit}
+            isDisabled={busy || input.trim() === ""}
+          />
+        )}
+      </div>
+      <div className="flex items-center gap-1">
+        <Button
+          variant={showTips ? "secondary" : "ghost"}
+          aria-pressed={showTips}
+          onPress={() => setShowTips(!showTips)}
+          className="px-3 text-sm"
+        >
+          <Lightbulb aria-hidden="true" className="text-sprechen" />
+          {t.tip}
+        </Button>
+        <Button
+          variant={showUmlauts ? "secondary" : "ghost"}
+          aria-pressed={showUmlauts}
+          onPress={() => setShowUmlauts(!showUmlauts)}
+          className="px-3 font-serif text-base"
+        >
+          <span aria-hidden="true">äöü</span>
+          <span className="sr-only">{t.umlauts}</span>
+        </Button>
+        {input.length > MAX_CHARS - 100 && (
+          <span className="ml-auto text-ink-2 text-sm tabular-nums">{t.chars(input.length, MAX_CHARS)}</span>
+        )}
+      </div>
+    </div>
   );
 }

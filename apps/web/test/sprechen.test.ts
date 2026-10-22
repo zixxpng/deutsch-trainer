@@ -4,6 +4,7 @@ import { executeScriptedTurn, getScriptedDialogue, hasScriptedDialogue, runGuide
 import { createMemoryHistory } from "@tanstack/react-router";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createAppRouter } from "../src/features/registry.js";
+import { dailyQuestionFor, freeTalkScenario, offlineHints, resolveGaps } from "../src/features/sprechen/data/extras.js";
 import { loadAllScenarios, searchScenarios } from "../src/features/sprechen/data/useScenarios.js";
 
 const pub = resolve(import.meta.dirname, "../public/content");
@@ -106,5 +107,38 @@ describe("sprechen feature", () => {
     expect(turn2.completedGoalId).toBe("g2");
     expect(turn2.nextStepIndex).toBe(1);
     expect(turn2.isFinished).toBe(true);
+  });
+
+  it("builds free conversations with Lena at the chosen level", () => {
+    const s = freeTalkScenario("reisen", "A2", null);
+    expect(s?.id).toBe("frei-reisen");
+    expect(s?.level).toBe("A2");
+    expect(s?.persona?.register).toBe("du");
+    expect(s?.goals.length).toBeGreaterThanOrEqual(3);
+    expect(freeTalkScenario("unbekannt", "B1", null)).toBeUndefined();
+    const daily = { id: "dq-0", question: "Was hast du heute gelernt?", level: "B1" as const };
+    expect(freeTalkScenario("tagesfrage", "B1", daily)?.persona?.opening).toBe(daily.question);
+  });
+
+  it("picks the same question all day and another one the next day", () => {
+    const qs = [0, 1, 2].map((i) => ({ id: `dq-${i}`, question: `Frage ${i}`, level: "B1" as const }));
+    const morning = dailyQuestionFor(qs, new Date(2026, 9, 22, 8));
+    expect(dailyQuestionFor(qs, new Date(2026, 9, 22, 22))).toBe(morning);
+    expect(dailyQuestionFor(qs, new Date(2026, 9, 23, 8))).not.toBe(morning);
+    expect(dailyQuestionFor([], new Date())).toBeNull();
+  });
+
+  it("offers Redemittel as offline tips, with practice gaps resolved", () => {
+    expect(resolveGaps("Ich bin [der|die|das] Meinung, dass …")).toBe("Ich bin der Meinung, dass …");
+    const redemittel = {
+      items: [
+        { categoryId: "s_bitte", text: "Könnten Sie mir [bitte|bitten] helfen?" },
+        { categoryId: "s_bitte", text: "Ich hätte gern ein Brot." },
+        { categoryId: "s_other", text: "Nicht passend." },
+      ],
+    };
+    const hints = offlineHints({ redemittel: ["s_bitte"], example: "Guten Morgen!" }, redemittel, 0, true);
+    expect(hints).toEqual(["Guten Morgen!", "Könnten Sie mir bitte helfen?", "Ich hätte gern ein Brot."]);
+    expect(offlineHints({ redemittel: ["s_bitte"] }, null, 0, false)).toEqual([]);
   });
 });

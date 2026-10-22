@@ -1,344 +1,335 @@
+// Sprechen hub: scenarios (level, area, search), free conversation (question of the day and topics) and exam
+// speaking parts. A row opens the start dialog; the session runs at /sprechen/$scenarioId.
+
 import type { Level, Scenario } from "@dt/core";
 import {
   Button,
-  Card,
+  Chip,
+  ChipGroup,
   EmptyState,
   LevelBadge,
+  Link,
   ListPage,
   SearchField,
   SegmentedControl,
   SkeletonText,
   cx,
+  sectionScope,
 } from "@dt/ui";
 import { useNavigate } from "@tanstack/react-router";
-import { Sparkles, User } from "lucide-react";
-import { useMemo, useState } from "react";
-import { ScenarioStartDialog } from "./components/ScenarioStartDialog.js";
-import { useScenarios } from "./data/useScenarios.js";
+import { ArrowRight, Bot, MessageCircle, WifiOff } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { getAIClient } from "../../platform/index.js";
+import { type AIInfo, ScenarioStartDialog, type StartOptions } from "./components/ScenarioStartDialog.js";
+import { DAILY_TOPIC, FREE_PREFIX, dailyQuestionFor, freeTalkScenario } from "./data/extras.js";
+import { type ScenariosData, useScenarios } from "./data/useScenarios.js";
+import { FREE_TOPICS, t } from "./strings.js";
 
-type TabMode = "scenarios" | "free" | "exam";
+type Tab = "scenarios" | "free" | "exam";
 type LevelFilter = "all" | Level;
-type GroupFilter = "all" | "alltag" | "beruf" | "studium" | "pruefung" | "kapitel";
+type GroupFilter = keyof typeof t.groups;
 
+const LEVELS: readonly Level[] = ["A1", "A2", "B1", "B2", "C1"];
+const TABS: readonly { id: Tab; label: string }[] = [
+  { id: "scenarios", label: t.modes.scenarios },
+  { id: "free", label: t.modes.free },
+  { id: "exam", label: t.modes.exam },
+];
 const LEVEL_TABS: readonly { id: LevelFilter; label: string }[] = [
-  { id: "all", label: "Alle" },
-  { id: "A1", label: "A1" },
-  { id: "A2", label: "A2" },
-  { id: "B1", label: "B1" },
-  { id: "B2", label: "B2" },
-  { id: "C1", label: "C1" },
+  { id: "all", label: t.levelAll },
+  ...LEVELS.map((l) => ({ id: l, label: l })),
 ];
+const GROUPS = Object.keys(t.groups) as GroupFilter[];
+const NO_AI: AIInfo = { configured: false, providerLabel: "", recommended: "session", local: false };
 
-const GROUP_PILLS: readonly { id: GroupFilter; label: string }[] = [
-  { id: "all", label: "Alle Bereiche" },
-  { id: "alltag", label: "Alltag" },
-  { id: "beruf", label: "Beruf" },
-  { id: "studium", label: "Studium" },
-  { id: "pruefung", label: "Prüfung" },
-  { id: "kapitel", label: "Aus Kurs" },
-];
+/** The active provider for the hub's status line and the start dialog (no network: settings only). */
+function useAIInfo(): AIInfo {
+  const [info, setInfo] = useState<AIInfo>(NO_AI);
+  useEffect(() => {
+    let live = true;
+    Promise.all([getAIClient(), import("@dt/ai")])
+      .then(([client, ai]) => {
+        if (!live || !client.configured()) return;
+        const id = client.provider()?.id;
+        const preset = id ? ai.presetOf({ id }) : undefined;
+        setInfo({
+          configured: true,
+          providerId: id,
+          providerLabel: id === "gemini" ? "Gemini" : (preset?.label ?? ""),
+          recommended: ai.getRecommendedCoachingMode(id),
+          local: preset?.local ?? false,
+        });
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, []);
+  return info;
+}
+
+/** Which scenarios have a scripted offline dialogue (the registry loads with @dt/ai, after first paint). */
+function useScripted(): (id: string) => boolean {
+  const [has, setHas] = useState<(id: string) => boolean>(() => () => false);
+  useEffect(() => {
+    let live = true;
+    import("@dt/ai").then((ai) => live && setHas(() => ai.hasScriptedDialogue));
+    return () => {
+      live = false;
+    };
+  }, []);
+  return has;
+}
 
 export function HubPage() {
+  const data = useScenarios();
+  if (data.status === "ready") return <Hub data={data.data} />;
+  return (
+    <ListPage title={t.hubTitle} lead={t.hubLead}>
+      {data.status === "loading" ? (
+        <div aria-busy="true" className="flex flex-col gap-3">
+          <output className="sr-only">{t.loading}</output>
+          <SkeletonText lines={6} />
+        </div>
+      ) : (
+        <EmptyState title={t.loadFailed} action={<Button onPress={data.retry}>{t.retry}</Button>} />
+      )}
+    </ListPage>
+  );
+}
+
+function Hub({ data }: { data: ScenariosData }) {
   const navigate = useNavigate();
-  const scenariosData = useScenarios();
+  const ai = useAIInfo();
+  const hasScript = useScripted();
+  const [tab, setTab] = useState<Tab>("scenarios");
+  const [level, setLevel] = useState<LevelFilter>("all");
+  const [group, setGroup] = useState<GroupFilter>("all");
+  const [query, setQuery] = useState("");
+  const [freeLevel, setFreeLevel] = useState<Level>("B1");
+  const [selected, setSelected] = useState<Scenario | null>(null);
+  const daily = dailyQuestionFor(data.dailyQuestions);
 
-  const [activeTab, setActiveTab] = useState<TabMode>("scenarios");
-  const [levelFilter, setLevelFilter] = useState<LevelFilter>("all");
-  const [groupFilter, setGroupFilter] = useState<GroupFilter>("all");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedScenario, setSelectedScenario] = useState<Scenario | null>(null);
-
-  const allScenarios = scenariosData.status === "ready" ? scenariosData.data.scenarios : [];
-  const dailyQuestions = scenariosData.status === "ready" ? scenariosData.data.dailyQuestions : [];
-
-  const filteredScenarios = useMemo(() => {
-    return allScenarios.filter((s) => {
-      // Tab filter
-      if (activeTab === "exam" && s.group !== "pruefung") return false;
-      if (activeTab === "scenarios" && s.group === "pruefung") return false;
-
-      // Level filter
-      if (levelFilter !== "all" && s.level !== levelFilter) return false;
-
-      // Group filter
-      if (groupFilter !== "all" && s.group !== groupFilter) return false;
-
-      // Search query filter
-      if (searchQuery.trim().length > 0) {
-        const q = searchQuery.toLowerCase();
-        const matchTitle = s.title.toLowerCase().includes(q);
-        const matchSituation = s.situation.toLowerCase().includes(q);
-        const matchPersona = s.persona?.name.toLowerCase().includes(q) || s.persona?.role.toLowerCase().includes(q);
-        if (!matchTitle && !matchSituation && !matchPersona) return false;
-      }
-
-      return true;
+  const list = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return data.scenarios.filter((s) => {
+      if (tab === "exam" ? s.group !== "pruefung" : s.group === "pruefung" || s.id === "g-frei") return false;
+      if (level !== "all" && s.level !== level) return false;
+      if (tab === "scenarios" && group !== "all" && s.group !== group) return false;
+      if (!q) return true;
+      return [s.title, s.situation, s.persona?.name ?? "", s.persona?.role ?? ""].some((x) =>
+        x.toLowerCase().includes(q),
+      );
     });
-  }, [allScenarios, activeTab, levelFilter, groupFilter, searchQuery]);
+  }, [data.scenarios, tab, level, group, query]);
 
-  const handleStart = (opts: {
-    difficulty: "einfach" | "normal" | "herausfordernd";
-    coachingMode: "turn" | "session";
-  }) => {
-    if (!selectedScenario) return;
-    const sId = selectedScenario.id;
-    setSelectedScenario(null);
-    navigate({
+  const start = (opts: StartOptions) => {
+    if (!selected) return;
+    const id = selected.id;
+    setSelected(null);
+    void navigate({
       to: "/sprechen/$scenarioId",
-      params: { scenarioId: sId },
-      search: { diff: opts.difficulty, mode: opts.coachingMode },
+      params: { scenarioId: id },
+      search: {
+        diff: opts.difficulty,
+        mode: opts.coaching,
+        ...(id.startsWith(FREE_PREFIX) ? { level: selected.level } : {}),
+      },
     });
   };
 
-  if (scenariosData.status === "loading") {
-    return (
-      <ListPage title="Sprechen und Rollenspiel">
-        <div aria-busy="true" className="flex flex-col gap-4">
-          <SkeletonText lines={6} />
-        </div>
-      </ListPage>
-    );
-  }
+  const openFree = (topicId: string) => {
+    const s = freeTalkScenario(topicId, freeLevel, daily);
+    if (s) setSelected(s);
+  };
 
-  if (scenariosData.status === "error") {
-    return (
-      <ListPage title="Sprechen und Rollenspiel">
-        <EmptyState
-          title="Szenarien konnten nicht geladen werden"
-          action={<Button onPress={scenariosData.retry}>Erneut versuchen</Button>}
-        />
-      </ListPage>
-    );
-  }
+  const resetFilters = () => {
+    setLevel("all");
+    setGroup("all");
+    setQuery("");
+  };
 
   return (
-    <ListPage title="Sprechen und Rollenspiel">
-      <div className="flex flex-col gap-6">
-        {/* Intro Lead */}
-        <p className="text-ink-2 text-sm leading-relaxed max-w-2xl">
-          Echte deutsche Alltagsszenarien, Behördengespräche und Prüfungssituationen interaktiv üben. Mit natürlicher
-          Konversation, Fehlerkorrektur und Feedback.
+    <div {...sectionScope("sprechen")}>
+      <ListPage
+        title={t.hubTitle}
+        lead={t.hubLead}
+        width="wide"
+        toolbar={<SegmentedControl aria-label={t.modeLabel} options={TABS} value={tab} onChange={setTab} />}
+      >
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-2 text-sm">
+          {ai.configured ? (
+            <>
+              <Bot aria-hidden="true" className="size-4 text-sprechen" />
+              {t.aiOn(ai.providerLabel, false)}
+            </>
+          ) : (
+            <>
+              <WifiOff aria-hidden="true" className="size-4 text-sprechen" />
+              {t.aiOff}
+              <Link href="/profil/ki">{t.aiSetup}</Link>
+            </>
+          )}
         </p>
 
-        {/* Mode Switcher */}
-        <SegmentedControl
-          value={activeTab}
-          onChange={(val) => setActiveTab(val as TabMode)}
-          options={[
-            { id: "scenarios", label: "Szenarien" },
-            { id: "free", label: "Freies Gespräch & Tagesfrage" },
-            { id: "exam", label: "Prüfungssimulation" },
-          ]}
-        />
-
-        {/* Tab 2: Freies Gespräch & Tagesfrage */}
-        {activeTab === "free" && (
-          <div className="flex flex-col gap-5">
-            {dailyQuestions.length > 0 && (
-              <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs space-y-3">
-                <div className="flex items-center gap-2">
-                  <span className="flex size-7 items-center justify-center rounded-full bg-brand-soft text-brand">
-                    <Sparkles className="size-4" />
-                  </span>
-                  <span className="font-bold text-xs uppercase tracking-wider text-brand">Frage des Tages</span>
-                </div>
-                <h3 className="font-bold text-ink text-lg leading-snug">{dailyQuestions[0]?.question}</h3>
-                <p className="text-ink-2 text-xs">
-                  Antworte in 3–5 Sätzen. Die KI hört zu, stellt Nachfragen und gibt dir Feedback.
-                </p>
-                <div className="pt-1">
-                  <Button
-                    variant="primary"
-                    onPress={() => {
-                      const freeScenario = allScenarios.find((s) => s.id === "g-frei") || allScenarios[0];
-                      if (freeScenario) setSelectedScenario(freeScenario);
-                    }}
-                  >
-                    Jetzt antworten
-                  </Button>
-                </div>
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {[
-                { title: "Urlaub & Reisen", desc: "Über Traumziele, Reiseerlebnisse und Planung sprechen." },
-                {
-                  title: "Arbeit & Karriere",
-                  desc: "Zukunftspläne, Arbeitsalltag und berufliche Wünsche diskutieren.",
-                },
-                { title: "Kultur & Medien", desc: "Über Filme, Bücher, Musik und Lebensstile austauschen." },
-                { title: "Umwelt & Zukunft", desc: "Meinungen zu Technologie, Klima und Gesellschaft teilen." },
-              ].map((topic) => (
-                <button
-                  type="button"
-                  key={topic.title}
-                  onClick={() => {
-                    const freeScenario = allScenarios.find((s) => s.id === "g-frei") || allScenarios[0];
-                    if (freeScenario) setSelectedScenario(freeScenario);
-                  }}
-                  className="rounded-2xl border border-line bg-surface p-5 flex flex-col justify-between text-left hover:border-brand hover:shadow-xs transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
-                >
-                  <div className="space-y-1.5">
-                    <h4 className="font-bold text-ink text-base">{topic.title}</h4>
-                    <p className="text-ink-2 text-xs">{topic.desc}</p>
-                  </div>
-                  <div className="pt-3 flex items-center gap-1 font-semibold text-xs text-brand">
-                    <span>Gespräch starten</span>
-                    <span>→</span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Tab 1 & Tab 3: Szenarien & Prüfungssimulation */}
-        {activeTab !== "free" && (
+        {tab === "free" ? (
+          <FreeTalk dailyQuestion={daily?.question} level={freeLevel} onLevel={setFreeLevel} onOpen={openFree} />
+        ) : (
           <div className="flex flex-col gap-4">
-            {/* Filter controls */}
-            <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-              {/* Level selector */}
-              <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0">
-                {LEVEL_TABS.map((lvl) => (
-                  <button
-                    key={lvl.id}
-                    type="button"
-                    onClick={() => setLevelFilter(lvl.id)}
-                    className={cx(
-                      "rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors",
-                      levelFilter === lvl.id
-                        ? "bg-brand text-white shadow-xs"
-                        : "bg-surface-2 text-ink-2 hover:bg-surface-3 hover:text-ink",
-                    )}
-                  >
-                    {lvl.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Search field */}
-              <div className="w-full sm:w-64">
-                <SearchField
-                  value={searchQuery}
-                  onChange={setSearchQuery}
-                  placeholder="Szenario oder Rolle suchen..."
-                  aria-label="Szenarien durchsuchen"
-                />
-              </div>
+            {tab === "exam" && <p className="text-ink-2">{t.examLead}</p>}
+            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+              <SegmentedControl aria-label={t.levelLabel} options={LEVEL_TABS} value={level} onChange={setLevel} />
+              <SearchField
+                aria-label={t.searchLabel}
+                placeholder={t.searchPlaceholder}
+                value={query}
+                onChange={setQuery}
+                className="md:w-72"
+              />
             </div>
-
-            {/* Category pills */}
-            {activeTab === "scenarios" && (
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                {GROUP_PILLS.map((grp) => (
-                  <button
-                    key={grp.id}
-                    type="button"
-                    onClick={() => setGroupFilter(grp.id)}
-                    className={cx(
-                      "rounded-full border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors",
-                      groupFilter === grp.id
-                        ? "border-brand bg-brand-soft text-brand font-semibold"
-                        : "border-line bg-surface text-ink-2 hover:bg-surface-2",
-                    )}
-                  >
-                    {grp.label}
-                  </button>
+            {tab === "scenarios" && (
+              <ChipGroup
+                aria-label={t.groupLabel}
+                selectionMode="single"
+                disallowEmptySelection
+                selectedKeys={[group]}
+                onSelectionChange={(keys) => {
+                  const [k] = keys;
+                  if (k) setGroup(k as GroupFilter);
+                }}
+              >
+                {GROUPS.map((g) => (
+                  <Chip key={g} id={g}>
+                    {t.groups[g]}
+                  </Chip>
                 ))}
-              </div>
+              </ChipGroup>
             )}
-
-            {/* Results count */}
-            <div className="text-xs text-ink-3">
-              {filteredScenarios.length} {filteredScenarios.length === 1 ? "Szenario" : "Szenarien"} gefunden
-            </div>
-
-            {/* Scenarios Grid */}
-            {filteredScenarios.length === 0 ? (
+            <output className="text-ink-2 text-sm">{t.count(list.length)}</output>
+            {list.length === 0 ? (
               <EmptyState
-                title="Keine Szenarien gefunden"
-                description="Versuche einen anderen Filter oder ändere deinen Suchbegriff."
+                title={t.noResults}
+                description={t.noResultsHint}
                 action={
-                  <Button
-                    variant="ghost"
-                    onPress={() => {
-                      setLevelFilter("all");
-                      setGroupFilter("all");
-                      setSearchQuery("");
-                    }}
-                  >
-                    Filter zurücksetzen
+                  <Button variant="secondary" onPress={resetFilters}>
+                    {t.resetFilters}
                   </Button>
                 }
               />
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {filteredScenarios.map((scenario) => {
-                  const persona = scenario.persona;
-                  return (
-                    <Card
-                      key={scenario.id}
-                      as="div"
-                      className="flex flex-col justify-between p-4 rounded-xl border border-line bg-surface shadow-xs hover:border-brand/60 transition-colors"
-                    >
-                      <div className="space-y-2.5">
-                        {/* Top badges */}
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-1.5">
-                            <LevelBadge level={scenario.level} />
-                            <span className="rounded-md bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-ink-3 uppercase tracking-wider">
-                              {scenario.group}
-                            </span>
-                          </div>
-                          {persona && (
-                            <span className="rounded-md bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-ink-2">
-                              {persona.register === "du" ? "Du-Form" : "Sie-Form"}
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Title & Situation */}
-                        <div>
-                          <h3 className="font-bold text-ink text-base leading-snug">{scenario.title}</h3>
-                          <p className="text-ink-2 text-xs line-clamp-2 mt-1 leading-relaxed">{scenario.situation}</p>
-                        </div>
-
-                        {/* Persona Info */}
-                        {persona && (
-                          <div className="flex items-center gap-2 rounded-lg bg-surface-2/70 p-2 text-xs text-ink-2">
-                            <User className="size-3.5 text-brand shrink-0" />
-                            <span className="font-semibold text-ink">{persona.name}</span>
-                            <span className="text-ink-3">({persona.role})</span>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Footer Info & Start Action */}
-                      <div className="flex items-center justify-between border-t border-line/60 pt-3 mt-3">
-                        <span className="text-xs text-ink-3">{scenario.goals.length} Gesprächsziele</span>
-                        <Button variant="primary" onPress={() => setSelectedScenario(scenario)}>
-                          Starten
-                        </Button>
-                      </div>
-                    </Card>
-                  );
-                })}
-              </div>
+              <ul className="grid grid-cols-1 gap-x-4 rounded-lg bg-surface p-2 lg:grid-cols-2">
+                {list.map((s) => (
+                  <ScenarioRow key={s.id} scenario={s} scripted={hasScript(s.id)} onOpen={() => setSelected(s)} />
+                ))}
+              </ul>
             )}
           </div>
         )}
+      </ListPage>
+
+      <ScenarioStartDialog
+        scenario={selected}
+        ai={ai}
+        hasScript={selected ? hasScript(selected.id) : false}
+        onClose={() => setSelected(null)}
+        onStart={start}
+      />
+    </div>
+  );
+}
+
+function ScenarioRow({ scenario, scripted, onOpen }: { scenario: Scenario; scripted: boolean; onOpen: () => void }) {
+  const p = scenario.persona;
+  return (
+    <li className="min-w-0">
+      <button
+        type="button"
+        onClick={onOpen}
+        className={cx(
+          "flex min-h-16 w-full items-center gap-4 rounded-md px-3 py-3 text-left transition-colors duration-fast",
+          "hover:bg-surface-2 active:bg-surface-3 focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2",
+        )}
+      >
+        <LevelBadge level={scenario.level} className="shrink-0" />
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="font-semibold leading-snug">{scenario.title}</span>
+          <span className="line-clamp-2 text-ink-2 text-sm">
+            {p ? `${p.name}, ${p.role}` : scenario.learnerRole} · {t.goalsCount(scenario.goals.length)}
+            {scripted && ` · ${t.scriptedTag}`}
+          </span>
+        </span>
+        <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-ink-3" />
+      </button>
+    </li>
+  );
+}
+
+function FreeTalk({
+  dailyQuestion,
+  level,
+  onLevel,
+  onOpen,
+}: {
+  dailyQuestion: string | undefined;
+  level: Level;
+  onLevel: (l: Level) => void;
+  onOpen: (topicId: string) => void;
+}) {
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-2">
+        <span id="free-level" className="font-semibold text-sm">
+          {t.freeLevel}
+        </span>
+        <SegmentedControl
+          aria-labelledby="free-level"
+          options={LEVELS.map((l) => ({ id: l, label: l }))}
+          value={level}
+          onChange={onLevel}
+        />
       </div>
 
-      {/* Start Modal */}
-      {selectedScenario && (
-        <ScenarioStartDialog
-          scenario={selectedScenario}
-          isOpen={Boolean(selectedScenario)}
-          onClose={() => setSelectedScenario(null)}
-          onStart={handleStart}
-        />
+      {dailyQuestion && (
+        <section aria-labelledby="free-daily" className="flex flex-col gap-3 rounded-lg bg-surface p-5">
+          <h2 id="free-daily" className="flex items-center gap-2 font-semibold text-ink-2 text-sm">
+            <MessageCircle aria-hidden="true" className="size-5 text-sprechen" />
+            {t.dailyTitle}
+          </h2>
+          <p className="font-serif text-xl leading-snug" lang="de">
+            {dailyQuestion}
+          </p>
+          <p className="text-ink-2 text-sm">{t.dailyHint}</p>
+          <Button onPress={() => onOpen(DAILY_TOPIC)} className="self-start">
+            {t.dailyStart}
+          </Button>
+        </section>
       )}
-    </ListPage>
+
+      <section aria-labelledby="free-topics" className="flex flex-col gap-3">
+        <h2 id="free-topics" className="type-heading">
+          {t.topicsTitle}
+        </h2>
+        <ul className="grid grid-cols-1 gap-x-4 rounded-lg bg-surface p-2 md:grid-cols-2">
+          {FREE_TOPICS.map((topic) => (
+            <li key={topic.id}>
+              <button
+                type="button"
+                onClick={() => onOpen(topic.id)}
+                className={cx(
+                  "flex min-h-16 w-full items-center gap-4 rounded-md px-3 py-3 text-left transition-colors duration-fast",
+                  "hover:bg-surface-2 active:bg-surface-3 focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2",
+                )}
+              >
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="font-semibold">{topic.title}</span>
+                  <span className="text-ink-2 text-sm">{topic.description}</span>
+                </span>
+                <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-ink-3" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   );
 }
