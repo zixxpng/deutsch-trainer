@@ -8,13 +8,30 @@
       "type": "monolog",
       "title": "Wie entstehen bei dir gute Ideen?",
       "situation": "In einem Workshop zum Thema Kreativität wirst du gefragt, wie du auf neue Ideen kommst und was dich blockiert.",
-      "points": [
-        "Wo und wann kommen dir Ideen?",
-        "Welche Methoden nutzt du?",
-        "Was blockiert dich?",
-        "Ein Fazit: Ist Kreativität lernbar?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Wo und wann kommen dir Ideen?"
+        },
+        {
+          "id": "g2",
+          "text": "Welche Methoden nutzt du?"
+        },
+        {
+          "id": "g3",
+          "text": "Was blockiert dich?"
+        },
+        {
+          "id": "g4",
+          "text": "Ein Fazit: Ist Kreativität lernbar?"
+        }
       ],
-      "redemittel": ["s_erfahr", "w_fazit"],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
+      "redemittel": [
+        "s_erfahr",
+        "w_fazit"
+      ],
       "grammarFocus": "Präpositionalergänzungen verbal: Ich achte darauf, dass … Es hilft mir dabei, … zu …",
       "minWords": 130,
       "model": "Die meisten Ideen kommen mir, wenn ich gerade nicht danach suche, zum Beispiel beim Joggen oder in der Straßenbahn. Ich habe mich daran gewöhnt, immer ein kleines Notizbuch dabeizuhaben, damit ich nichts vergesse. Wenn ich gezielt Ideen brauche, etwa für eine Präsentation, hilft es mir dabei, zuerst alles ungeordnet aufzuschreiben und erst später zu bewerten. Blockiert fühle ich mich vor allem dann, wenn ich unter Zeitdruck stehe oder Angst davor habe, dass eine Idee nicht gut genug ist. Ich bin überzeugt davon, dass Kreativität lernbar ist: Wer sich regelmäßig mit einem Thema beschäftigt und sich gleichzeitig Pausen gönnt, wird mit der Zeit einfallsreicher.",
@@ -31,13 +48,30 @@
       "type": "text",
       "title": "Eine Grafik beschreiben: Wie wir Filme sehen",
       "situation": "Beschreibe folgende (vereinfachte) Grafik und ziehe eine Schlussfolgerung: Anteil der Befragten, die mindestens einmal pro Monat Filme schauen über … Streaming: 2015 28 %, 2024 71 % · Kino: 2015 31 %, 2024 19 % · lineares Fernsehen: 2015 68 %, 2024 42 %.",
-      "points": [
-        "Einleitung: Thema, Zeitraum, Quelle",
-        "Wichtigste Entwicklungen",
-        "Vergleich der Kategorien",
-        "Mögliche Gründe und Fazit"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Einleitung: Thema, Zeitraum, Quelle"
+        },
+        {
+          "id": "g2",
+          "text": "Wichtigste Entwicklungen"
+        },
+        {
+          "id": "g3",
+          "text": "Vergleich der Kategorien"
+        },
+        {
+          "id": "g4",
+          "text": "Mögliche Gründe und Fazit"
+        }
       ],
-      "redemittel": ["w_grafik", "w_fazit"],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
+      "redemittel": [
+        "w_grafik",
+        "w_fazit"
+      ],
       "grammarFocus": "Grafikbeschreibung: steigen um, sinken auf, sich mehr als verdoppeln, im Vergleich zu",
       "minWords": 160,
       "model": "Die Grafik zeigt, wie sich die Art des Filmkonsums zwischen 2015 und 2024 verändert hat. Angegeben ist jeweils der Anteil der Befragten, die mindestens einmal im Monat Filme über einen bestimmten Weg anschauen. Am auffälligsten ist der Anstieg beim Streaming: Der Anteil hat sich von 28 auf 71 Prozent mehr als verdoppelt. Im Gegensatz dazu ist das lineare Fernsehen deutlich zurückgegangen, und zwar von 68 auf 42 Prozent. Auch das Kino hat an Bedeutung verloren, allerdings weniger stark: Der Anteil sank von 31 auf 19 Prozent. Während 2015 noch das Fernsehen dominierte, steht 2024 das Streaming klar an erster Stelle. Gründe dafür dürften die große Auswahl, die zeitliche Flexibilität und die Pandemie sein, in der viele Menschen Streamingdienste für sich entdeckt haben. Zusammenfassend lässt sich sagen, dass der Filmkonsum individueller geworden ist.",
@@ -54,13 +88,31 @@
       "type": "text",
       "title": "E-Mail: Rat für eine Freundin, die Künstlerin werden will",
       "situation": "Eine Freundin möchte ihren sicheren Job als Grafikdesignerin kündigen, um als freie Malerin zu arbeiten. Sie bittet dich per E-Mail um deine ehrliche Meinung.",
-      "points": [
-        "Verständnis und Anerkennung ihres Mutes",
-        "Risiken offen ansprechen",
-        "Konkrete Ratschläge (Übergangslösung, Netzwerk, Finanzen)",
-        "Ermutigender Schluss"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Verständnis und Anerkennung ihres Mutes"
+        },
+        {
+          "id": "g2",
+          "text": "Risiken offen ansprechen"
+        },
+        {
+          "id": "g3",
+          "text": "Konkrete Ratschläge (Übergangslösung, Netzwerk, Finanzen)"
+        },
+        {
+          "id": "g4",
+          "text": "Ermutigender Schluss"
+        }
       ],
-      "redemittel": ["s_rat", "w_brief_a", "w_brief_c"],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
+      "redemittel": [
+        "s_rat",
+        "w_brief_a",
+        "w_brief_c"
+      ],
       "grammarFocus": "Konnektoren: allerdings, stattdessen, vielmehr, bis dahin",
       "minWords": 170,
       "model": "Liebe Nora,\nvielen Dank für dein Vertrauen. Ich bewundere deinen Mut, und dass Malen deine große Leidenschaft ist, weiß ich ja schon lange.\nAllerdings möchte ich ehrlich sein: Von der Kunst allein leben nur wenige, zumindest in den ersten Jahren. Kündige deshalb nicht sofort, sondern reduziere deine Stelle lieber zunächst auf Teilzeit. Bis dahin kannst du prüfen, ob du genug Zeit und Energie für deine Bilder hast und ob sich erste Werke verkaufen lassen. Stattdessen alles auf eine Karte zu setzen, würde dich unter enormen Druck setzen, und Druck ist bekanntlich kein guter Nährboden für Kreativität.\nVielmehr würde ich an deiner Stelle gezielt ein Netzwerk aufbauen: Ausstellungen besuchen, dich für Stipendien bewerben und deine Arbeiten online zeigen. Und mach dir einen Finanzplan für mindestens ein Jahr.\nWas auch immer du entscheidest: Ich glaube an dich und komme zu deiner ersten Ausstellung!\nHerzliche Grüße\nLina",
@@ -77,15 +129,60 @@
       "type": "dialog",
       "title": "Gespräch über Lesegewohnheiten",
       "situation": "Ein Buchhändler macht für eine Umfrage kurze Interviews mit Kunden über ihre Lesegewohnheiten und fragt dich.",
-      "partnerRole": "Der Buchhändler Herr Vogel: neugierig und gesprächig, stellt nacheinander Fragen (Was lesen Sie? Papier oder digital? Wann lesen Sie? Ein Buch, das Sie geprägt hat?) und erzählt gelegentlich selbst etwas.",
-      "opening": "Guten Tag! Hätten Sie zwei Minuten für eine kleine Umfrage? Mich interessiert, was und wie unsere Kundinnen und Kunden lesen. Was lesen Sie denn gerade?",
-      "points": [
-        "Ausführlich und abwechslungsreich antworten",
-        "Begründen und Beispiele geben",
-        "Gegenfragen stellen",
-        "Ein Buch empfehlen"
+      "learnerRole": "Kunde / Kundin",
+      "persona": {
+        "name": "Herr Vogel",
+        "role": "Buchhändler Herr Vogel",
+        "register": "Sie",
+        "traits": [
+          "gesprächig",
+          "realistisch"
+        ],
+        "speakingStyle": "neugierig und gesprächig, stellt nacheinander Fragen (Was lesen Sie? Papier oder digital? Wann lesen Sie? Ein Buch, das Sie geprägt hat?) und erzählt gelegentlich selbst etwas.",
+        "opening": "Guten Tag! Hätten Sie zwei Minuten für eine kleine Umfrage? Mich interessiert, was und wie unsere Kundinnen und Kunden lesen. Was lesen Sie denn gerade?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Ausführlich und abwechslungsreich antworten"
+        },
+        {
+          "id": "g2",
+          "text": "Begründen und Beispiele geben"
+        },
+        {
+          "id": "g3",
+          "text": "Gegenfragen stellen"
+        },
+        {
+          "id": "g4",
+          "text": "Ein Buch empfehlen"
+        }
       ],
-      "redemittel": ["s_erfahr", "s_praes", "s_small"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
+      "redemittel": [
+        "s_erfahr",
+        "s_praes",
+        "s_small"
+      ],
       "grammarFocus": "Abwechslung durch Konnektoren und Satzanfänge, Präpositionalergänzungen",
       "minWords": 0,
       "example": "Gern! Gerade lese ich einen Roman von Juli Zeh, und ehrlich gesagt komme ich kaum davon los. Normalerweise lese ich abends im Bett, allerdings eher auf dem E-Reader, weil er so leicht ist.",

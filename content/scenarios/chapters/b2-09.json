@@ -8,13 +8,30 @@
       "type": "monolog",
       "title": "Welche Rolle spielt Musik in deinem Leben?",
       "situation": "Ein Podcast für Deutschlernende sammelt kurze Sprachnachrichten zum Thema „Musik und ich“. Erzähl von dir.",
-      "points": [
-        "Welche Musik hörst du und wann?",
-        "Ein Lied, das dir besonders viel bedeutet, und warum",
-        "Wie wirkt Musik auf dich?",
-        "Spielst du ein Instrument oder würdest du gern eins lernen?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Welche Musik hörst du und wann?"
+        },
+        {
+          "id": "g2",
+          "text": "Ein Lied, das dir besonders viel bedeutet, und warum"
+        },
+        {
+          "id": "g3",
+          "text": "Wie wirkt Musik auf dich?"
+        },
+        {
+          "id": "g4",
+          "text": "Spielst du ein Instrument oder würdest du gern eins lernen?"
+        }
       ],
-      "redemittel": ["s_erfahr", "s_gefuehl"],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_erfahr",
+        "s_gefuehl"
+      ],
       "grammarFocus": "Nominalisierung: das Hören, die Wirkung, beim Lernen, zur Entspannung",
       "minWords": 90,
       "model": "Musik begleitet mich eigentlich den ganzen Tag. Beim Lernen höre ich ruhige Klaviermusik ohne Gesang, und zur Entspannung am Abend höre ich arabische Musik, die mich an zu Hause erinnert. Ein Lied, das mir besonders viel bedeutet, ist ein altes Lied von Fairuz, das meine Mutter beim Kochen immer gesungen hat. Wenn ich es höre, bekomme ich jedes Mal Gänsehaut und ein bisschen Heimweh. Ein Instrument spiele ich leider nicht, aber ich würde gern Oud lernen. Vielleicht finde ich ja in Deutschland einen Kurs.",
@@ -31,13 +48,30 @@
       "type": "monolog",
       "title": "Farben und ihre Bedeutung",
       "situation": "In einem Seminar über interkulturelle Kommunikation sollst du erklären, welche Bedeutungen Farben in deinem Land haben und wie Farben auf dich wirken.",
-      "points": [
-        "Welche Farben haben bei dir eine besondere Bedeutung?",
-        "Unterschiede zu Deutschland",
-        "Deine Lieblingsfarbe und ihre Wirkung auf dich",
-        "Wann achtest du bewusst auf Farben?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Welche Farben haben bei dir eine besondere Bedeutung?"
+        },
+        {
+          "id": "g2",
+          "text": "Unterschiede zu Deutschland"
+        },
+        {
+          "id": "g3",
+          "text": "Deine Lieblingsfarbe und ihre Wirkung auf dich"
+        },
+        {
+          "id": "g4",
+          "text": "Wann achtest du bewusst auf Farben?"
+        }
       ],
-      "redemittel": ["w_vergl", "s_meinung"],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "w_vergl",
+        "s_meinung"
+      ],
       "grammarFocus": "Vergleiche: im Gegensatz zu, während, genauso wie",
       "minWords": 90,
       "model": "In Marokko spielt Grün eine besondere Rolle, weil es die Farbe des Islam ist; man sieht es an vielen Moscheen. Bei Hochzeiten tragen Frauen oft sehr bunte, prächtige Kleider, im Gegensatz zu Deutschland, wo Bräute meistens Weiß tragen. Meine Lieblingsfarbe ist Blau, weil sie mich beruhigt. Mein Zimmer ist deshalb in hellen Blautönen eingerichtet. Bewusst achte ich auf Farben vor allem bei Kleidung für wichtige Termine: Zum Vorstellungsgespräch würde ich nie Grellrot tragen, sondern lieber etwas Dunkles und Schlichtes.",
@@ -54,15 +88,58 @@
       "type": "dialog",
       "title": "Gefühle zeigen: auf Neuigkeiten reagieren",
       "situation": "Eine Freundin erzählt dir nacheinander mehrere Neuigkeiten, gute und schlechte. Reagiere jedes Mal passend und mit Gefühl.",
-      "partnerRole": "Die Freundin Elif: erzählt in jeder Nachricht genau eine Neuigkeit (z. B. eine bestandene Prüfung, einen Wohnungsverlust, eine Verlobung, Ärger mit dem Chef) und reagiert auf deine Antwort, bevor sie die nächste erzählt.",
-      "opening": "Du, ich muss dir was erzählen! Ich hab die Stelle bekommen! Die in München, von der ich dir erzählt hatte!",
-      "points": [
-        "Freude, Überraschung, Mitgefühl oder Empörung zeigen",
-        "Modalpartikeln benutzen (ja, doch, aber, denn)",
-        "Nachfragen stellen",
-        "Passend zur Stimmung antworten"
+      "learnerRole": "Gesprächspartner/in",
+      "persona": {
+        "name": "Freundin Elif",
+        "role": "Freundin Elif",
+        "register": "du",
+        "traits": [
+          "aufmerksam",
+          "sachlich"
+        ],
+        "speakingStyle": "erzählt in jeder Nachricht genau eine Neuigkeit (z. B. eine bestandene Prüfung, einen Wohnungsverlust, eine Verlobung, Ärger mit dem Chef) und reagiert auf deine Antwort, bevor sie die nächste erzählt.",
+        "opening": "Du, ich muss dir was erzählen! Ich hab die Stelle bekommen! Die in München, von der ich dir erzählt hatte!"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Freude, Überraschung, Mitgefühl oder Empörung zeigen"
+        },
+        {
+          "id": "g2",
+          "text": "Modalpartikeln benutzen (ja, doch, aber, denn)"
+        },
+        {
+          "id": "g3",
+          "text": "Nachfragen stellen"
+        },
+        {
+          "id": "g4",
+          "text": "Passend zur Stimmung antworten"
+        }
       ],
-      "redemittel": ["s_gefuehl"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_gefuehl"
+      ],
       "grammarFocus": "Modalpartikeln: Das ist ja toll! Das ist doch unmöglich! Wie war es denn?",
       "minWords": 0,
       "example": "Was? Das ist ja fantastisch! Herzlichen Glückwunsch! Wann fängst du denn an?",
@@ -79,13 +156,31 @@
       "type": "text",
       "title": "E-Mail: Tipps für eine schwierige Entscheidung",
       "situation": "Deine Freundin Lea kann sich nicht entscheiden: Soll sie ihr sicheres Studium abbrechen und eine Ausbildung als Fotografin machen? Sie bittet dich um Rat.",
-      "points": [
-        "Verständnis zeigen",
-        "Wie sie Vor- und Nachteile abwägen kann",
-        "Deine Meinung oder eigene Erfahrung",
-        "Ermutigender Schluss"
+      "learnerRole": "Studierende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Verständnis zeigen"
+        },
+        {
+          "id": "g2",
+          "text": "Wie sie Vor- und Nachteile abwägen kann"
+        },
+        {
+          "id": "g3",
+          "text": "Deine Meinung oder eigene Erfahrung"
+        },
+        {
+          "id": "g4",
+          "text": "Ermutigender Schluss"
+        }
       ],
-      "redemittel": ["s_rat", "w_brief_a", "w_brief_c"],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_rat",
+        "w_brief_a",
+        "w_brief_c"
+      ],
       "grammarFocus": "Ratschläge im Konjunktiv II und Nominalisierung (die Entscheidung, das Abwägen)",
       "minWords": 130,
       "model": "Liebe Lea,\ndanke für deine lange Nachricht. Ich kann gut verstehen, dass du hin- und hergerissen bist, so eine Entscheidung trifft man nicht jeden Tag.\nAn deiner Stelle würde ich mir zuerst eine Liste machen: Was spricht für das Studium, was für die Ausbildung? Vielleicht könntest du auch ein Praktikum bei einem Fotografen machen, bevor du dich entscheidest. So merkst du, ob dir der Alltag in diesem Beruf wirklich gefällt.\nIch selbst habe einmal den Studiengang gewechselt und es nie bereut. Wichtig ist, dass du auch auf dein Bauchgefühl hörst. Wenn du beim Fotografieren so glücklich bist, wie du schreibst, ist das ein starkes Argument.\nEgal, wie du dich entscheidest, ich bin für dich da!\nLiebe Grüße\nLina",

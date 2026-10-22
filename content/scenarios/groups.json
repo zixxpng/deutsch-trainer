@@ -18,6 +18,21 @@
       "id": "kapitel",
       "title": "Aus den Kapiteln",
       "description": "Aufgaben zu den Themen der zwanzig Kurskapitel."
+    },
+    {
+      "id": "beruf",
+      "title": "Beruf und Arbeitsplatz",
+      "description": "Gespräche mit Kollegen, Vorgesetzten und Kunden im Berufsalltag."
+    },
+    {
+      "id": "studium",
+      "title": "Studium und Weiterbildung",
+      "description": "Sprechstunden, Seminare und Campusleben an Universitäten und Instituten."
+    },
+    {
+      "id": "frei",
+      "title": "Freie Konversation",
+      "description": "Offene Dialoge und persönliche Themen nach deinen Interessen."
     }
   ]
 }
