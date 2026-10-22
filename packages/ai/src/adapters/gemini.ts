@@ -10,7 +10,7 @@ import {
   splitSystem,
 } from "../base.js";
 import { AIError } from "../errors.js";
-import { type AIHttpResponse, parseDuration, readLines, readSse } from "../http.js";
+import { type AIHttpInit, type AIHttpResponse, parseDuration, readLines, readSse } from "../http.js";
 import { AI_MESSAGES, BLOCKED_MESSAGE, REGION_MESSAGE } from "../messages.js";
 
 /** Gemini API (Google AI Studio), REST v1beta. Browser calls are supported; the key goes in a header, never the URL. */
@@ -173,6 +173,36 @@ export class GeminiClient extends BaseChatClient {
 
   protected readError(body: unknown): ProviderErrorInfo {
     return geminiErrorInfo(body);
+  }
+
+  protected override async send(
+    build: (key: string | null) => { url: string; init: AIHttpInit },
+  ): Promise<AIHttpResponse> {
+    try {
+      return await super.send(build);
+    } catch (err) {
+      if (err instanceof AIError && (err.code === "unavailable" || err.code === "rate_limited")) {
+        // Fallback when a model is overloaded / unavailable (e.g. gemini-3.8-flash experiencing 503 high demand)
+        const fallbackBuild = (key: string | null) => {
+          const req = build(key);
+          const fallbackUrl = req.url.includes("models/gemini-3.8-flash")
+            ? req.url.replace("models/gemini-3.8-flash", "models/gemini-3.5-flash")
+            : req.url.includes("models/gemini-3.5-flash")
+              ? req.url.replace("models/gemini-3.5-flash", "models/gemini-3-flash-preview")
+              : req.url;
+          if (fallbackUrl !== req.url) {
+            return { ...req, url: fallbackUrl };
+          }
+          return req;
+        };
+        try {
+          return await super.send(fallbackBuild);
+        } catch {
+          throw err;
+        }
+      }
+      throw err;
+    }
   }
 
   /** Models this key can use for text generation, e.g. for the setup screen's model picker. */

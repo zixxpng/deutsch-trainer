@@ -37,7 +37,7 @@ export function RoleplayReport({
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 py-6 px-4">
       {/* Header Trophy Card */}
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-line bg-surface-1 p-6 text-center shadow-xs">
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-line bg-surface p-6 text-center shadow-xs">
         <div className="flex size-14 items-center justify-center rounded-full bg-brand-soft text-brand mb-3">
           <Trophy className="size-7" />
         </div>
@@ -52,7 +52,7 @@ export function RoleplayReport({
       </div>
 
       {/* Goals Achieved Card */}
-      <div className="rounded-2xl border border-line bg-surface-1 p-5 shadow-xs space-y-3">
+      <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="font-bold text-ink text-base">Gesprächsziele</h2>
           <span className="rounded-full bg-brand-soft px-3 py-1 font-bold text-xs text-brand">
@@ -87,7 +87,7 @@ export function RoleplayReport({
 
       {/* Corrections & Suggestions */}
       {corrections.length > 0 && (
-        <div className="rounded-2xl border border-line bg-surface-1 p-5 shadow-xs space-y-3">
+        <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="font-bold text-ink text-base">Wichtige Hinweise &amp; Korrekturen</h2>
             <span className="text-xs text-ink-3">{corrections.length} Anmerkung(en)</span>
@@ -118,7 +118,7 @@ export function RoleplayReport({
                       className={`flex items-center gap-1 shrink-0 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                         isSaved
                           ? "border-ok bg-ok-soft text-ok cursor-default"
-                          : "border-line bg-surface-1 text-ink-2 hover:bg-surface-3 hover:text-ink"
+                          : "border-line bg-surface text-ink-2 hover:bg-surface-3 hover:text-ink cursor-pointer"
                       }`}
                     >
                       {isSaved ? (
@@ -142,7 +142,7 @@ export function RoleplayReport({
       )}
 
       {/* Collapsible Transcript */}
-      <div className="rounded-2xl border border-line bg-surface-1 overflow-hidden shadow-xs">
+      <div className="rounded-2xl border border-line bg-surface overflow-hidden shadow-xs">
         <button
           type="button"
           onClick={() => setShowTranscript((v) => !v)}
@@ -166,7 +166,7 @@ export function RoleplayReport({
                   className={`rounded-xl px-3 py-2 text-sm max-w-[85%] ${
                     msg.role === "learner"
                       ? "bg-hl-soft text-ink rounded-tr-xs"
-                      : "bg-surface-1 border border-line text-ink rounded-tl-xs"
+                      : "bg-surface border border-line text-ink rounded-tl-xs"
                   }`}
                 >
                   {msg.content}
@@ -181,7 +181,7 @@ export function RoleplayReport({
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
         <Link
           to="/sprechen"
-          className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-line bg-surface-1 px-5 py-2.5 text-sm font-semibold text-ink shadow-xs hover:bg-surface-2 transition-colors"
+          className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink shadow-xs hover:bg-surface-2 transition-colors"
         >
           Zurück zur Übersicht
         </Link>

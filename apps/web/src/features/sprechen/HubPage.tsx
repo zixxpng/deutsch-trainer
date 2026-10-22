@@ -135,7 +135,7 @@ export function HubPage() {
         {activeTab === "free" && (
           <div className="flex flex-col gap-5">
             {dailyQuestions.length > 0 && (
-              <div className="rounded-2xl border border-line bg-surface-1 p-5 shadow-xs space-y-3">
+              <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs space-y-3">
                 <div className="flex items-center gap-2">
                   <span className="flex size-7 items-center justify-center rounded-full bg-brand-soft text-brand">
                     <Sparkles className="size-4" />
@@ -177,7 +177,7 @@ export function HubPage() {
                     const freeScenario = allScenarios.find((s) => s.id === "g-frei") || allScenarios[0];
                     if (freeScenario) setSelectedScenario(freeScenario);
                   }}
-                  className="rounded-2xl border border-line bg-surface-1 p-5 flex flex-col justify-between text-left hover:border-brand hover:shadow-xs transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
+                  className="rounded-2xl border border-line bg-surface p-5 flex flex-col justify-between text-left hover:border-brand hover:shadow-xs transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
                 >
                   <div className="space-y-1.5">
                     <h4 className="font-bold text-ink text-base">{topic.title}</h4>
@@ -240,7 +240,7 @@ export function HubPage() {
                       "rounded-full border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors",
                       groupFilter === grp.id
                         ? "border-brand bg-brand-soft text-brand font-semibold"
-                        : "border-line bg-surface-1 text-ink-2 hover:bg-surface-2",
+                        : "border-line bg-surface text-ink-2 hover:bg-surface-2",
                     )}
                   >
                     {grp.label}
@@ -280,7 +280,7 @@ export function HubPage() {
                     <Card
                       key={scenario.id}
                       as="div"
-                      className="flex flex-col justify-between p-4 rounded-xl border border-line bg-surface-1 shadow-xs hover:border-brand/60 transition-colors"
+                      className="flex flex-col justify-between p-4 rounded-xl border border-line bg-surface shadow-xs hover:border-brand/60 transition-colors"
                     >
                       <div className="space-y-2.5">
                         {/* Top badges */}

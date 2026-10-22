@@ -42,11 +42,11 @@ export function ScenarioStartDialog({ scenario, isOpen, onClose, onStart }: Scen
       open
       aria-modal="true"
       aria-labelledby="dialog-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 backdrop-blur-xs w-full h-full border-none max-w-none max-h-none m-0"
+      className="fixed inset-0 z-50 flex h-full w-full max-h-none max-w-none items-center justify-center border-0 bg-scrim p-4 overflow-y-auto m-0"
     >
-      <div className="relative flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-surface-1 shadow-2xl">
+      <div className="relative flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-overlay">
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-line px-6 py-4">
+        <div className="flex items-start justify-between border-b border-line bg-surface px-6 py-4">
           <div className="flex flex-col gap-1 pr-4">
             <div className="flex items-center gap-2">
               <LevelBadge level={scenario.level} />
@@ -59,7 +59,7 @@ export function ScenarioStartDialog({ scenario, isOpen, onClose, onStart }: Scen
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
+            className="rounded-lg p-1.5 text-ink-2 hover:bg-surface-2 hover:text-ink focus-visible:outline-2 focus-visible:outline-brand cursor-pointer"
             aria-label="Schließen"
           >
             <X className="size-5" />
@@ -87,7 +87,7 @@ export function ScenarioStartDialog({ scenario, isOpen, onClose, onStart }: Scen
                     <span className="text-ink-3 text-xs ml-1.5">({persona.role})</span>
                   </div>
                 </div>
-                <span className="rounded-md bg-surface-1 border border-line px-2 py-0.5 text-xs font-medium text-ink-2">
+                <span className="rounded-md bg-surface border border-line px-2 py-0.5 text-xs font-medium text-ink-2">
                   Anrede: „{persona.register}“
                 </span>
               </div>
@@ -121,10 +121,10 @@ export function ScenarioStartDialog({ scenario, isOpen, onClose, onStart }: Scen
                     type="button"
                     onClick={() => setDifficulty(d)}
                     className={cx(
-                      "rounded-lg border px-2.5 py-1.5 text-xs font-medium capitalize transition-colors",
+                      "rounded-lg border px-2.5 py-1.5 text-xs font-medium capitalize transition-colors cursor-pointer",
                       difficulty === d
                         ? "border-brand bg-brand-soft text-brand font-semibold"
-                        : "border-line bg-surface-1 text-ink-2 hover:bg-surface-2",
+                        : "border-line bg-surface text-ink-2 hover:bg-surface-2",
                     )}
                   >
                     {d}
@@ -140,10 +140,10 @@ export function ScenarioStartDialog({ scenario, isOpen, onClose, onStart }: Scen
                   type="button"
                   onClick={() => setCoachingMode("turn")}
                   className={cx(
-                    "rounded-lg border px-2.5 py-1.5 text-xs transition-colors",
+                    "rounded-lg border px-2.5 py-1.5 text-xs transition-colors cursor-pointer",
                     coachingMode === "turn"
                       ? "border-brand bg-brand-soft text-brand font-semibold"
-                      : "border-line bg-surface-1 text-ink-2 hover:bg-surface-2",
+                      : "border-line bg-surface text-ink-2 hover:bg-surface-2",
                   )}
                 >
                   Nach jeder Nachricht
@@ -152,10 +152,10 @@ export function ScenarioStartDialog({ scenario, isOpen, onClose, onStart }: Scen
                   type="button"
                   onClick={() => setCoachingMode("session")}
                   className={cx(
-                    "rounded-lg border px-2.5 py-1.5 text-xs transition-colors",
+                    "rounded-lg border px-2.5 py-1.5 text-xs transition-colors cursor-pointer",
                     coachingMode === "session"
                       ? "border-brand bg-brand-soft text-brand font-semibold"
-                      : "border-line bg-surface-1 text-ink-2 hover:bg-surface-2",
+                      : "border-line bg-surface text-ink-2 hover:bg-surface-2",
                   )}
                 >
                   Am Ende gesammelt
@@ -188,7 +188,7 @@ export function ScenarioStartDialog({ scenario, isOpen, onClose, onStart }: Scen
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-3 border-t border-line px-6 py-4 bg-surface-2/40">
+        <div className="flex items-center justify-end gap-3 border-t border-line px-6 py-4 bg-surface-2">
           <Button variant="ghost" onPress={onClose}>
             Abbrechen
           </Button>
