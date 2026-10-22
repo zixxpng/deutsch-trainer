@@ -28,9 +28,7 @@
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "w_spannung"
-      ],
+      "redemittel": ["w_spannung"],
       "grammarFocus": "Passiv: unpersönliches Passiv (Es wurde eingebrochen), Passiv mit Modalverb, Passiv Perfekt",
       "minWords": 120,
       "model": "Freiberg. In der Nacht zum Mittwoch wurde in eine Bäckerei in der Altstadt eingebrochen. Der Täter hatte offenbar vor, die Tageskasse zu stehlen, konnte den Tresor jedoch nicht öffnen. Statt aufzugeben, bediente er sich an Kuchen und Kaffee und schlief anschließend auf einem Mehlsack ein. Dort wurde er am frühen Morgen von der Bäckerin entdeckt, die die Polizei verständigte. Der 31-Jährige konnte widerstandslos festgenommen werden. Ihm wird nun nicht nur versuchter Diebstahl, sondern auch Hausfriedensbruch vorgeworfen. Die Bäckerin nahm es mit Humor: „Wenigstens hat ihm unser Käsekuchen geschmeckt.“",
@@ -52,10 +50,7 @@
         "name": "Herr Merz",
         "role": "Lokalpolitiker Herr Merz",
         "register": "Sie",
-        "traits": [
-          "aufmerksam",
-          "sachlich"
-        ],
+        "traits": ["aufmerksam", "sachlich"],
         "speakingStyle": "fordert konsequente Strafen und mehr Abschreckung, verweist auf Opfer und das Sicherheitsgefühl der Bürger. Er argumentiert pointiert und unterbricht gelegentlich.",
         "opening": "Wir müssen endlich ehrlich sein: Viele Jugendliche lachen über Sozialstunden. Wer andere bedroht oder ausraubt, gehört bestraft, und zwar so, dass es wehtut. Alles andere ist Kuschelpädagogik."
       },
@@ -80,27 +75,17 @@
       "stages": [
         {
           "id": "einstieg",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
         },
         {
           "id": "vertiefung",
-          "goalIds": [
-            "g3",
-            "g4"
-          ],
+          "goalIds": ["g3", "g4"],
           "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "s_disk",
-        "s_wider",
-        "w_grafik"
-      ],
+      "redemittel": ["s_disk", "s_wider", "w_grafik"],
       "grammarFocus": "Passiv mit Modalverb: Straftaten müssen verhindert werden; modales Partizip",
       "minWords": 0,
       "example": "Darf ich da kurz einhaken? Niemand bestreitet, dass Taten Konsequenzen haben müssen. Aber die Zahlen zeigen, dass harte Strafen Rückfälle eher fördern als verhindern.",
@@ -137,10 +122,7 @@
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "s_erfahr",
-        "s_meinung"
-      ],
+      "redemittel": ["s_erfahr", "s_meinung"],
       "grammarFocus": "modales Partizip: die einzuhaltenden Ruhezeiten, die zu trennenden Abfälle",
       "minWords": 110,
       "model": "Als ich nach Deutschland gezogen bin, hat mich die Mülltrennung zunächst völlig überfordert. Es gibt eine gelbe, eine blaue, eine braune und eine graue Tonne, dazu Container für Glas, nach Farben sortiert. Die zu trennenden Abfälle sind auf einem Plan im Treppenhaus aufgelistet, und eine Nachbarin hat mich einmal freundlich, aber bestimmt darauf hingewiesen, dass Joghurtbecher ausgespült gehören. Anfangs fand ich das absurd. Inzwischen verstehe ich aber, dass so viel mehr recycelt werden kann. Ich finde die Regel heute sinnvoll, auch wenn die Details manchmal kurios sind.",
@@ -177,9 +159,7 @@
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "w_zusammen"
-      ],
+      "redemittel": ["w_zusammen"],
       "grammarFocus": "Präsens, Redewiedergabe, Nominalstil; keine Zitate",
       "minWords": 120,
       "model": "Der Artikel geht der Frage nach, weshalb Kriminalgeschichten in Deutschland so beliebt sind. Einleitend wird festgestellt, dass etwa jeder vierte verkaufte Roman ein Krimi ist und der „Tatort“ regelmäßig ein Millionenpublikum erreicht. Literaturwissenschaftlern zufolge liegt der Reiz in der klaren Struktur: Eine gestörte Ordnung wird am Ende wiederhergestellt, was in einer unübersichtlichen Welt beruhigend wirke. Psychologen betonen darüber hinaus, dass man Angst und Spannung aus sicherer Distanz erleben und beim Mitraten selbst aktiv werden könne. Abschließend erklärt der Artikel den besonderen Erfolg von Regionalkrimis mit der Verbindung von Spannung und Lokalkolorit.",
@@ -201,10 +181,7 @@
         "name": "Sara",
         "role": "Kursteilnehmerin",
         "register": "du",
-        "traits": [
-          "aufmerksam",
-          "sachlich"
-        ],
+        "traits": ["aufmerksam", "sachlich"],
         "speakingStyle": "möchte unbedingt einen Klassiker im Kino zeigen, lehnt manche Vorschläge mit Begründung ab und macht Gegenvorschläge, will aber zu einer Lösung kommen.",
         "opening": "Also, ich wäre ganz klar für einen klassischen Krimi im Kino der Uni. Großleinwand, Popcorn, alle sitzen zusammen. Was meinst du?"
       },
@@ -229,26 +206,17 @@
       "stages": [
         {
           "id": "einstieg",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
         },
         {
           "id": "vertiefung",
-          "goalIds": [
-            "g3",
-            "g4"
-          ],
+          "goalIds": ["g3", "g4"],
           "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "s_plan",
-        "s_disk"
-      ],
+      "redemittel": ["s_plan", "s_disk"],
       "grammarFocus": "Konjunktiv II, Konnektoren (allerdings, stattdessen)",
       "minWords": 0,
       "example": "Die Idee mit der Großleinwand gefällt mir. Allerdings ist das Unikino ziemlich teuer. Stattdessen könnten wir einen aktuellen Tatort in einem Seminarraum zeigen und danach gemeinsam rätseln, wer der Täter ist.",

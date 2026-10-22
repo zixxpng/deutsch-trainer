@@ -124,6 +124,7 @@ const groupOf = (s: LegacyScenario): ScenarioV1["group"] => {
 };
 
 export function convertScenario(s: LegacyScenario): ScenarioV1 {
+  const goals = (s.pts ?? []).map((p, idx) => ({ id: `g${idx + 1}`, text: p }));
   return {
     id: s.id,
     level: s.lv,
@@ -132,9 +133,20 @@ export function convertScenario(s: LegacyScenario): ScenarioV1 {
     type: s.typ,
     title: s.t,
     situation: s.sit,
-    ...(s.rolle === undefined ? {} : { partnerRole: s.rolle }),
-    ...(s.start === undefined ? {} : { opening: s.start }),
-    points: s.pts,
+    learnerRole: "Lernende/r",
+    ...(s.rolle === undefined
+      ? {}
+      : {
+          persona: {
+            name: s.rolle,
+            role: s.rolle,
+            register: "Sie" as const,
+            traits: ["höflich"],
+            speakingStyle: "natürlich und authentisch",
+            opening: s.start ?? "Guten Tag.",
+          },
+        }),
+    goals,
     redemittel: s.red,
     ...(s.gram === undefined ? {} : { grammarFocus: s.gram }),
     ...(s.min === undefined ? {} : { minWords: s.min }),

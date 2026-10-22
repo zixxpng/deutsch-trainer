@@ -12,11 +12,7 @@
         "name": "Frau Becker",
         "role": "Bäckereifachverkäuferin",
         "register": "Sie",
-        "traits": [
-          "freundlich",
-          "flink",
-          "hilfsbereit"
-        ],
+        "traits": ["freundlich", "flink", "hilfsbereit"],
         "speakingStyle": "Spricht kurz, freundlich und zählt die Backwaren klar auf.",
         "hiddenAgenda": "Möchte gerne noch das Tagesangebot (Kuchen) empfehlen.",
         "opening": "Guten Morgen! Was darf es denn für Sie sein?"
@@ -38,25 +34,17 @@
       "stages": [
         {
           "id": "bestellung",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Normale Weizenbrötchen sind gerade im Ofen, es gibt aber frische Vollkorn- und Mehrkornbrötchen."
         },
         {
           "id": "bezahlung",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Kartenzahlung geht erst ab 5 Euro; bar ist immer möglich."
         }
       ],
       "levelConstraints": "Präsens, einfache Höflichkeitsformel (Ich möchte bitte...), Zahlen und Mengenangaben.",
-      "redemittel": [
-        "s_bitte",
-        "s_tel"
-      ],
+      "redemittel": ["s_bitte", "s_tel"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -74,11 +62,7 @@
         "name": "Herr Krause",
         "role": "Supermarkt-Mitarbeiter",
         "register": "Sie",
-        "traits": [
-          "beschäftigt",
-          "hilfsbereit",
-          "direkt"
-        ],
+        "traits": ["beschäftigt", "hilfsbereit", "direkt"],
         "speakingStyle": "Erklärt den Weg zu den Regalen mit einfachen Richtungsangaben.",
         "opening": "Hallo, kann ich Ihnen helfen?"
       },
@@ -99,25 +83,17 @@
       "stages": [
         {
           "id": "frage",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Das Regal wurde kürzlich umgeräumt, die Bio-Milch steht woanders als die haltbare Milch."
         },
         {
           "id": "dank",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Der Mitarbeiter zeigt dir den direkten Weg durch den Gang."
         }
       ],
       "levelConstraints": "Einfache Fragen mit Wo/Gibt es, Richtungen (rechts, links, geradeaus), Dankesformeln.",
-      "redemittel": [
-        "s_bitte",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_bitte", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -135,11 +111,7 @@
         "name": "Lukas",
         "role": "Kellner",
         "register": "Sie",
-        "traits": [
-          "aufmerksam",
-          "lächelnd",
-          "schnell"
-        ],
+        "traits": ["aufmerksam", "lächelnd", "schnell"],
         "speakingStyle": "Fragt nach Vorlieben (mit Milch, Zucker) und bedient zügig.",
         "opening": "Guten Tag, herzlich willkommen! Haben Sie schon gewählt?"
       },
@@ -160,24 +132,17 @@
       "stages": [
         {
           "id": "bestellung",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Apfelkuchen ist ausverkauft, es gibt aber frischen Käsekuchen."
         },
         {
           "id": "abrechnung",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Der Kellner fragt, ob zusammen oder getrennt bezahlt wird."
         }
       ],
       "levelConstraints": "Bestellphrasen (Ich nehme / Ich hätte gern), einfache Nomen mit Akkusativ.",
-      "redemittel": [
-        "s_bitte"
-      ],
+      "redemittel": ["s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -195,11 +160,7 @@
         "name": "Frau Hofmann",
         "role": "Einheimische Spaziergängerin",
         "register": "Sie",
-        "traits": [
-          "geduldig",
-          "freundlich",
-          "ortsansässig"
-        ],
+        "traits": ["geduldig", "freundlich", "ortsansässig"],
         "speakingStyle": "Gibt langsame, deutliche Wegbeschreibungen mit bekannten Orientierungspunkten.",
         "opening": "Entschuldigung, kann ich Ihnen helfen? Sie sehen etwas suchend aus."
       },
@@ -220,25 +181,17 @@
       "stages": [
         {
           "id": "orientierung",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Zu Fuß dauert es etwa 20 Minuten, aber die Buslinie 10 fährt direkt dorthin."
         },
         {
           "id": "abschluss",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Die Haltestelle ist gleich um die Ecke an der Ampel."
         }
       ],
       "levelConstraints": "Ortspräpositionen, einfache Richtungsangaben, Höflichkeitsfloskeln.",
-      "redemittel": [
-        "s_bitte",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_bitte", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -256,11 +209,7 @@
         "name": "Herr Schmidt",
         "role": "Rezeptionist",
         "register": "Sie",
-        "traits": [
-          "höflich",
-          "professionell",
-          "routiniert"
-        ],
+        "traits": ["höflich", "professionell", "routiniert"],
         "speakingStyle": "Begrüßt herzlich, bittet um Buchungsdaten und erklärt Frühstückszeiten.",
         "opening": "Guten Abend, herzlich willkommen im Hotel Lindenhof! Wie kann ich Ihnen helfen?"
       },
@@ -281,25 +230,17 @@
       "stages": [
         {
           "id": "datenabgleich",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Name muss einmal buchstabiert werden, da es eine Verwechslung im System gab."
         },
         {
           "id": "schluessel",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Das Zimmer liegt im 3. Stock, der Aufzug wird gerade gewartet."
         }
       ],
       "levelConstraints": "Alphabet buchstabieren, Uhrzeiten, Zimmerangaben.",
-      "redemittel": [
-        "s_bitte",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_bitte", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -317,11 +258,7 @@
         "name": "Jonas",
         "role": "Neuer Nachbar",
         "register": "du",
-        "traits": [
-          "offen",
-          "herzlich",
-          "neugierig"
-        ],
+        "traits": ["offen", "herzlich", "neugierig"],
         "speakingStyle": "Spricht unkompliziert, fragt nach Herkunft und Beruf.",
         "opening": "Hi! Ich bin Jonas aus dem zweiten Stock. Bist du auch neu hier im Haus?"
       },
@@ -342,24 +279,17 @@
       "stages": [
         {
           "id": "vorstellung",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Jonas lernt auch gerade eine Fremdsprache und freut sich über den Austausch."
         },
         {
           "id": "kontakt",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Ihr tauscht kurz Nummern oder Wohnungsnummern aus."
         }
       ],
       "levelConstraints": "Präsens der Verben sein, haben, wohnen, kommen aus, sprechen.",
-      "redemittel": [
-        "s_bitte"
-      ],
+      "redemittel": ["s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -377,11 +307,7 @@
         "name": "Frau Wagner",
         "role": "Apothekerin",
         "register": "Sie",
-        "traits": [
-          "einfühlsam",
-          "kompetent",
-          "beratend"
-        ],
+        "traits": ["einfühlsam", "kompetent", "beratend"],
         "speakingStyle": "Erkundigt sich nach Beschwerden und Dosierungswünschen.",
         "opening": "Guten Tag! Was kann ich für Ihre Gesundheit tun?"
       },
@@ -402,25 +328,17 @@
       "stages": [
         {
           "id": "beratung",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Die Apothekerin fragt, ob du auch Fieber hast oder Allergien gegen Kräuter."
         },
         {
           "id": "einnahme",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Sie empfiehlt viel warmen Tee und Ruhe."
         }
       ],
       "levelConstraints": "Körperteile und Befindlichkeit (Ich habe Schmerzen), Mengenangaben (zweimal täglich).",
-      "redemittel": [
-        "s_problem",
-        "s_bitte"
-      ],
+      "redemittel": ["s_problem", "s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -438,11 +356,7 @@
         "name": "Herr Bauer",
         "role": "Bahnbeamter",
         "register": "Sie",
-        "traits": [
-          "sachlich",
-          "effizient",
-          "präzise"
-        ],
+        "traits": ["sachlich", "effizient", "präzise"],
         "speakingStyle": "Nennt Abfahrtszeiten, Gleise und Tarifoptionen.",
         "opening": "Guten Tag! Wo soll es hingehen?"
       },
@@ -463,25 +377,17 @@
       "stages": [
         {
           "id": "verbindung",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der ICE ist schneller, kostet aber 20 Euro mehr als der Regionalzug."
         },
         {
           "id": "kauf",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Der Zug fährt von Gleis 4 ab und hat aktuell 5 Minuten Verspätung."
         }
       ],
       "levelConstraints": "Uhrzeiten (um 14 Uhr), Zahlen, Preisvergleich, Reisedaten.",
-      "redemittel": [
-        "s_bitte",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_bitte", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -499,11 +405,7 @@
         "name": "Elena",
         "role": "Verkäuferin",
         "register": "Sie",
-        "traits": [
-          "aufmerksam",
-          "modebewusst",
-          "hilfsbereit"
-        ],
+        "traits": ["aufmerksam", "modebewusst", "hilfsbereit"],
         "speakingStyle": "Fragt nach Farben und Größen und zeigt die Umkleidekabinen.",
         "opening": "Hallo, suchen Sie etwas Bestimmtes oder schauen Sie sich nur um?"
       },
@@ -524,24 +426,17 @@
       "stages": [
         {
           "id": "auswahl",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Größe M in Schwarz ist vergriffen, es gibt aber Dunkelblau und Grau."
         },
         {
           "id": "anprobe",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Die Jacke passt gut, die Verkäuferin fragt nach deinem Eindruck."
         }
       ],
       "levelConstraints": "Farben, Kleidungsvokabular, Gefallen ausdrücken (Das gefällt mir / steht mir).",
-      "redemittel": [
-        "s_bitte"
-      ],
+      "redemittel": ["s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -559,11 +454,7 @@
         "name": "Bauer Heinrich",
         "role": "Marktverkäufer",
         "register": "Sie",
-        "traits": [
-          "urwüchsig",
-          "herzlich",
-          "laut"
-        ],
+        "traits": ["urwüchsig", "herzlich", "laut"],
         "speakingStyle": "Preist seine regionale Ware an und wiegt die Produkte ab.",
         "opening": "Grüß Gott! Frische Äpfel aus der Region! Was darf ich Ihnen einpacken?"
       },
@@ -584,24 +475,17 @@
       "stages": [
         {
           "id": "wiegen",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Es sind etwas mehr als 1 Kilo Äpfel (1,2 kg). Der Verkäufer fragt, ob das so in Ordnung ist."
         },
         {
           "id": "kasse",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Er schenkt dir noch eine kleine Birne zum Probieren dazu."
         }
       ],
       "levelConstraints": "Gewichtsangaben (Kilo, Gramm, Pfund), Obst- und Gemüsesorten, Bestätigung (Das ist gut so).",
-      "redemittel": [
-        "s_bitte"
-      ],
+      "redemittel": ["s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -619,11 +503,7 @@
         "name": "Frau Klein",
         "role": "Bibliothekarin",
         "register": "Sie",
-        "traits": [
-          "ruhig",
-          "ordentlich",
-          "freundlich"
-        ],
+        "traits": ["ruhig", "ordentlich", "freundlich"],
         "speakingStyle": "Erklärt das Anmeldeformular und die Leihfristen sehr deutlich.",
         "opening": "Guten Tag! Möchten Sie Bücher zurückgeben oder sich neu anmelden?"
       },
@@ -644,25 +524,17 @@
       "stages": [
         {
           "id": "anmeldung",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Für den Ausweis wird die aktuelle Meldebescheinigung oder der Personalausweis benötigt."
         },
         {
           "id": "konditionen",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Bücher darf man vier Wochen behalten, DVDs zwei Wochen."
         }
       ],
       "levelConstraints": "Persönliche Daten (Adresse, Geburtsdatum), Zeitspannen (vier Wochen).",
-      "redemittel": [
-        "s_bitte",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_bitte", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -680,11 +552,7 @@
         "name": "Giuseppe",
         "role": "Restaurantinhaber",
         "register": "Sie",
-        "traits": [
-          "herzlich",
-          "geschäftig",
-          "zuvorkommend"
-        ],
+        "traits": ["herzlich", "geschäftig", "zuvorkommend"],
         "speakingStyle": "Nimmt Reservierungen zügig entgegen und wiederholt die Daten.",
         "opening": "Ristorante Da Vinci, Buonasera! Was kann ich für Sie tun?"
       },
@@ -705,25 +573,17 @@
       "stages": [
         {
           "id": "zeitpunkt",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Um 19:30 Uhr ist alles voll, aber um 20:00 Uhr wird ein schöner Tisch am Fenster frei."
         },
         {
           "id": "bestaetigung",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Giuseppe bittet darum, pünktlich zu sein."
         }
       ],
       "levelConstraints": "Wochentage, Uhrzeiten, Personenanzahl, Höflichkeit am Telefon.",
-      "redemittel": [
-        "s_tel",
-        "s_bitte"
-      ],
+      "redemittel": ["s_tel", "s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -741,11 +601,7 @@
         "name": "Dr. Vogel",
         "role": "Hausarzt",
         "register": "Sie",
-        "traits": [
-          "einfühlsam",
-          "gründlich",
-          "beruhigend"
-        ],
+        "traits": ["einfühlsam", "gründlich", "beruhigend"],
         "speakingStyle": "Stellt gezielte Fragen zu Dauer und Stärke der Symptome und erklärt die Krankschreibung.",
         "opening": "Guten Tag, nehmen Sie bitte Platz. Was fehlt Ihnen denn?"
       },
@@ -766,25 +622,17 @@
       "stages": [
         {
           "id": "untersuchung",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Arzt misst 38,5 Grad Fieber und schreibt dich für vier Tage krank."
         },
         {
           "id": "therapie",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Er verschreibt Schmerzmittel und empfiehlt absolute Bettruhe und viel Tee."
         }
       ],
       "levelConstraints": "Perfekt und Präteritum (Modalverben), Zeitangaben (seit drei Tagen), Begründungen mit weil.",
-      "redemittel": [
-        "s_problem",
-        "s_bitte"
-      ],
+      "redemittel": ["s_problem", "s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -802,11 +650,7 @@
         "name": "Herr Lehmann",
         "role": "Privater Vermieter",
         "register": "Sie",
-        "traits": [
-          "sachlich",
-          "vorsichtig",
-          "direkt"
-        ],
+        "traits": ["sachlich", "vorsichtig", "direkt"],
         "speakingStyle": "Fragt nach Beruf, Haustieren und Einzugstermin.",
         "opening": "Lehmann, guten Tag. Worum geht es?"
       },
@@ -827,25 +671,17 @@
       "stages": [
         {
           "id": "anfrage",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Es gibt schon viele Interessenten; der Vermieter fragt genau nach deinem Beschäftigungsverhältnis."
         },
         {
           "id": "termin",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Besichtigung ist Donnerstag um 17:00 Uhr, Unterlagen (Gehaltsnachweis) sollen mitgebracht werden."
         }
       ],
       "levelConstraints": "Modalverben, Konditionalsätze (Wenn möglich...), höfliche Anfragen im Konjunktiv II (Könnte ich...).",
-      "redemittel": [
-        "s_tel",
-        "s_bitte"
-      ],
+      "redemittel": ["s_tel", "s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -863,11 +699,7 @@
         "name": "Frau Becker",
         "role": "Sachbearbeiterin Bürgeramt",
         "register": "Sie",
-        "traits": [
-          "genau",
-          "beamtet",
-          "hilfsbereit"
-        ],
+        "traits": ["genau", "beamtet", "hilfsbereit"],
         "speakingStyle": "Prüft Papiere akribisch und verlangt biometrische Fotos.",
         "opening": "Guten Tag, Nummer 42 bitte. Womit kann ich Ihnen weiterhelfen?"
       },
@@ -888,25 +720,17 @@
       "stages": [
         {
           "id": "antrag",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Das Foto muss den biometrischen Vorgaben entsprechen; Frau Becker prüft die Größe."
         },
         {
           "id": "gebuehr",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Die Gebühr von 37 Euro muss sofort mit Karte bezahlt werden; Bearbeitung dauert 3-4 Wochen."
         }
       ],
       "levelConstraints": "Amtsdeutsch in einfacher Form, Temporalangaben (in vier Wochen, vor einem Monat).",
-      "redemittel": [
-        "s_bitte",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_bitte", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -924,11 +748,7 @@
         "name": "Herr Franke",
         "role": "Disponent Reparaturservice",
         "register": "Sie",
-        "traits": [
-          "pragmatisch",
-          "terminorientiert",
-          "schnell"
-        ],
+        "traits": ["pragmatisch", "terminorientiert", "schnell"],
         "speakingStyle": "Fragt nach Modellnummer und konkreter Fehlermeldung.",
         "opening": "Hausgeräte Franke, guten Tag! Was ist denn kaputt?"
       },
@@ -949,26 +769,17 @@
       "stages": [
         {
           "id": "fehlerbeschreibung",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Techniker kann erst übermorgen Vormittag kommen; es wird ein Zeitfenster von 8 bis 12 Uhr vereinbart."
         },
         {
           "id": "kosten",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Die Anfahrt kostet pauschal 49 Euro, Reparaturkosten kommen nach Aufwand hinzu."
         }
       ],
       "levelConstraints": "Fehlerbeschreibungen mit Adjektiven und Partizipien (kaputt, undicht), Terminabsprachen.",
-      "redemittel": [
-        "s_problem",
-        "s_tel",
-        "s_bitte"
-      ],
+      "redemittel": ["s_problem", "s_tel", "s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -986,11 +797,7 @@
         "name": "Marcel",
         "role": "Kundendienst-Mitarbeiter",
         "register": "Sie",
-        "traits": [
-          "sachlich",
-          "prüfend",
-          "kundenorientiert"
-        ],
+        "traits": ["sachlich", "prüfend", "kundenorientiert"],
         "speakingStyle": "Prüft den Kassenbon und die Originalverpackung.",
         "opening": "Hallo, möchten Sie eine Rückgabe machen oder haben Sie eine Frage?"
       },
@@ -1011,25 +818,17 @@
       "stages": [
         {
           "id": "reklamation",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Marcel schließt das Gerät kurz an, um zu testen, ob es wirklich keinen Strom bekommt."
         },
         {
           "id": "loesung",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Dasselbe Modell ist vorrätig und kann direkt umgetauscht werden."
         }
       ],
       "levelConstraints": "Vergangenheitsformen (Ich habe gekauft, hat nicht funktioniert), Begründungssätze.",
-      "redemittel": [
-        "s_problem",
-        "s_bitte"
-      ],
+      "redemittel": ["s_problem", "s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1047,11 +846,7 @@
         "name": "Herr Ehlers",
         "role": "Rentner von nebenan",
         "register": "Sie",
-        "traits": [
-          "gesprächig",
-          "freundlich",
-          "hilfsbereit"
-        ],
+        "traits": ["gesprächig", "freundlich", "hilfsbereit"],
         "speakingStyle": "Erkundigt sich nach dem Tag und übergibt das Paket gerne.",
         "opening": "Hallo! Kommen Sie wegen des Pakets?"
       },
@@ -1072,24 +867,17 @@
       "stages": [
         {
           "id": "uebergabe",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Herr Ehlers muss das Paket kurz im Flur suchen, weil heute drei Pakete für verschiedene Nachbarn ankamen."
         },
         {
           "id": "smalltalk",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Er erkundigt sich nett nach deiner Arbeit und wünscht einen schönen Feierabend."
         }
       ],
       "levelConstraints": "Höfliche Konversation, Dankbarkeit ausdrücken, einfache Smalltalk-Themen.",
-      "redemittel": [
-        "s_bitte"
-      ],
+      "redemittel": ["s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1107,11 +895,7 @@
         "name": "Frau Sommerfeld",
         "role": "Kundenberaterin",
         "register": "Sie",
-        "traits": [
-          "seriös",
-          "freundlich",
-          "strukturiert"
-        ],
+        "traits": ["seriös", "freundlich", "strukturiert"],
         "speakingStyle": "Erklärt Online-Banking, EC-Karte und Gebührenmodelle.",
         "opening": "Guten Tag! Sie haben einen Termin zur Kontoeröffnung, richtig?"
       },
@@ -1132,25 +916,17 @@
       "stages": [
         {
           "id": "datenaufnahme",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Die Beraterin fragt nach der Steuer-Identifikationsnummer (Steuer-ID)."
         },
         {
           "id": "abschluss",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "PIN und Karte kommen per Post in zwei getrennten Briefen innerhalb einer Woche."
         }
       ],
       "levelConstraints": "Fachwörter rund ums Geld (Überweisung, Karte, PIN, Gehalt), Konditionalsätze.",
-      "redemittel": [
-        "s_bitte",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_bitte", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1168,11 +944,7 @@
         "name": "Herr Martin",
         "role": "Deutschdozent",
         "register": "Sie",
-        "traits": [
-          "motivierend",
-          "geduldig",
-          "didaktisch"
-        ],
+        "traits": ["motivierend", "geduldig", "didaktisch"],
         "speakingStyle": "Lobt den Fleiß und gibt konkrete Hinweise zu Lernapps und Büchern.",
         "opening": "Hallo! Du wolltest nach dem Unterricht kurz mit mir sprechen?"
       },
@@ -1193,25 +965,17 @@
       "stages": [
         {
           "id": "beratung",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Dozent empfiehlt, jeden Tag 15 Minuten gezielt Hörverstehen und Beispielsätze zu wiederholen."
         },
         {
           "id": "vereinbarung",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Er bietet an, jeden Freitag einen kurzen Text von dir durchzusehen."
         }
       ],
       "levelConstraints": "Lernvokabular (üben, verstehen, korrigieren, Fehler), Begründungen.",
-      "redemittel": [
-        "s_bitte",
-        "s_meinung"
-      ],
+      "redemittel": ["s_bitte", "s_meinung"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1229,11 +993,7 @@
         "name": "Frau Lindner",
         "role": "Bahn-Mitarbeiterin Servicepoint",
         "register": "Sie",
-        "traits": [
-          "belastbar",
-          "sachlich",
-          "lösungsorientiert"
-        ],
+        "traits": ["belastbar", "sachlich", "lösungsorientiert"],
         "speakingStyle": "Tippt schnell im Computer und druckt Ersatzverbindungen aus.",
         "opening": "Guten Tag, wie kann ich Ihnen bei Ihrer Reise helfen?"
       },
@@ -1254,25 +1014,17 @@
       "stages": [
         {
           "id": "recherche",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der nächste ICE fährt in 40 Minuten, allerdings musst du in Nürnberg noch einmal umsteigen."
         },
         {
           "id": "bestaetigung",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Sie hebt die Zugbindung auf deiner Fahrkarte auf, damit du jeden Zug nutzen kannst."
         }
       ],
       "levelConstraints": "Temporale Nebensätze mit als und wenn, Verkehrsvokabular, Verspätungsbegriffe.",
-      "redemittel": [
-        "s_problem",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_problem", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1290,11 +1042,7 @@
         "name": "Miriam",
         "role": "Kollegin und Geburtstagskind",
         "register": "du",
-        "traits": [
-          "fröhlich",
-          "begeistert",
-          "spontan"
-        ],
+        "traits": ["fröhlich", "begeistert", "spontan"],
         "speakingStyle": "Freut sich sehr über die Zusage und schlägt Mitbringsel für das Buffet vor.",
         "opening": "Hey! Hast du meine Einladung für Samstag bekommen? Kannst du kommen?"
       },
@@ -1315,24 +1063,17 @@
       "stages": [
         {
           "id": "zusage",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Miriam sagt, Getränke gibt es genug, aber ein vegetarischer Salat wäre fantastisch."
         },
         {
           "id": "details",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Die Feier beginnt um 19 Uhr im Garten; bei Regen geht es ins Wohnzimmer."
         }
       ],
       "levelConstraints": "Zusagen, Absprachen treffen, Vorschläge mit sollen und können formulieren.",
-      "redemittel": [
-        "s_bitte"
-      ],
+      "redemittel": ["s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1350,11 +1091,7 @@
         "name": "Tim",
         "role": "Fitnesstrainer",
         "register": "du",
-        "traits": [
-          "sportlich",
-          "motivierend",
-          "direkt"
-        ],
+        "traits": ["sportlich", "motivierend", "direkt"],
         "speakingStyle": "Bietet sofort das Du an und erklärt Kurse und Saunabereich.",
         "opening": "Hi! Willkommen im FitLife. Suchst du ein Studio zum Trainieren?"
       },
@@ -1375,25 +1112,17 @@
       "stages": [
         {
           "id": "beratung",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Ein Trainer ist morgen um 18 Uhr frei, um dir die Geräte zu zeigen."
         },
         {
           "id": "vertrag",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Der 12-Monats-Vertrag kostet 35 Euro monatlich, monatlich kündbar sind es 45 Euro."
         }
       ],
       "levelConstraints": "Vergleiche (besser als, günstiger), Fitness- und Freizeitvokabular.",
-      "redemittel": [
-        "s_bitte",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_bitte", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1411,11 +1140,7 @@
         "name": "Herr Zander",
         "role": "Mitarbeiter im Fundbüro",
         "register": "Sie",
-        "traits": [
-          "geduldig",
-          "ordnungsliebend",
-          "hilfsbereit"
-        ],
+        "traits": ["geduldig", "ordnungsliebend", "hilfsbereit"],
         "speakingStyle": "Gleicht Gegenstände in der Datenbank ab und verlangt genaue Beschreibungen.",
         "opening": "Guten Tag. Haben Sie etwas verloren oder etwas gefunden?"
       },
@@ -1436,25 +1161,17 @@
       "stages": [
         {
           "id": "suche",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Es wurden mehrere schwarze Rucksäcke abgegeben; entscheidend ist ein blaues Federmäppchen im Innenfach."
         },
         {
           "id": "rueckgabe",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Gegen eine Gebühr von 5 Euro und Vorlage des Ausweises darfst du ihn mitnehmen."
         }
       ],
       "levelConstraints": "Detaillierte Gegenstandsbeschreibung mit Adjektiven, Präteritum/Perfekt.",
-      "redemittel": [
-        "s_problem",
-        "s_bitte"
-      ],
+      "redemittel": ["s_problem", "s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1472,11 +1189,7 @@
         "name": "Frau Brand",
         "role": "Mitarbeiterin Autoverleih",
         "register": "Sie",
-        "traits": [
-          "professionell",
-          "schnell",
-          "zuvorkommend"
-        ],
+        "traits": ["professionell", "schnell", "zuvorkommend"],
         "speakingStyle": "Klärt Versicherungsfragen, Tankregelung und Führerscheingültigkeit.",
         "opening": "Guten Tag! Haben Sie vorab online reserviert oder suchen Sie spontan ein Fahrzeug?"
       },
@@ -1497,25 +1210,17 @@
       "stages": [
         {
           "id": "auswahl",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Ein kompaktes Elektroauto steht bereit und ist sogar 10 Euro günstiger als der Benziner."
         },
         {
           "id": "vertrag",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Kaution von 300 Euro wird auf der Kreditkarte reserviert; Schlüsselübergabe erfolgt sofort."
         }
       ],
       "levelConstraints": "Bedingungen und Konditionen, Zeitspannen, Verkehrs- und Autovokabular.",
-      "redemittel": [
-        "s_bitte",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_bitte", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1533,11 +1238,7 @@
         "name": "Frau Engel",
         "role": "Kita-Leiterin",
         "register": "Sie",
-        "traits": [
-          "warmherzig",
-          "organisiert",
-          "verständnisvoll"
-        ],
+        "traits": ["warmherzig", "organisiert", "verständnisvoll"],
         "speakingStyle": "Zeigt die Gruppenräume und erklärt den Tagesablauf der Kinder.",
         "opening": "Herzlich willkommen in der Kita Sonnenschein! Kommen Sie doch herein."
       },
@@ -1558,25 +1259,17 @@
       "stages": [
         {
           "id": "rundgang",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Es gibt eine gesunde Bio-Küche; Frau Engel fragt nach Unverträglichkeiten."
         },
         {
           "id": "anmeldung",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Für den Herbst gibt es noch zwei freie Plätze, Anmeldung läuft über das städtische Kita-Portal."
         }
       ],
       "levelConstraints": "Familienvokabular, Zeitangaben, Wünsche und Sorgen höflich äußern.",
-      "redemittel": [
-        "s_bitte",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_bitte", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1594,11 +1287,7 @@
         "name": "Herr Dorn",
         "role": "Immobilienmakler",
         "register": "Sie",
-        "traits": [
-          "geschäftsmäßig",
-          "eloquent",
-          "aufmerksam"
-        ],
+        "traits": ["geschäftsmäßig", "eloquent", "aufmerksam"],
         "speakingStyle": "Hebt Vorzüge der Wohnung hervor, beantwortet Fragen zu Heizung und Hausordnung.",
         "opening": "Guten Tag! Schön, dass Sie es einrichten konnten. Wie gefällt Ihnen der Schnitt der Wohnung?"
       },
@@ -1619,26 +1308,17 @@
       "stages": [
         {
           "id": "details",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Die Vormieter möchten ihre moderne Küche für einen fairen Abschlag von 1.200 Euro übergeben."
         },
         {
           "id": "abschluss",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Herr Dorn bittet um Zusendung der Gehaltsnachweise und SCHUFA-Auskunft bis morgen Abend."
         }
       ],
       "levelConstraints": "Differenzierte Satzverbindungen (obwohl, da, sodass), Finanz- und Mietbegriffe, Verhandlungsgeschick.",
-      "redemittel": [
-        "s_meinung",
-        "s_bitte",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_meinung", "s_bitte", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1656,11 +1336,7 @@
         "name": "Frau Bergmann",
         "role": "Arbeitsvermittlerin",
         "register": "Sie",
-        "traits": [
-          "konstruktiv",
-          "fördernd",
-          "anspruchsvoll"
-        ],
+        "traits": ["konstruktiv", "fördernd", "anspruchsvoll"],
         "speakingStyle": "Hinterfragt Motivation und verlangt realistische Arbeitsmarktperspektiven.",
         "opening": "Guten Morgen. Sie haben Interesse an einer beruflichen Weiterbildung signalisiert. Welches Berufsfeld streben Sie an?"
       },
@@ -1681,26 +1357,17 @@
       "stages": [
         {
           "id": "begruendung",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Frau Bergmann möchte wissen, wie gut deine deutschen Sprachkenntnisse für die anspruchsvollen Fachbegriffe ausreichen."
         },
         {
           "id": "foerderung",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Sie verlangt zwei schriftliche Angebote von zertifizierten Bildungsträgern zum Vergleich."
         }
       ],
       "levelConstraints": "Kausale und finale Nebensätze (um...zu, damit, weil), berufsspezifische Begrifflichkeiten.",
-      "redemittel": [
-        "s_meinung",
-        "w_begr",
-        "s_plan"
-      ],
+      "redemittel": ["s_meinung", "w_begr", "s_plan"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1718,11 +1385,7 @@
         "name": "Herr Schramm",
         "role": "Klassenlehrer",
         "register": "Sie",
-        "traits": [
-          "pädagogisch",
-          "aufgeschlossen",
-          "realistisch"
-        ],
+        "traits": ["pädagogisch", "aufgeschlossen", "realistisch"],
         "speakingStyle": "Gibt differenzierte Rückmeldungen zum Lern- und Sozialverhalten.",
         "opening": "Schön, dass Sie noch kurz geblieben sind. Wie geht es Sophie im neuen Schuljahr?"
       },
@@ -1743,26 +1406,17 @@
       "stages": [
         {
           "id": "analyse",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Lehrer erklärt, dass Sophie im Unterricht oft zu schüchtern ist, um nachzufragen, wenn sie etwas nicht versteht."
         },
         {
           "id": "massnahmen",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Es gibt eine kostenlose Lernwerkstatt an der Schule, für die er Sophie sofort anmeldet."
         }
       ],
       "levelConstraints": "Konjunktiv II für Ratschläge, Meinungsäußerungen und Bedenken diplomatisch formulieren.",
-      "redemittel": [
-        "s_meinung",
-        "s_rat",
-        "s_bitte"
-      ],
+      "redemittel": ["s_meinung", "s_rat", "s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1780,11 +1434,7 @@
         "name": "Herr Walter",
         "role": "Teamleiter",
         "register": "Sie",
-        "traits": [
-          "organisiert",
-          "verständnisvoll",
-          "zielorientiert"
-        ],
+        "traits": ["organisiert", "verständnisvoll", "zielorientiert"],
         "speakingStyle": "Wünscht gute Besserung, will aber sicherstellen, dass Kundenprojekte nicht liegen bleiben.",
         "opening": "Walter, guten Morgen. Ist alles in Ordnung bei Ihnen?"
       },
@@ -1805,26 +1455,17 @@
       "stages": [
         {
           "id": "meldung",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Heute Nachmittag steht eine wichtige Präsentation an, die jetzt Kollegin Tanja übernehmen muss."
         },
         {
           "id": "uebergabe",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Herr Walter bittet darum, die Präsentationsfolien kurz per Mail an Tanja weiterzuleiten, wenn es der Gesundheitszustand erlaubt."
         }
       ],
       "levelConstraints": "Höfliche berufliche Formulierungen, Modalverben, Zustandsbeschreibungen.",
-      "redemittel": [
-        "s_problem",
-        "s_tel",
-        "s_plan"
-      ],
+      "redemittel": ["s_problem", "s_tel", "s_plan"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1842,11 +1483,7 @@
         "name": "Frau Kastner",
         "role": "Schadenssachbearbeiterin",
         "register": "Sie",
-        "traits": [
-          "exakt",
-          "empathisch",
-          "strukturiert"
-        ],
+        "traits": ["exakt", "empathisch", "strukturiert"],
         "speakingStyle": "Nimmt Schadenshergang auf und erläutert erforderliche Belege (Fotos, Handwerkerrechnung).",
         "opening": "Schadenshotline Bavaria Direkt, mein Name ist Kastner. Wie kann ich Ihnen helfen?"
       },
@@ -1867,26 +1504,17 @@
       "stages": [
         {
           "id": "schadensaufnahme",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Die Sachbearbeiterin muss wissen, ob der Haupthahn sofort abgedreht wurde, um Folgeschäden zu mindern."
         },
         {
           "id": "regulierung",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Du sollst vor der Reparatur Fotos machen und Kostenvoranschläge von zwei Handwerkern hochladen."
         }
       ],
       "levelConstraints": "Präteritum und Perfekt zur Berichterstattung, Passivformen, rechtliche/technische Begriffe.",
-      "redemittel": [
-        "s_problem",
-        "s_tel",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_problem", "s_tel", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1904,11 +1532,7 @@
         "name": "Herr Dr. Vogt",
         "role": "Personalleiter",
         "register": "Sie",
-        "traits": [
-          "professionell",
-          "analytisch",
-          "herzlich"
-        ],
+        "traits": ["professionell", "analytisch", "herzlich"],
         "speakingStyle": "Stellt offene Fragen zu Motivation, Teamarbeit und Belastbarkeit.",
         "opening": "Guten Tag! Schön, dass Sie den Weg zu uns gefunden haben. Erzählen Sie uns doch bitte kurz etwas über sich."
       },
@@ -1929,26 +1553,17 @@
       "stages": [
         {
           "id": "selbstpraesentation",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Dr. Vogt fragt nach einer herausfordernden Situation mit einem unzufriedenen Kunden und wie du sie gelöst hast."
         },
         {
           "id": "motivation",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Er erkundigt sich nach deinen langfristigen Entwicklungszielen in der Firma."
         }
       ],
       "levelConstraints": "Selbstpräsentation, Begründungen (weil, da, deshalb), Beschreibungen von Fähigkeiten.",
-      "redemittel": [
-        "s_erfahr",
-        "s_meinung",
-        "w_begr"
-      ],
+      "redemittel": ["s_erfahr", "s_meinung", "w_begr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -1966,11 +1581,7 @@
         "name": "Sascha",
         "role": "Hotline-Berater",
         "register": "Sie",
-        "traits": [
-          "vertriebsorientiert",
-          "redselig",
-          "verhandelnd"
-        ],
+        "traits": ["vertriebsorientiert", "redselig", "verhandelnd"],
         "speakingStyle": "Versucht den Kunden zu halten, indem er alternative Tarife oder Rabatte vorschlägt.",
         "opening": "Telekom-Servicecenter, mein Name ist Sascha. Worum geht es bei Ihrem Anruf?"
       },
@@ -1991,26 +1602,17 @@
       "stages": [
         {
           "id": "tarifcheck",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Berater bietet einen mobilen 5G-Router an, der überall funktioniert."
         },
         {
           "id": "verhandlung",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Du bleibst sachlich und bittest um schriftliche Bestätigung der Kündigung zum Monatsende."
         }
       ],
       "levelConstraints": "Argumentieren, Bedingungen formulieren (Falls..., dann...), auf Rechten bestehen.",
-      "redemittel": [
-        "s_problem",
-        "s_tel",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_problem", "s_tel", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -2028,11 +1630,7 @@
         "name": "Meister Röhrig",
         "role": "Kfz-Meister",
         "register": "Sie",
-        "traits": [
-          "direkt",
-          "fachkundig",
-          "ehrlich"
-        ],
+        "traits": ["direkt", "fachkundig", "ehrlich"],
         "speakingStyle": "Erklärt Verschleißteile ungeschminkt und rechnet Kosten transparent vor.",
         "opening": "Moin! Was macht der Wagen für Geräusche?"
       },
@@ -2053,26 +1651,17 @@
       "stages": [
         {
           "id": "diagnose",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Die Bremsscheiben sind abgenutzt und müssen komplett erneuert werden; Kosten ca. 450 Euro."
         },
         {
           "id": "auftrag",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Der Wagen ist erst morgen Nachmittag abholbereit, Röhrig leiht dir ein Werkstatt-Fahrrad für den Rückweg."
         }
       ],
       "levelConstraints": "Technische Beschreibungen, Preisabsprachen, Zeitvereinbarungen.",
-      "redemittel": [
-        "s_problem",
-        "s_bitte",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_problem", "s_bitte", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -2090,11 +1679,7 @@
         "name": "Prof. Dr. Althaus",
         "role": "Universitätsprofessorin",
         "register": "Sie",
-        "traits": [
-          "akademisch",
-          "herausfordernd",
-          "unterstützend"
-        ],
+        "traits": ["akademisch", "herausfordernd", "unterstützend"],
         "speakingStyle": "Hinterfragt methodische Ansätze und achtet auf präzise Begriffsdefinitionen.",
         "opening": "Guten Tag, kommen Sie herein. Sie wollten Ihr Exposé für das Hauptseminar vorstellen?"
       },
@@ -2115,26 +1700,17 @@
       "stages": [
         {
           "id": "exposé",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Die Professorin findet das Thema etwas zu breit und rät zu einer Fokussierung auf die letzten fünf Jahre."
         },
         {
           "id": "abgabe",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Der Abgabetermin ist der 30. September; Umfang soll zwischen 12 und 15 Seiten liegen."
         }
       ],
       "levelConstraints": "Akademischer Grundwortschatz, Strukturierungsredemittel (Erstens, zweitens, im Hinblick auf).",
-      "redemittel": [
-        "s_praes",
-        "w_begr",
-        "s_meinung"
-      ],
+      "redemittel": ["s_praes", "w_begr", "s_meinung"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -2152,11 +1728,7 @@
         "name": "Tobias",
         "role": "Projektkollege",
         "register": "du",
-        "traits": [
-          "kollegial",
-          "familiär gebunden",
-          "kompromissbereit"
-        ],
+        "traits": ["kollegial", "familiär gebunden", "kompromissbereit"],
         "speakingStyle": "Erklärt seine Situation (Schulferien der Kinder) und sucht eine einvernehmliche Einteilung.",
         "opening": "Hi! Wir müssen dringend über den Dienstplan für August sprechen. Du wolltest ja auch in den ersten zwei Wochen freinehmen?"
       },
@@ -2177,26 +1749,17 @@
       "stages": [
         {
           "id": "konflikt",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Mindestens eine Person muss im Büro sein, um die Kundenanfragen zu beantworten."
         },
         {
           "id": "kompromiss",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Tobias schlägt vor, die erste Augustwoche zu nehmen, während du die dritte und vierte Woche frei hast."
         }
       ],
       "levelConstraints": "Verhandlungssprache, Kompromisse aushandeln, Rücksichtnahme formulieren.",
-      "redemittel": [
-        "s_meinung",
-        "s_plan",
-        "s_bitte"
-      ],
+      "redemittel": ["s_meinung", "s_plan", "s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -2214,11 +1777,7 @@
         "name": "Herr Brandt",
         "role": "Vereinsvorsitzender",
         "register": "Sie",
-        "traits": [
-          "engagiert",
-          "gesellig",
-          "ehrenamtlich"
-        ],
+        "traits": ["engagiert", "gesellig", "ehrenamtlich"],
         "speakingStyle": "Erzählt begeistert vom Vereinsleben, Turnieren und Sommerfesten.",
         "opening": "Grüß Gott! Schön, dass Sie sich für unsere Volleyballabteilung interessieren."
       },
@@ -2239,26 +1798,17 @@
       "stages": [
         {
           "id": "mannschaft",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Es gibt eine Freizeitgruppe mittwochs und eine Ligamannschaft mit Punktspielen samstags."
         },
         {
           "id": "beitritt",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Der Jahresbeitrag beträgt 80 Euro; jedes Mitglied hilft einmal im Jahr beim Sommerfest mit."
         }
       ],
       "levelConstraints": "Freizeitvokabular, Regeln und Verpflichtungen mit müssen/dürfen/sollen.",
-      "redemittel": [
-        "s_erfahr",
-        "s_bitte",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_erfahr", "s_bitte", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -2276,11 +1826,7 @@
         "name": "Dr. med. Kerner",
         "role": "Orthopädin / Chirurgin",
         "register": "Sie",
-        "traits": [
-          "analytisch",
-          "aufklärend",
-          "sorgfältig"
-        ],
+        "traits": ["analytisch", "aufklärend", "sorgfältig"],
         "speakingStyle": "Betrachtet MRT-Bilder gründlich und wägt konservative Physiotherapie gegen operative Eingriffe ab.",
         "opening": "Guten Tag. Sie bringen MRT-Aufnahmen Ihres Knies mit. Was genau wurde bisher diagnostiziert?"
       },
@@ -2301,26 +1847,17 @@
       "stages": [
         {
           "id": "befund",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Meniskus ist leicht angerissen, aber das Knie ist stabil und nicht blockiert."
         },
         {
           "id": "therapieentscheidung",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Dr. Kerner empfiehlt zunächst sechs Wochen gezielte Krankengymnastik, bevor operiert wird."
         }
       ],
       "levelConstraints": "Medizinische Sachverhalte verständlich wiedergeben, Zweifel und Abwägung ausdrücken.",
-      "redemittel": [
-        "s_problem",
-        "s_meinung",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_problem", "s_meinung", "s_nachfr"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -2338,11 +1875,7 @@
         "name": "Dr. Seidel",
         "role": "Tierärztin",
         "register": "Sie",
-        "traits": [
-          "tierlieb",
-          "ruhig",
-          "beobachtend"
-        ],
+        "traits": ["tierlieb", "ruhig", "beobachtend"],
         "speakingStyle": "Tastet das Tier vorsichtig ab und befragt den Halter zu Futter und Umfeld.",
         "opening": "Hallo, wen haben wir denn hier? Was macht Ihnen Sorgen an der kleinen Minka?"
       },
@@ -2363,25 +1896,17 @@
       "stages": [
         {
           "id": "untersuchung",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Minka hat eine leichte Zahnfleischentzündung, die ihr beim Kauen Schmerzen bereitet."
         },
         {
           "id": "behandlung",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Sie bekommt eine Schmerzspritze und für fünf Tage ein flüssiges Schmerzmittel ins Feuchtfutter."
         }
       ],
       "levelConstraints": "Präzise Verhaltensbeobachtungen, Zeitabläufe, Dosierungsanweisungen verstehen.",
-      "redemittel": [
-        "s_problem",
-        "s_bitte"
-      ],
+      "redemittel": ["s_problem", "s_bitte"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"
@@ -2399,11 +1924,7 @@
         "name": "Herr Gomez",
         "role": "Hoteldirektor",
         "register": "Sie",
-        "traits": [
-          "höflich",
-          "diplomatisch",
-          "kundenorientiert"
-        ],
+        "traits": ["höflich", "diplomatisch", "kundenorientiert"],
         "speakingStyle": "Bedauert die Unannehmlichkeiten und sucht nach einer einvernehmlichen Lösung.",
         "opening": "Guten Morgen! Kann ich Ihnen behilflich sein?"
       },
@@ -2424,26 +1945,17 @@
       "stages": [
         {
           "id": "beschwerde",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Das Hotel ist gut belegt, der Direktor prüft die Abreiseliste des heutigen Tages."
         },
         {
           "id": "einigung",
-          "goalIds": [
-            "g3"
-          ],
+          "goalIds": ["g3"],
           "complication": "Ab 12 Uhr wird ein Superior-Zimmer zum ruhigen Innenhof frei; er lädt dich zusätzlich zum Abendbuffet ein."
         }
       ],
       "levelConstraints": "Höfliche, aber bestimmte Beschwerdeführung, Konjunktiv II, Ausgleich verhandeln.",
-      "redemittel": [
-        "s_problem",
-        "s_bitte",
-        "s_meinung"
-      ],
+      "redemittel": ["s_problem", "s_bitte", "s_meinung"],
       "source": {
         "kind": "original",
         "license": "proprietary-own"

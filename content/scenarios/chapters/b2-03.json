@@ -28,10 +28,7 @@
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_erfahr",
-        "s_rat"
-      ],
+      "redemittel": ["s_erfahr", "s_rat"],
       "grammarFocus": "zweiteilige Konnektoren: nicht nur … sondern auch, weder … noch, je … desto",
       "minWords": 100,
       "model": "Meinen Job an der Hotelrezeption habe ich weder über eine Anzeige noch über ein Portal gefunden, sondern über eine Kommilitonin. Vorher hatte ich mich bei vielen Cafés und Geschäften beworben, aber je länger ich suchte, desto mehr Absagen bekam ich. Das Problem war, dass ich nicht nur wenig Erfahrung hatte, sondern auch noch keine guten Deutschkenntnisse. Meine Kommilitonin hat mich dann ihrer Chefin vorgestellt, und ich durfte einen Probetag machen. Mein Tipp: Erzählt allen, dass ihr einen Job sucht. Viele Stellen werden nämlich nie ausgeschrieben.",
@@ -53,10 +50,7 @@
         "name": "Freund Malte",
         "role": "Freund Malte",
         "register": "Sie",
-        "traits": [
-          "aufmerksam",
-          "sachlich"
-        ],
+        "traits": ["aufmerksam", "sachlich"],
         "speakingStyle": "findet Geld am wichtigsten, weil er sparen will. Er hört zu, bringt aber Gegenargumente und fragt nach deiner Erfahrung.",
         "opening": "Ich habe das Angebot bekommen: 800 Euro mehr im Monat! Okay, die Arbeit ist ziemlich eintönig, aber Geld ist doch das Wichtigste, oder?"
       },
@@ -81,27 +75,17 @@
       "stages": [
         {
           "id": "einstieg",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
         },
         {
           "id": "vertiefung",
-          "goalIds": [
-            "g3",
-            "g4"
-          ],
+          "goalIds": ["g3", "g4"],
           "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_meinung",
-        "s_wider",
-        "s_rat"
-      ],
+      "redemittel": ["s_meinung", "s_wider", "s_rat"],
       "grammarFocus": "zwar … aber, entweder … oder, einerseits … andererseits",
       "minWords": 0,
       "example": "Zwar ist mehr Geld natürlich toll, aber du verbringst jeden Tag acht Stunden mit dieser Arbeit. Einerseits kannst du mehr sparen, andererseits besteht die Gefahr, dass du schnell unzufrieden wirst.",
@@ -134,10 +118,7 @@
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_meinung",
-        "s_plan"
-      ],
+      "redemittel": ["s_meinung", "s_plan"],
       "grammarFocus": "um … zu, ohne … zu, anstatt … zu",
       "minWords": 90,
       "model": "Grundsätzlich finde ich Teamevents sinnvoll, um die Kollegen außerhalb des Büros besser kennenzulernen. Nicht so gut finde ich, dass das Event am Samstag stattfinden soll. Viele haben am Wochenende Familie oder andere Pflichten, und niemand sollte teilnehmen müssen, ohne gefragt zu werden. Anstatt zu klettern, würde ich lieber einen Kochkurs vorschlagen. Dabei kann jeder mitmachen, ohne sportlich zu sein, und am Ende essen alle zusammen. Das ist für mich der schönste Teil eines Teamevents.",
@@ -174,11 +155,7 @@
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "w_bewerb",
-        "w_brief_a",
-        "w_brief_c"
-      ],
+      "redemittel": ["w_bewerb", "w_brief_a", "w_brief_c"],
       "grammarFocus": "formelle Sprache, Nomen-Verb-Verbindungen, um … zu",
       "minWords": 150,
       "model": "Sehr geehrte Frau Neumann,\nmit großem Interesse habe ich Ihre Anzeige gelesen und bewerbe mich hiermit um die Stelle an der Rezeption Ihres Hotels.\nZurzeit studiere ich in Freiberg und arbeite seit einem Jahr als Aushilfe an der Rezeption eines Tagungshotels. Dort bin ich für den Check-in und Check-out, Reservierungen und die Beantwortung von Gästeanfragen zuständig. Durch diese Tätigkeit weiß ich, wie wichtig Freundlichkeit und Geduld sind, auch wenn viel los ist. Schichtdienst bin ich gewohnt.\nNeben Deutsch spreche ich fließend Arabisch, Französisch und Englisch, was mir im Kontakt mit internationalen Gästen sehr hilft.\nIch könnte zum 1. November bei Ihnen beginnen. Über die Einladung zu einem persönlichen Gespräch würde ich mich sehr freuen.\nMit freundlichen Grüßen\nLina Haddad",
@@ -200,10 +177,7 @@
         "name": "Frau Weber",
         "role": "Personalverantwortliche",
         "register": "Sie",
-        "traits": [
-          "freundlich",
-          "realistisch"
-        ],
+        "traits": ["freundlich", "realistisch"],
         "speakingStyle": "professionell und freundlich. Sie stellt typische Fragen (über dich, Stärken und Schwächen, Umgang mit schwierigen Gästen, Gehalt) nacheinander, eine Frage pro Nachricht, und geht auf die Antworten ein.",
         "opening": "Guten Tag und herzlich willkommen! Schön, dass Sie da sind. Erzählen Sie doch zuerst ein bisschen über sich."
       },
@@ -228,26 +202,17 @@
       "stages": [
         {
           "id": "einstieg",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
         },
         {
           "id": "vertiefung",
-          "goalIds": [
-            "g3",
-            "g4"
-          ],
+          "goalIds": ["g3", "g4"],
           "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "w_bewerb",
-        "s_erfahr"
-      ],
+      "redemittel": ["w_bewerb", "s_erfahr"],
       "grammarFocus": "Perfekt für Erfahrungen, Konjunktiv II für höfliche Fragen (Könnten Sie mir sagen, …?)",
       "minWords": 0,
       "example": "Gern. Ich heiße Lina Haddad, ich studiere in Freiberg und arbeite seit einem Jahr an der Rezeption eines Tagungshotels. Dort habe ich gelernt, auch in stressigen Situationen ruhig zu bleiben.",

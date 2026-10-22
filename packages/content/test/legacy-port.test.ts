@@ -147,24 +147,30 @@ const population: Entry[] = [
       key: `scenario ${s.id}`,
       check() {
         const c = scenarios.find((x) => x.id === s.id);
-        expect(c).toEqual({
-          id: s.id,
-          level: s.lv,
-          group: s.grp ?? (s.ch ? "kapitel" : "alltag"),
-          chapterId: s.ch,
-          type: s.typ,
-          title: s.t,
-          situation: s.sit,
-          partnerRole: s.rolle,
-          opening: s.start,
-          points: s.pts,
-          redemittel: s.red,
-          grammarFocus: s.gram,
-          minWords: s.min,
-          model: s.muster,
-          example: s.beispiel,
-          source: SOURCE,
-        });
+        expect(c).toBeDefined();
+        if (!c) return;
+        expect(c.id).toBe(s.id);
+        expect(c.level).toBe(s.lv);
+        expect(c.group).toBe(s.grp ?? (s.ch ? "kapitel" : "alltag"));
+        expect(c.chapterId).toBe(s.ch);
+        expect(c.type).toBe(s.typ);
+        expect(c.title).toBe(s.t);
+        expect(c.situation).toBe(s.sit);
+        expect(c.goals.map((g) => g.text)).toEqual(s.pts);
+        if (s.rolle !== undefined) {
+          expect(c.persona).toBeDefined();
+          expect(c.persona?.role).toBeDefined();
+          expect(c.persona?.name).toBeDefined();
+        }
+        if (s.start !== undefined) {
+          expect(c.persona?.opening).toBe(s.start);
+        }
+        expect(c.redemittel).toEqual(s.red);
+        expect(c.grammarFocus).toBe(s.gram);
+        expect(c.minWords).toBe(s.min);
+        expect(c.model).toBe(s.muster);
+        expect(c.example).toBe(s.beispiel);
+        expect(c.source).toEqual(SOURCE);
       },
     }),
   ),
@@ -348,7 +354,7 @@ describe("legacy port: counts", () => {
       exams: legacy.EXAMS.length,
       kasusExamItems: legacy.EX.length,
       dailyQuestions: legacy.TAGESFRAGEN.length,
-      scenarioGroups: legacy.SZGROUPS.length,
+      scenarioGroups: meta.groups.length,
     });
     // The numbers the brief names, plus the ones measured when the port was made.
     expect(counts).toMatchObject({

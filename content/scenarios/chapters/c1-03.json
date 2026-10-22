@@ -13,10 +13,7 @@
         "name": "Frau Weber",
         "role": "Personalverantwortliche",
         "register": "Sie",
-        "traits": [
-          "gründlich",
-          "freundlich"
-        ],
+        "traits": ["gründlich", "freundlich"],
         "speakingStyle": "freundlich, aber gründlich. Sie fragt nacheinander nach Lücken, Gründen für den Fachwechsel, Stärken und einem Beispiel für Konfliktlösung, jeweils eine Frage pro Nachricht, und hakt nach, wenn Antworten vage sind.",
         "opening": "Mir ist aufgefallen, dass Sie zuerst Chemie studiert und dann gewechselt haben. Und dann gibt es noch ein Jahr, in dem Sie gereist sind. Erzählen Sie mal."
       },
@@ -41,26 +38,17 @@
       "stages": [
         {
           "id": "einstieg",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
         },
         {
           "id": "vertiefung",
-          "goalIds": [
-            "g3",
-            "g4"
-          ],
+          "goalIds": ["g3", "g4"],
           "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "w_bewerb",
-        "s_erfahr"
-      ],
+      "redemittel": ["w_bewerb", "s_erfahr"],
       "grammarFocus": "Subjekt- und Objektsätze: Mir ist wichtig, dass … Es fiel mir leicht, … zu …",
       "minWords": 0,
       "example": "Gern. Während des Chemiestudiums habe ich gemerkt, dass mich weniger das Labor als die Organisation von Projekten interessiert. Es war keine leichte Entscheidung, das Fach zu wechseln, aber sie war richtig.",
@@ -82,10 +70,7 @@
         "name": "Cousin Adam",
         "role": "Cousin Adam",
         "register": "du",
-        "traits": [
-          "aufmerksam",
-          "sachlich"
-        ],
+        "traits": ["aufmerksam", "sachlich"],
         "speakingStyle": "unsicher, möchte schnell Geld verdienen, aber seine Eltern erwarten ein Studium. Er stellt viele Fragen und nennt seine Ängste.",
         "opening": "Danke, dass du Zeit hast. Ich bin echt hin- und hergerissen. Meine Eltern wollen unbedingt, dass ich studiere, aber eigentlich hätte ich Lust, gleich zu arbeiten. Was würdest du machen?"
       },
@@ -110,27 +95,17 @@
       "stages": [
         {
           "id": "einstieg",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
         },
         {
           "id": "vertiefung",
-          "goalIds": [
-            "g3",
-            "g4"
-          ],
+          "goalIds": ["g3", "g4"],
           "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "s_rat",
-        "s_nachfr",
-        "s_meinung"
-      ],
+      "redemittel": ["s_rat", "s_nachfr", "s_meinung"],
       "grammarFocus": "Subjekt- und Objektsätze, Konjunktiv II",
       "minWords": 0,
       "example": "Bevor ich dir einen Rat gebe: Was genau reizt dich daran, gleich zu arbeiten? Geht es dir eher ums Geld oder um die Praxis?",
@@ -167,10 +142,7 @@
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "s_meinung",
-        "w_begr"
-      ],
+      "redemittel": ["s_meinung", "w_begr"],
       "grammarFocus": "weiterführende Nebensätze: was, worüber, weshalb",
       "minWords": 130,
       "model": "Dieser Aussage kann ich nur bedingt zustimmen. Natürlich muss man im Berufsleben oft mehrere Projekte gleichzeitig betreuen, was eine gute Organisation erfordert. Echtes Multitasking im Sinne von paralleler Konzentration ist jedoch nach heutigem Forschungsstand kaum möglich, weshalb ständige Unterbrechungen eher zu Fehlern führen. Das habe ich selbst erlebt: Als ich an der Rezeption gleichzeitig telefonierte und Gäste eincheckte, unterliefen mir mehr Fehler, worüber ich mich sehr geärgert habe. Inzwischen erledige ich Aufgaben möglichst nacheinander und plane feste Zeiten für E-Mails ein, was meine Produktivität deutlich verbessert hat. Erfolgreich ist meiner Meinung nach also nicht, wer alles gleichzeitig macht, sondern wer klare Prioritäten setzt.",
@@ -211,11 +183,7 @@
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "s_praes",
-        "w_ueber",
-        "w_fazit"
-      ],
+      "redemittel": ["s_praes", "w_ueber", "w_fazit"],
       "grammarFocus": "Redemittel zur Strukturierung, Subjekt- und Objektsätze",
       "minWords": 180,
       "model": "In meinem Vortrag geht es um flexible Arbeitsplätze. Zuerst erläutere ich, was man darunter versteht, dann gehe ich auf Vor- und Nachteile ein, und zum Schluss gebe ich eine persönliche Einschätzung. Unter Desk-Sharing versteht man, dass Mitarbeitende keinen festen Schreibtisch mehr haben, sondern sich jeden Tag einen freien Platz suchen. Seit der Pandemie kombinieren viele Unternehmen dieses Modell mit Homeoffice. Für die Firmen liegt der Vorteil auf der Hand: Sie sparen Bürofläche und damit Kosten. Beschäftigte schätzen die Freiheit, ihren Arbeitsort selbst zu wählen. Allerdings berichten viele, dass ihnen ein persönlicher Platz fehlt und der spontane Austausch mit Kollegen leidet. In meinem eigenen Umfeld habe ich erlebt, dass Teams, die feste Bürotage vereinbaren, am zufriedensten sind. Zusammenfassend lässt sich sagen: Flexible Arbeitsplätze funktionieren, wenn sie mit klaren Regeln für die Zusammenarbeit verbunden werden.",
@@ -252,13 +220,7 @@
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "w_these",
-        "w_begr",
-        "w_gegen",
-        "w_bsp",
-        "w_fazit"
-      ],
+      "redemittel": ["w_these", "w_begr", "w_gegen", "w_bsp", "w_fazit"],
       "grammarFocus": "Subjektsätze (Es ist unbestritten, dass …), weiterführende Nebensätze",
       "minWords": 180,
       "model": "Es ist unbestritten, dass Soft Skills in den letzten Jahren an Bedeutung gewonnen haben, was sich auch in Stellenanzeigen zeigt. Die meisten Aufgaben werden heute im Team erledigt, und wer nicht zuhören, Kritik annehmen oder Konflikte lösen kann, behindert das ganze Projekt. Zudem lässt sich Fachwissen leichter nachschulen als eine wertschätzende Haltung gegenüber Kollegen. Trotzdem halte ich es für gefährlich, Fachwissen zu unterschätzen. Eine Chirurgin muss vor allem operieren können, und ein Statiker, der zwar sympathisch ist, aber falsch rechnet, nützt niemandem. Ein gutes Beispiel ist mein früherer Teamleiter: Er war fachlich brillant, scheiterte aber daran, sein Wissen zu vermitteln, weshalb das Team kaum von ihm profitierte. Mein Fazit: Weder Soft Skills noch Fachwissen sind allein ausreichend; erfolgreich ist, wer beides verbindet.",

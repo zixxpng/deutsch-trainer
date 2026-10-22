@@ -24,10 +24,7 @@
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_meinung",
-        "w_begr"
-      ],
+      "redemittel": ["s_meinung", "w_begr"],
       "grammarFocus": "Relativsätze mit wer: Wer …, (der) …",
       "minWords": 90,
       "model": "Ich bin davon überzeugt, dass solche Projekte das Geld wert sind. Wer regelmäßig trainiert, lernt Disziplin und Respekt, und wer in einer Mannschaft spielt, merkt, dass man gemeinsam mehr erreicht. Außerdem haben die Jugendlichen einen Ort, an dem sie anerkannt werden. Allerdings reicht Sport allein nicht aus. Wem niemand bei den Hausaufgaben hilft, der hat trotzdem schlechte Chancen in der Schule. Deshalb sollte das Projekt auch Nachhilfe und Hilfe bei der Suche nach einem Ausbildungsplatz anbieten.",
@@ -64,11 +61,7 @@
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_meinung",
-        "w_folge",
-        "s_plan"
-      ],
+      "redemittel": ["s_meinung", "w_folge", "s_plan"],
       "grammarFocus": "Nomen-Verb-Verbindungen: eine Rolle spielen, Hilfe leisten, Maßnahmen ergreifen",
       "minWords": 110,
       "model": "Armut bedeutet für mich nicht nur, wenig Geld zu haben, sondern vor allem, nicht am normalen Leben teilnehmen zu können. Eine wichtige Rolle spielen dabei Arbeitslosigkeit, niedrige Löhne und hohe Mieten. Besonders hart trifft es Alleinerziehende und ihre Kinder. Wer als Kind nie in einen Sportverein oder auf eine Klassenfahrt gehen kann, verliert oft Freunde und Selbstvertrauen. Deshalb sollte der Staat gezielt Maßnahmen ergreifen: Ich würde zum Beispiel vorschlagen, dass Schulmaterial, Mittagessen und Vereinsbeiträge für alle Kinder kostenlos sind. So hätten wenigstens die Kinder die gleichen Chancen.",
@@ -90,10 +83,7 @@
         "name": "Freund Kevin",
         "role": "Freund Kevin",
         "register": "Sie",
-        "traits": [
-          "aufmerksam",
-          "sachlich"
-        ],
+        "traits": ["aufmerksam", "sachlich"],
         "speakingStyle": "spielt das Problem herunter, reagiert anfangs genervt („Ist doch mein Hobby“), öffnet sich aber langsam, wenn man verständnisvoll bleibt.",
         "opening": "Na? Sorry, dass ich gestern abgesagt habe. Wir hatten noch ein wichtiges Match im Team."
       },
@@ -118,27 +108,17 @@
       "stages": [
         {
           "id": "einstieg",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
         },
         {
           "id": "vertiefung",
-          "goalIds": [
-            "g3",
-            "g4"
-          ],
+          "goalIds": ["g3", "g4"],
           "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_rat",
-        "s_problem",
-        "s_gefuehl"
-      ],
+      "redemittel": ["s_rat", "s_problem", "s_gefuehl"],
       "grammarFocus": "Ratschläge: Hast du schon mal darüber nachgedacht, …? Ich würde dir raten, …",
       "minWords": 0,
       "example": "Schon okay. Aber darf ich dir ehrlich etwas sagen? Ich mache mir ein bisschen Sorgen, weil du in letzter Zeit fast nie mehr in der Uni bist.",
@@ -175,10 +155,7 @@
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_gefuehl",
-        "w_these"
-      ],
+      "redemittel": ["s_gefuehl", "w_these"],
       "grammarFocus": "Konjunktiv II für Wünsche: Ich würde gern …, Es wäre schön, wenn …",
       "minWords": 120,
       "model": "In zehn Jahren würde ich gern als Projektleiterin in einem internationalen Unternehmen arbeiten, am liebsten in einer Stadt, die nicht zu groß ist. Wichtig ist mir, dass mein Job mir genug Zeit für Familie und Freunde lässt. Ich wünsche mir eine Partnerschaft, in der beide gleich viel arbeiten und sich Haushalt und Kinder fair teilen. Es wäre schön, wenn das in zehn Jahren ganz normal wäre und niemand mehr komisch schaut, wenn ein Vater Elternzeit nimmt. Damit meine Wünsche Wirklichkeit werden, möchte ich mein Studium gut abschließen, mein Deutsch weiter verbessern und mutig genug sein, auch Nein zu sagen.",
@@ -200,10 +177,7 @@
         "name": "Partner Tom",
         "role": "Partner Tom",
         "register": "du",
-        "traits": [
-          "aufmerksam",
-          "sachlich"
-        ],
+        "traits": ["aufmerksam", "sachlich"],
         "speakingStyle": "liebevoll, aber etwas chaotisch. Er findet, dass auch du Dinge machst, die ihn stören (z. B. lange telefonieren), und bringt das ins Gespräch.",
         "opening": "Hey, du bist schon da! Wie war dein Tag? Ich wollte gleich noch kurz eine Runde zocken."
       },
@@ -228,27 +202,17 @@
       "stages": [
         {
           "id": "einstieg",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
         },
         {
           "id": "vertiefung",
-          "goalIds": [
-            "g3",
-            "g4"
-          ],
+          "goalIds": ["g3", "g4"],
           "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_kritik",
-        "s_gefuehl",
-        "s_plan"
-      ],
+      "redemittel": ["s_kritik", "s_gefuehl", "s_plan"],
       "grammarFocus": "Nomen-Verb-Verbindungen: Rücksicht nehmen, eine Lösung finden, Bescheid sagen",
       "minWords": 0,
       "example": "Mein Tag war anstrengend, ehrlich gesagt. Bevor du spielst: Können wir kurz reden? Es nervt mich ein bisschen, dass ich jeden Abend erst mal deine Sachen wegräumen muss.",

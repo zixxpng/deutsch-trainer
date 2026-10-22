@@ -30,7 +30,7 @@ export interface ScriptedTurnResult {
   nextNodeId: string;
   partnerMessage: string;
   goalsCompleted: string[];
-  feedback?: string;
+  feedback?: string | undefined;
   hints: string[];
   isEnd: boolean;
 }
@@ -115,7 +115,7 @@ export function executeScriptedTurn(
 
 // Guided Mode Runner
 export interface GuidedTurnResult {
-  completedGoalId?: string;
+  completedGoalId?: string | undefined;
   nextStepIndex: number;
   partnerFeedback: string;
   modelAnswer: string;
@@ -125,7 +125,7 @@ export interface GuidedTurnResult {
 export function runGuidedTurn(
   scenario: {
     goals: { id: string; text: string }[];
-    persona?: { name: string; role: string; register: "du" | "Sie" };
+    persona?: { name: string; role: string; register: "du" | "Sie" } | undefined;
   },
   currentStepIndex: number,
   learnerText: string,
@@ -134,9 +134,10 @@ export function runGuidedTurn(
   const isLast = currentStepIndex >= scenario.goals.length - 1;
   const nextIndex = isLast ? currentStepIndex : currentStepIndex + 1;
 
-  const partnerFeedback = learnerText.trim().length > 3
-    ? `Gut formuliert! Ziel "${currentGoal?.text || ""}" ist abgehakt.`
-    : "Versuche einen vollständigen Satz zu formulieren.";
+  const partnerFeedback =
+    learnerText.trim().length > 3
+      ? `Gut formuliert! Ziel "${currentGoal?.text || ""}" ist abgehakt.`
+      : "Versuche einen vollständigen Satz zu formulieren.";
 
   const modelAnswer = `Beispiel: "${currentGoal?.text || "Vielen Dank."}"`;
 
@@ -395,7 +396,9 @@ export const SCRIPTED_REGISTRY: Record<string, ScriptedDialogue> = {
       },
       doctor_advice: {
         id: "doctor_advice",
-        partnerLines: ["Nein, keine Sorge, das ist eine typische Stressreaktion. Ich empfehle Ihnen Spaziergänge an der frischen Luft und Magnesium."],
+        partnerLines: [
+          "Nein, keine Sorge, das ist eine typische Stressreaktion. Ich empfehle Ihnen Spaziergänge an der frischen Luft und Magnesium.",
+        ],
         intents: [
           {
             id: "repeat_recommendation",
@@ -411,7 +414,9 @@ export const SCRIPTED_REGISTRY: Record<string, ScriptedDialogue> = {
       },
       sick_leave: {
         id: "sick_leave",
-        partnerLines: ["Genau so machen wir das. Wenn Sie möchten, schreibe ich Sie für zwei Tage krank, damit Sie zur Ruhe kommen."],
+        partnerLines: [
+          "Genau so machen wir das. Wenn Sie möchten, schreibe ich Sie für zwei Tage krank, damit Sie zur Ruhe kommen.",
+        ],
         intents: [
           {
             id: "accept_or_decline",
@@ -425,7 +430,9 @@ export const SCRIPTED_REGISTRY: Record<string, ScriptedDialogue> = {
       },
       followup: {
         id: "followup",
-        partnerLines: ["Hier ist Ihr Rezept und das Attest. Wenn es in einer Woche nicht besser wird, kommen Sie bitte wieder."],
+        partnerLines: [
+          "Hier ist Ihr Rezept und das Attest. Wenn es in einer Woche nicht besser wird, kommen Sie bitte wieder.",
+        ],
         intents: [
           {
             id: "thank_and_farewell",
@@ -459,23 +466,32 @@ export const SCRIPTED_REGISTRY: Record<string, ScriptedDialogue> = {
           {
             id: "intro_problem",
             keywords: ["haddad", "wohnung", "heizung", "kalt", "funktioniert nicht"],
-            exampleAnswers: ["Guten Tag Herr Schulz, hier ist Lina Haddad. Die Heizung in meiner Wohnung ist seit zwei Tagen kaputt."],
+            exampleAnswers: [
+              "Guten Tag Herr Schulz, hier ist Lina Haddad. Die Heizung in meiner Wohnung ist seit zwei Tagen kaputt.",
+            ],
             feedback: "Höflich und präzise vorgestellt!",
             nextNodeId: "postpone_attempt",
             goalsCompleted: ["g1"],
           },
         ],
         defaultNextNodeId: "postpone_attempt",
-        helpHints: ["Guten Tag, hier ist Ihr Mieter. Die Heizung funktioniert nicht.", "Ich rufe wegen der kalten Heizung an."],
+        helpHints: [
+          "Guten Tag, hier ist Ihr Mieter. Die Heizung funktioniert nicht.",
+          "Ich rufe wegen der kalten Heizung an.",
+        ],
       },
       postpone_attempt: {
         id: "postpone_attempt",
-        partnerLines: ["Ach je, Frau Haddad. Wissen Sie, mein Heizungsmonteur hat im Moment leider erst nächste Woche Zeit."],
+        partnerLines: [
+          "Ach je, Frau Haddad. Wissen Sie, mein Heizungsmonteur hat im Moment leider erst nächste Woche Zeit.",
+        ],
         intents: [
           {
             id: "insist_urgency",
             keywords: ["januar", "kalt", "dringend", "nicht warten", "minusgrade", "unzumutbar"],
-            exampleAnswers: ["Herr Schulz, es ist Januar und eiskalt in der Wohnung. Wir können unmöglich bis nächste Woche warten."],
+            exampleAnswers: [
+              "Herr Schulz, es ist Januar und eiskalt in der Wohnung. Wir können unmöglich bis nächste Woche warten.",
+            ],
             feedback: "Starke und berechtigte Betonung der Dringlichkeit!",
             nextNodeId: "demand_solution",
             goalsCompleted: ["g2"],
@@ -486,7 +502,9 @@ export const SCRIPTED_REGISTRY: Record<string, ScriptedDialogue> = {
       },
       demand_solution: {
         id: "demand_solution",
-        partnerLines: ["Na ja, aber Notdienste sind eben sehr teuer. Können Sie sich nicht mit einem Heizlüfter behelfen?"],
+        partnerLines: [
+          "Na ja, aber Notdienste sind eben sehr teuer. Können Sie sich nicht mit einem Heizlüfter behelfen?",
+        ],
         intents: [
           {
             id: "demand_repair",
@@ -498,11 +516,16 @@ export const SCRIPTED_REGISTRY: Record<string, ScriptedDialogue> = {
           },
         ],
         defaultNextNodeId: "agree_technician",
-        helpHints: ["Ich bitte Sie, sofort einen Notdienst zu beauftragen.", "Ein Heizlüfter reicht bei diesen Temperaturen nicht aus."],
+        helpHints: [
+          "Ich bitte Sie, sofort einen Notdienst zu beauftragen.",
+          "Ein Heizlüfter reicht bei diesen Temperaturen nicht aus.",
+        ],
       },
       agree_technician: {
         id: "agree_technician",
-        partnerLines: ["Gut, ich sehe ein, dass es eilt. Ich rufe die Firma Meier an. Wann sind Sie denn heute erreichbar?"],
+        partnerLines: [
+          "Gut, ich sehe ein, dass es eilt. Ich rufe die Firma Meier an. Wann sind Sie denn heute erreichbar?",
+        ],
         intents: [
           {
             id: "schedule_time",
@@ -517,7 +540,9 @@ export const SCRIPTED_REGISTRY: Record<string, ScriptedDialogue> = {
       },
       confirm_steps: {
         id: "confirm_steps",
-        partnerLines: ["Alles klar, der Handwerker meldet sich bis 15 Uhr bei Ihnen. Geben Sie mir Bescheid, ob alles geklappt hat."],
+        partnerLines: [
+          "Alles klar, der Handwerker meldet sich bis 15 Uhr bei Ihnen. Geben Sie mir Bescheid, ob alles geklappt hat.",
+        ],
         intents: [
           {
             id: "final_confirm",
@@ -558,11 +583,16 @@ export const SCRIPTED_REGISTRY: Record<string, ScriptedDialogue> = {
           },
         ],
         defaultNextNodeId: "ask_documents",
-        helpHints: ["Guten Morgen! Ich möchte meinen Wohnsitz ummelden.", "Ich bin umgezogen und möchte mich anmelden."],
+        helpHints: [
+          "Guten Morgen! Ich möchte meinen Wohnsitz ummelden.",
+          "Ich bin umgezogen und möchte mich anmelden.",
+        ],
       },
       ask_documents: {
         id: "ask_documents",
-        partnerLines: ["Sehr gerne. Zeigen Sie mir bitte Ihren Personalausweis und die Wohnungsgeberbestätigung Ihres Vermieters."],
+        partnerLines: [
+          "Sehr gerne. Zeigen Sie mir bitte Ihren Personalausweis und die Wohnungsgeberbestätigung Ihres Vermieters.",
+        ],
         intents: [
           {
             id: "missing_document",
@@ -574,16 +604,23 @@ export const SCRIPTED_REGISTRY: Record<string, ScriptedDialogue> = {
           },
         ],
         defaultNextNodeId: "strict_reaction",
-        helpHints: ["Hier ist mein Ausweis, aber die Bestätigung vom Vermieter habe ich noch nicht erhalten.", "Das Dokument fehlt leider."],
+        helpHints: [
+          "Hier ist mein Ausweis, aber die Bestätigung vom Vermieter habe ich noch nicht erhalten.",
+          "Das Dokument fehlt leider.",
+        ],
       },
       strict_reaction: {
         id: "strict_reaction",
-        partnerLines: ["Ohne Wohnungsgeberbestätigung kann ich die Ummeldung leider nach Paragraf 19 Bundesmeldegesetz nicht abschließen."],
+        partnerLines: [
+          "Ohne Wohnungsgeberbestätigung kann ich die Ummeldung leider nach Paragraf 19 Bundesmeldegesetz nicht abschließen.",
+        ],
         intents: [
           {
             id: "ask_solution",
             keywords: ["möglichkeit", "nachreichen", "per mail", "online", "was kann ich tun", "gibt es"],
-            exampleAnswers: ["Gibt es eine Möglichkeit, das Dokument per E-Mail nachzureichen oder heute schon die Daten aufzunehmen?"],
+            exampleAnswers: [
+              "Gibt es eine Möglichkeit, das Dokument per E-Mail nachzureichen oder heute schon die Daten aufzunehmen?",
+            ],
             feedback: "Hervorragend und konstruktiv nachgefragt!",
             nextNodeId: "compromise_solution",
             goalsCompleted: ["g3"],
@@ -594,7 +631,9 @@ export const SCRIPTED_REGISTRY: Record<string, ScriptedDialogue> = {
       },
       compromise_solution: {
         id: "compromise_solution",
-        partnerLines: ["Wir können Ihre Daten schon erfassen. Sie müssen mir die Bescheinigung aber innerhalb von zwei Wochen per E-Mail zusenden."],
+        partnerLines: [
+          "Wir können Ihre Daten schon erfassen. Sie müssen mir die Bescheinigung aber innerhalb von zwei Wochen per E-Mail zusenden.",
+        ],
         intents: [
           {
             id: "agree_deadline",

@@ -28,9 +28,7 @@
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_erfahr"
-      ],
+      "redemittel": ["s_erfahr"],
       "grammarFocus": "Wortstellung: Zeit – Grund – Art – Ort (Ich bin letztes Jahr aus Neugier ganz spontan nach … gezogen.)",
       "minWords": 100,
       "model": "Vor zwei Jahren bin ich zum Studium nach Deutschland gezogen. Am Anfang war vor allem die Bürokratie schwer: Ich musste mich anmelden, ein Konto eröffnen und monatelang auf einen Termin bei der Ausländerbehörde warten. Außerdem verstand ich in den Vorlesungen nur einen Teil, weil alle so schnell sprachen. Geholfen hat mir, dass ich mich einer Lerngruppe angeschlossen habe. Dort habe ich nicht nur Fachbegriffe gelernt, sondern auch Freunde gefunden. Ich habe die Erfahrung gemacht, dass man am Anfang Geduld mit sich selbst haben muss. Heute weiß ich, dass ich mehr schaffe, als ich gedacht hatte, und dass es keine Schande ist, um Hilfe zu bitten.",
@@ -67,11 +65,7 @@
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_rat",
-        "w_brief_a",
-        "w_brief_c"
-      ],
+      "redemittel": ["s_rat", "w_brief_a", "w_brief_c"],
       "grammarFocus": "Ratschläge mit Konjunktiv II (Du solltest …, An deiner Stelle würde ich …)",
       "minWords": 120,
       "model": "Lieber Jonas,\nich freue mich sehr, dass du nach Marokko ziehen willst! Hier ein paar Tipps. Kümmere dich am besten früh um deine Aufenthaltsgenehmigung, denn die Behörden brauchen oft länger als in Deutschland. Bei der Wohnungssuche würde ich dir raten, nicht nur im Internet zu suchen: Viele Wohnungen werden über Bekannte vermittelt. Probier unbedingt das Essen auf den Märkten, aber gewöhn dich langsam an die Gewürze. Kontakte findest du am leichtesten, wenn du ein paar Wörter Darija lernst. Die Leute freuen sich riesig darüber und laden dich schnell zum Tee ein. Und noch etwas: Im Sommer ist es sehr heiß, deshalb solltest du wichtige Termine am Vormittag machen.\nMeld dich, wenn du Fragen hast!\nViele Grüße\nSalma",
@@ -108,11 +102,7 @@
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "w_vergl",
-        "s_meinung",
-        "w_forum"
-      ],
+      "redemittel": ["w_vergl", "s_meinung", "w_forum"],
       "grammarFocus": "Vergleichen mit während, im Gegensatz zu, ähnlich wie",
       "minWords": 150,
       "model": "Ich habe mit großem Interesse gelesen, wie die Schweiz mit ihren vier Landessprachen umgeht. In meinem Land ist die Situation ähnlich, aber nicht ganz zu vergleichen: Im Alltag sprechen die meisten Menschen Arabisch oder Darija, viele auch Tamazight. In der Verwaltung und an den Universitäten spielt aber Französisch eine große Rolle. Ich selbst spreche Darija, Französisch, Englisch und inzwischen Deutsch, weil ich in Deutschland studiere. In der Schule lernt man Arabisch und Französisch, Englisch kommt später dazu. Meiner Meinung nach sollte man Englisch früher unterrichten, weil es für die Arbeit immer wichtiger wird. Ein großer Vorteil der Mehrsprachigkeit ist, dass man flexibler denkt und leichter neue Sprachen lernt. Ein Nachteil ist allerdings, dass Kinder, die zu Hause eine andere Sprache sprechen, in der Schule oft benachteiligt sind.",
@@ -149,9 +139,7 @@
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_erfahr"
-      ],
+      "redemittel": ["s_erfahr"],
       "grammarFocus": "Negation: nicht, kein, nie, niemand, noch nicht",
       "minWords": 90,
       "model": "Als ich das erste Mal in Deutschland bei einer Kommilitonin eingeladen war, ist mir etwas Peinliches passiert. Sie hatte mich um sieben Uhr eingeladen, und ich kam erst um halb neun, weil das bei uns ganz normal ist. Alle hatten schon gegessen und niemand sagte etwas, aber ich merkte, dass die Stimmung komisch war. Später hat sie mir erklärt, dass man in Deutschland pünktlich sein sollte und höchstens eine Viertelstunde später kommt. Ich hatte das nicht gewusst. Seitdem frage ich lieber nach, wenn ich mir nicht sicher bin. Ich habe gelernt, dass solche Regeln nicht richtig oder falsch sind, sondern einfach verschieden.",
@@ -173,10 +161,7 @@
         "name": "Florian",
         "role": "Kurskollege",
         "register": "du",
-        "traits": [
-          "freundlich",
-          "hartnäckig"
-        ],
+        "traits": ["freundlich", "hartnäckig"],
         "speakingStyle": "Florian spricht klar, situationsbezogen und antwortet authentisch auf jede Äußerung.",
         "opening": "Also, ich finde ehrlich gesagt nicht, dass Sprachkurse kostenlos sein müssen. Wer hier leben will, kann doch auch etwas dafür bezahlen. Was meinst du?"
       },
@@ -201,27 +186,17 @@
       "stages": [
         {
           "id": "einstieg",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
         },
         {
           "id": "vertiefung",
-          "goalIds": [
-            "g3",
-            "g4"
-          ],
+          "goalIds": ["g3", "g4"],
           "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_meinung",
-        "s_zust",
-        "s_wider"
-      ],
+      "redemittel": ["s_meinung", "s_zust", "s_wider"],
       "grammarFocus": "Meinung begründen mit weil, da, denn, deshalb",
       "minWords": 0,
       "example": "Da muss ich dir widersprechen. Viele Menschen, die neu ankommen, haben noch keine Arbeit und können sich teure Kurse gar nicht leisten. Ohne Sprache finden sie aber auch keine Arbeit.",
@@ -254,11 +229,7 @@
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "w_leser",
-        "s_meinung",
-        "s_vermut"
-      ],
+      "redemittel": ["w_leser", "s_meinung", "s_vermut"],
       "grammarFocus": "Konjunktiv II für Vorschläge (Man könnte …, Es wäre gut, wenn …)",
       "minWords": 100,
       "model": "Ich finde dieses Projekt ausgezeichnet, weil beide Seiten davon profitieren. Die Kinder bekommen Hilfe, die ihre Eltern oft nicht leisten können, und die Senioren haben eine sinnvolle Aufgabe und neue Kontakte. Besonders sinnvoll finde ich Projekte, bei denen Menschen sich regelmäßig treffen, denn nur so entsteht Vertrauen. Man könnte das Projekt noch erweitern, zum Beispiel mit gemeinsamen Ausflügen oder einem Kochabend, an dem die Familien Gerichte aus ihren Ländern vorstellen. Ich selbst würde gern einmal im Monat bei einer Hausaufgabengruppe helfen, weil ich weiß, wie schwer der Anfang in einer neuen Sprache ist.",
@@ -280,10 +251,7 @@
         "name": "Sara",
         "role": "Kursteilnehmerin",
         "register": "du",
-        "traits": [
-          "kompromissbereit",
-          "realistisch"
-        ],
+        "traits": ["kompromissbereit", "realistisch"],
         "speakingStyle": "Sara spricht klar, situationsbezogen und antwortet authentisch auf jede Äußerung.",
         "hiddenAgenda": "Möchte eigene Vorstellungen durchsetzen, lässt sich aber mit guten Argumenten überzeugen.",
         "opening": "Hallo! Also, wir sollen das Fest planen. Ich hätte da schon eine Idee: Jeder könnte ein Gericht aus seinem Land mitbringen. Was hältst du davon?"
@@ -309,25 +277,17 @@
       "stages": [
         {
           "id": "einstieg",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
         },
         {
           "id": "vertiefung",
-          "goalIds": [
-            "g3",
-            "g4"
-          ],
+          "goalIds": ["g3", "g4"],
           "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_plan"
-      ],
+      "redemittel": ["s_plan"],
       "grammarFocus": "Vorschläge machen: Wie wäre es, wenn …? Wir könnten doch …",
       "minWords": 0,
       "example": "Das hört sich gut an! Und wie wäre es, wenn wir am Nachmittag Musik aus verschiedenen Ländern spielen? Ich könnte mich um die Technik kümmern.",

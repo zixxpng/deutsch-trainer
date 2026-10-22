@@ -28,9 +28,7 @@
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_erfahr"
-      ],
+      "redemittel": ["s_erfahr"],
       "grammarFocus": "Verben, Nomen und Adjektive mit Präposition: sich begeistern für, Interesse an, stolz auf",
       "minWords": 90,
       "model": "Seit ungefähr drei Jahren begeistere ich mich für Kalligrafie, also die Kunst des schönen Schreibens. Zu diesem Hobby bin ich durch meinen Großvater gekommen, der arabische Kalligrafie gemacht hat. Sein Interesse an alten Schriften hat mich schon als Kind fasziniert. Heute schreibe ich auch lateinische Buchstaben mit Feder und Tinte. Besonders gefällt mir daran, dass ich mich ganz auf eine Sache konzentrieren muss. Durch dieses Hobby habe ich Geduld gelernt, und ich bin ein bisschen stolz auf die Karten, die ich für Freunde gestalte.",
@@ -67,10 +65,7 @@
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_histor",
-        "s_praes"
-      ],
+      "redemittel": ["s_histor", "s_praes"],
       "grammarFocus": "Daten nennen, Präteritum, Plusquamperfekt mit nachdem",
       "minWords": 120,
       "model": "Ich werde heute von einem Ereignis berichten, das für Marokko sehr wichtig ist: die Unabhängigkeit im Jahr 1956. Seit 1912 war das Land ein Protektorat Frankreichs und Spaniens gewesen. Nachdem der Sultan Mohammed V. 1953 von den Franzosen ins Exil geschickt worden war, wurde der Widerstand immer stärker. 1955 durfte er zurückkehren, und ein Jahr später wurde Marokko unabhängig. Die Folgen sieht man bis heute: Französisch ist immer noch in Verwaltung und Wirtschaft wichtig, aber das Land hat eine eigene Identität entwickelt. Ich finde dieses Thema besonders interessant, weil meine Großeltern noch von dieser Zeit erzählen konnten.",
@@ -107,10 +102,7 @@
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_histor",
-        "s_zweifel"
-      ],
+      "redemittel": ["s_histor", "s_zweifel"],
       "grammarFocus": "indirekte Rede: Experten sagen, das sei …, man habe …",
       "minWords": 100,
       "model": "Viele Menschen glauben, dass wir nur zehn Prozent unseres Gehirns nutzen. Diesen Satz hört man in Filmen und in der Werbung. Hirnforscher sagen jedoch, das sei völlig falsch. Moderne Untersuchungen hätten gezeigt, dass praktisch alle Bereiche des Gehirns aktiv seien, nur eben nicht alle gleichzeitig. Ein Forscher erklärte in einem Interview, das Gehirn verbrauche so viel Energie, dass der Körper sich keine ungenutzten Teile leisten könne. Ich glaube, der Mythos hält sich so hartnäckig, weil er eine schöne Hoffnung enthält: dass in uns noch viel mehr Talent steckt.",
@@ -132,10 +124,7 @@
         "name": "Frau Krüger",
         "role": "Zeitzeugin Frau Krüger",
         "register": "Sie",
-        "traits": [
-          "aufmerksam",
-          "sachlich"
-        ],
+        "traits": ["aufmerksam", "sachlich"],
         "speakingStyle": "erzählt lebendig, aber knapp von ihrem Leben in der DDR, dem 9. November 1989 und der Zeit danach. Sie beantwortet jeweils nur die gestellte Frage und wartet auf die nächste.",
         "opening": "Guten Tag! Schön, dass sich junge Leute für diese Zeit interessieren. Fragen Sie ruhig, was Sie wissen möchten."
       },
@@ -160,27 +149,17 @@
       "stages": [
         {
           "id": "einstieg",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
         },
         {
           "id": "vertiefung",
-          "goalIds": [
-            "g3",
-            "g4"
-          ],
+          "goalIds": ["g3", "g4"],
           "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "s_nachfr",
-        "s_dank",
-        "s_histor"
-      ],
+      "redemittel": ["s_nachfr", "s_dank", "s_histor"],
       "grammarFocus": "indirekte Fragen: Können Sie mir erzählen, wie …? Ich würde gern wissen, ob …",
       "minWords": 0,
       "example": "Vielen Dank, dass Sie sich Zeit nehmen. Ich mache ein Projekt über die Wende. Können Sie mir zuerst erzählen, wie Ihr Alltag in Ostberlin vor 1989 aussah?",
@@ -217,10 +196,7 @@
         }
       ],
       "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
-      "redemittel": [
-        "w_zusammen",
-        "s_histor"
-      ],
+      "redemittel": ["w_zusammen", "s_histor"],
       "grammarFocus": "Konjunktiv I: Er sagt, er sei …, er habe …; Ersatzform Konjunktiv II im Plural",
       "minWords": 130,
       "model": "Herr Lehmann ist 68 Jahre alt und hat bis 1990 in Leipzig gelebt. Er erzählte, er habe als junger Mann davon geträumt, einmal Paris zu sehen, doch das sei unmöglich gewesen. Im Herbst 1989 sei er jeden Montag zu den Demonstrationen gegangen, obwohl er große Angst gehabt habe. Von der Maueröffnung habe er im Fernsehen erfahren. Zuerst habe er gedacht, das sei ein Scherz. Seine Frau und er hätten die ganze Nacht vor dem Fernseher gesessen und geweint. Heute sei er dankbar für die Freiheit, sagt Herr Lehmann. Er betont aber auch, dass viele Menschen im Osten nach 1990 ihre Arbeit verloren hätten und dass man auch darüber sprechen müsse.",
