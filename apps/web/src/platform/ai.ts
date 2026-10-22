@@ -6,10 +6,37 @@ import { getPlatform } from "./platform.js";
 
 const TRANSLATION_TTL_MS = 90 * 86_400_000;
 
+declare const __ENV_GOOGLE_KEY__: string | undefined;
+
 /** The active AI client (NoAIClient for "Ohne KI"). Create it per use: settings may change in between. */
 export async function getAIClient(): Promise<AIClient> {
   const [platform, ai] = await Promise.all([getPlatform(), import("@dt/ai")]);
-  const settings = ai.parseAISettings(await platform.store.settings.get(ai.AI_SETTINGS_KEY));
+  let settings = ai.parseAISettings(await platform.store.settings.get(ai.AI_SETTINGS_KEY));
+
+  const envKey = typeof __ENV_GOOGLE_KEY__ === "string" ? __ENV_GOOGLE_KEY__.trim() : "";
+  if (envKey) {
+    const existingKey = await platform.bridge.secureStore.get("ai.key.gemini");
+    if (!existingKey) {
+      await platform.bridge.secureStore.set("ai.key.gemini", envKey);
+    }
+    const geminiProvider = settings.providers.find((p) => p.id === "gemini");
+    if (!geminiProvider) {
+      settings = ai.upsertProvider(
+        settings,
+        {
+          id: "gemini",
+          kind: "openai-compatible",
+          model: "gemini-3.5-flash",
+          keyRef: "ai.key.gemini",
+          roles: ["chat", "json"],
+          webCompatible: true,
+        },
+        { activate: true },
+      );
+      await platform.store.settings.set(ai.AI_SETTINGS_KEY, settings);
+    }
+  }
+
   return ai.createActiveClient(settings, { bridge: platform.bridge });
 }
 

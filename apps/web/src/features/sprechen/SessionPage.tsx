@@ -171,6 +171,9 @@ export function SessionPage() {
     setIsTyping(true);
 
     try {
+      let streamSucceeded = false;
+      let streamText = "";
+
       if (hasAI && aiClient) {
         // AI Mode: streaming response
         const partnerMsgId = `p-${Date.now()}`;
@@ -179,129 +182,156 @@ export function SessionPage() {
           content: m.text,
         }));
 
-        let streamText = "";
-        const stream = roleplayTurn(aiClient, {
-          scenario,
-          messages: chatMessages,
-          level: scenario.level,
-          state: {
-            goalsDone: completedGoalIds,
-            stageId: activeStageId,
-          },
-          difficulty: search.diff || "normal",
-        });
+        let streamError: string | null = null;
+        try {
+          const stream = roleplayTurn(aiClient, {
+            scenario,
+            messages: chatMessages,
+            level: scenario.level,
+            state: {
+              goalsDone: completedGoalIds,
+              stageId: activeStageId,
+            },
+            difficulty: search.diff || "normal",
+          });
 
-        // Set initial partner bubble
-        setMessages((prev) => [...prev, { id: partnerMsgId, from: "partner", name: partnerName, text: "" }]);
+          for await (const event of stream) {
+            if (event.type === "delta") {
+              streamText += event.text;
+              setMessages((prev) => {
+                const exists = prev.some((msg) => msg.id === partnerMsgId);
+                if (!exists) {
+                  return [...prev, { id: partnerMsgId, from: "partner", name: partnerName, text: streamText }];
+                }
+                return prev.map((msg) => (msg.id === partnerMsgId ? { ...msg, text: streamText } : msg));
+              });
+            } else if (event.type === "error") {
+              streamError = event.message || "KI-Modell nicht erreichbar";
+              break;
+            }
+          }
+        } catch (err) {
+          streamError = err instanceof Error ? err.message : "Verbindungsfehler";
+        }
 
-        for await (const event of stream) {
-          if (event.type === "delta") {
-            streamText += event.text;
-            setMessages((prev) => prev.map((msg) => (msg.id === partnerMsgId ? { ...msg, text: streamText } : msg)));
+        if (streamText.trim().length > 0 && !streamError) {
+          streamSucceeded = true;
+          setIsTyping(false);
+
+          // Turn-by-turn coach if enabled
+          const coachingMode = search.mode || getRecommendedCoachingMode(aiClient.provider()?.id);
+          if (coachingMode === "turn") {
+            roleplayCoach(aiClient, {
+              scenario,
+              messages: [...chatMessages, { role: "assistant", content: streamText }],
+              level: scenario.level,
+              mode: "turn",
+            })
+              .then((coachResult) => {
+                if (coachResult.goalsDone?.length) {
+                  setCompletedGoalIds((prev) => Array.from(new Set([...prev, ...coachResult.goalsDone])));
+                }
+                if (coachResult.stageId) {
+                  setActiveStageId(coachResult.stageId);
+                }
+                if (coachResult.hints?.length) {
+                  setHints(coachResult.hints);
+                }
+                if (coachResult.corrections?.length || coachResult.naturalAlternative) {
+                  setMessages((prev) =>
+                    prev.map((m) =>
+                      m.id === learnerMsgId
+                        ? {
+                            ...m,
+                            ...(coachResult.corrections ? { corrections: coachResult.corrections } : {}),
+                            ...(coachResult.naturalAlternative
+                              ? { naturalAlternative: coachResult.naturalAlternative }
+                              : {}),
+                          }
+                        : m,
+                    ),
+                  );
+                }
+              })
+              .catch(() => {
+                // Non-blocking coach error
+              });
+          }
+        } else {
+          // If the AI model failed, clean up any partial or empty partner bubble
+          setMessages((prev) => prev.filter((msg) => msg.id !== partnerMsgId));
+          if (streamError) {
+            showToast({
+              title: "KI vorübergehend überlastet. Geführter Dialog antwortet.",
+              tone: "neutral",
+            });
           }
         }
+      }
 
-        setIsTyping(false);
+      // If AI mode was not active OR AI stream failed, fall back seamlessly:
+      if (!streamSucceeded) {
+        if (scriptedTree) {
+          // Offline Scripted Dialogue Mode
+          const res = executeScriptedTurn(scriptedTree, scriptedNodeId, text);
+          setScriptedNodeId(res.nextNodeId);
 
-        // Turn-by-turn coach if enabled
-        const coachingMode = search.mode || getRecommendedCoachingMode(aiClient.provider()?.id);
-        if (coachingMode === "turn") {
-          roleplayCoach(aiClient, {
-            scenario,
-            messages: [...chatMessages, { role: "assistant", content: streamText }],
-            level: scenario.level,
-            mode: "turn",
-          })
-            .then((coachResult) => {
-              if (coachResult.goalsDone?.length) {
-                setCompletedGoalIds((prev) => Array.from(new Set([...prev, ...coachResult.goalsDone])));
-              }
-              if (coachResult.stageId) {
-                setActiveStageId(coachResult.stageId);
-              }
-              if (coachResult.hints?.length) {
-                setHints(coachResult.hints);
-              }
-              if (coachResult.corrections?.length || coachResult.naturalAlternative) {
-                setMessages((prev) =>
-                  prev.map((m) =>
-                    m.id === learnerMsgId
-                      ? {
-                          ...m,
-                          ...(coachResult.corrections ? { corrections: coachResult.corrections } : {}),
-                          ...(coachResult.naturalAlternative
-                            ? { naturalAlternative: coachResult.naturalAlternative }
-                            : {}),
-                        }
-                      : m,
-                  ),
-                );
-              }
-            })
-            .catch(() => {
-              // Non-blocking coach error
-            });
-        }
-      } else if (scriptedTree) {
-        // Offline Scripted Dialogue Mode
-        const res = executeScriptedTurn(scriptedTree, scriptedNodeId, text);
-        setScriptedNodeId(res.nextNodeId);
+          if (res.goalsCompleted?.length) {
+            setCompletedGoalIds((prev) => Array.from(new Set([...prev, ...res.goalsCompleted])));
+          }
+          if (res.hints?.length) {
+            setHints(res.hints);
+          }
 
-        if (res.goalsCompleted?.length) {
-          setCompletedGoalIds((prev) => Array.from(new Set([...prev, ...res.goalsCompleted])));
-        }
-        if (res.hints?.length) {
-          setHints(res.hints);
-        }
+          // Realistic conversational response time
+          await new Promise((resolve) => setTimeout(resolve, 400));
+          setIsTyping(false);
 
-        // Simulate short realistic conversational pause
-        await new Promise((resolve) => setTimeout(resolve, 400));
-        setIsTyping(false);
+          const partnerMsgId = `p-${Date.now()}`;
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: partnerMsgId,
+              from: "partner",
+              name: partnerName,
+              text: res.partnerMessage,
+            },
+          ]);
 
-        const partnerMsgId = `p-${Date.now()}`;
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: partnerMsgId,
-            from: "partner",
-            name: partnerName,
-            text: res.partnerMessage,
-          },
-        ]);
+          if (res.isEnd) {
+            showToast({ title: "Gesprächsziel erreicht!", tone: "ok" });
+          }
+        } else {
+          // Offline Guided Mode (universal for all 152 scenarios)
+          const res = runGuidedTurn(scenario, guidedStepIndex, text);
+          if (res.completedGoalId) {
+            const goalId = res.completedGoalId;
+            setCompletedGoalIds((prev) => Array.from(new Set([...prev, goalId])));
+          }
+          setGuidedStepIndex(res.nextStepIndex);
 
-        if (res.isEnd) {
-          showToast({ title: "Gesprächsziel erreicht!", tone: "ok" });
-        }
-      } else {
-        // Offline Guided Mode
-        const res = runGuidedTurn(scenario, guidedStepIndex, text);
-        if (res.completedGoalId) {
-          const goalId = res.completedGoalId;
-          setCompletedGoalIds((prev) => Array.from(new Set([...prev, goalId])));
-        }
-        setGuidedStepIndex(res.nextStepIndex);
+          await new Promise((resolve) => setTimeout(resolve, 350));
+          setIsTyping(false);
 
-        await new Promise((resolve) => setTimeout(resolve, 350));
-        setIsTyping(false);
+          const nextGoal = scenario.goals[res.nextStepIndex];
+          const partnerMsgId = `p-${Date.now()}`;
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: partnerMsgId,
+              from: "partner",
+              name: partnerName,
+              text: `${res.partnerFeedback}\n\n${
+                res.isFinished
+                  ? "Ausgezeichnet! Du hast alle Schritte des Szenarios durchlaufen."
+                  : `Nächster Schritt (${res.nextStepIndex + 1}/${scenario.goals.length}): ${nextGoal?.text}`
+              }`,
+            },
+          ]);
 
-        const nextGoal = scenario.goals[res.nextStepIndex];
-        const partnerMsgId = `p-${Date.now()}`;
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: partnerMsgId,
-            from: "partner",
-            name: partnerName,
-            text: `${res.partnerFeedback}\n\n${
-              res.isFinished
-                ? "Ausgezeichnet! Du hast alle Schritte des Szenarios durchlaufen."
-                : `Nächster Schritt (${res.nextStepIndex + 1}/${scenario.goals.length}): ${nextGoal?.text}`
-            }`,
-          },
-        ]);
-
-        if (res.isFinished) {
-          showToast({ title: "Alle Schritte abgeschlossen!", tone: "ok" });
+          if (res.isFinished) {
+            showToast({ title: "Alle Schritte abgeschlossen!", tone: "ok" });
+          }
         }
       }
     } catch {
@@ -386,7 +416,7 @@ export function SessionPage() {
           <button
             type="button"
             onClick={() => setShowGoalsChecklist((v) => !v)}
-            className="flex items-center gap-1.5 rounded-lg border border-line bg-surface-1 px-2.5 py-1 text-xs font-semibold text-ink hover:bg-surface-2 transition-colors"
+            className="flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-semibold text-ink hover:bg-surface-2 transition-colors cursor-pointer"
             aria-label="Gesprächsziele einsehen"
           >
             <span className="flex size-4 items-center justify-center rounded-full bg-brand-soft text-brand text-[10px]">
@@ -410,7 +440,7 @@ export function SessionPage() {
       <div className="relative mx-auto flex h-[calc(100vh-8.5rem)] w-full max-w-2xl flex-col">
         {/* Floating Goals Checklist Banner (expandable) */}
         {showGoalsChecklist && (
-          <div className="absolute top-0 inset-x-0 z-30 rounded-xl border border-line bg-surface-1 p-4 shadow-xl space-y-2">
+          <div className="absolute top-0 inset-x-0 z-30 rounded-xl border border-line bg-surface p-4 shadow-overlay space-y-2">
             <div className="flex items-center justify-between border-b border-line pb-2">
               <span className="font-bold text-xs uppercase tracking-wider text-ink">Gesprächsziele</span>
               <span className="text-xs text-brand font-semibold">
@@ -473,7 +503,7 @@ export function SessionPage() {
                     )}
 
                     {msg.corrections && msg.corrections.length > 0 && (
-                      <div className="border border-line rounded-lg bg-surface-1 p-2 space-y-1.5 shadow-2xs">
+                      <div className="border border-line rounded-lg bg-surface p-2 space-y-1.5 shadow-2xs">
                         <div className="flex items-center justify-between text-[11px] font-semibold text-ink-2">
                           <span className="text-bad">{msg.corrections.length} Korrektur(en)</span>
                           <button
@@ -525,7 +555,7 @@ export function SessionPage() {
                   setInputVal(hint);
                   textareaRef.current?.focus();
                 }}
-                className="shrink-0 rounded-full border border-line bg-surface-1 px-3 py-1 text-xs text-ink-2 hover:border-brand hover:text-ink transition-colors"
+                className="shrink-0 rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink-2 hover:border-brand hover:text-ink transition-colors cursor-pointer"
               >
                 {hint}
               </button>
@@ -534,7 +564,7 @@ export function SessionPage() {
         )}
 
         {/* Input Bar */}
-        <div className="border-t border-line bg-surface-1 p-2 space-y-1.5">
+        <div className="border-t border-line bg-surface p-2 space-y-1.5">
           <UmlautBar
             targetRef={textareaRef}
             onInsert={(char) => {
