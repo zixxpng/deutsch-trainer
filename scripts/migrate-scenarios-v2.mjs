@@ -6,16 +6,34 @@ const SCENARIOS_DIR = path.resolve("content/scenarios");
 function deriveLearnerRole(s) {
   const text = `${s.title} ${s.situation}`.toLowerCase();
   if (text.includes("arzt") || text.includes("beschwerden") || text.includes("praxis")) return "Patient/in";
-  if (text.includes("vermieter") || text.includes("wohnung") || text.includes("heizung") || text.includes("miet")) return "Mieter/in";
-  if (text.includes("bürgeramt") || text.includes("behörde") || text.includes("amt") || text.includes("melde")) return "Bürger/in";
-  if (text.includes("restaurant") || text.includes("café") || text.includes("kellner") || text.includes("essen")) return "Gast";
+  if (text.includes("vermieter") || text.includes("wohnung") || text.includes("heizung") || text.includes("miet"))
+    return "Mieter/in";
+  if (text.includes("bürgeramt") || text.includes("behörde") || text.includes("amt") || text.includes("melde"))
+    return "Bürger/in";
+  if (text.includes("restaurant") || text.includes("café") || text.includes("kellner") || text.includes("essen"))
+    return "Gast";
   if (text.includes("nachbar")) return "Nachbar/in";
   if (text.includes("bewerbung") || text.includes("vorstellungsgespräch")) return "Bewerber/in";
-  if (text.includes("diskussion") || text.includes("kurskollege") || text.includes("kursteilnehmer") || text.includes("sprachkurs")) return "Kursteilnehmer/in";
-  if (text.includes("chefin") || text.includes("chef") || text.includes("kollege") || text.includes("kollegin") || text.includes("büro") || text.includes("aufzug")) return "Mitarbeiter/in";
+  if (
+    text.includes("diskussion") ||
+    text.includes("kurskollege") ||
+    text.includes("kursteilnehmer") ||
+    text.includes("sprachkurs")
+  )
+    return "Kursteilnehmer/in";
+  if (
+    text.includes("chefin") ||
+    text.includes("chef") ||
+    text.includes("kollege") ||
+    text.includes("kollegin") ||
+    text.includes("büro") ||
+    text.includes("aufzug")
+  )
+    return "Mitarbeiter/in";
   if (text.includes("wg") || text.includes("mitbewohner")) return "Mitbewohner/in";
   if (text.includes("kunde") || text.includes("geschäft") || text.includes("bäcker")) return "Kunde / Kundin";
-  if (text.includes("universität") || text.includes("studium") || text.includes("professor") || text.includes("dozent")) return "Studierende/r";
+  if (text.includes("universität") || text.includes("studium") || text.includes("professor") || text.includes("dozent"))
+    return "Studierende/r";
   if (text.includes("prüfer") || text.includes("prüfung")) return "Prüfungskandidat/in";
   if (s.type === "monolog") return "Vortragende/r";
   if (s.type === "text") return "Verfasser/in";
@@ -30,7 +48,7 @@ function derivePersona(s) {
   // Extract name & role
   let name = "Gesprächspartner";
   let role = "Gesprächspartner";
-  
+
   if (roleText.includes("Hausärztin Dr. Ahrens")) {
     name = "Dr. Ahrens";
     role = "Hausärztin";
@@ -78,7 +96,19 @@ function derivePersona(s) {
   }
 
   // Register
-  const register = (opening.includes("du") || opening.includes("dir") || opening.includes("dein") || opening.includes("Hallo") || opening.includes("Hey") || opening.includes("Hi") || roleText.includes("du")) && !opening.includes("Sie") && !opening.includes("Ihnen") && !opening.includes("Ihre") ? "du" : "Sie";
+  const register =
+    (opening.includes("du") ||
+      opening.includes("dir") ||
+      opening.includes("dein") ||
+      opening.includes("Hallo") ||
+      opening.includes("Hey") ||
+      opening.includes("Hi") ||
+      roleText.includes("du")) &&
+    !opening.includes("Sie") &&
+    !opening.includes("Ihnen") &&
+    !opening.includes("Ihre")
+      ? "du"
+      : "Sie";
 
   // Traits
   const traits = [];
@@ -98,8 +128,8 @@ function derivePersona(s) {
   if (traits.length === 1) traits.push("realistisch");
 
   // Speaking style
-  const speakingStyle = roleText.includes(":") 
-    ? roleText.split(":")[1].trim().replace(/\.$/, "") + "."
+  const speakingStyle = roleText.includes(":")
+    ? `${roleText.split(":")[1].trim().replace(/\.$/, "")}.`
     : `${name} spricht klar, situationsbezogen und antwortet authentisch auf jede Äußerung.`;
 
   // Hidden agenda
@@ -119,7 +149,7 @@ function derivePersona(s) {
     traits,
     speakingStyle,
     hiddenAgenda,
-    opening
+    opening,
   };
 }
 
@@ -144,7 +174,7 @@ function convertScenario(s) {
   const points = s.points || [];
   const goals = points.map((p, idx) => ({
     id: `g${idx + 1}`,
-    text: p
+    text: p,
   }));
 
   // Ensure >= 3 goals
@@ -158,19 +188,19 @@ function convertScenario(s) {
   let stages = undefined;
   if (s.type === "dialog") {
     const half = Math.ceil(goals.length / 2);
-    const g1Ids = goals.slice(0, half).map(g => g.id);
-    const g2Ids = goals.slice(half).map(g => g.id);
+    const g1Ids = goals.slice(0, half).map((g) => g.id);
+    const g2Ids = goals.slice(half).map((g) => g.id);
     stages = [
       {
         id: "einstieg",
         goalIds: g1Ids,
-        complication: "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        complication: "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen.",
       },
       {
         id: "vertiefung",
         goalIds: g2Ids,
-        complication: "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
-      }
+        complication: "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden.",
+      },
     ];
   }
 
@@ -192,7 +222,7 @@ function convertScenario(s) {
     ...(s.minWords !== undefined ? { minWords: s.minWords } : {}),
     ...(s.model ? { model: s.model } : {}),
     ...(s.example ? { example: s.example } : {}),
-    source: s.source
+    source: s.source,
   };
 
   return v2;
@@ -213,10 +243,10 @@ function run() {
   for (const file of files) {
     const raw = JSON.parse(fs.readFileSync(file, "utf8"));
     const updated = {
-      scenarios: raw.scenarios.map(convertScenario)
+      scenarios: raw.scenarios.map(convertScenario),
     };
     totalScenarios += updated.scenarios.length;
-    fs.writeFileSync(file, JSON.stringify(updated, null, 2) + "\n", "utf8");
+    fs.writeFileSync(file, `${JSON.stringify(updated, null, 2)}\n`, "utf8");
     console.log(`Updated ${path.relative(process.cwd(), file)} (${updated.scenarios.length} scenarios)`);
   }
 

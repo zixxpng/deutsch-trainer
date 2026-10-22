@@ -28,11 +28,7 @@
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "w_zusammen",
-        "w_these",
-        "w_gegen"
-      ],
+      "redemittel": ["w_zusammen", "w_these", "w_gegen"],
       "grammarFocus": "Redewiedergabe: laut + Dativ, … zufolge, wie X betont, Konjunktiv I",
       "minWords": 170,
       "model": "Die Frage, ob ständige Erreichbarkeit eher Fluch oder Segen ist, wird kontrovers diskutiert. Laut einer Arbeitsmedizinerin führe die permanente Verfügbarkeit zu chronischem Stress, da das Gehirn nie vollständig abschalten könne. Beschäftigte, die abends noch berufliche Nachrichten lesen, hätten ihr zufolge deutlich häufiger Schlafprobleme. Ein Medienforscher hält dem entgegen, dass dieselbe Technik vielen Menschen Freiheit verschaffe: Wie er betont, ermögliche sie flexibles Arbeiten und den Kontakt zu Angehörigen im Ausland. Beide Positionen stimmen darin überein, dass nicht die Geräte selbst das Problem seien, sondern die Art ihrer Nutzung. Meiner Ansicht nach liegt die Lösung daher weder in Verboten noch in grenzenloser Verfügbarkeit, sondern in klaren Absprachen darüber, wann man wirklich erreichbar sein muss.",
@@ -54,10 +50,7 @@
         "name": "Florian",
         "role": "Kurskollege",
         "register": "Sie",
-        "traits": [
-          "aufmerksam",
-          "sachlich"
-        ],
+        "traits": ["aufmerksam", "sachlich"],
         "speakingStyle": "etwas arrogant, macht ironische, leicht herablassende Bemerkungen („Na, das hat sich ja jemand schön ausgedacht“), reagiert aber verunsichert, wenn man gelassen nachfragt oder humorvoll kontert.",
         "opening": "Na, das ist ja eine originelle Idee. Hat das schon mal irgendwo funktioniert, oder ist das eher Theorie aus der Uni?"
       },
@@ -82,27 +75,17 @@
       "stages": [
         {
           "id": "einstieg",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
         },
         {
           "id": "vertiefung",
-          "goalIds": [
-            "g3",
-            "g4"
-          ],
+          "goalIds": ["g3", "g4"],
           "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "s_disk",
-        "s_kritik",
-        "s_wider"
-      ],
+      "redemittel": ["s_disk", "s_kritik", "s_wider"],
       "grammarFocus": "Redemittel zum Unterbrechen und Widersprechen, Konjunktiv II",
       "minWords": 0,
       "example": "Gute Frage! Wie meinen Sie das genau? Falls Sie Zweifel an der Umsetzung haben, erkläre ich gern, wo ein ähnliches Konzept schon erfolgreich war.",
@@ -139,12 +122,7 @@
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "w_these",
-        "w_begr",
-        "w_gegen",
-        "w_fazit"
-      ],
+      "redemittel": ["w_these", "w_begr", "w_gegen", "w_fazit"],
       "grammarFocus": "Nominal- und Verbalstil abwechselnd verwenden",
       "minWords": 180,
       "model": "Der Autor vertritt die These, dass häufige Korrekturen die Sprechbereitschaft von Lernenden hemmen und daher reduziert werden sollten. Für diese Position spricht, dass viele Lernende aus Angst vor Fehlern lieber schweigen. Die ständige Unterbrechung durch die Lehrkraft verstärkt diese Hemmung zusätzlich. Gegen eine weitgehende Vermeidung von Korrekturen spricht jedoch, dass sich Fehler ohne Rückmeldung verfestigen können. Gerade fortgeschrittene Lernende wünschen sich häufig eine genaue Analyse ihrer Schwächen. Aus eigener Erfahrung kann ich bestätigen, dass mir Korrekturen dann am meisten geholfen haben, wenn sie nicht mitten im Satz, sondern im Anschluss an meine Äußerung kamen. Entscheidend ist folglich nicht die Frage, ob korrigiert wird, sondern wann und wie. Eine Korrektur, die Lernende ernst nimmt, fördert das Sprechen, statt es zu verhindern.",
@@ -181,12 +159,7 @@
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "w_leser",
-        "w_begr",
-        "w_gegen",
-        "w_fazit"
-      ],
+      "redemittel": ["w_leser", "w_begr", "w_gegen", "w_fazit"],
       "grammarFocus": "Redewiedergabe, Nominalstil, Konnektoren (allerdings, vielmehr)",
       "minWords": 180,
       "model": "Sehr geehrte Damen und Herren,\nmit Interesse habe ich den Vorschlag gelesen, an Grundschulen Dialekt zu unterrichten. Laut dem Politiker drohe der Dialekt auszusterben, weil immer weniger Familien ihn an ihre Kinder weitergeben. Diese Sorge teile ich: Mit dem Dialekt geht ein Stück regionaler Identität verloren. Zudem belegen Studien, dass Kinder, die mit mehreren Sprachformen aufwachsen, ein besseres Sprachgefühl entwickeln.\nAllerdings halte ich eine eigene Unterrichtsstunde nicht für den richtigen Weg. Ein Dialekt lebt vom Gebrauch im Alltag, nicht von Grammatiktabellen. Außerdem gibt es in vielen Klassen Kinder, deren Familien aus ganz anderen Regionen oder Ländern stammen und für die schon Hochdeutsch eine große Herausforderung ist.\nVielmehr sollte die Schule eine Atmosphäre schaffen, in der Dialekt nicht als Fehler gilt, etwa durch Lieder, Theaterprojekte oder Gespräche mit Großeltern.\nMit freundlichen Grüßen",

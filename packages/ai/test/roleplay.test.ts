@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { MockAIClient } from "../src/client.js";
 import {
   MAX_LEARNER_INPUT_CHARS,
-  ROLEPLAY_PROMPT_ID,
   buildActorTurnMessages,
   buildCoachMessages,
   getRecommendedCoachingMode,
@@ -56,7 +55,7 @@ describe("Roleplay 2.0 Engine & Prompts (WS-04)", () => {
     });
 
     expect(messages.length).toBeGreaterThanOrEqual(3);
-    const systemMsg = messages[0].content;
+    const systemMsg = messages[0]?.content ?? "";
     expect(systemMsg).toContain("Dr. Ahrens");
     expect(systemMsg).toContain("Hausärztin");
     expect(systemMsg).toContain("Sie"); // register
@@ -79,10 +78,10 @@ describe("Roleplay 2.0 Engine & Prompts (WS-04)", () => {
     });
 
     expect(coachMessages.length).toBeGreaterThanOrEqual(2);
-    expect(coachMessages[0].content).toContain("corrections");
-    expect(coachMessages[0].content).toContain("naturalAlternative");
-    expect(coachMessages[0].content).toContain("hints");
-    expect(coachMessages[0].content).toContain("English");
+    expect(coachMessages[0]?.content).toContain("corrections");
+    expect(coachMessages[0]?.content).toContain("naturalAlternative");
+    expect(coachMessages[0]?.content).toContain("hints");
+    expect(coachMessages[0]?.content).toContain("English");
   });
 
   it("streams partner replies with roleplayTurn via AIClient", async () => {
@@ -152,7 +151,7 @@ describe("Roleplay 2.0 Engine & Prompts (WS-04)", () => {
 
     expect(result.goalsDone).toEqual(["g1"]);
     expect(result.corrections.length).toBe(1);
-    expect(result.corrections[0].suggestion).toBe("Ich habe");
+    expect(result.corrections[0]?.suggestion).toBe("Ich habe");
     expect(result.naturalAlternative).toBe("Ich leide seit gestern unter starken Kopfschmerzen.");
     expect(result.hints.length).toBe(3);
   });

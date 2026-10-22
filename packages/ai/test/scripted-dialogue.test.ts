@@ -138,7 +138,9 @@ describe("Scripted Dialogues & Offline Engine (WS-04)", () => {
   };
 
   it("normalizes learner text accurately", () => {
-    expect(normalizeLearnerText("  Guten Tag! Ich hätte gerne ein Brot... ")).toBe("guten tag ich haette gerne ein brot");
+    expect(normalizeLearnerText("  Guten Tag! Ich hätte gerne ein Brot... ")).toBe(
+      "guten tag ich haette gerne ein brot",
+    );
     expect(normalizeLearnerText("Zwei Brötchen, bitte!")).toBe("zwei broetchen bitte");
   });
 

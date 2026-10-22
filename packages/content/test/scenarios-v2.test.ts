@@ -42,7 +42,10 @@ describe("Scenario v2 validation & coverage (WS-04)", () => {
       const rel = path.relative(ROOT, file);
       const content = JSON.parse(fs.readFileSync(file, "utf8"));
       const parsedFile = ScenarioFileSchema.safeParse(content);
-      expect(parsedFile.success, `ScenarioFileSchema failed for ${rel}: ${JSON.stringify(parsedFile.error?.issues)}`).toBe(true);
+      expect(
+        parsedFile.success,
+        `ScenarioFileSchema failed for ${rel}: ${JSON.stringify(parsedFile.error?.issues)}`,
+      ).toBe(true);
 
       if (!parsedFile.success) continue;
 
@@ -82,7 +85,10 @@ describe("Scenario v2 validation & coverage (WS-04)", () => {
               expect(stage.goalIds.length).toBeGreaterThanOrEqual(1);
               // Ensure stage goalIds refer to actual goals
               for (const gid of stage.goalIds) {
-                expect(s.goals.some((g) => g.id === gid), `Goal id ${gid} in stage not found in ${s.id}`).toBe(true);
+                expect(
+                  s.goals.some((g) => g.id === gid),
+                  `Goal id ${gid} in stage not found in ${s.id}`,
+                ).toBe(true);
               }
             }
             dialogCount.validStages++;

@@ -28,11 +28,7 @@
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "s_praes",
-        "s_histor",
-        "w_folge"
-      ],
+      "redemittel": ["s_praes", "s_histor", "w_folge"],
       "grammarFocus": "Nominalisierung von Temporalsätzen: seit dem Beginn, nach der Schließung, vor der Krise",
       "minWords": 170,
       "model": "Ich möchte Ihnen heute die Stadt Casablanca vorstellen und zeigen, wie sie sich wirtschaftlich verändert hat. Vor der Kolonialzeit war Casablanca ein kleiner Hafenort. Mit dem Ausbau des Hafens Anfang des 20. Jahrhunderts begann ein rasantes Wachstum, sodass die Stadt zum wichtigsten Wirtschaftszentrum Marokkos wurde. Nach der Unabhängigkeit zogen Hunderttausende Menschen vom Land in die Stadt, auf der Suche nach Arbeit in Fabriken und im Hafen. Seit der Gründung neuer Finanz- und Technologiezentren in den letzten zwanzig Jahren gewinnen Dienstleistungen an Bedeutung. Für viele Menschen bedeutete dieser Wandel neue Chancen, für andere jedoch steigende Mieten und lange Pendelwege. Zusammenfassend lässt sich sagen, dass Casablanca heute moderner denn je ist, die Frage einer gerechten Entwicklung aber noch offen bleibt.",
@@ -54,10 +50,7 @@
         "name": "Freundin Sophie",
         "role": "Freundin Sophie",
         "register": "Sie",
-        "traits": [
-          "aufmerksam",
-          "sachlich"
-        ],
+        "traits": ["aufmerksam", "sachlich"],
         "speakingStyle": "Studentin mit wenig Geld, findet faire Mode zu teuer und hält Einzelpersonen für machtlos. Sie argumentiert sachlich und ehrlich.",
         "opening": "Guck mal, die sind im Angebot! Fünf Euro pro Stück. Da nehme ich gleich drei. Ist doch super, oder?"
       },
@@ -82,27 +75,17 @@
       "stages": [
         {
           "id": "einstieg",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
         },
         {
           "id": "vertiefung",
-          "goalIds": [
-            "g3",
-            "g4"
-          ],
+          "goalIds": ["g3", "g4"],
           "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "s_meinung",
-        "s_wider",
-        "s_rat"
-      ],
+      "redemittel": ["s_meinung", "s_wider", "s_rat"],
       "grammarFocus": "Kausalsätze nominal und verbal: wegen der niedrigen Löhne / weil die Löhne so niedrig sind",
       "minWords": 0,
       "example": "Ja, der Preis ist verlockend. Aber hast du dich mal gefragt, wie so ein Preis zustande kommt? Wegen der extrem niedrigen Löhne bleibt für die Näherinnen fast nichts übrig.",
@@ -139,11 +122,7 @@
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "s_begriff",
-        "w_gegen",
-        "w_fazit"
-      ],
+      "redemittel": ["s_begriff", "w_gegen", "w_fazit"],
       "grammarFocus": "Nominalstil: durch die Verlagerung, aufgrund der Vernetzung, infolge des Wettbewerbs",
       "minWords": 170,
       "model": "Unter Globalisierung versteht man die zunehmende weltweite Verflechtung von Wirtschaft, Politik, Kultur und Kommunikation. Im Alltag zeigt sie sich etwa daran, dass ein Smartphone aus Bauteilen von drei Kontinenten besteht oder dass man in jeder Großstadt Sushi und Döner essen kann. Durch die Öffnung der Märkte sind viele Waren günstiger geworden, und in Schwellenländern sind Millionen Menschen der Armut entkommen. Zudem fördert der Austausch das Verständnis zwischen Kulturen. Infolge der Verlagerung von Produktionsstätten haben jedoch viele Beschäftigte in Industrieländern ihre Arbeit verloren, während in anderen Ländern oft unter schlechten Bedingungen produziert wird. Hinzu kommen Umweltbelastungen durch lange Transportwege. Meiner Ansicht nach ist die Globalisierung weder gut noch schlecht; entscheidend ist, ob es gelingt, sie durch internationale Regeln gerechter zu gestalten.",
@@ -165,10 +144,7 @@
         "name": "Herr Albrecht",
         "role": "Firmenkundenberater Herr Albrecht",
         "register": "Sie",
-        "traits": [
-          "aufmerksam",
-          "sachlich"
-        ],
+        "traits": ["aufmerksam", "sachlich"],
         "speakingStyle": "höflich, aber vorsichtig. Er fragt nach Businessplan, Erfahrung, Eigenkapital, Sicherheiten, Zielgruppe und Konkurrenz, eine Frage nach der anderen, und äußert Bedenken.",
         "opening": "Guten Tag, nehmen Sie bitte Platz. Sie möchten also ein Café eröffnen. Erzählen Sie mir doch zuerst, was Ihr Konzept besonders macht."
       },
@@ -193,27 +169,17 @@
       "stages": [
         {
           "id": "einstieg",
-          "goalIds": [
-            "g1",
-            "g2"
-          ],
+          "goalIds": ["g1", "g2"],
           "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
         },
         {
           "id": "vertiefung",
-          "goalIds": [
-            "g3",
-            "g4"
-          ],
+          "goalIds": ["g3", "g4"],
           "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "s_praes",
-        "s_bitte",
-        "s_nachfr"
-      ],
+      "redemittel": ["s_praes", "s_bitte", "s_nachfr"],
       "grammarFocus": "Modalsätze nominal/verbal: durch eine gezielte Werbung / indem wir gezielt werben",
       "minWords": 0,
       "example": "Gern. Unser Café verbindet marokkanische Teekultur mit hausgemachtem Gebäck. Durch eine Lage in der Nähe der Universität erreichen wir vor allem Studierende und Berufstätige in der Mittagspause.",
@@ -250,10 +216,7 @@
         }
       ],
       "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
-      "redemittel": [
-        "s_ueberz",
-        "s_praes"
-      ],
+      "redemittel": ["s_ueberz", "s_praes"],
       "grammarFocus": "Finalsätze nominal und verbal: zur Finanzierung / um … zu finanzieren",
       "minWords": 150,
       "model": "Unser Projekt „Sprachbrücke“ ist ein wöchentliches Sprachcafé in Freiberg, in dem Zugewanderte und Einheimische ins Gespräch kommen. Viele Neuankömmlinge lernen zwar im Kurs Grammatik, haben aber kaum Gelegenheit, im Alltag Deutsch zu sprechen. Gleichzeitig möchten viele Freibergerinnen und Freiberger Kontakt zu neuen Nachbarn, wissen aber nicht, wie. Um einen festen Raum zu mieten und Material anzuschaffen, benötigen wir 3.000 Euro. Zur Finanzierung von Ausflügen und einem Sommerfest sind weitere 1.000 Euro geplant. Als Dankeschön erhalten Unterstützerinnen und Unterstützer je nach Betrag eine handgeschriebene Postkarte, eine Einladung zum Fest oder einen Kochabend mit Gerichten aus fünf Ländern. Jeder Euro hilft, dass aus Fremden Nachbarn werden.",

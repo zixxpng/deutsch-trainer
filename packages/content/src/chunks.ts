@@ -15,7 +15,6 @@ import {
   RedemittelSchema,
   ScenarioGroupSchema,
   ScenarioSchema,
-  ScenarioV1Schema,
   TopicCategorySchema,
   TopicEntrySchema,
   VocabEntrySchema,

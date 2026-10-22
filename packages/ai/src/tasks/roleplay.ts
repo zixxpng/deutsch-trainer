@@ -93,10 +93,7 @@ export function buildActorTurnMessages(input: RoleplayTurnInput): ChatMessage[] 
     return m;
   });
 
-  return [
-    { role: "system", content: systemInstructions },
-    ...trimmedHistory,
-  ];
+  return [{ role: "system", content: systemInstructions }, ...trimmedHistory];
 }
 
 export function buildCoachMessages(input: RoleplayCoachInput): ChatMessage[] {
@@ -110,7 +107,7 @@ export function buildCoachMessages(input: RoleplayCoachInput): ChatMessage[] {
     `You are an expert pedagogical German language coach analyzing a learner's conversation at CEFR level ${level}.`,
     `Mode: ${mode === "turn" ? "Evaluate the learner's latest message" : "Evaluate the entire conversation session"}.`,
     `Scenario title: "${scenario.title}"`,
-    `Scenario goals:`,
+    "Scenario goals:",
     goalsList,
     stagesList ? `Scenario stages:\n${stagesList}` : "",
     "",
@@ -127,7 +124,7 @@ export function buildCoachMessages(input: RoleplayCoachInput): ChatMessage[] {
     `      "message": "<brief explanation in ${langName} or German>"`,
     "    }",
     "  ],",
-    '  "naturalAlternative": "<an authentic native-speaker phrasing of what the learner tried to say, matched to level ' + level + '>",',
+    `  "naturalAlternative": "<an authentic native-speaker phrasing of what the learner tried to say, matched to level ${level}>",`,
     '  "goalsDone": ["<goal IDs from the list above that the learner has successfully achieved>"],',
     '  "stageId": "<active stage ID>",',
     '  "hints": [',
@@ -144,16 +141,10 @@ export function buildCoachMessages(input: RoleplayCoachInput): ChatMessage[] {
     "4. Output valid JSON only, without markdown fences or additional commentary.",
   ].join("\n");
 
-  return [
-    { role: "system", content: systemInstructions },
-    ...messages.slice(-16),
-  ];
+  return [{ role: "system", content: systemInstructions }, ...messages.slice(-16)];
 }
 
-export async function* roleplayTurn(
-  client: AIClient,
-  input: RoleplayTurnInput,
-): AsyncIterable<StreamEvent> {
+export async function* roleplayTurn(client: AIClient, input: RoleplayTurnInput): AsyncIterable<StreamEvent> {
   const messages = buildActorTurnMessages(input);
   yield* client.stream(messages, {
     temperature: 0.8,
@@ -161,10 +152,7 @@ export async function* roleplayTurn(
   });
 }
 
-export async function roleplayCoach(
-  client: AIClient,
-  input: RoleplayCoachInput,
-): Promise<CoachResult> {
+export async function roleplayCoach(client: AIClient, input: RoleplayCoachInput): Promise<CoachResult> {
   const messages = buildCoachMessages(input);
   const result = await client.json<CoachResult>(messages, CoachResultSchema, {
     temperature: 0.1,

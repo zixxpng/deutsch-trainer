@@ -1,21 +1,27 @@
-import type { FeatureManifest } from "@dt/core";
-import { createRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "../../app/PlaceholderPage.js";
+import type { FeatureManifest, SearchHit } from "@dt/core";
+import { createRoute, lazyRouteComponent } from "@tanstack/react-router";
 import { rootRoute } from "../../routes/__root.js";
 
-function SprechenPage() {
-  return (
-    <PlaceholderPage
-      title="Sprechen und Rollenspiel"
-      lead="Alltagsszenarien, Prüfungsgespräche und Dialoge, mit oder ohne KI."
-    />
-  );
-}
+const listRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/sprechen",
+  component: lazyRouteComponent(() => import("./HubPage.js"), "HubPage"),
+});
 
-const route = createRoute({ getParentRoute: () => rootRoute, path: "/sprechen", component: SprechenPage });
+const sessionRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/sprechen/$scenarioId",
+  component: lazyRouteComponent(() => import("./SessionPage.js"), "SessionPage"),
+});
+
+async function search(q: string): Promise<SearchHit[]> {
+  const { searchScenarios } = await import("./data/useScenarios.js");
+  return searchScenarios(q);
+}
 
 export const sprechenFeature: FeatureManifest = {
   id: "sprechen",
   nav: { label: "Sprechen", icon: "Mic", order: 8, placement: "rail" },
-  routes: [route],
+  routes: [listRoute, sessionRoute],
+  search,
 };
