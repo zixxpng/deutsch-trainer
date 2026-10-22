@@ -138,3 +138,17 @@ export {
   type ScriptedNode,
   type ScriptedTurnResult,
 } from "./tasks/scripted-dialogue.js";
+
+// Roleplay 2.0 AI conversation engine owned by WS-04
+export {
+  MAX_LEARNER_INPUT_CHARS,
+  ROLEPLAY_PROMPT_ID,
+  buildActorTurnMessages,
+  buildCoachMessages,
+  getRecommendedCoachingMode,
+  roleplayCoach,
+  roleplayTurn,
+  type RoleplayCoachInput,
+  type RoleplayTurnInput,
+} from "./tasks/roleplay.js";
+
