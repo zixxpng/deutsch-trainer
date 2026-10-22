@@ -8,13 +8,30 @@
       "type": "monolog",
       "title": "Über eine überraschende Studie berichten",
       "situation": "Erzähl in einer Gesprächsrunde von einer Studie oder einem Experiment, von dem du gelesen oder gehört hast, und gib dabei kritisch wieder, was behauptet wird.",
-      "points": [
-        "Was wurde untersucht?",
-        "Wie lief das Experiment ab?",
-        "Was soll herausgekommen sein?",
-        "Wie glaubwürdig findest du das?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Was wurde untersucht?"
+        },
+        {
+          "id": "g2",
+          "text": "Wie lief das Experiment ab?"
+        },
+        {
+          "id": "g3",
+          "text": "Was soll herausgekommen sein?"
+        },
+        {
+          "id": "g4",
+          "text": "Wie glaubwürdig findest du das?"
+        }
       ],
-      "redemittel": ["w_zusammen", "s_zweifel"],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
+      "redemittel": [
+        "w_zusammen",
+        "s_zweifel"
+      ],
       "grammarFocus": "subjektive Modalverben: Die Probanden sollen …, die Forscher wollen … bewiesen haben",
       "minWords": 130,
       "model": "Ich habe neulich von einem Experiment gelesen, bei dem untersucht wurde, ob die Größe des Tellers beeinflusst, wie viel wir essen. Den Probanden wurde dieselbe Portion entweder auf einem kleinen oder auf einem großen Teller serviert. Wer vom kleinen Teller aß, soll sich satter gefühlt und weniger nachgenommen haben, weil die Portion größer wirkte. Die Forschenden wollen damit gezeigt haben, dass wir uns beim Essen stark von optischen Eindrücken leiten lassen. Ganz überzeugt bin ich allerdings nicht. Die Studie soll nur mit wenigen Studierenden durchgeführt worden sein, und ich frage mich, ob das Ergebnis bei anderen Menschen genauso aussähe.",
@@ -31,13 +48,32 @@
       "type": "text",
       "title": "Forumsbeitrag: Sind Jungen und Mädchen von Natur aus verschieden?",
       "situation": "Nach einem Vortrag zur Hirnforschung diskutieren die Zuhörer in einem Online-Forum, ob Unterschiede zwischen Jungen und Mädchen angeboren oder anerzogen sind. Schreib einen Beitrag.",
-      "points": [
-        "Bezug auf den Vortrag",
-        "Argumente für angeborene Unterschiede",
-        "Argumente für Prägung durch Erziehung",
-        "Eigene Erfahrung und Position"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Bezug auf den Vortrag"
+        },
+        {
+          "id": "g2",
+          "text": "Argumente für angeborene Unterschiede"
+        },
+        {
+          "id": "g3",
+          "text": "Argumente für Prägung durch Erziehung"
+        },
+        {
+          "id": "g4",
+          "text": "Eigene Erfahrung und Position"
+        }
       ],
-      "redemittel": ["w_forum", "w_begr", "w_gegen", "w_fazit"],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
+      "redemittel": [
+        "w_forum",
+        "w_begr",
+        "w_gegen",
+        "w_fazit"
+      ],
       "grammarFocus": "Vermutungen: dürfte, könnte; Redewiedergabe",
       "minWords": 180,
       "model": "Wie im Vortrag deutlich wurde, ist die Frage nach angeborenen Unterschieden zwischen Jungen und Mädchen komplizierter, als viele denken. Zwar gibt es biologische Unterschiede, etwa bei Hormonen, die das Verhalten beeinflussen könnten. Laut der Referentin seien die Unterschiede innerhalb einer Geschlechtergruppe jedoch meist größer als zwischen den Gruppen. Mir scheint daher, dass Erziehung und Umfeld eine viel größere Rolle spielen dürften. Kinder bekommen von klein auf unterschiedliche Spielsachen und hören unterschiedliche Sätze: Mädchen sollen hübsch und lieb sein, Jungen mutig und stark. Ich habe das selbst bei meinen Nichten und Neffen beobachtet. Als mein Neffe mit einer Puppe spielen wollte, haben einige Verwandte gelacht. Meiner Ansicht nach sollten wir Kindern mehr Freiraum lassen, ihre Interessen selbst zu entdecken, statt sie in Klischees zu drängen.",
@@ -54,15 +90,60 @@
       "type": "dialog",
       "title": "Vermutungen anstellen: Was ist mit Jonas los?",
       "situation": "Ein Freund erzählt dir besorgt von seinem zehnjährigen Sohn Jonas, der plötzlich schlechte Noten hat und im Unterricht stört. Stellt gemeinsam Vermutungen über mögliche Gründe an.",
-      "partnerRole": "Der Vater Kai: besorgt, gibt Stück für Stück Informationen preis (Jonas langweilt sich, liest Bücher für Erwachsene, hat wenige Freunde, löst Aufgaben im Kopf), reagiert auf Vermutungen und fragt nach Rat.",
-      "opening": "Ich weiß echt nicht mehr weiter. Jonas war immer ein guter Schüler, aber jetzt hat er nur noch Vieren und die Lehrerin beschwert sich, dass er ständig stört. Was meinst du, was dahinterstecken könnte?",
-      "points": [
-        "Vermutungen mit unterschiedlicher Sicherheit äußern",
-        "Gezielt nachfragen",
-        "Vermutungen anpassen, wenn neue Informationen kommen",
-        "Einen Rat geben"
+      "learnerRole": "Gesprächspartner/in",
+      "persona": {
+        "name": "Vater Kai",
+        "role": "Vater Kai",
+        "register": "du",
+        "traits": [
+          "aufmerksam",
+          "sachlich"
+        ],
+        "speakingStyle": "besorgt, gibt Stück für Stück Informationen preis (Jonas langweilt sich, liest Bücher für Erwachsene, hat wenige Freunde, löst Aufgaben im Kopf), reagiert auf Vermutungen und fragt nach Rat.",
+        "opening": "Ich weiß echt nicht mehr weiter. Jonas war immer ein guter Schüler, aber jetzt hat er nur noch Vieren und die Lehrerin beschwert sich, dass er ständig stört. Was meinst du, was dahinterstecken könnte?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Vermutungen mit unterschiedlicher Sicherheit äußern"
+        },
+        {
+          "id": "g2",
+          "text": "Gezielt nachfragen"
+        },
+        {
+          "id": "g3",
+          "text": "Vermutungen anpassen, wenn neue Informationen kommen"
+        },
+        {
+          "id": "g4",
+          "text": "Einen Rat geben"
+        }
       ],
-      "redemittel": ["s_vermut", "s_nachfr", "s_rat"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
+      "redemittel": [
+        "s_vermut",
+        "s_nachfr",
+        "s_rat"
+      ],
       "grammarFocus": "subjektive Modalverben: Er dürfte sich langweilen. Er muss unterfordert sein. Es könnte auch sein, dass …",
       "minWords": 0,
       "example": "Das klingt wirklich belastend. Es könnte viele Gründe haben. Hat sich vielleicht etwas in der Klasse verändert? Oder langweilt er sich im Unterricht?",
@@ -79,15 +160,61 @@
       "type": "dialog",
       "title": "Diskussion: Wie viel Freiheit brauchen Kinder?",
       "situation": "Bei einem Elternabend diskutiert ihr, ob Grundschulkinder allein zur Schule gehen sollten.",
-      "partnerRole": "Eine Mutter, Frau Lehmann: besorgt um die Sicherheit ihrer Tochter wegen Verkehr und Fremden, findet die Diskussion übertrieben theoretisch und bringt konkrete Ängste vor.",
-      "opening": "Ich verstehe ja die Theorie mit der Selbstständigkeit. Aber an unserer Straße fahren die Autos viel zu schnell. Da lasse ich meine Tochter doch nicht allein laufen!",
-      "points": [
-        "Die Sorge ernst nehmen",
-        "Argumente für mehr Selbstständigkeit nennen",
-        "Konkrete, sichere Zwischenlösungen vorschlagen",
-        "Gemeinsam eine Idee für die Schule entwickeln"
+      "learnerRole": "Kursteilnehmer/in",
+      "persona": {
+        "name": "Frau Lehmann",
+        "role": "Mutter",
+        "register": "Sie",
+        "traits": [
+          "aufmerksam",
+          "sachlich"
+        ],
+        "speakingStyle": "besorgt um die Sicherheit ihrer Tochter wegen Verkehr und Fremden, findet die Diskussion übertrieben theoretisch und bringt konkrete Ängste vor.",
+        "opening": "Ich verstehe ja die Theorie mit der Selbstständigkeit. Aber an unserer Straße fahren die Autos viel zu schnell. Da lasse ich meine Tochter doch nicht allein laufen!"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Die Sorge ernst nehmen"
+        },
+        {
+          "id": "g2",
+          "text": "Argumente für mehr Selbstständigkeit nennen"
+        },
+        {
+          "id": "g3",
+          "text": "Konkrete, sichere Zwischenlösungen vorschlagen"
+        },
+        {
+          "id": "g4",
+          "text": "Gemeinsam eine Idee für die Schule entwickeln"
+        }
       ],
-      "redemittel": ["s_disk", "s_zust", "s_wider", "s_plan"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
+      "redemittel": [
+        "s_disk",
+        "s_zust",
+        "s_wider",
+        "s_plan"
+      ],
       "grammarFocus": "Konzessivsätze: obwohl, zwar … aber, trotz",
       "minWords": 0,
       "example": "Ihre Sorge kann ich gut verstehen, die Straße ist wirklich gefährlich. Trotzdem lernen Kinder auf dem Schulweg so viel. Wie wäre es, wenn mehrere Kinder zusammen gehen und ein Erwachsener die gefährliche Kreuzung absichert?",
@@ -104,13 +231,30 @@
       "type": "monolog",
       "title": "Kurzvortrag: Was macht uns wirklich glücklich?",
       "situation": "Halte einen kurzen Vortrag zur Frage „Was macht uns glücklich?“ und verbinde Ergebnisse aus Umfragen mit eigenen Überlegungen. Übe ihn so, dass du frei sprechen kannst.",
-      "points": [
-        "Einstieg mit einer Frage oder Zahl",
-        "Was Umfragen und Forschung zeigen",
-        "Eigene Beispiele",
-        "Schluss mit Botschaft"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Einstieg mit einer Frage oder Zahl"
+        },
+        {
+          "id": "g2",
+          "text": "Was Umfragen und Forschung zeigen"
+        },
+        {
+          "id": "g3",
+          "text": "Eigene Beispiele"
+        },
+        {
+          "id": "g4",
+          "text": "Schluss mit Botschaft"
+        }
       ],
-      "redemittel": ["s_praes", "w_fazit"],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
+      "redemittel": [
+        "s_praes",
+        "w_fazit"
+      ],
       "grammarFocus": "subjektive Modalverben, Konnektoren",
       "minWords": 170,
       "model": "Wussten Sie, dass Lottogewinner nach einem Jahr im Durchschnitt nicht glücklicher sein sollen als vorher? Dieses Ergebnis aus der Glücksforschung zeigt, dass Geld weniger glücklich macht, als wir vermuten. Umfragen zufolge nennen die meisten Menschen stattdessen gute Beziehungen zu Familie und Freunden, Gesundheit und eine sinnvolle Tätigkeit als wichtigste Quellen des Glücks. Forscher betonen außerdem, dass kleine positive Erlebnisse im Alltag mehr bewirken als seltene große Ereignisse. Das kann ich aus eigener Erfahrung bestätigen: Ein Sonntagsfrühstück mit Freunden macht mich glücklicher als ein teures Geschenk. Auch Dankbarkeit dürfte eine Rolle spielen; wer sich abends drei gute Dinge des Tages notiert, soll langfristig zufriedener sein. Meine Botschaft lautet daher: Glück ist kein Ziel, das man erreicht, sondern eine Haltung, die man pflegen kann.",

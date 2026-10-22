@@ -7,15 +7,59 @@
       "type": "dialog",
       "title": "Beim Arzt: Beschwerden genau beschreiben",
       "situation": "Du hast seit einer Woche Kopfschmerzen und schläfst schlecht. Du bist in der Hausarztpraxis.",
-      "partnerRole": "Die Hausärztin Dr. Ahrens: ruhig und gründlich. Sie fragt nacheinander nach Art, Dauer und Stärke der Beschwerden, nach Schlaf, Stress und Medikamenten und erklärt dann, was sie vorschlägt. Eine Frage pro Nachricht.",
-      "opening": "Guten Tag, setzen Sie sich bitte. Was führt Sie zu mir?",
-      "points": [
-        "Beschwerden genau beschreiben (seit wann, wie stark, wann)",
-        "Fragen beantworten",
-        "Nachfragen, wenn du etwas nicht verstehst",
-        "Die Empfehlung wiederholen"
+      "learnerRole": "Patient/in",
+      "persona": {
+        "name": "Dr. Ahrens",
+        "role": "Hausärztin",
+        "register": "Sie",
+        "traits": [
+          "ruhig",
+          "gründlich"
+        ],
+        "speakingStyle": "ruhig und gründlich. Sie fragt nacheinander nach Art, Dauer und Stärke der Beschwerden, nach Schlaf, Stress und Medikamenten und erklärt dann, was sie vorschlägt. Eine Frage pro Nachricht.",
+        "opening": "Guten Tag, setzen Sie sich bitte. Was führt Sie zu mir?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Beschwerden genau beschreiben (seit wann, wie stark, wann)"
+        },
+        {
+          "id": "g2",
+          "text": "Fragen beantworten"
+        },
+        {
+          "id": "g3",
+          "text": "Nachfragen, wenn du etwas nicht verstehst"
+        },
+        {
+          "id": "g4",
+          "text": "Die Empfehlung wiederholen"
+        }
       ],
-      "redemittel": ["s_problem", "s_nachfr"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_problem",
+        "s_nachfr"
+      ],
       "grammarFocus": "Zeitangaben: seit, vor, während; Lokaladverbien",
       "minWords": 0,
       "example": "Guten Tag, Frau Doktor. Ich habe seit ungefähr einer Woche starke Kopfschmerzen, vor allem abends. Und nachts wache ich oft auf.",
@@ -31,15 +75,61 @@
       "type": "dialog",
       "title": "Telefonat mit dem Vermieter: Heizung kaputt",
       "situation": "Es ist Januar und die Heizung in deiner Wohnung funktioniert seit zwei Tagen nicht. Du rufst deinen Vermieter an.",
-      "partnerRole": "Der Vermieter Herr Schulz: freundlich, aber er versucht, die Reparatur hinauszuzögern („Der Handwerker hat erst nächste Woche Zeit“). Er gibt nach, wenn man höflich, aber bestimmt bleibt.",
-      "opening": "Schulz.",
-      "points": [
-        "Dich vorstellen und das Problem schildern",
-        "Dringlichkeit deutlich machen",
-        "Eine schnelle Lösung fordern",
-        "Termin und nächste Schritte festhalten"
+      "learnerRole": "Mieter/in",
+      "persona": {
+        "name": "Herr Schulz",
+        "role": "Vermieter",
+        "register": "Sie",
+        "traits": [
+          "freundlich",
+          "realistisch"
+        ],
+        "speakingStyle": "freundlich, aber er versucht, die Reparatur hinauszuzögern („Der Handwerker hat erst nächste Woche Zeit“). Er gibt nach, wenn man höflich, aber bestimmt bleibt.",
+        "hiddenAgenda": "Versucht zunächst Zeit zu gewinnen oder den Aufwand gering zu halten.",
+        "opening": "Schulz."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Dich vorstellen und das Problem schildern"
+        },
+        {
+          "id": "g2",
+          "text": "Dringlichkeit deutlich machen"
+        },
+        {
+          "id": "g3",
+          "text": "Eine schnelle Lösung fordern"
+        },
+        {
+          "id": "g4",
+          "text": "Termin und nächste Schritte festhalten"
+        }
       ],
-      "redemittel": ["s_tel", "s_problem", "s_bitte"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_tel",
+        "s_problem",
+        "s_bitte"
+      ],
       "grammarFocus": "höfliche, aber bestimmte Bitten im Konjunktiv II",
       "minWords": 0,
       "example": "Guten Tag, Herr Schulz, hier ist Lina Haddad aus der Bahnhofstraße 12. Ich rufe an, weil seit zwei Tagen die Heizung in meiner Wohnung nicht mehr funktioniert.",
@@ -55,15 +145,61 @@
       "type": "dialog",
       "title": "Auf dem Bürgeramt: Wohnsitz ummelden",
       "situation": "Du bist umgezogen und willst dich auf dem Bürgeramt ummelden. Leider fehlt dir ein Dokument.",
-      "partnerRole": "Die Sachbearbeiterin Frau Peters: korrekt und etwas streng, verlangt die Wohnungsgeberbestätigung, die fehlt. Sie bleibt freundlich, wenn man höflich fragt, welche Möglichkeiten es gibt.",
-      "opening": "Guten Morgen. Ihre Wartenummer war die 34? Was kann ich für Sie tun?",
-      "points": [
-        "Dein Anliegen nennen",
-        "Erklären, dass ein Dokument fehlt",
-        "Nach Alternativen und Fristen fragen",
-        "Dich bedanken und zusammenfassen"
+      "learnerRole": "Bürger/in",
+      "persona": {
+        "name": "Frau Peters",
+        "role": "Sachbearbeiterin",
+        "register": "Sie",
+        "traits": [
+          "freundlich",
+          "korrekt"
+        ],
+        "speakingStyle": "korrekt und etwas streng, verlangt die Wohnungsgeberbestätigung, die fehlt. Sie bleibt freundlich, wenn man höflich fragt, welche Möglichkeiten es gibt.",
+        "hiddenAgenda": "Besteht auf korrekte Unterlagen und offizielle Vorgaben.",
+        "opening": "Guten Morgen. Ihre Wartenummer war die 34? Was kann ich für Sie tun?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Dein Anliegen nennen"
+        },
+        {
+          "id": "g2",
+          "text": "Erklären, dass ein Dokument fehlt"
+        },
+        {
+          "id": "g3",
+          "text": "Nach Alternativen und Fristen fragen"
+        },
+        {
+          "id": "g4",
+          "text": "Dich bedanken und zusammenfassen"
+        }
       ],
-      "redemittel": ["s_bitte", "s_nachfr", "s_dank"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_bitte",
+        "s_nachfr",
+        "s_dank"
+      ],
       "grammarFocus": "indirekte Fragen: Können Sie mir sagen, ob …? Wissen Sie, bis wann …?",
       "minWords": 0,
       "example": "Guten Morgen! Ja, genau. Ich bin letzte Woche umgezogen und möchte meinen neuen Wohnsitz anmelden.",
@@ -79,15 +215,59 @@
       "type": "dialog",
       "title": "Im Restaurant reklamieren",
       "situation": "Dein Essen ist kalt und nicht das, was du bestellt hast. Du sprichst den Kellner höflich darauf an.",
-      "partnerRole": "Der Kellner Paul: gestresst, weil viel los ist, reagiert erst knapp, entschuldigt sich dann und bietet eine Lösung an.",
-      "opening": "So, ist alles in Ordnung bei Ihnen?",
-      "points": [
-        "Das Problem freundlich ansprechen",
-        "Genau sagen, was falsch ist",
-        "Eine Lösung vorschlagen oder annehmen",
-        "Höflich bleiben"
+      "learnerRole": "Gast",
+      "persona": {
+        "name": "Marco",
+        "role": "Kellner",
+        "register": "Sie",
+        "traits": [
+          "aufmerksam",
+          "sachlich"
+        ],
+        "speakingStyle": "gestresst, weil viel los ist, reagiert erst knapp, entschuldigt sich dann und bietet eine Lösung an.",
+        "opening": "So, ist alles in Ordnung bei Ihnen?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Das Problem freundlich ansprechen"
+        },
+        {
+          "id": "g2",
+          "text": "Genau sagen, was falsch ist"
+        },
+        {
+          "id": "g3",
+          "text": "Eine Lösung vorschlagen oder annehmen"
+        },
+        {
+          "id": "g4",
+          "text": "Höflich bleiben"
+        }
       ],
-      "redemittel": ["s_problem", "s_bitte"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_problem",
+        "s_bitte"
+      ],
       "grammarFocus": "Konjunktiv II: Könnten Sie …? Ich hätte gern …",
       "minWords": 0,
       "example": "Entschuldigung, leider nicht ganz. Ich hatte die Gemüsepfanne bestellt, und das hier ist ein Schnitzel. Außerdem ist es leider kalt.",
@@ -103,15 +283,60 @@
       "type": "dialog",
       "title": "Mit der Nachbarin über Lärm sprechen",
       "situation": "Deine Nachbarin feiert jedes Wochenende bis spät in die Nacht. Du klingelst am Sonntag bei ihr, um das Thema freundlich anzusprechen.",
-      "partnerRole": "Die Nachbarin Frau Lindner: überrascht, etwas defensiv („Das ist doch nur einmal die Woche“), aber im Grunde nett und lösungsorientiert.",
-      "opening": "Oh, hallo! Sie sind doch die Neue aus dem dritten Stock, oder? Was gibt’s?",
-      "points": [
-        "Dich vorstellen und freundlich einsteigen",
-        "Das Problem mit Ich-Botschaften schildern",
-        "Auf ihre Reaktion eingehen",
-        "Eine konkrete Vereinbarung treffen"
+      "learnerRole": "Nachbar/in",
+      "persona": {
+        "name": "Frau Lindner",
+        "role": "Nachbarin Frau Lindner",
+        "register": "Sie",
+        "traits": [
+          "defensiv",
+          "realistisch"
+        ],
+        "speakingStyle": "überrascht, etwas defensiv („Das ist doch nur einmal die Woche“), aber im Grunde nett und lösungsorientiert.",
+        "opening": "Oh, hallo! Sie sind doch die Neue aus dem dritten Stock, oder? Was gibt’s?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Dich vorstellen und freundlich einsteigen"
+        },
+        {
+          "id": "g2",
+          "text": "Das Problem mit Ich-Botschaften schildern"
+        },
+        {
+          "id": "g3",
+          "text": "Auf ihre Reaktion eingehen"
+        },
+        {
+          "id": "g4",
+          "text": "Eine konkrete Vereinbarung treffen"
+        }
       ],
-      "redemittel": ["s_kritik", "s_gefuehl", "s_plan"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_kritik",
+        "s_gefuehl",
+        "s_plan"
+      ],
       "grammarFocus": "Ich-Botschaften, Konjunktiv II",
       "minWords": 0,
       "example": "Genau, hallo! Ich wohne seit einem Monat hier. Ich wollte Sie etwas fragen, und ich hoffe, Sie verstehen das nicht falsch.",
@@ -127,15 +352,59 @@
       "type": "dialog",
       "title": "Telefonische Nachfrage nach einer Bewerbung",
       "situation": "Du hast dich vor drei Wochen auf eine Stelle beworben und noch nichts gehört. Du rufst in der Personalabteilung an.",
-      "partnerRole": "Herr Kaiser aus der Personalabteilung: höflich, aber beschäftigt; er muss erst nachsehen, nennt einen Zeitplan und fragt kurz nach deiner Motivation.",
-      "opening": "Personalabteilung, Kaiser, guten Tag.",
-      "points": [
-        "Dich vorstellen und Bezug nehmen",
-        "Freundlich nach dem Stand fragen",
-        "Motivation knapp und überzeugend formulieren",
-        "Das Gespräch professionell beenden"
+      "learnerRole": "Bewerber/in",
+      "persona": {
+        "name": "Frau Weber",
+        "role": "Personalverantwortliche",
+        "register": "Sie",
+        "traits": [
+          "aufmerksam",
+          "sachlich"
+        ],
+        "speakingStyle": "höflich, aber beschäftigt; er muss erst nachsehen, nennt einen Zeitplan und fragt kurz nach deiner Motivation.",
+        "opening": "Personalabteilung, Kaiser, guten Tag."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Dich vorstellen und Bezug nehmen"
+        },
+        {
+          "id": "g2",
+          "text": "Freundlich nach dem Stand fragen"
+        },
+        {
+          "id": "g3",
+          "text": "Motivation knapp und überzeugend formulieren"
+        },
+        {
+          "id": "g4",
+          "text": "Das Gespräch professionell beenden"
+        }
       ],
-      "redemittel": ["s_tel", "w_bewerb"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
+      "redemittel": [
+        "s_tel",
+        "w_bewerb"
+      ],
       "grammarFocus": "formelle Höflichkeit: Ich wollte mich erkundigen, ob …",
       "minWords": 0,
       "example": "Guten Tag, Herr Kaiser. Mein Name ist Lina Haddad. Ich habe mich vor drei Wochen auf die Stelle als Projektassistentin beworben und wollte mich erkundigen, wie der aktuelle Stand ist.",
@@ -151,14 +420,35 @@
       "type": "monolog",
       "title": "Goethe B2 Sprechen Teil 1: Vortrag",
       "situation": "Thema: „Sollten Kinder in der Grundschule schon ein eigenes Smartphone haben?“ Halte einen Vortrag von etwa vier Minuten.",
-      "points": [
-        "Thema vorstellen und Struktur nennen",
-        "Situation in deinem Land beschreiben",
-        "Vor- und Nachteile nennen und bewerten",
-        "Deine Meinung mit Beispielen",
-        "Abschluss und Dank"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Thema vorstellen und Struktur nennen"
+        },
+        {
+          "id": "g2",
+          "text": "Situation in deinem Land beschreiben"
+        },
+        {
+          "id": "g3",
+          "text": "Vor- und Nachteile nennen und bewerten"
+        },
+        {
+          "id": "g4",
+          "text": "Deine Meinung mit Beispielen"
+        },
+        {
+          "id": "g5",
+          "text": "Abschluss und Dank"
+        }
       ],
-      "redemittel": ["s_praes", "w_ueber", "w_fazit"],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_praes",
+        "w_ueber",
+        "w_fazit"
+      ],
       "grammarFocus": "Strukturierung, Vor- und Nachteile, Konjunktiv II",
       "minWords": 200,
       "model": "In meinem Vortrag geht es um die Frage, ob Kinder in der Grundschule schon ein eigenes Smartphone haben sollten. Zuerst beschreibe ich die Situation in meinem Heimatland, dann nenne ich Vor- und Nachteile, und zum Schluss sage ich meine eigene Meinung. In Marokko bekommen viele Kinder in der Stadt ihr erstes Handy mit etwa zehn Jahren, auf dem Land später. Ein wichtiger Vorteil ist die Sicherheit: Eltern können ihre Kinder jederzeit erreichen, zum Beispiel auf dem Schulweg. Außerdem können Kinder früh lernen, mit digitalen Medien umzugehen. Ein großer Nachteil ist jedoch, dass viele Kinder sehr viel Zeit vor dem Bildschirm verbringen und weniger draußen spielen. Hinzu kommen Gefahren wie Cybermobbing oder ungeeignete Inhalte. Meiner Meinung nach brauchen Grundschulkinder noch kein Smartphone. Für Notfälle reicht ein einfaches Handy ohne Internet. Ich glaube, es wäre besser, wenn Kinder erst mit zwölf oder dreizehn Jahren ein Smartphone bekommen, und zwar mit klaren Regeln. Vielen Dank für Ihre Aufmerksamkeit.",
@@ -174,15 +464,61 @@
       "type": "dialog",
       "title": "Goethe B2 Sprechen Teil 2: Diskussion",
       "situation": "Thema: „Sollte das Autofahren in Innenstädten verboten werden?“ Diskutiere mit deinem Prüfungspartner. Tauscht Argumente aus und reagiert aufeinander.",
-      "partnerRole": "Der Prüfungspartner Daniel: vertritt meistens die Gegenposition (Autofahrer, Pendler, Händler), argumentiert sachlich, stimmt aber teilweise zu und fragt nach deiner Meinung.",
-      "opening": "Also, ich halte ein Autoverbot für übertrieben. Viele Menschen sind auf das Auto angewiesen, zum Beispiel ältere Leute oder Handwerker. Wie siehst du das?",
-      "points": [
-        "Eigene Meinung begründen",
-        "Auf Argumente eingehen (zustimmen, widersprechen)",
-        "Beispiele nennen",
-        "Zum Schluss Positionen zusammenfassen"
+      "learnerRole": "Kursteilnehmer/in",
+      "persona": {
+        "name": "Prüfungspartner Daniel",
+        "role": "Prüfungspartner Daniel",
+        "register": "du",
+        "traits": [
+          "aufmerksam",
+          "sachlich"
+        ],
+        "speakingStyle": "vertritt meistens die Gegenposition (Autofahrer, Pendler, Händler), argumentiert sachlich, stimmt aber teilweise zu und fragt nach deiner Meinung.",
+        "opening": "Also, ich halte ein Autoverbot für übertrieben. Viele Menschen sind auf das Auto angewiesen, zum Beispiel ältere Leute oder Handwerker. Wie siehst du das?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Eigene Meinung begründen"
+        },
+        {
+          "id": "g2",
+          "text": "Auf Argumente eingehen (zustimmen, widersprechen)"
+        },
+        {
+          "id": "g3",
+          "text": "Beispiele nennen"
+        },
+        {
+          "id": "g4",
+          "text": "Zum Schluss Positionen zusammenfassen"
+        }
       ],
-      "redemittel": ["s_meinung", "s_zust", "s_wider", "s_disk"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_meinung",
+        "s_zust",
+        "s_wider",
+        "s_disk"
+      ],
       "grammarFocus": "Argumentationsredemittel, Konnektoren",
       "minWords": 0,
       "example": "Da hast du teilweise recht, für ältere Menschen und Handwerker braucht man Ausnahmen. Trotzdem finde ich, dass die Innenstädte ohne Autos viel lebenswerter wären.",
@@ -198,13 +534,29 @@
       "type": "monolog",
       "title": "telc B2 Sprechen Teil 1: Über Erfahrungen sprechen",
       "situation": "Erzähl deinem Gesprächspartner von einer Erfahrung zum Thema „Eine Reise, die anders verlief als geplant“.",
-      "points": [
-        "Wohin und mit wem?",
-        "Was war geplant, was passierte dann?",
-        "Wie hast du reagiert?",
-        "Was hast du daraus gelernt?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Wohin und mit wem?"
+        },
+        {
+          "id": "g2",
+          "text": "Was war geplant, was passierte dann?"
+        },
+        {
+          "id": "g3",
+          "text": "Wie hast du reagiert?"
+        },
+        {
+          "id": "g4",
+          "text": "Was hast du daraus gelernt?"
+        }
       ],
-      "redemittel": ["s_erfahr"],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_erfahr"
+      ],
       "grammarFocus": "Präteritum und Perfekt, Temporalsätze (als, nachdem, während)",
       "minWords": 120,
       "model": "Letzten Sommer wollte ich mit zwei Freundinnen eine Woche in Hamburg verbringen. Wir hatten alles genau geplant: Hotel, Hafenrundfahrt, Musical. Doch als wir am Bahnhof ankamen, erfuhren wir, dass unser Zug wegen eines Streiks ausfiel. Nachdem wir eine Stunde lang überlegt hatten, haben wir uns spontan für eine Mitfahrgelegenheit an die Ostsee entschieden. Statt Großstadt hatten wir dann Strand, Wind und Fischbrötchen. Am Anfang war ich enttäuscht, aber es wurde eine der schönsten Reisen meines Lebens. Ich habe gelernt, dass nicht immer alles nach Plan laufen muss, damit es gut wird.",
@@ -220,14 +572,36 @@
       "type": "monolog",
       "title": "Goethe C1 Sprechen Teil 1: Präsentation",
       "situation": "Thema: „Sollten Universitäten Studiengebühren erheben?“ Halte eine strukturierte Präsentation von etwa vier Minuten mit Einleitung, Hauptteil (verschiedene Positionen, Beispiele, eigene Bewertung) und Schluss.",
-      "points": [
-        "Hinführung zum Thema und Gliederung",
-        "Argumente der Befürworter",
-        "Argumente der Gegner",
-        "Beispiel aus einem Land",
-        "Abwägung und eigene Position"
+      "learnerRole": "Studierende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Hinführung zum Thema und Gliederung"
+        },
+        {
+          "id": "g2",
+          "text": "Argumente der Befürworter"
+        },
+        {
+          "id": "g3",
+          "text": "Argumente der Gegner"
+        },
+        {
+          "id": "g4",
+          "text": "Beispiel aus einem Land"
+        },
+        {
+          "id": "g5",
+          "text": "Abwägung und eigene Position"
+        }
       ],
-      "redemittel": ["s_praes", "w_ueber", "w_gegen", "w_fazit"],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
+      "redemittel": [
+        "s_praes",
+        "w_ueber",
+        "w_gegen",
+        "w_fazit"
+      ],
       "grammarFocus": "Nominalstil, Konnektoren, Redewiedergabe",
       "minWords": 230,
       "model": "Bildung gilt als Schlüssel zu gesellschaftlicher Teilhabe, doch wer soll sie bezahlen? In meiner Präsentation gehe ich zunächst auf die Argumente der Befürworter von Studiengebühren ein, stelle dann die Gegenposition dar und schließe mit einer eigenen Bewertung. Befürworter argumentieren, dass Studierende von ihrem Abschluss später durch ein höheres Einkommen profitierten und daher einen Beitrag leisten sollten. Zudem könnten die Einnahmen die Qualität der Lehre verbessern, etwa durch kleinere Seminare. Gegner halten dem entgegen, dass Gebühren gerade junge Menschen aus einkommensschwachen Familien vom Studium abschreckten. Ein aufschlussreiches Beispiel bietet Deutschland: Einige Bundesländer führten in den 2000er-Jahren Gebühren ein, schafften sie jedoch nach Protesten wieder ab. Wägt man die Argumente ab, halte ich ein gebührenfreies Erststudium für den gerechteren Weg, sofern der Staat ausreichend in die Hochschulen investiert. Denkbar wären Gebühren allenfalls für Zweitstudien oder berufsbegleitende Programme. Ich danke Ihnen für Ihre Aufmerksamkeit und freue mich auf Ihre Fragen.",
@@ -243,15 +617,61 @@
       "type": "dialog",
       "title": "Goethe C1 Sprechen Teil 2: Diskussion",
       "situation": "Thema: „Sollte eine Viertagewoche für alle Beschäftigten eingeführt werden?“ Diskutiert, wägt ab und versucht, zu einem gemeinsamen Ergebnis zu kommen.",
-      "partnerRole": "Die Prüfungspartnerin Clara: differenziert, nennt Bedenken aus Sicht von Unternehmen, Pflege und Handwerk, stellt Rückfragen und ist offen für eine gemeinsame Lösung.",
-      "opening": "Ich finde die Idee der Viertagewoche grundsätzlich attraktiv, aber ich frage mich, wie das zum Beispiel in Krankenhäusern funktionieren soll, wo ohnehin Personal fehlt. Wie siehst du das?",
-      "points": [
-        "Differenziert argumentieren",
-        "Rückfragen stellen und präzisieren",
-        "Beispiele und Studien anführen",
-        "Ein gemeinsames Ergebnis formulieren"
+      "learnerRole": "Kursteilnehmer/in",
+      "persona": {
+        "name": "Prüfungspartnerin Clara",
+        "role": "Prüfungspartnerin Clara",
+        "register": "du",
+        "traits": [
+          "aufmerksam",
+          "sachlich"
+        ],
+        "speakingStyle": "differenziert, nennt Bedenken aus Sicht von Unternehmen, Pflege und Handwerk, stellt Rückfragen und ist offen für eine gemeinsame Lösung.",
+        "opening": "Ich finde die Idee der Viertagewoche grundsätzlich attraktiv, aber ich frage mich, wie das zum Beispiel in Krankenhäusern funktionieren soll, wo ohnehin Personal fehlt. Wie siehst du das?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Differenziert argumentieren"
+        },
+        {
+          "id": "g2",
+          "text": "Rückfragen stellen und präzisieren"
+        },
+        {
+          "id": "g3",
+          "text": "Beispiele und Studien anführen"
+        },
+        {
+          "id": "g4",
+          "text": "Ein gemeinsames Ergebnis formulieren"
+        }
       ],
-      "redemittel": ["s_disk", "s_meinung", "s_wider", "s_zust"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
+      "redemittel": [
+        "s_disk",
+        "s_meinung",
+        "s_wider",
+        "s_zust"
+      ],
       "grammarFocus": "Konzessivsätze, Konditionalsätze, Redewiedergabe",
       "minWords": 0,
       "example": "Das ist ein berechtigter Einwand. Gerade in der Pflege wäre eine Viertagewoche ohne zusätzliches Personal kaum umsetzbar. Allerdings zeigen Pilotprojekte in Großbritannien, dass Beschäftigte deutlich seltener krank sind.",
@@ -267,13 +687,30 @@
       "type": "monolog",
       "title": "Freies Thema: Worüber möchtest du sprechen?",
       "situation": "Wähle selbst ein Thema, das dich gerade beschäftigt (Studium, Arbeit, eine Nachricht, ein Erlebnis), und erzähle davon oder sag deine Meinung dazu.",
-      "points": [
-        "Worum geht es?",
-        "Was denkst oder fühlst du dazu?",
-        "Ein Beispiel oder Erlebnis",
-        "Was folgt daraus für dich?"
+      "learnerRole": "Studierende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Worum geht es?"
+        },
+        {
+          "id": "g2",
+          "text": "Was denkst oder fühlst du dazu?"
+        },
+        {
+          "id": "g3",
+          "text": "Ein Beispiel oder Erlebnis"
+        },
+        {
+          "id": "g4",
+          "text": "Was folgt daraus für dich?"
+        }
       ],
-      "redemittel": ["s_meinung", "s_erfahr"],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_meinung",
+        "s_erfahr"
+      ],
       "grammarFocus": "so abwechslungsreich wie möglich: Nebensätze, Konnektoren, Konjunktiv II",
       "minWords": 100,
       "model": "Zurzeit beschäftigt mich vor allem die Frage, ob ich nach dem Studium in Deutschland bleiben soll. Einerseits habe ich mir hier inzwischen ein Leben aufgebaut: Ich habe Freunde, eine Arbeit, die mir Spaß macht, und mein Deutsch wird jeden Tag besser. Andererseits vermisse ich meine Familie sehr, besonders an Feiertagen. Neulich habe ich das Zuckerfest zum ersten Mal ohne meine Eltern gefeiert, und obwohl meine Freunde sich viel Mühe gegeben haben, war ich traurig. Ich glaube, ich werde zunächst noch ein paar Jahre hierbleiben, um Berufserfahrung zu sammeln. Danach entscheide ich neu.",

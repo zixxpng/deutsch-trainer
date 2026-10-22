@@ -8,13 +8,29 @@
       "type": "monolog",
       "title": "Ein einfaches Experiment erklären",
       "situation": "Du sollst einer Gruppe Kinder (oder deinem kleinen Neffen) ein einfaches Experiment erklären, das man zu Hause machen kann.",
-      "points": [
-        "Was braucht man?",
-        "Wie wird das Experiment durchgeführt? (Schritte)",
-        "Was kann man beobachten?",
-        "Wie lässt sich das erklären?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Was braucht man?"
+        },
+        {
+          "id": "g2",
+          "text": "Wie wird das Experiment durchgeführt? (Schritte)"
+        },
+        {
+          "id": "g3",
+          "text": "Was kann man beobachten?"
+        },
+        {
+          "id": "g4",
+          "text": "Wie lässt sich das erklären?"
+        }
       ],
-      "redemittel": ["s_begriff"],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_begriff"
+      ],
       "grammarFocus": "Passiv: Zuerst wird … in ein Glas gefüllt. Dann wird … hinzugefügt.",
       "minWords": 90,
       "model": "Für dieses Experiment braucht man ein Glas, Wasser, Pfeffer und etwas Spülmittel. Zuerst wird das Glas mit Wasser gefüllt. Dann wird Pfeffer auf die Wasseroberfläche gestreut, so dass er oben schwimmt. Danach wird ein Finger in Spülmittel getaucht und vorsichtig in die Mitte des Wassers gehalten. Man kann beobachten, dass der Pfeffer sofort zum Rand des Glases flieht. Das lässt sich so erklären: Das Spülmittel macht die Haut auf dem Wasser, die sogenannte Oberflächenspannung, in der Mitte schwächer. Am Rand ist sie noch stark und zieht den Pfeffer zu sich.",
@@ -31,13 +47,29 @@
       "type": "text",
       "title": "Eine kurze Geschichte: Die Lüge",
       "situation": "Schreib eine kurze Geschichte, in der eine kleine Lüge große Folgen hat. Sie kann lustig oder spannend sein.",
-      "points": [
-        "Wer lügt und warum?",
-        "Was passiert dann?",
-        "Wie kommt die Wahrheit heraus?",
-        "Wie endet die Geschichte?"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Wer lügt und warum?"
+        },
+        {
+          "id": "g2",
+          "text": "Was passiert dann?"
+        },
+        {
+          "id": "g3",
+          "text": "Wie kommt die Wahrheit heraus?"
+        },
+        {
+          "id": "g4",
+          "text": "Wie endet die Geschichte?"
+        }
       ],
-      "redemittel": ["w_spannung"],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "w_spannung"
+      ],
       "grammarFocus": "Präteritum, Plusquamperfekt mit nachdem, Indefinitpronomen (jemand, niemand)",
       "minWords": 150,
       "model": "Als Leon am Montag ins Büro kam, fragte ihn seine Chefin, ob er am Wochenende die Präsentation fertig gemacht habe. „Natürlich“, sagte er, obwohl er noch keine einzige Folie hatte. Die Präsentation war erst am Freitag, und er dachte, er hätte genug Zeit. Doch eine Stunde später stand die Chefin wieder an seinem Schreibtisch. „Gute Nachricht: Der Kunde kommt schon heute um drei. Sie können ja direkt präsentieren.“ Leon wurde blass. Den ganzen Mittag arbeitete er wie verrückt, ohne etwas zu essen. Um drei Uhr hatte er acht Folien, die schlechtesten seines Lebens. Nachdem der Kunde gegangen war, gab er alles zu. Zu seiner Überraschung lachte die Chefin nur: „Ich wusste es. Niemand macht am Wochenende Präsentationen.“",
@@ -54,15 +86,60 @@
       "type": "dialog",
       "title": "Diskussion: Sind Notlügen in Ordnung?",
       "situation": "Eine Freundin behauptet, dass man nie lügen darf, auch nicht ein bisschen. Ihr diskutiert beim Kaffee.",
-      "partnerRole": "Die Freundin Hanna: hält Ehrlichkeit für den wichtigsten Wert. Sie bringt Beispiele, fragt nach und lässt sich nur durch gute Argumente überzeugen.",
-      "opening": "Ich finde, Lügen ist immer falsch. Auch so kleine Notlügen. Wenn mir jemand ein hässliches Geschenk macht, sage ich das ehrlich. Du nicht?",
-      "points": [
-        "Deine Meinung zu Notlügen",
-        "Ein Beispiel, wo eine Notlüge sinnvoll ist",
-        "Auf ihre Argumente eingehen",
-        "Eine Grenze ziehen: Wann ist Lügen nicht mehr okay?"
+      "learnerRole": "Kursteilnehmer/in",
+      "persona": {
+        "name": "Freundin Hanna",
+        "role": "Freundin Hanna",
+        "register": "du",
+        "traits": [
+          "aufmerksam",
+          "sachlich"
+        ],
+        "speakingStyle": "hält Ehrlichkeit für den wichtigsten Wert. Sie bringt Beispiele, fragt nach und lässt sich nur durch gute Argumente überzeugen.",
+        "opening": "Ich finde, Lügen ist immer falsch. Auch so kleine Notlügen. Wenn mir jemand ein hässliches Geschenk macht, sage ich das ehrlich. Du nicht?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Deine Meinung zu Notlügen"
+        },
+        {
+          "id": "g2",
+          "text": "Ein Beispiel, wo eine Notlüge sinnvoll ist"
+        },
+        {
+          "id": "g3",
+          "text": "Auf ihre Argumente eingehen"
+        },
+        {
+          "id": "g4",
+          "text": "Eine Grenze ziehen: Wann ist Lügen nicht mehr okay?"
+        }
       ],
-      "redemittel": ["s_meinung", "s_wider", "s_zust"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_meinung",
+        "s_wider",
+        "s_zust"
+      ],
       "grammarFocus": "Konjunktiv II: Was würdest du machen, wenn …?",
       "minWords": 0,
       "example": "Ehrlich gesagt nicht immer. Wenn meine Oma mir einen Pullover strickt, der mir nicht gefällt, würde ich ihr das nie direkt sagen. Sie hat sich so viel Mühe gegeben.",
@@ -79,13 +156,29 @@
       "type": "monolog",
       "title": "Szenario: Die erste Nachricht aus dem All",
       "situation": "Stell dir vor: Morgen meldet die Tagesschau, dass Forscher eine eindeutige Nachricht von Außerirdischen empfangen haben. Beschreibe, was dann passieren würde.",
-      "points": [
-        "Wie reagieren die Menschen?",
-        "Was machen Regierungen und Wissenschaft?",
-        "Was würdest du selbst tun?",
-        "Wäre es gut oder gefährlich, zu antworten?"
+      "learnerRole": "Bürger/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Wie reagieren die Menschen?"
+        },
+        {
+          "id": "g2",
+          "text": "Was machen Regierungen und Wissenschaft?"
+        },
+        {
+          "id": "g3",
+          "text": "Was würdest du selbst tun?"
+        },
+        {
+          "id": "g4",
+          "text": "Wäre es gut oder gefährlich, zu antworten?"
+        }
       ],
-      "redemittel": ["s_vermut"],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_vermut"
+      ],
       "grammarFocus": "Vermutungen: wahrscheinlich, vermutlich; Indefinitpronomen: jemand, irgendwo, niemand",
       "minWords": 100,
       "model": "Wahrscheinlich würden viele Menschen zuerst denken, dass es sich um einen Scherz handelt. Irgendjemand würde sofort Verschwörungstheorien verbreiten, und in den sozialen Netzwerken gäbe es kein anderes Thema mehr. Die Regierungen würden vermutlich ein Krisentreffen einberufen, während Forscher auf der ganzen Welt versuchen würden, die Nachricht zu entschlüsseln. Ich selbst würde wahrscheinlich die ganze Nacht Nachrichten lesen. Ob man antworten sollte, weiß niemand. Ich finde, man sollte zuerst verstehen, wer die Nachricht geschickt hat, bevor man irgendetwas zurückschickt.",
@@ -102,13 +195,31 @@
       "type": "text",
       "title": "Leserbrief: Mittagsschlaf im Büro?",
       "situation": "In einer Zeitung erschien ein Artikel mit dem Titel „Schlafen am Arbeitsplatz: Firmen sollten Ruheräume einrichten“. Schreib einen Leserbrief.",
-      "points": [
-        "Reaktion auf den Artikel",
-        "Deine Meinung mit Argumenten",
-        "Eigene Erfahrungen",
-        "Ein Vorschlag oder Fazit"
+      "learnerRole": "Mitarbeiter/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Reaktion auf den Artikel"
+        },
+        {
+          "id": "g2",
+          "text": "Deine Meinung mit Argumenten"
+        },
+        {
+          "id": "g3",
+          "text": "Eigene Erfahrungen"
+        },
+        {
+          "id": "g4",
+          "text": "Ein Vorschlag oder Fazit"
+        }
       ],
-      "redemittel": ["w_leser", "s_meinung", "w_fazit"],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "w_leser",
+        "s_meinung",
+        "w_fazit"
+      ],
       "grammarFocus": "Passiversatz: Das lässt sich leicht umsetzen. Das ist kaum vorstellbar.",
       "minWords": 150,
       "model": "Sehr geehrte Damen und Herren,\nmit großem Interesse habe ich Ihren Artikel über Ruheräume am Arbeitsplatz gelesen. Ich vertrete die Ansicht, dass ein kurzer Mittagsschlaf sinnvoll ist, solange er freiwillig bleibt. Ein wichtiges Argument dafür ist die Tatsache, dass viele Menschen nach dem Mittagessen kaum noch konzentriert arbeiten können. Zwanzig Minuten Ruhe lassen sich in fast jedem Büro organisieren. Aus meiner Erfahrung als Studentin kann ich nur bestätigen, dass ich nach einer kurzen Pause viel produktiver bin. Andererseits muss ich zugeben, dass das nicht in jedem Beruf möglich ist, etwa in der Pflege oder im Verkauf. Abschließend möchte ich betonen: Wer Ruhepausen erlaubt, zeigt seinen Mitarbeitenden Vertrauen.\nMit freundlichen Grüßen",

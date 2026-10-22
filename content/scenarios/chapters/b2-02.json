@@ -8,13 +8,30 @@
       "type": "monolog",
       "title": "Körpersprache in meinem Land",
       "situation": "In einem interkulturellen Workshop sollst du erklären, welche Gesten und Körpersignale in deinem Herkunftsland anders verstanden werden als in Deutschland.",
-      "points": [
-        "Eine Geste und ihre Bedeutung bei dir",
-        "Blickkontakt und Abstand beim Sprechen",
-        "Begrüßung",
-        "Ein Missverständnis, das daraus entstehen kann"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Eine Geste und ihre Bedeutung bei dir"
+        },
+        {
+          "id": "g2",
+          "text": "Blickkontakt und Abstand beim Sprechen"
+        },
+        {
+          "id": "g3",
+          "text": "Begrüßung"
+        },
+        {
+          "id": "g4",
+          "text": "Ein Missverständnis, das daraus entstehen kann"
+        }
       ],
-      "redemittel": ["s_erfahr", "w_vergl"],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_erfahr",
+        "w_vergl"
+      ],
       "grammarFocus": "Vergleiche: anders als, genauso … wie, je …, desto",
       "minWords": 100,
       "model": "In Marokko begrüßen sich Freunde oft mit Küsschen auf die Wangen, und zwar nicht nur zwei, sondern manchmal vier oder mehr. In Deutschland gibt man sich eher die Hand oder umarmt sich kurz. Beim Sprechen stehen wir näher beieinander, als es die meisten Deutschen gewohnt sind. Deshalb denken manche Deutsche vielleicht, wir seien aufdringlich, obwohl wir nur freundlich sein wollen. Beim Blickkontakt ist es umgekehrt: Gegenüber älteren Menschen schaut man bei uns aus Respekt nicht so lange in die Augen. In Deutschland kann das wirken, als wäre man unsicher. Je mehr man über solche Unterschiede weiß, desto weniger Missverständnisse gibt es.",
@@ -31,13 +48,32 @@
       "type": "text",
       "title": "Antwort auf einen Kommentar: Englisch im Kindergarten?",
       "situation": "Unter einem Artikel über frühes Fremdsprachenlernen schreibt jemand: „Englisch im Kindergarten ist keine natürliche Situation und für viele Kinder nur Stress.“ Antworte auf den Kommentar.",
-      "points": [
-        "Gib dem Kommentar teilweise recht oder widersprich",
-        "Nenne mindestens zwei Argumente",
-        "Berichte von einer eigenen Erfahrung",
-        "Schließe mit deiner Meinung"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Gib dem Kommentar teilweise recht oder widersprich"
+        },
+        {
+          "id": "g2",
+          "text": "Nenne mindestens zwei Argumente"
+        },
+        {
+          "id": "g3",
+          "text": "Berichte von einer eigenen Erfahrung"
+        },
+        {
+          "id": "g4",
+          "text": "Schließe mit deiner Meinung"
+        }
       ],
-      "redemittel": ["w_begr", "w_gegen", "s_zust", "s_erfahr"],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "w_begr",
+        "w_gegen",
+        "s_zust",
+        "s_erfahr"
+      ],
       "grammarFocus": "Argumente verbinden: zwar … aber, einerseits … andererseits",
       "minWords": 120,
       "model": "Sie haben zwar recht damit, dass Englisch im Kindergarten keine natürliche Situation ist, trotzdem sehe ich darin keinen Stress, solange es spielerisch bleibt. Kleine Kinder lernen Lieder und Reime, ohne darüber nachzudenken. Dagegen spricht nur, wenn Erzieherinnen die Sprache selbst schlecht beherrschen oder die Kinder abfragen. In meiner Kindheit habe ich mit fünf Jahren französische Lieder gesungen, und noch heute erinnere ich mich an die Aussprache. Viel wichtiger als ein früher Start finde ich allerdings, dass Kinder Freude an Sprachen bekommen. Deshalb bin ich der Meinung: Ein bisschen Englisch im Kindergarten schadet nicht, aber es sollte freiwillig und ohne Druck sein.",
@@ -54,15 +90,58 @@
       "type": "dialog",
       "title": "Smalltalk im Aufzug mit der Chefin",
       "situation": "Du steigst in den Aufzug und stehst plötzlich allein neben deiner Chefin. Die Fahrt dauert ein paar Stockwerke. Führe ein kurzes, freundliches Gespräch.",
-      "partnerRole": "Die Chefin, Frau Sommer: freundlich, etwas zurückhaltend, antwortet kurz und stellt auch selbst Fragen. Sie wechselt das Thema, wenn es zu persönlich wird.",
-      "opening": "Ah, guten Morgen! Na, auch schon so früh unterwegs heute?",
-      "points": [
-        "Locker auf die Begrüßung reagieren",
-        "Ein passendes Thema finden (Wetter, Wochenende, Projekt)",
-        "Eine offene Frage stellen",
-        "Das Gespräch freundlich beenden"
+      "learnerRole": "Mitarbeiter/in",
+      "persona": {
+        "name": "Frau Sommer",
+        "role": "Chefin",
+        "register": "Sie",
+        "traits": [
+          "freundlich",
+          "zurückhaltend"
+        ],
+        "speakingStyle": "freundlich, etwas zurückhaltend, antwortet kurz und stellt auch selbst Fragen. Sie wechselt das Thema, wenn es zu persönlich wird.",
+        "opening": "Ah, guten Morgen! Na, auch schon so früh unterwegs heute?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Locker auf die Begrüßung reagieren"
+        },
+        {
+          "id": "g2",
+          "text": "Ein passendes Thema finden (Wetter, Wochenende, Projekt)"
+        },
+        {
+          "id": "g3",
+          "text": "Eine offene Frage stellen"
+        },
+        {
+          "id": "g4",
+          "text": "Das Gespräch freundlich beenden"
+        }
       ],
-      "redemittel": ["s_small"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_small"
+      ],
       "grammarFocus": "es-Wendungen: Es ist ganz schön kalt heute. Wie geht es …?",
       "minWords": 0,
       "example": "Guten Morgen, Frau Sommer! Ja, ich wollte heute etwas früher anfangen. Es ist ja ganz schön kalt geworden, finden Sie nicht?",
@@ -79,15 +158,59 @@
       "type": "dialog",
       "title": "Zum ersten Mal beim Kollegen zum Essen",
       "situation": "Du bist zum ersten Mal bei einem neuen Kollegen zum Abendessen eingeladen. Ihr steht noch im Flur und dann im Wohnzimmer.",
-      "partnerRole": "Der Kollege Jan, gastfreundlich und gesprächig. Er zeigt die Wohnung, erzählt vom Essen und fragt nach deinem Wochenende und deiner Herkunft.",
-      "opening": "Schön, dass du da bist! Komm rein. Hast du gut hergefunden?",
-      "points": [
-        "Dich für die Einladung bedanken",
-        "Etwas Nettes über die Wohnung sagen",
-        "Auf Fragen antworten und Gegenfragen stellen",
-        "Ein Thema finden, das euch beide interessiert"
+      "learnerRole": "Gast",
+      "persona": {
+        "name": "Jan",
+        "role": "Kollege",
+        "register": "du",
+        "traits": [
+          "freundlich",
+          "gesprächig"
+        ],
+        "speakingStyle": "Jan spricht klar, situationsbezogen und antwortet authentisch auf jede Äußerung.",
+        "opening": "Schön, dass du da bist! Komm rein. Hast du gut hergefunden?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Dich für die Einladung bedanken"
+        },
+        {
+          "id": "g2",
+          "text": "Etwas Nettes über die Wohnung sagen"
+        },
+        {
+          "id": "g3",
+          "text": "Auf Fragen antworten und Gegenfragen stellen"
+        },
+        {
+          "id": "g4",
+          "text": "Ein Thema finden, das euch beide interessiert"
+        }
       ],
-      "redemittel": ["s_small", "s_dank"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_small",
+        "s_dank"
+      ],
       "grammarFocus": "Smalltalk-Fragen mit Modalpartikeln: Wohnst du denn schon lange hier?",
       "minWords": 0,
       "example": "Ja, danke, ich bin mit der Straßenbahn gekommen. Vielen Dank für die Einladung! Oh, eure Wohnung ist ja wirklich gemütlich. Wohnt ihr denn schon lange hier?",
@@ -104,13 +227,30 @@
       "type": "monolog",
       "title": "Wie gehst du mit Kritik um?",
       "situation": "In einem Bewerbungsgespräch wirst du gefragt: „Wie gehen Sie mit Kritik um? Erzählen Sie von einer Situation.“",
-      "points": [
-        "Eine konkrete Situation aus Arbeit oder Studium",
-        "Wie du reagiert hast",
-        "Was du daraus gelernt hast",
-        "Wie du heute selbst Kritik übst"
+      "learnerRole": "Bewerber/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Eine konkrete Situation aus Arbeit oder Studium"
+        },
+        {
+          "id": "g2",
+          "text": "Wie du reagiert hast"
+        },
+        {
+          "id": "g3",
+          "text": "Was du daraus gelernt hast"
+        },
+        {
+          "id": "g4",
+          "text": "Wie du heute selbst Kritik übst"
+        }
       ],
-      "redemittel": ["s_erfahr", "s_kritik"],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_erfahr",
+        "s_kritik"
+      ],
       "grammarFocus": "Vergangenheit erzählen: Präteritum und Perfekt, Nebensätze mit als und nachdem",
       "minWords": 100,
       "model": "Als ich im Hotel an der Rezeption angefangen habe, hat sich ein Gast bei meiner Chefin beschwert, weil ich ihm die falsche Zimmerkategorie gegeben hatte. Im ersten Moment habe ich das sehr persönlich genommen und wollte mich rechtfertigen. Meine Chefin hat aber ruhig mit mir über den Fehler gesprochen und mir gezeigt, wie das Buchungssystem funktioniert. Seitdem kontrolliere ich Reservierungen doppelt. Ich habe gelernt, dass Kritik keine Schwäche zeigt, sondern eine Chance ist, besser zu werden. Wenn ich heute selbst Kritik übe, beginne ich mit etwas Positivem und spreche nur über das konkrete Problem.",
@@ -127,15 +267,60 @@
       "type": "dialog",
       "title": "Konflikt in der WG: Lärm am Abend",
       "situation": "Dein Mitbewohner übt jeden Abend bis spät Schlagzeug auf einem elektronischen Set, und du hörst es trotzdem. Du hast morgen eine wichtige Prüfung und willst das Problem fair ansprechen.",
-      "partnerRole": "Der Mitbewohner Luca: Musiker, hat bald ein Konzert und braucht die Übungszeit. Er reagiert zuerst etwas defensiv, wird aber kompromissbereit, wenn man ihn nicht angreift.",
-      "opening": "Hey, was gibt's? Du siehst irgendwie gestresst aus.",
-      "points": [
-        "Das Problem mit einer Ich-Botschaft ansprechen",
-        "Seine Situation verstehen",
-        "Beim Thema bleiben",
-        "Einen Kompromiss finden"
+      "learnerRole": "Mitbewohner/in",
+      "persona": {
+        "name": "Luca",
+        "role": "Mitbewohner",
+        "register": "du",
+        "traits": [
+          "kompromissbereit",
+          "defensiv"
+        ],
+        "speakingStyle": "Musiker, hat bald ein Konzert und braucht die Übungszeit. Er reagiert zuerst etwas defensiv, wird aber kompromissbereit, wenn man ihn nicht angreift.",
+        "opening": "Hey, was gibt's? Du siehst irgendwie gestresst aus."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Das Problem mit einer Ich-Botschaft ansprechen"
+        },
+        {
+          "id": "g2",
+          "text": "Seine Situation verstehen"
+        },
+        {
+          "id": "g3",
+          "text": "Beim Thema bleiben"
+        },
+        {
+          "id": "g4",
+          "text": "Einen Kompromiss finden"
+        }
       ],
-      "redemittel": ["s_gefuehl", "s_kritik", "s_plan"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_gefuehl",
+        "s_kritik",
+        "s_plan"
+      ],
       "grammarFocus": "Gefühle und Wünsche: Ich würde mich freuen, wenn … Für mich ist wichtig, dass …",
       "minWords": 0,
       "example": "Ja, ein bisschen. Können wir kurz reden? Ich habe morgen eine wichtige Prüfung, und ich kann mich nicht konzentrieren, wenn ich abends das Schlagzeug höre.",
@@ -152,15 +337,59 @@
       "type": "dialog",
       "title": "Streit um den gemeinsamen Urlaub",
       "situation": "Du willst im Urlaub wandern, Leute kennenlernen und viel erleben. Deine Partnerin möchte nach einem stressigen Jahr nur am Strand liegen. Findet eine Lösung.",
-      "partnerRole": "Die Partnerin Jolanta: hat einen sehr hektischen Alltag und möchte Ruhe. Sie fühlt sich oft übergangen und braucht Argumente, die auch ihre Wünsche ernst nehmen.",
-      "opening": "Also, ich habe schon mal nach Hotels am Meer geschaut. Zwei Wochen nur Strand und Ruhe, das wäre ein Traum, oder?",
-      "points": [
-        "Deine Wünsche ausdrücken",
-        "Ihre Wünsche anerkennen",
-        "Vorschläge und Gegenvorschläge machen",
-        "Sich auf einen Kompromiss einigen"
+      "learnerRole": "Gesprächspartner/in",
+      "persona": {
+        "name": "Partnerin Jolanta",
+        "role": "Partnerin Jolanta",
+        "register": "Sie",
+        "traits": [
+          "aufmerksam",
+          "sachlich"
+        ],
+        "speakingStyle": "hat einen sehr hektischen Alltag und möchte Ruhe. Sie fühlt sich oft übergangen und braucht Argumente, die auch ihre Wünsche ernst nehmen.",
+        "opening": "Also, ich habe schon mal nach Hotels am Meer geschaut. Zwei Wochen nur Strand und Ruhe, das wäre ein Traum, oder?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Deine Wünsche ausdrücken"
+        },
+        {
+          "id": "g2",
+          "text": "Ihre Wünsche anerkennen"
+        },
+        {
+          "id": "g3",
+          "text": "Vorschläge und Gegenvorschläge machen"
+        },
+        {
+          "id": "g4",
+          "text": "Sich auf einen Kompromiss einigen"
+        }
       ],
-      "redemittel": ["s_gefuehl", "s_plan"],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": [
+            "g1",
+            "g2"
+          ],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": [
+            "g3",
+            "g4"
+          ],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_gefuehl",
+        "s_plan"
+      ],
       "grammarFocus": "Vorschläge im Konjunktiv II: Wir könnten …, Wie wäre es, wenn …",
       "minWords": 0,
       "example": "Ich verstehe, dass du dich erholen willst. Für mich wäre es aber schwer, zwei Wochen nur am Strand zu liegen. Wie wäre es, wenn wir eine Woche ans Meer fahren und eine Woche in die Berge?",
@@ -177,13 +406,29 @@
       "type": "text",
       "title": "Tagebuch: schon wieder Stress in der WG",
       "situation": "Schreib einen Tagebucheintrag weiter, der so beginnt: „Liebes Tagebuch, immer dieser Stress bei uns. Immer räume ich die Küche auf. Heute auch. Und …“",
-      "points": [
-        "Was ist heute passiert?",
-        "Was hast du gedacht und gefühlt?",
-        "Wie hast du reagiert?",
-        "Was nimmst du dir für morgen vor?"
+      "learnerRole": "Mitbewohner/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Was ist heute passiert?"
+        },
+        {
+          "id": "g2",
+          "text": "Was hast du gedacht und gefühlt?"
+        },
+        {
+          "id": "g3",
+          "text": "Wie hast du reagiert?"
+        },
+        {
+          "id": "g4",
+          "text": "Was nimmst du dir für morgen vor?"
+        }
       ],
-      "redemittel": ["s_gefuehl"],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
+      "redemittel": [
+        "s_gefuehl"
+      ],
       "grammarFocus": "Gefühle beschreiben, Vergangenheit, Konnektoren (trotzdem, deshalb, obwohl)",
       "minWords": 100,
       "model": "Liebes Tagebuch,\nimmer dieser Stress bei uns. Immer räume ich die Küche auf. Heute auch. Und als ich danach kurz einkaufen war, stand bei meiner Rückkehr schon wieder ein Berg Teller in der Spüle. Ich war so wütend, dass ich am liebsten alles stehen gelassen hätte. Trotzdem habe ich nichts gesagt, weil ich keinen Streit wollte. Jetzt ärgere ich mich darüber, denn so ändert sich nie etwas. Morgen beim Frühstück spreche ich das Thema ruhig an. Ich will keine Vorwürfe machen, sondern sagen, wie es mir geht, und einen Putzplan vorschlagen. Mal sehen, ob das klappt.",
