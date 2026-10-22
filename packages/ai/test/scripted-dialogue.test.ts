@@ -214,4 +214,27 @@ describe("Scripted Dialogues & Offline Engine (WS-04)", () => {
     expect(step2.completedGoalId).toBe("g3");
     expect(step2.isFinished).toBe(true);
   });
+
+  it("guided mode never praises and needs a whole sentence before moving on", () => {
+    const scenario = {
+      goals: [
+        { id: "g1", text: "Grüßen" },
+        { id: "g2", text: "Fragen" },
+      ],
+    };
+    const short = runGuidedTurn(scenario, 0, "Hallo");
+    expect(short.completedGoalId).toBeUndefined();
+    expect(short.nextStepIndex).toBe(0);
+    expect(short.partnerFeedback).not.toMatch(/gut|super|perfekt|richtig/i);
+    const full = runGuidedTurn(scenario, 0, "Guten Tag, ich habe eine Frage.");
+    expect(full.completedGoalId).toBe("g1");
+    expect(full.partnerFeedback).not.toMatch(/gut|super|perfekt|richtig/i);
+  });
+
+  it("reports whether the learner's message matched an intent", () => {
+    const tree = getScriptedDialogue("b-a1-baecker");
+    if (!tree) throw new Error("missing dialogue");
+    expect(executeScriptedTurn(tree, "start", "Ich möchte zwei Brötchen, bitte.").matched).toBe(true);
+    expect(executeScriptedTurn(tree, "start", "Das Wetter ist schön.").matched).toBe(false);
+  });
 });

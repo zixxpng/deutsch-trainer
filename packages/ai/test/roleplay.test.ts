@@ -1,13 +1,16 @@
 import type { Scenario } from "@dt/core";
 import { describe, expect, it } from "vitest";
 import { MockAIClient } from "../src/client.js";
+import { pickLiteModel } from "../src/presets.js";
 import {
   MAX_LEARNER_INPUT_CHARS,
   buildActorTurnMessages,
   buildCoachMessages,
   getRecommendedCoachingMode,
+  parseProgress,
   roleplayCoach,
   roleplayTurn,
+  visiblePartnerText,
 } from "../src/tasks/roleplay.js";
 
 const sampleScenario: Scenario = {
@@ -156,11 +159,128 @@ describe("Roleplay 2.0 Engine & Prompts (WS-04)", () => {
     expect(result.hints.length).toBe(3);
   });
 
-  it("recommends correct coaching mode depending on provider limits", () => {
-    expect(getRecommendedCoachingMode("openrouter")).toBe("session"); // low free tier limits
-    expect(getRecommendedCoachingMode("gemini")).toBe("turn");
-    expect(getRecommendedCoachingMode("groq")).toBe("turn");
+  it("coaches every turn only on local providers (cloud free tiers count requests)", () => {
+    expect(getRecommendedCoachingMode("openrouter")).toBe("session");
+    expect(getRecommendedCoachingMode("gemini")).toBe("session");
+    expect(getRecommendedCoachingMode("groq")).toBe("session");
     expect(getRecommendedCoachingMode("ollama")).toBe("turn");
-    expect(getRecommendedCoachingMode(undefined)).toBe("turn");
+    expect(getRecommendedCoachingMode("lmstudio")).toBe("turn");
+    expect(getRecommendedCoachingMode(undefined)).toBe("session");
+  });
+
+  it("starts the actor history with a user turn (Gemini rejects a model turn first)", () => {
+    const messages = buildActorTurnMessages({
+      scenario: sampleScenario,
+      messages: [{ role: "assistant", content: "Guten Tag, was führt Sie zu mir?" }],
+      level: "B2",
+    });
+    expect(messages.map((m) => m.role)).toEqual(["system", "user", "assistant"]);
+  });
+
+  it("asks the actor for the progress line with the scenario's goal and stage ids", () => {
+    const system = buildActorTurnMessages({ scenario: sampleScenario, messages: [], level: "B2" })[0]?.content ?? "";
+    expect(system).toContain("[[ziele:");
+    expect(system).toContain("g1");
+    expect(system).toContain("therapie");
+  });
+
+  it("caps the learner's message at MAX_LEARNER_INPUT_CHARS", () => {
+    const long = "a".repeat(MAX_LEARNER_INPUT_CHARS + 50);
+    const messages = buildActorTurnMessages({
+      scenario: sampleScenario,
+      messages: [{ role: "user", content: long }],
+      level: "B2",
+    });
+    expect(messages.at(-1)?.content.length).toBe(MAX_LEARNER_INPUT_CHARS);
+  });
+
+  it("sends the coach one transcript message and names the latest learner message in turn mode", () => {
+    const coach = buildCoachMessages({
+      scenario: sampleScenario,
+      messages: [
+        { role: "assistant", content: "Guten Tag!" },
+        { role: "user", content: "Ich haben Kopfschmerzen." },
+      ],
+      level: "B2",
+      mode: "turn",
+    });
+    expect(coach.map((m) => m.role)).toEqual(["system", "user"]);
+    expect(coach[1]?.content).toContain("Dr. Ahrens: Guten Tag!");
+    expect(coach[1]?.content).toContain("Latest LEARNER message:\nIch haben Kopfschmerzen.");
+  });
+});
+
+describe("roleplay progress line", () => {
+  it("hides the progress line and a name prefix from the visible text", () => {
+    expect(visiblePartnerText("Gern. Was darf es sein?\n[[ziele: g1 | phase: anamnese]]", "Dr. Ahrens", true)).toBe(
+      "Gern. Was darf es sein?",
+    );
+    expect(visiblePartnerText("Dr. Ahrens: Setzen Sie sich.", "Dr. Ahrens", true)).toBe("Setzen Sie sich.");
+  });
+
+  it("holds back text that could still become the marker or the name while streaming", () => {
+    expect(visiblePartnerText("Dr. Ah", "Dr. Ahrens")).toBe("");
+    expect(visiblePartnerText("Gut. [", "Dr. Ahrens")).toBe("Gut. ");
+    expect(visiblePartnerText("Gut. [[zie", "Dr. Ahrens")).toBe("Gut. ");
+  });
+
+  it("reads goals and stage, ignoring ids the scenario doesn't have", () => {
+    expect(parseProgress("Ok.\n[[ziele: g1, g2, g9 | phase: therapie]]", sampleScenario)).toEqual({
+      goalsDone: ["g1", "g2"],
+      stageId: "therapie",
+    });
+    expect(parseProgress("[[ziele: | phase: unbekannt]]", sampleScenario)).toEqual({
+      goalsDone: [],
+      stageId: undefined,
+    });
+    expect(parseProgress("Kein Marker.", sampleScenario)).toBeNull();
+  });
+
+  it("streams the reply without the marker and reports progress once done", async () => {
+    const client = new MockAIClient({
+      streamResponses: ["Oh, das tut mir leid. Seit wann? [[ziele: g1 | phase: anamnese]]"],
+    });
+    let progress: unknown = null;
+    let text = "";
+    for await (const ev of roleplayTurn(client, {
+      scenario: sampleScenario,
+      messages: [{ role: "user", content: "Ich habe Kopfschmerzen." }],
+      level: "B2",
+      onProgress: (p) => {
+        progress = p;
+      },
+    })) {
+      if (ev.type === "delta") text += ev.text;
+    }
+    expect(text.trim()).toBe("Oh, das tut mir leid. Seit wann?");
+    expect(progress).toEqual({ goalsDone: ["g1"], stageId: "anamnese" });
+    expect(client.recordedStreamCalls).toHaveLength(1);
+  });
+});
+
+describe("pickLiteModel", () => {
+  const gemini = { id: "gemini", model: "gemini-3.8-flash" };
+  it("picks the newest stable flash-lite the key lists", () => {
+    const models = [
+      "gemini-3.8-flash",
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite",
+      "gemini-3.6-flash-lite-preview-09-2026",
+      "gemini-flash-lite-latest",
+      "gemini-3.5-flash-lite-tts",
+    ];
+    expect(pickLiteModel(gemini, models)).toBe("gemini-3.5-flash-lite");
+  });
+
+  it("falls back to an alias or preview only when there is no stable one", () => {
+    expect(pickLiteModel(gemini, ["gemini-flash-lite-latest", "gemini-3.6-flash-lite-preview"])).toBe(
+      "gemini-flash-lite-latest",
+    );
+  });
+
+  it("keeps the chosen model when it already is light, or the provider has no light models", () => {
+    expect(pickLiteModel({ id: "gemini", model: "gemini-3.5-flash-lite" }, ["gemini-3.6-flash-lite"])).toBeUndefined();
+    expect(pickLiteModel({ id: "groq", model: "openai/gpt-oss-120b" }, ["gemini-3.5-flash-lite"])).toBeUndefined();
+    expect(pickLiteModel(gemini, [])).toBeUndefined();
   });
 });
