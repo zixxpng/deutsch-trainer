@@ -1,16 +1,36 @@
-import type { FeatureManifest } from "@dt/core";
-import { createRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "../../app/PlaceholderPage.js";
+import type { FeatureManifest, SearchHit } from "@dt/core";
+import { createRoute, lazyRouteComponent } from "@tanstack/react-router";
 import { rootRoute } from "../../routes/__root.js";
 
-function LesenPage() {
-  return <PlaceholderPage title="Lesen" lead="Tägliche Artikel mit Einstufung, Glossar und Übungen." />;
-}
+const hubRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/lesen",
+  component: lazyRouteComponent(() => import("./LesenHubPage.js"), "LesenHubPage"),
+});
 
-const route = createRoute({ getParentRoute: () => rootRoute, path: "/lesen", component: LesenPage });
+const readerRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/lesen/$articleId",
+  component: lazyRouteComponent(() => import("./ArticleReaderPage.js"), "ArticleReaderPage"),
+});
+
+async function search(q: string): Promise<SearchHit[]> {
+  const query = q.trim().toLowerCase();
+  if (!query) return [];
+  const { OFFLINE_ARTICLES } = await import("@dt/daily");
+  return OFFLINE_ARTICLES.filter((a) => a.title.toLowerCase().includes(query) || a.teaser.toLowerCase().includes(query))
+    .slice(0, 5)
+    .map((a) => ({
+      title: a.title,
+      subtitle: `${a.level} · ${a.readingMinutes} Min. Lesezeit · ${a.source.name}`,
+      href: `/lesen/${a.id}`,
+      kind: "Lesen",
+    }));
+}
 
 export const lesenFeature: FeatureManifest = {
   id: "lesen",
   nav: { label: "Lesen", icon: "Glasses", order: 6, placement: "rail" },
-  routes: [route],
+  routes: [hubRoute, readerRoute],
+  search,
 };
