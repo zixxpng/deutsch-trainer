@@ -31,6 +31,8 @@ export interface ScriptedTurnResult {
   partnerMessage: string;
   goalsCompleted: string[];
   feedback?: string | undefined;
+  /** Whether the learner's message matched one of the node's intents (otherwise the dialogue took its default path). */
+  matched: boolean;
   hints: string[];
   isEnd: boolean;
 }
@@ -108,12 +110,14 @@ export function executeScriptedTurn(
     partnerMessage,
     goalsCompleted,
     feedback,
+    matched: matchedIntent !== undefined,
     hints,
     isEnd,
   };
 }
 
-// Guided Mode Runner
+// Guided Mode Runner: goal by goal, without AI. It can't judge the learner's German, so it never praises: a message
+// of at least three words completes the step, anything shorter asks for a whole sentence.
 export interface GuidedTurnResult {
   completedGoalId?: string | undefined;
   nextStepIndex: number;
@@ -121,6 +125,8 @@ export interface GuidedTurnResult {
   modelAnswer: string;
   isFinished: boolean;
 }
+
+export const GUIDED_MIN_WORDS = 3;
 
 export function runGuidedTurn(
   scenario: {
@@ -131,21 +137,21 @@ export function runGuidedTurn(
   learnerText: string,
 ): GuidedTurnResult {
   const currentGoal = scenario.goals[currentStepIndex];
+  const words = learnerText.trim().split(/\s+/).filter(Boolean).length;
+  if (words < GUIDED_MIN_WORDS) {
+    return {
+      nextStepIndex: currentStepIndex,
+      partnerFeedback: "Schreib einen ganzen Satz, dann geht es weiter.",
+      modelAnswer: "",
+      isFinished: false,
+    };
+  }
   const isLast = currentStepIndex >= scenario.goals.length - 1;
-  const nextIndex = isLast ? currentStepIndex : currentStepIndex + 1;
-
-  const partnerFeedback =
-    learnerText.trim().length > 3
-      ? `Gut formuliert! Ziel "${currentGoal?.text || ""}" ist abgehakt.`
-      : "Versuche einen vollständigen Satz zu formulieren.";
-
-  const modelAnswer = `Beispiel: "${currentGoal?.text || "Vielen Dank."}"`;
-
   return {
     completedGoalId: currentGoal?.id,
-    nextStepIndex: nextIndex,
-    partnerFeedback,
-    modelAnswer,
+    nextStepIndex: isLast ? currentStepIndex : currentStepIndex + 1,
+    partnerFeedback: "Notiert.",
+    modelAnswer: "",
     isFinished: isLast,
   };
 }

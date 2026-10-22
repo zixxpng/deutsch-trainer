@@ -21,4 +21,4 @@ export {
   LearnerProfileSchema,
   PROFILE_KEY,
 } from "./profile.js";
-export { getAIClient, translateText } from "./ai.js";
+export { getAIClient, getHighVolumeClients, translateText } from "./ai.js";
