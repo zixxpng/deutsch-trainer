@@ -124,3 +124,17 @@ export {
   TranslateOutputSchema,
   type TranslateInput,
 } from "../prompts/translate/v1.js";
+
+// Roleplay Scripted & Offline tasks owned by WS-04
+export {
+  executeScriptedTurn,
+  getScriptedDialogue,
+  hasScriptedDialogue,
+  normalizeLearnerText,
+  runGuidedTurn,
+  type GuidedTurnResult,
+  type ScriptedDialogue,
+  type ScriptedIntent,
+  type ScriptedNode,
+  type ScriptedTurnResult,
+} from "./tasks/scripted-dialogue.js";
