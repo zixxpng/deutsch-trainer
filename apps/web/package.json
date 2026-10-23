@@ -18,6 +18,7 @@
     "@dt/ai": "workspace:*",
     "@dt/content": "workspace:*",
     "@dt/core": "workspace:*",
+    "@dt/daily": "workspace:*",
     "@dt/engine": "workspace:*",
     "@dt/grader": "workspace:*",
     "@dt/platform": "workspace:*",
