@@ -1,58 +1,79 @@
 import type { Article } from "@dt/core";
-import { LevelBadge, cx } from "@dt/ui";
+import { cx } from "@dt/ui";
 import { Link } from "@tanstack/react-router";
-import { CheckCircle2, Clock, ExternalLink } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 
 export interface ArticleCardProps {
   article: Article;
   isRead?: boolean;
+  variant?: "standard" | "compact";
 }
 
-export function ArticleCard({ article, isRead = false }: ArticleCardProps) {
+export function ArticleCard({ article, isRead = false, variant = "standard" }: ArticleCardProps) {
+  if (variant === "compact") {
+    return (
+      <Link
+        to="/lesen/$articleId"
+        params={{ articleId: article.id }}
+        className="group flex flex-col justify-between py-3.5 border-b border-line/50 hover:border-line transition-colors focus-visible:focus-ring outline-none"
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="space-y-1">
+            <span className="text-[11px] font-semibold tracking-wider uppercase text-ink-3">
+              Stufe {article.level} · {article.readingMinutes} Min.
+            </span>
+            <h4 className="font-serif text-base font-normal text-ink group-hover:text-brand transition-colors leading-snug line-clamp-2">
+              {article.title}
+            </h4>
+          </div>
+          <ArrowUpRight className="size-4 shrink-0 text-ink-3 group-hover:text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all mt-1" />
+        </div>
+      </Link>
+    );
+  }
+
   return (
     <Link
       to="/lesen/$articleId"
       params={{ articleId: article.id }}
       className={cx(
-        "group relative flex flex-col justify-between rounded-xl border border-line bg-surface p-5 transition-all duration-fast hover:border-line-strong hover:shadow-sm focus-visible:focus-ring",
-        isRead && "opacity-85",
+        "group relative flex flex-col justify-between border-b border-line/60 pb-7 pt-2 transition-colors focus-visible:focus-ring outline-none",
+        isRead && "opacity-80",
       )}
     >
-      <div className="space-y-3">
-        {/* Top Badges */}
-        <div className="flex items-center justify-between gap-2">
+      <div className="space-y-2.5">
+        {/* Subtle Kicker / Meta */}
+        <div className="flex items-center justify-between text-xs text-ink-3">
           <div className="flex items-center gap-2">
-            <LevelBadge level={article.level} />
-            <span className="flex items-center gap-1 text-xs text-ink-2">
-              <Clock className="size-3.5 text-ink-3" />
-              {article.readingMinutes} Min.
-            </span>
+            <span className="font-semibold uppercase tracking-wider text-ink-3 text-[11px]">Stufe {article.level}</span>
+            <span>·</span>
+            <span>{article.readingMinutes} Min. Lesezeit</span>
           </div>
 
           {isRead && (
-            <span className="flex items-center gap-1 rounded-full bg-ok-soft px-2 py-0.5 text-[11px] font-semibold text-ok">
-              <CheckCircle2 className="size-3" />
+            <span className="flex items-center gap-1 text-[11px] font-medium text-ok">
+              <Check className="size-3" />
               Gelesen
             </span>
           )}
         </div>
 
-        {/* Title */}
-        <h3 className="font-bold text-ink text-base group-hover:text-brand transition-colors line-clamp-2">
+        {/* Headline */}
+        <h3 className="font-serif text-xl sm:text-2xl font-normal text-ink leading-snug group-hover:text-brand transition-colors">
           {article.title}
         </h3>
 
         {/* Teaser */}
-        <p className="text-xs text-ink-2 leading-relaxed line-clamp-3">{article.teaser}</p>
+        <p className="font-serif text-sm text-ink-2 leading-relaxed line-clamp-3">{article.teaser}</p>
       </div>
 
       {/* Footer Info */}
-      <div className="mt-4 flex items-center justify-between border-t border-line/60 pt-3 text-[11px] text-ink-3">
-        <span className="flex items-center gap-1 truncate max-w-[70%]">{article.source.name}</span>
-        <div className="flex items-center gap-1 text-brand font-medium group-hover:translate-x-0.5 transition-transform">
+      <div className="mt-4 flex items-center justify-between text-xs text-ink-3">
+        <span>{article.source.name}</span>
+        <span className="inline-flex items-center gap-1 font-semibold text-brand text-xs group-hover:translate-x-0.5 transition-transform">
           Lesen
-          <ExternalLink className="size-3" />
-        </div>
+          <ArrowUpRight className="size-3.5" />
+        </span>
       </div>
     </Link>
   );

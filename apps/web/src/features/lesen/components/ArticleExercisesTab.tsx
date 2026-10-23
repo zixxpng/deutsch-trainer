@@ -1,6 +1,6 @@
 import type { Article } from "@dt/core";
-import { Button, LevelBadge, showToast } from "@dt/ui";
-import { Bookmark, CheckCircle2, FileQuestion, Sparkles, XCircle } from "lucide-react";
+import { Button, cx, showToast } from "@dt/ui";
+import { Bookmark, Check, CheckCircle2, Sparkles, XCircle } from "lucide-react";
 import { useState } from "react";
 
 export interface ArticleExercisesTabProps {
@@ -36,41 +36,58 @@ export function ArticleExercisesTab({ article }: ArticleExercisesTabProps) {
   };
 
   return (
-    <div className="space-y-8 max-w-prose mx-auto">
+    <div className="space-y-12">
       {/* Glossary Section */}
-      <section className="space-y-4 rounded-2xl border border-line bg-surface p-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Bookmark className="size-4 text-brand" />
-            <h3 className="font-bold text-ink text-base">Wichtiger Wortschatz zum Artikel</h3>
+      <section className="space-y-4">
+        <div className="border-b border-line pb-3 flex items-baseline justify-between">
+          <div className="space-y-0.5">
+            <h3 className="font-serif text-2xl font-normal text-ink">Glossar zum Text</h3>
+            <p className="font-serif text-xs sm:text-sm text-ink-2">
+              Schlüsselwörter mit grammatischem Geschlecht und Kontextbedeutung.
+            </p>
           </div>
-          <span className="text-xs text-ink-3">{article.glossary.length} Wörter</span>
+          <span className="text-xs font-mono text-ink-3">{article.glossary.length} Einträge</span>
         </div>
 
-        <div className="divide-y divide-line">
+        <div className="divide-y divide-line/50">
           {article.glossary.map((vocab) => {
             const isSaved = savedVocab.has(vocab.lemma);
+
+            let articleColor = "bg-surface-2 text-ink-2";
+            if (vocab.article === "der") articleColor = "bg-der text-der-ink";
+            else if (vocab.article === "die") articleColor = "bg-die text-die-ink";
+            else if (vocab.article === "das") articleColor = "bg-das text-das-ink";
+
             return (
-              <div key={vocab.lemma} className="flex items-center justify-between py-3 first:pt-1 last:pb-1">
-                <div className="space-y-0.5">
-                  <div className="flex items-center gap-2 font-medium text-ink text-sm">
+              <div
+                key={vocab.lemma}
+                className="flex flex-col sm:flex-row sm:items-center justify-between py-3.5 gap-2 group"
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
                     {vocab.article && (
-                      <span className="rounded-md bg-surface-2 px-1.5 py-0.5 text-xs font-semibold text-ink-2">
+                      <span className={cx("rounded px-2 py-0.5 text-xs font-semibold tracking-wide", articleColor)}>
                         {vocab.article}
                       </span>
                     )}
-                    <span>{vocab.lemma}</span>
+                    <span className="font-serif text-base font-medium text-ink">{vocab.lemma}</span>
                   </div>
-                  <p className="text-xs text-ink-3">{vocab.definition}</p>
+                  <p className="font-serif text-xs sm:text-sm text-ink-2 leading-relaxed">{vocab.definition}</p>
                 </div>
 
-                <Button
-                  variant="ghost"
-                  onPress={() => handleSaveToFlashcards(vocab.lemma)}
-                  className="text-xs shrink-0"
+                <button
+                  type="button"
+                  onClick={() => handleSaveToFlashcards(vocab.lemma)}
+                  className={cx(
+                    "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer self-start sm:self-auto shrink-0 border",
+                    isSaved
+                      ? "border-ok/30 bg-ok-soft text-ok font-semibold"
+                      : "border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink",
+                  )}
                 >
-                  {isSaved ? "✓ Gespeichert" : "+ Karteikarte"}
-                </Button>
+                  {isSaved ? <Check className="size-3" /> : <Bookmark className="size-3" />}
+                  <span>{isSaved ? "Gemerkt" : "+ Karteikarte"}</span>
+                </button>
               </div>
             );
           })}
@@ -79,12 +96,14 @@ export function ArticleExercisesTab({ article }: ArticleExercisesTabProps) {
 
       {/* Exercises Section */}
       <section className="space-y-6">
-        <div className="flex items-center gap-2">
-          <FileQuestion className="size-5 text-brand" />
-          <h3 className="font-bold text-ink text-lg">Verständnis- und Grammatikübungen</h3>
+        <div className="border-b border-line pb-3">
+          <h3 className="font-serif text-2xl font-normal text-ink">Verständnis- &amp; Grammatikübungen</h3>
+          <p className="font-serif text-xs sm:text-sm text-ink-2">
+            Wende das Gelernte direkt im Satzkontext des Artikels an.
+          </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-8">
           {article.exercises.map((ex, idx) => {
             const isDone = Boolean(submitted[ex.id]);
 
@@ -93,20 +112,20 @@ export function ArticleExercisesTab({ article }: ArticleExercisesTabProps) {
               const isCorrect = currentChoice === ex.answer;
 
               return (
-                <div key={ex.id} className="rounded-xl border border-line bg-surface p-5 space-y-3">
+                <div key={ex.id} className="rounded-xl border border-line/70 bg-surface p-6 space-y-4 shadow-xs">
                   <div className="flex items-center justify-between text-xs text-ink-3">
-                    <span>
+                    <span className="font-mono uppercase tracking-wider text-[11px]">
                       Übung {idx + 1} von {article.exercises.length}
                     </span>
-                    <LevelBadge level={ex.level} />
+                    <span className="font-semibold text-brand">Stufe {ex.level}</span>
                   </div>
 
-                  <p className="font-medium text-ink text-sm">{ex.prompt}</p>
+                  <p className="font-serif text-base sm:text-lg text-ink leading-snug">{ex.prompt}</p>
 
-                  <div className="grid grid-cols-3 gap-2 pt-1">
+                  <div className="grid grid-cols-3 gap-2.5 pt-1">
                     {ex.options.map((opt) => {
                       const selected = currentChoice === opt;
-                      let btnStyle = "border-line bg-surface text-ink hover:bg-surface-2";
+                      let btnStyle = "border-line bg-surface-2 text-ink hover:bg-surface-3";
                       if (isDone && opt === ex.answer) {
                         btnStyle = "border-ok bg-ok-soft text-ok font-semibold";
                       } else if (isDone && selected && !isCorrect) {
@@ -121,7 +140,7 @@ export function ArticleExercisesTab({ article }: ArticleExercisesTabProps) {
                           type="button"
                           onClick={() => handleSelectChoice(ex.id, opt)}
                           disabled={isDone}
-                          className={`rounded-lg border px-3 py-2 text-sm font-medium transition-colors cursor-pointer ${btnStyle}`}
+                          className={`rounded-lg border px-4 py-2.5 font-serif text-base font-medium transition-colors cursor-pointer ${btnStyle}`}
                         >
                           {opt}
                         </button>
@@ -130,16 +149,16 @@ export function ArticleExercisesTab({ article }: ArticleExercisesTabProps) {
                   </div>
 
                   {isDone && (
-                    <div className="flex items-center gap-2 pt-2 text-xs">
+                    <div className="flex items-center gap-2 pt-2 text-xs font-serif">
                       {isCorrect ? (
                         <span className="flex items-center gap-1.5 text-ok font-medium">
                           <CheckCircle2 className="size-4" />
-                          Richtig!
+                          Richtig! {ex.explanation}
                         </span>
                       ) : (
                         <span className="flex items-center gap-1.5 text-bad font-medium">
                           <XCircle className="size-4" />
-                          Nicht ganz. {ex.explanation}
+                          {ex.explanation}
                         </span>
                       )}
                     </div>
@@ -154,17 +173,19 @@ export function ArticleExercisesTab({ article }: ArticleExercisesTabProps) {
               const isCorrect = correctAnswers.some((a) => a.toLowerCase() === input.trim().toLowerCase());
 
               return (
-                <div key={ex.id} className="rounded-xl border border-line bg-surface p-5 space-y-3">
+                <div key={ex.id} className="rounded-xl border border-line/70 bg-surface p-6 space-y-4 shadow-xs">
                   <div className="flex items-center justify-between text-xs text-ink-3">
-                    <span>
+                    <span className="font-mono uppercase tracking-wider text-[11px]">
                       Übung {idx + 1} von {article.exercises.length}
                     </span>
-                    <LevelBadge level={ex.level} />
+                    <span className="font-semibold text-brand">Stufe {ex.level}</span>
                   </div>
 
-                  <p className="font-medium text-ink text-sm">{ex.prompt}</p>
+                  <p className="font-serif text-base sm:text-lg text-ink leading-snug">{ex.prompt}</p>
 
-                  <div className="rounded-lg bg-surface-2 p-3 font-serif text-ink text-base">{ex.sentence}</div>
+                  <div className="rounded-lg bg-surface-2 p-4 font-serif text-ink text-base sm:text-lg leading-relaxed">
+                    {ex.sentence}
+                  </div>
 
                   <div className="flex items-center gap-2 pt-1">
                     <input
@@ -174,9 +195,9 @@ export function ArticleExercisesTab({ article }: ArticleExercisesTabProps) {
                       onKeyDown={(e) => {
                         if (e.key === "Enter" && input.trim()) handleCheckGap(ex.id);
                       }}
-                      placeholder="Wort eingeben..."
+                      placeholder="Passendes Wort eingeben..."
                       disabled={isDone}
-                      className="flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-brand"
+                      className="flex-1 rounded-lg border border-line bg-surface px-3.5 py-2.5 font-serif text-base text-ink outline-none focus:border-brand"
                     />
                     <Button
                       variant="primary"
@@ -188,7 +209,7 @@ export function ArticleExercisesTab({ article }: ArticleExercisesTabProps) {
                   </div>
 
                   {isDone && (
-                    <div className="flex items-center gap-2 pt-1 text-xs">
+                    <div className="flex items-center gap-2 pt-1 text-xs font-serif">
                       {isCorrect ? (
                         <span className="flex items-center gap-1.5 text-ok font-medium">
                           <CheckCircle2 className="size-4" />
@@ -225,17 +246,17 @@ export function ArticleExercisesTab({ article }: ArticleExercisesTabProps) {
               };
 
               return (
-                <div key={ex.id} className="rounded-xl border border-line bg-surface p-5 space-y-3">
+                <div key={ex.id} className="rounded-xl border border-line/70 bg-surface p-6 space-y-4 shadow-xs">
                   <div className="flex items-center justify-between text-xs text-ink-3">
-                    <span>
+                    <span className="font-mono uppercase tracking-wider text-[11px]">
                       Übung {idx + 1} von {article.exercises.length}
                     </span>
-                    <LevelBadge level={ex.level} />
+                    <span className="font-semibold text-brand">Stufe {ex.level}</span>
                   </div>
 
-                  <p className="font-medium text-ink text-sm">{ex.prompt}</p>
+                  <p className="font-serif text-base sm:text-lg text-ink leading-snug">{ex.prompt}</p>
 
-                  <div className="flex flex-wrap gap-2 py-2">
+                  <div className="flex flex-wrap gap-2.5 py-2">
                     {currentTokens.map((tile, tIdx) => (
                       <button
                         // biome-ignore lint/suspicious/noArrayIndexKey: tile position in rearranged sequence is its identity
@@ -246,7 +267,7 @@ export function ArticleExercisesTab({ article }: ArticleExercisesTabProps) {
                           else if (tIdx > 0) handleSwap(tIdx, tIdx - 1);
                         }}
                         disabled={isDone}
-                        className="rounded-lg border border-line bg-surface-2 px-3 py-1.5 font-serif text-sm font-medium text-ink transition-colors hover:border-brand cursor-pointer"
+                        className="rounded-lg border border-line bg-surface-2 px-3.5 py-2 font-serif text-base font-normal text-ink transition-colors hover:border-brand cursor-pointer"
                         title="Klicken zum Verschieben"
                       >
                         {tile}
@@ -265,7 +286,7 @@ export function ArticleExercisesTab({ article }: ArticleExercisesTabProps) {
                   </div>
 
                   {isDone && (
-                    <div className="flex items-center gap-2 pt-1 text-xs">
+                    <div className="flex items-center gap-2 pt-1 text-xs font-serif">
                       {isCorrect ? (
                         <span className="flex items-center gap-1.5 text-ok font-medium">
                           <CheckCircle2 className="size-4" />
@@ -290,18 +311,18 @@ export function ArticleExercisesTab({ article }: ArticleExercisesTabProps) {
 
       {/* Writing Prompt / Reflection */}
       {article.writingPrompt && (
-        <section className="rounded-2xl border border-line bg-surface p-6 space-y-3">
+        <section className="rounded-xl border border-line/70 bg-surface p-6 space-y-4">
           <div className="flex items-center gap-2">
             <Sparkles className="size-4 text-brand" />
-            <h3 className="font-bold text-ink text-base">Schreibimpuls zum Artikel</h3>
+            <h3 className="font-serif text-xl font-normal text-ink">Schreibimpuls zum Text</h3>
           </div>
 
-          <p className="text-sm text-ink-2 leading-relaxed">{article.writingPrompt}</p>
+          <p className="font-serif text-sm text-ink-2 leading-relaxed">{article.writingPrompt}</p>
 
           <textarea
             rows={4}
             placeholder="Deine Gedanken hier auf Deutsch aufschreiben..."
-            className="w-full rounded-xl border border-line bg-surface-2 p-3 text-sm text-ink outline-none focus:border-brand focus:bg-surface transition-colors"
+            className="w-full rounded-xl border border-line bg-surface-2 p-3.5 font-serif text-base text-ink outline-none focus:border-brand focus:bg-surface transition-colors"
           />
 
           <div className="flex justify-end">
