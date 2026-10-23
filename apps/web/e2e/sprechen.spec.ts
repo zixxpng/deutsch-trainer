@@ -88,14 +88,25 @@ test("without AI: a scripted dialogue answers, ticks goals and ends in an honest
   const log = page.getByRole("log", { name: "Gespräch mit Frau Becker" });
   await expect(log).toContainText("Was darf es denn für Sie sein?");
 
-  await page.getByRole("button", { name: "Tipp" }).click();
-  await expect(page.getByRole("group", { name: "Du könntest sagen" })).toBeVisible();
-
   const input = page.getByRole("textbox", { name: "Deine Antwort an Frau Becker" });
+  if (test.info().project.name === "phone") {
+    await page.getByRole("button", { name: "Tipp" }).click();
+    await expect(page.getByRole("group", { name: "Du könntest sagen" })).toBeVisible();
+  } else {
+    // From 1024 px the goals and phrases sit next to the conversation; a phrase goes into the answer field.
+    const aside = page.getByRole("complementary", { name: "Hilfen zum Gespräch" });
+    await expect(aside.getByRole("heading", { name: "Deine Gesprächsziele" })).toBeVisible();
+    const phrase = aside.getByRole("region", { name: "Nützliche Sätze" }).getByRole("button").first();
+    const text = (await phrase.textContent())?.trim() ?? "";
+    await phrase.click();
+    await expect(input).toHaveValue(text);
+    await expect(page.getByRole("button", { name: "Tipp" })).toBeHidden();
+  }
+
   await input.fill("Guten Morgen, ich möchte bitte zwei Brötchen.");
   await input.press("Enter");
   await expect(log).toContainText("Guten Morgen, ich möchte bitte zwei Brötchen.");
-  await expect(page.getByText("1 von 3", { exact: true })).toBeVisible();
+  await expect(page.getByText("1 von 3", { exact: true }).first()).toBeVisible();
   await expect(input).toHaveValue("");
 
   // Shift+Enter makes a new line instead of sending.
@@ -110,7 +121,7 @@ test("without AI: a scripted dialogue answers, ticks goals and ends in an honest
 
   await page.getByRole("button", { name: "Nochmal üben" }).click();
   await expect(log).toContainText("Was darf es denn für Sie sein?");
-  await expect(page.getByText("0 von 3", { exact: true })).toBeVisible();
+  await expect(page.getByText("0 von 3", { exact: true }).first()).toBeVisible();
 });
 
 test("with AI: the light model answers in one request per message and the progress line ticks goals", async ({
@@ -167,7 +178,7 @@ test("with AI: the light model answers in one request per message and the progre
   await input.press("Enter");
   await expect(log).toContainText("Gern! Normale oder Vollkornbrötchen?");
   await expect(log).not.toContainText("[[ziele");
-  await expect(page.getByText("1 von 3", { exact: true })).toBeVisible();
+  await expect(page.getByText("1 von 3", { exact: true }).first()).toBeVisible();
   expect(calls).toEqual(["/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent"]);
   await expectNoSeriousA11yViolations(page);
 
@@ -177,6 +188,58 @@ test("with AI: the light model answers in one request per message and the progre
   expect(calls).toHaveLength(2);
   await page.getByRole("button", { name: "Als Karteikarte merken" }).click();
   await expect(page.getByRole("button", { name: "Gemerkt" })).toBeDisabled();
+});
+
+test("with AI and corrections after each message: the coach note sits right under the message", async ({ page }) => {
+  await setUpGemini(page);
+  await page.route(
+    /generativelanguage\.googleapis\.com\/v1beta\/models\/[^/?]+:(streamGenerateContent|generateContent)/,
+    (route) => {
+      if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
+      if (route.request().url().includes("streamGenerateContent")) {
+        return sse(route, "Gern! Normale oder Vollkornbrötchen? \n[[ziele: g1 | phase: bestellung]]");
+      }
+      return json(route, 200, {
+        candidates: [
+          {
+            content: {
+              parts: [
+                {
+                  text: JSON.stringify({
+                    corrections: [
+                      {
+                        start: 0,
+                        end: 9,
+                        text: "Ich möcht",
+                        suggestion: "Ich möchte",
+                        severity: "major",
+                        tag: "VERB.KONJUGATION",
+                        message: "Mit „ich“ heißt es „möchte“.",
+                      },
+                    ],
+                    goalsDone: ["g1"],
+                    hints: [],
+                  }),
+                },
+              ],
+            },
+          },
+        ],
+      });
+    },
+  );
+  await openScenario(page, "Bäcker", /Beim Bäcker/);
+  await page.getByRole("radio", { name: "Nach jeder Nachricht" }).click();
+  await page.getByRole("button", { name: "Gespräch starten" }).click();
+
+  const log = page.getByRole("log", { name: "Gespräch mit Frau Becker" });
+  const input = page.getByRole("textbox", { name: "Deine Antwort an Frau Becker" });
+  await input.fill("Ich möcht zwei Brötchen, bitte.");
+  await input.press("Enter");
+  await expect(log.getByText("Mit „ich“ heißt es „möchte“.")).toBeVisible();
+  await expect(log.getByText("Ich möchte", { exact: true })).toBeVisible();
+  await expectNoSeriousA11yViolations(page);
+  await expectNoHorizontalScroll(page);
 });
 
 test("with AI: a rate limit keeps the message and offers to retry or continue without AI", async ({ page }) => {

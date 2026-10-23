@@ -20,8 +20,10 @@ import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Bot, MessageCircle, WifiOff } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { getAIClient } from "../../platform/index.js";
+import { useChunk } from "../ueben/data/useChunk.js";
+import { PartnerAvatar, RegisterTag } from "./components/Persona.js";
 import { type AIInfo, ScenarioStartDialog, type StartOptions } from "./components/ScenarioStartDialog.js";
-import { DAILY_TOPIC, FREE_PREFIX, dailyQuestionFor, freeTalkScenario } from "./data/extras.js";
+import { DAILY_TOPIC, FREE_PREFIX, briefingPhrases, dailyQuestionFor, freeTalkScenario } from "./data/extras.js";
 import { type ScenariosData, useScenarios } from "./data/useScenarios.js";
 import { FREE_TOPICS, t } from "./strings.js";
 
@@ -108,6 +110,12 @@ function Hub({ data }: { data: ScenariosData }) {
   const [query, setQuery] = useState("");
   const [freeLevel, setFreeLevel] = useState<Level>("B1");
   const [selected, setSelected] = useState<Scenario | null>(null);
+  // The phrases for the briefing load with the first opened scenario, not with the hub.
+  const [wantsPhrases, setWantsPhrases] = useState(false);
+  const redemittel = useChunk(wantsPhrases ? "redemittel" : null);
+  useEffect(() => {
+    if (selected) setWantsPhrases(true);
+  }, [selected]);
   const daily = dailyQuestionFor(data.dailyQuestions);
 
   const list = useMemo(() => {
@@ -217,7 +225,7 @@ function Hub({ data }: { data: ScenariosData }) {
                 }
               />
             ) : (
-              <ul className="grid grid-cols-1 gap-x-4 rounded-lg bg-surface p-2 lg:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                 {list.map((s) => (
                   <ScenarioRow key={s.id} scenario={s} scripted={hasScript(s.id)} onOpen={() => setSelected(s)} />
                 ))}
@@ -231,6 +239,7 @@ function Hub({ data }: { data: ScenariosData }) {
         scenario={selected}
         ai={ai}
         hasScript={selected ? hasScript(selected.id) : false}
+        phrases={selected ? briefingPhrases(selected, redemittel.status === "ready" ? redemittel.data : null) : []}
         onClose={() => setSelected(null)}
         onStart={start}
       />
@@ -241,24 +250,32 @@ function Hub({ data }: { data: ScenariosData }) {
 function ScenarioRow({ scenario, scripted, onOpen }: { scenario: Scenario; scripted: boolean; onOpen: () => void }) {
   const p = scenario.persona;
   return (
-    <li className="min-w-0">
+    <li className="flex min-w-0">
       <button
         type="button"
         onClick={onOpen}
         className={cx(
-          "flex min-h-16 w-full items-center gap-4 rounded-md px-3 py-3 text-left transition-colors duration-fast",
+          "flex min-h-touch w-full items-start gap-4 rounded-lg bg-surface p-4 text-left transition-colors duration-fast",
           "hover:bg-surface-2 active:bg-surface-3 focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2",
         )}
       >
-        <LevelBadge level={scenario.level} className="shrink-0" />
-        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <PartnerAvatar persona={p} />
+        <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span className="font-semibold leading-snug">{scenario.title}</span>
-          <span className="line-clamp-2 text-ink-2 text-sm">
-            {p ? `${p.name}, ${p.role}` : scenario.learnerRole} · {t.goalsCount(scenario.goals.length)}
-            {scripted && ` · ${t.scriptedTag}`}
+          <span className="line-clamp-2 text-ink-2 text-sm">{p ? `${p.name}, ${p.role}` : scenario.learnerRole}</span>
+          <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-2 text-sm">
+            <LevelBadge level={scenario.level} />
+            {p && <RegisterTag register={p.register} />}
+            <span>{t.goalsCount(scenario.goals.length)}</span>
+            {scripted && (
+              <span className="flex items-center gap-1">
+                <WifiOff aria-hidden="true" className="size-4 text-sprechen" />
+                {t.scriptedTag}
+              </span>
+            )}
           </span>
         </span>
-        <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-ink-3" />
+        <ArrowRight aria-hidden="true" className="mt-3 size-5 shrink-0 text-ink-3" />
       </button>
     </li>
   );

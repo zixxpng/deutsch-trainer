@@ -85,3 +85,33 @@ export function offlineHints(
   }
   return out;
 }
+
+/**
+ * The phrases a learner can prepare before a role-play: the scenario's example line, then every Redemittel of its
+ * categories, without duplicates, at most `max`.
+ */
+export function briefingPhrases(
+  scenario: Pick<Scenario, "redemittel" | "example">,
+  redemittel: RedemittelData | null,
+  max = 6,
+): string[] {
+  const out: string[] = [];
+  if (scenario.example) out.push(scenario.example);
+  for (const item of redemittel?.items ?? []) {
+    if (out.length >= max) break;
+    if (!scenario.redemittel.includes(item.categoryId)) continue;
+    const line = resolveGaps(item.text);
+    if (!out.includes(line)) out.push(line);
+  }
+  return out;
+}
+
+const TITLES = new Set(["frau", "herr", "dr.", "prof."]);
+
+/** One or two letters for a partner's avatar: "Frau Becker" → "B", "Lukas" → "L", "Anna Roth" → "AR". */
+export function initialsOf(name: string): string {
+  const words = name.split(/\s+/).filter(Boolean);
+  const titled = words.length > 1 && TITLES.has(words[0]?.toLowerCase() ?? "");
+  const parts = titled ? words.slice(-1) : words.slice(0, 2);
+  return parts.map((w) => w.charAt(0).toUpperCase()).join("");
+}

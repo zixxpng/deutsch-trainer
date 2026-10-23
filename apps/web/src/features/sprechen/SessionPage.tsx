@@ -1,5 +1,6 @@
 // A role-play: chat with the partner (AI, scripted or guided), goals in the header, help at the composer, and the
-// report at the end. "Nochmal üben" remounts the run, so every attempt starts clean.
+// report at the end. From 1024 px the goals and phrases sit in a side panel next to the conversation; on smaller
+// screens they open in a sheet. "Nochmal üben" remounts the run, so every attempt starts clean.
 
 import { type Difficulty, getRecommendedCoachingMode, presetOf } from "@dt/ai";
 import type { GradeError, LearningEvent, Level, Scenario } from "@dt/core";
@@ -19,14 +20,28 @@ import {
   showToast,
 } from "@dt/ui";
 import { useParams, useSearch } from "@tanstack/react-router";
-import { ArrowUp, Bot, Check, Lightbulb, ListChecks, Square, Volume2, VolumeX, WifiOff } from "lucide-react";
+import {
+  ArrowUp,
+  Bot,
+  Check,
+  Lightbulb,
+  ListChecks,
+  Mic,
+  MicOff,
+  Square,
+  Volume2,
+  VolumeX,
+  WifiOff,
+} from "lucide-react";
 import { type KeyboardEvent, type RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getHighVolumeClients, usePlatformReady } from "../../platform/index.js";
 import { useChunk } from "../ueben/data/useChunk.js";
 import { GoalList } from "./components/GoalList.js";
+import { PartnerAvatar } from "./components/Persona.js";
 import { type ReportState, RoleplayReport } from "./components/RoleplayReport.js";
 import { offlineHints } from "./data/extras.js";
 import { useScenario } from "./data/useScenarios.js";
+import { type Dictation, useDictation } from "./session/useDictation.js";
 import { type CoachingMode, type Msg, type RoleplayAI, useRoleplay } from "./session/useRoleplay.js";
 import { t } from "./strings.js";
 
@@ -152,7 +167,6 @@ function RoleplaySession({
   const redemittel = useChunk("redemittel");
   const [input, setInput] = useState("");
   const [showTips, setShowTips] = useState(false);
-  const [showUmlauts, setShowUmlauts] = useState(false);
   const [showGoals, setShowGoals] = useState(false);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [report, setReport] = useState<ReportState | null>(null);
@@ -168,7 +182,7 @@ function RoleplaySession({
 
   // Keep the newest message in view, above the sticky composer: a new message, streamed text, the typing dots, a
   // notice, or help opening under it.
-  const scrollKey = `${rp.messages.length}:${rp.messages.at(-1)?.text.length ?? 0}:${rp.busy}:${rp.notice?.text ?? ""}:${showTips}:${showUmlauts}`;
+  const scrollKey = `${rp.messages.length}:${rp.messages.at(-1)?.text.length ?? 0}:${rp.busy}:${rp.notice?.text ?? ""}:${showTips}`;
   useEffect(() => {
     void scrollKey;
     const end = endRef.current;
@@ -217,7 +231,28 @@ function RoleplaySession({
     [speakingId, difficulty, scenario.level],
   );
 
+  const dictation = useDictation(
+    (value) => {
+      setInput(value.slice(0, MAX_CHARS));
+      const el = textareaRef.current;
+      if (el) requestAnimationFrame(() => grow(el));
+    },
+    () => showToast({ title: t.micFailed, tone: "neutral" }),
+  );
+
+  /** Puts a suggested phrase into the answer field, ready to adapt and send. */
+  const takePhrase = (phrase: string) => {
+    setInput(phrase);
+    setShowTips(false);
+    const el = textareaRef.current;
+    if (el) {
+      el.focus();
+      requestAnimationFrame(() => grow(el));
+    }
+  };
+
   const submit = () => {
+    dictation.stop();
     const text = input.trim();
     if (!text || rp.busy) return;
     setInput("");
@@ -333,7 +368,12 @@ function RoleplaySession({
         }}
         actions={
           <>
-            <IconButton label={t.goalsButton} icon={<ListChecks />} onPress={() => setShowGoals(true)} />
+            <IconButton
+              label={t.goalsButton}
+              icon={<ListChecks />}
+              onPress={() => setShowGoals(true)}
+              className="lg:hidden"
+            />
             <Button
               variant="secondary"
               onPress={() => void finish()}
@@ -354,16 +394,36 @@ function RoleplaySession({
             hints={hints}
             showTips={showTips}
             setShowTips={setShowTips}
-            showUmlauts={showUmlauts}
-            setShowUmlauts={setShowUmlauts}
+            onPick={takePhrase}
+            dictation={dictation}
             onKeyDown={onKeyDown}
             grow={grow}
             onSubmit={submit}
             onStop={rp.stop}
           />
         }
+        asideLabel={t.asideLabel}
+        aside={
+          <SessionAside
+            scenario={scenario}
+            goalsDone={rp.goalsDone}
+            done={done}
+            total={total}
+            hints={hints}
+            onPick={takePhrase}
+          />
+        }
       >
         <section aria-label={t.situation} className="flex flex-col gap-2 rounded-lg bg-surface p-4">
+          {scenario.persona && (
+            <div className="flex items-center gap-3">
+              <PartnerAvatar persona={scenario.persona} />
+              <span className="flex min-w-0 flex-col">
+                <span className="font-semibold leading-snug">{scenario.persona.name}</span>
+                <span className="text-ink-2 text-sm">{scenario.persona.role}</span>
+              </span>
+            </div>
+          )}
           <div className="flex flex-wrap items-center gap-2 text-ink-2 text-sm">
             <LevelBadge level={scenario.level} />
             <span className="flex items-center gap-1.5">
@@ -465,7 +525,6 @@ function MessageItem({
   simplifying: boolean;
   onSimplify: () => void;
 }) {
-  const [open, setOpen] = useState(false);
   if (msg.from === "coach") {
     return (
       <ChatBubble from="coach" name={t.coachName}>
@@ -474,47 +533,13 @@ function MessageItem({
     );
   }
   if (msg.from === "learner") {
-    const n = msg.corrections?.length ?? 0;
     return (
-      <ChatBubble from="learner">
-        <span className="whitespace-pre-line">{msg.text}</span>
-        {msg.corrections && (
-          <span className="mt-2 flex flex-col gap-2 border-ink/10 border-t pt-2 font-sans text-base">
-            {n === 0 ? (
-              <span className="flex items-center gap-1.5 text-sm">
-                <Check aria-hidden="true" className="size-4 text-ok" />
-                {t.noCorrections}
-              </span>
-            ) : (
-              <Button
-                variant="ghost"
-                aria-expanded={open}
-                onPress={() => setOpen((v) => !v)}
-                className="-mx-2 justify-start self-start px-2 text-sm"
-              >
-                {open ? t.hide : t.corrections(n)}
-              </Button>
-            )}
-            {open &&
-              msg.corrections.map((c) => (
-                <span key={`${c.start}-${c.text}`} className="flex flex-col gap-0.5 text-sm">
-                  <span>
-                    <span className="text-bad line-through">{c.text}</span>
-                    <span aria-hidden="true"> → </span>
-                    <span className="sr-only"> richtig: </span>
-                    <strong className="text-ok">{c.suggestion}</strong>
-                  </span>
-                  <span className="text-ink-2">{c.message}</span>
-                </span>
-              ))}
-            {msg.natural && (
-              <span className="text-sm">
-                <span className="font-semibold">{t.natural}:</span> <span lang="de">„{msg.natural}“</span>
-              </span>
-            )}
-          </span>
-        )}
-      </ChatBubble>
+      <>
+        <ChatBubble from="learner">
+          <span className="whitespace-pre-line">{msg.text}</span>
+        </ChatBubble>
+        {msg.corrections && <CoachNote msg={msg} />}
+      </>
     );
   }
   return (
@@ -542,6 +567,114 @@ function MessageItem({
   );
 }
 
+/**
+ * The coach's feedback on one learner message, right under it: each correction written out (wrong text struck through,
+ * the right form, why), and a more natural way to say it. Only AI coaching after each message produces it.
+ */
+function CoachNote({ msg }: { msg: Msg }) {
+  const corrections = msg.corrections ?? [];
+  return (
+    <li className="flex max-w-[86%] flex-col gap-2 self-end rounded-lg bg-surface px-4 py-3 text-sm">
+      <span className="sr-only">{t.coachNote}:</span>
+      {corrections.length === 0 ? (
+        <span className="flex items-center gap-1.5">
+          <Check aria-hidden="true" className="size-4 shrink-0 text-ok" />
+          {t.noCorrections}
+        </span>
+      ) : (
+        <ul className="flex flex-col gap-2">
+          {corrections.map((c) => (
+            <li key={`${c.start}-${c.text}`} className="flex flex-col gap-0.5">
+              <span lang="de" className="font-serif text-base">
+                <span className="text-bad line-through">{c.text}</span>
+                <span aria-hidden="true"> → </span>
+                <span className="sr-only"> richtig: </span>
+                <strong className="text-ok">{c.suggestion}</strong>
+              </span>
+              <span className="text-ink-2">{c.message}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {msg.natural && (
+        <span>
+          <span className="font-semibold">{t.natural}:</span>{" "}
+          <span lang="de" className="font-serif text-base">
+            „{msg.natural}“
+          </span>
+        </span>
+      )}
+    </li>
+  );
+}
+
+/** The side panel from 1024 px: goals as a live checklist and phrases to take into the answer. */
+function SessionAside({
+  scenario,
+  goalsDone,
+  done,
+  total,
+  hints,
+  onPick,
+}: {
+  scenario: Scenario;
+  goalsDone: readonly string[];
+  done: number;
+  total: number;
+  hints: readonly string[];
+  onPick: (phrase: string) => void;
+}) {
+  const vocab = scenario.targetVocab ?? [];
+  return (
+    <>
+      <section aria-labelledby="aside-goals" className="flex flex-col gap-2 rounded-lg bg-surface p-4">
+        <h2 id="aside-goals" className="flex items-baseline justify-between gap-2 font-semibold">
+          {t.asideGoals}
+          <span className="font-normal text-ink-2 text-sm">
+            <span aria-hidden="true">{t.goalsProgress(done, total)}</span>
+            <span className="sr-only">{t.goalsProgressSr(done, total)}</span>
+          </span>
+        </h2>
+        <GoalList scenario={scenario} goalsDone={goalsDone} />
+      </section>
+      {hints.length > 0 && (
+        <section aria-labelledby="aside-phrases" className="flex flex-col gap-1.5 rounded-lg bg-surface p-4">
+          <h2 id="aside-phrases" className="font-semibold">
+            {t.asidePhrases}
+          </h2>
+          <p className="text-ink-2 text-sm">{t.asidePhrasesHint}</p>
+          {hints.map((h) => (
+            <Button
+              key={h}
+              variant="ghost"
+              onPress={() => onPick(h)}
+              className="-mx-2 h-auto min-h-touch justify-start whitespace-normal px-2 py-2 text-left font-normal font-serif"
+            >
+              <span lang="de" className="font-normal">
+                {h}
+              </span>
+            </Button>
+          ))}
+        </section>
+      )}
+      {vocab.length > 0 && (
+        <section aria-labelledby="aside-vocab" className="flex flex-col gap-2 rounded-lg bg-surface p-4">
+          <h2 id="aside-vocab" className="font-semibold">
+            {t.vocabTitle}
+          </h2>
+          <ul className="flex flex-wrap gap-1.5">
+            {vocab.map((w) => (
+              <li key={w} lang="de" className="rounded-xs bg-surface-2 px-2 py-1 text-sm">
+                {w}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  );
+}
+
 function Composer({
   input,
   setInput,
@@ -552,8 +685,8 @@ function Composer({
   hints,
   showTips,
   setShowTips,
-  showUmlauts,
-  setShowUmlauts,
+  onPick,
+  dictation,
   onKeyDown,
   grow,
   onSubmit,
@@ -568,26 +701,22 @@ function Composer({
   hints: readonly string[];
   showTips: boolean;
   setShowTips: (v: boolean) => void;
-  showUmlauts: boolean;
-  setShowUmlauts: (v: boolean) => void;
+  onPick: (hint: string) => void;
+  dictation: Dictation;
   onKeyDown: (e: KeyboardEvent<HTMLTextAreaElement>) => void;
   grow: (el: HTMLTextAreaElement) => void;
   onSubmit: () => void;
   onStop: () => void;
 }) {
-  const pick = (hint: string) => {
-    setInput(hint);
-    setShowTips(false);
-    const el = textareaRef.current;
-    if (el) {
-      el.focus();
-      requestAnimationFrame(() => grow(el));
-    }
-  };
+  const listening = dictation.state === "listening";
   return (
     <div className="flex min-w-0 flex-col gap-2">
       {showTips && (
-        <fieldset aria-labelledby="rp-tips" className="flex min-w-0 flex-col gap-1.5 rounded-lg bg-surface p-2">
+        // On wide screens the phrases are in the side panel; this list serves phones and tablets.
+        <fieldset
+          aria-labelledby="rp-tips"
+          className="flex min-w-0 flex-col gap-1.5 rounded-lg bg-surface p-2 lg:hidden"
+        >
           <span id="rp-tips" className="px-2 pt-1 font-semibold text-ink-2 text-sm">
             {t.tipTitle}
           </span>
@@ -596,15 +725,22 @@ function Composer({
             <Button
               key={h}
               variant="ghost"
-              onPress={() => pick(h)}
+              onPress={() => onPick(h)}
               className="h-auto min-h-touch justify-start whitespace-normal px-2 py-2 text-left font-normal font-serif"
             >
-              <span lang="de">{h}</span>
+              <span lang="de" className="font-normal">
+                {h}
+              </span>
             </Button>
           ))}
         </fieldset>
       )}
-      {showUmlauts && <UmlautBar targetRef={textareaRef} />}
+      {(listening || dictation.state === "installing") && (
+        <output className="flex items-center gap-2 text-ink-2 text-sm">
+          <Mic aria-hidden="true" className="size-4 shrink-0 text-sprechen" />
+          {listening ? t.micListening : t.micInstalling}
+        </output>
+      )}
       <div className="flex items-end gap-2">
         <textarea
           ref={textareaRef}
@@ -625,6 +761,16 @@ function Composer({
             "hover:border-ink-2 focus:border-focus focus:ring-1 focus:ring-focus",
           )}
         />
+        {dictation.state !== "unsupported" && !streaming && (
+          <IconButton
+            label={listening ? t.micStop : t.micStart}
+            icon={listening ? <MicOff /> : <Mic />}
+            variant={listening ? "primary" : "secondary"}
+            aria-pressed={listening}
+            onPress={() => (listening ? dictation.stop() : dictation.start(input))}
+            isDisabled={busy || dictation.state === "installing"}
+          />
+        )}
         {streaming ? (
           <IconButton label={t.stop} icon={<Square />} variant="secondary" onPress={onStop} />
         ) : (
@@ -637,25 +783,17 @@ function Composer({
           />
         )}
       </div>
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
         <Button
           variant={showTips ? "secondary" : "ghost"}
           aria-pressed={showTips}
           onPress={() => setShowTips(!showTips)}
-          className="px-3 text-sm"
+          className="px-3 text-sm lg:hidden"
         >
           <Lightbulb aria-hidden="true" className="text-sprechen" />
           {t.tip}
         </Button>
-        <Button
-          variant={showUmlauts ? "secondary" : "ghost"}
-          aria-pressed={showUmlauts}
-          onPress={() => setShowUmlauts(!showUmlauts)}
-          className="px-3 font-serif text-base"
-        >
-          <span aria-hidden="true">äöü</span>
-          <span className="sr-only">{t.umlauts}</span>
-        </Button>
+        <UmlautBar targetRef={textareaRef} />
         {input.length > MAX_CHARS - 100 && (
           <span className="ml-auto text-ink-2 text-sm tabular-nums">{t.chars(input.length, MAX_CHARS)}</span>
         )}

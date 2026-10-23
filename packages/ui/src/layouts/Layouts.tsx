@@ -196,6 +196,13 @@ export interface SessionLayoutProps {
   actions?: ReactNode;
   /** The main actions, stuck to the bottom edge ("Prüfen", "Weiter"). */
   footer?: ReactNode;
+  /**
+   * A side panel from 1024 px (a role-play's goals and phrases). The screen widens to fit it; below 1024 px it is not
+   * shown, so the session offers the same help another way (a Sheet behind a header button).
+   */
+  aside?: ReactNode;
+  /** Accessible name of the side panel. */
+  asideLabel?: string;
   children: ReactNode;
   /** Hide the app's tab bar, header and rail while mounted (default). The gallery turns it off. */
   hideAppChrome?: boolean;
@@ -215,6 +222,8 @@ export function SessionLayout({
   exitLabel = uiStrings.exitSession,
   actions,
   footer,
+  aside,
+  asideLabel,
   children,
   hideAppChrome = true,
   level = 1,
@@ -224,13 +233,21 @@ export function SessionLayout({
   useEffect(() => (hideAppChrome ? chrome.enterSession() : undefined), [chrome, hideAppChrome]);
   const H = headingTag(level);
   const exit = onExit ?? (() => chrome.goBack(exitHref));
+  // With a side panel the screen takes the wide measure and splits into the main column and the panel from 1024 px.
+  const width = aside ? "max-w-wide" : "max-w-page";
+  const columns = aside ? "lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-x-10" : "";
 
   return (
     <div data-session-layout="" className={cx("flex flex-col", hideAppChrome && "min-h-dvh", className)}>
       <header
         className={cx("z-30 bg-bg/40 backdrop-blur-lg", hideAppChrome && "sticky top-0 pt-[env(safe-area-inset-top)]")}
       >
-        <div className="mx-auto flex max-w-page items-center gap-2 py-2 pr-[max(var(--spacing-gutter),env(safe-area-inset-right))] pl-[max(0.5rem,env(safe-area-inset-left))]">
+        <div
+          className={cx(
+            "mx-auto flex items-center gap-2 py-2 pr-[max(var(--spacing-gutter),env(safe-area-inset-right))] pl-[max(0.5rem,env(safe-area-inset-left))]",
+            width,
+          )}
+        >
           <IconButton label={exitLabel} icon={<X />} onPress={exit} tooltip={false} />
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <H className="truncate font-semibold text-base leading-snug">{title}</H>
@@ -253,7 +270,7 @@ export function SessionLayout({
         </div>
         {progress?.steps && (
           // The round as one segment per step, on its own row so every step is wide enough to read at 360 px.
-          <div className="mx-auto flex max-w-page items-center gap-3 px-gutter pb-2.5">
+          <div className={cx("mx-auto flex items-center gap-3 px-gutter pb-2.5", width)}>
             <StepProgress
               aria-label={uiStrings.sessionProgress}
               total={progress.max}
@@ -270,7 +287,19 @@ export function SessionLayout({
           </div>
         )}
       </header>
-      <div className="mx-auto flex w-full max-w-page flex-1 flex-col gap-4 px-gutter py-6">{children}</div>
+      {aside ? (
+        <div className={cx("mx-auto w-full flex-1 px-gutter py-6", width, columns)}>
+          <div className="flex min-w-0 flex-col gap-4">{children}</div>
+          <aside
+            aria-label={asideLabel}
+            className="hidden lg:sticky lg:top-20 lg:flex lg:max-h-[calc(100dvh-15rem)] lg:flex-col lg:gap-4 lg:self-start lg:overflow-y-auto"
+          >
+            {aside}
+          </aside>
+        </div>
+      ) : (
+        <div className="mx-auto flex w-full max-w-page flex-1 flex-col gap-4 px-gutter py-6">{children}</div>
+      )}
       {footer && (
         <div
           className={cx(
@@ -278,7 +307,9 @@ export function SessionLayout({
             hideAppChrome ? "sticky bottom-0 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]" : "pb-3",
           )}
         >
-          <div className="mx-auto flex max-w-page gap-2 px-gutter *:flex-1">{footer}</div>
+          <div className={cx("mx-auto px-gutter", width, columns)}>
+            <div className="flex min-w-0 gap-2 *:flex-1">{footer}</div>
+          </div>
         </div>
       )}
     </div>

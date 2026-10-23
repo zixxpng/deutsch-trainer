@@ -4,8 +4,16 @@ import { executeScriptedTurn, getScriptedDialogue, hasScriptedDialogue, runGuide
 import { createMemoryHistory } from "@tanstack/react-router";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createAppRouter } from "../src/features/registry.js";
-import { dailyQuestionFor, freeTalkScenario, offlineHints, resolveGaps } from "../src/features/sprechen/data/extras.js";
+import {
+  briefingPhrases,
+  dailyQuestionFor,
+  freeTalkScenario,
+  initialsOf,
+  offlineHints,
+  resolveGaps,
+} from "../src/features/sprechen/data/extras.js";
 import { loadAllScenarios, searchScenarios } from "../src/features/sprechen/data/useScenarios.js";
+import { joinDictation } from "../src/features/sprechen/session/useDictation.js";
 
 const pub = resolve(import.meta.dirname, "../public/content");
 
@@ -140,5 +148,37 @@ describe("sprechen feature", () => {
     const hints = offlineHints({ redemittel: ["s_bitte"], example: "Guten Morgen!" }, redemittel, 0, true);
     expect(hints).toEqual(["Guten Morgen!", "Könnten Sie mir bitte helfen?", "Ich hätte gern ein Brot."]);
     expect(offlineHints({ redemittel: ["s_bitte"] }, null, 0, false)).toEqual([]);
+  });
+
+  it("briefingPhrases lists the example first, then the scenario's Redemittel once each", () => {
+    const redemittel = {
+      items: [
+        { categoryId: "s_bitte", text: "Könnten Sie mir bitte [helfen|hilft]?" },
+        { categoryId: "s_other", text: "Das passt nicht." },
+        { categoryId: "s_bitte", text: "Ich hätte gern ein Brot." },
+        { categoryId: "s_bitte", text: "Könnten Sie mir bitte helfen?" },
+      ],
+    };
+    expect(briefingPhrases({ redemittel: ["s_bitte"], example: "Guten Morgen!" }, redemittel)).toEqual([
+      "Guten Morgen!",
+      "Könnten Sie mir bitte helfen?",
+      "Ich hätte gern ein Brot.",
+    ]);
+    expect(briefingPhrases({ redemittel: ["s_bitte"] }, redemittel, 1)).toEqual(["Könnten Sie mir bitte helfen?"]);
+    expect(briefingPhrases({ redemittel: ["s_bitte"] }, null)).toEqual([]);
+  });
+
+  it("initialsOf drops a title and keeps at most two letters", () => {
+    expect(initialsOf("Frau Becker")).toBe("B");
+    expect(initialsOf("Herr Krause")).toBe("K");
+    expect(initialsOf("Lukas")).toBe("L");
+    expect(initialsOf("Anna Roth")).toBe("AR");
+    expect(initialsOf("")).toBe("");
+  });
+
+  it("joinDictation appends spoken words to what is already typed", () => {
+    expect(joinDictation("", "guten tag")).toBe("Guten tag");
+    expect(joinDictation("Ich möchte ", " zwei Brötchen")).toBe("Ich möchte zwei Brötchen");
+    expect(joinDictation("Hallo", "  ")).toBe("Hallo");
   });
 });

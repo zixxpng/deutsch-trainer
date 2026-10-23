@@ -184,7 +184,7 @@ export function Shell({ nav, search, children }: ShellProps) {
             }
             footer={
               <>
-                <DailyStatus goal={status.goal} streakDays={status.streakDays} variant="row" className="px-2" />
+                <DailyStatus goal={status.goal} streakDays={status.streakDays} variant="row" />
                 <ProfileMenu items={menuItems} variant="row" />
               </>
             }

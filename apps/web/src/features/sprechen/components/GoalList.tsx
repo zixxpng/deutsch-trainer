@@ -1,5 +1,6 @@
-// The goals of a role-play with their state: a filled check when reached, an open circle otherwise (and the state
-// in words for screen readers, so colour is never the only signal).
+// The goals of a role-play with their state: a check in the Sprechen tint when reached, an open circle otherwise (and
+// the state in words for screen readers, so colour is never the only signal). Reaching a goal is progress, not a right
+// answer, so it takes the section hue rather than green.
 
 import type { Scenario } from "@dt/core";
 import { cx } from "@dt/ui";
@@ -14,7 +15,7 @@ export function GoalList({ scenario, goalsDone }: { scenario: Scenario; goalsDon
         return (
           <li key={g.id} className="flex items-start gap-3 rounded-md px-1 py-1.5">
             {isDone ? (
-              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-ok text-on-ok">
+              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-sprechen-soft text-sprechen">
                 <Check aria-hidden="true" className="size-3.5" strokeWidth={3} />
               </span>
             ) : (
