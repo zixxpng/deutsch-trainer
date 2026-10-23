@@ -62,22 +62,38 @@ function ActionLink({
     <AriaLink
       href={href}
       className={cx(
-        "flex min-h-touch items-center gap-3 rounded-lg px-5 py-4 transition-colors duration-fast data-focus-visible:outline-2 data-focus-visible:outline-focus data-focus-visible:outline-offset-2",
-        primary ? "bg-brand text-on-brand data-hovered:bg-brand/90" : "bg-surface text-ink data-hovered:bg-surface-2",
+        "flex min-h-touch items-center gap-4 px-4 py-4 text-ink transition-[filter,background-color] duration-fast data-focus-visible:outline-2 data-focus-visible:outline-focus data-focus-visible:outline-offset-2",
+        primary
+          ? "rounded-xl bg-feature py-5 data-hovered:brightness-[0.98]"
+          : "rounded-lg bg-surface shadow-card data-hovered:bg-surface-2",
         className,
       )}
     >
       {icon && !figure && (
-        <span aria-hidden="true" className={cx("shrink-0 [&_svg]:size-6", !primary && "text-ueben")}>
+        <span
+          aria-hidden="true"
+          className={cx(
+            "grid size-11 shrink-0 place-items-center rounded-full text-ueben [&_svg]:size-5",
+            primary ? "bg-surface shadow-xs" : "bg-ueben-soft",
+          )}
+        >
           {icon}
         </span>
       )}
       {figure}
       <span className="flex min-w-0 flex-1 flex-col">
         <strong className="font-semibold">{title}</strong>
-        <span className={cx("text-sm", primary ? "opacity-85" : "text-ink-2")}>{sub}</span>
+        <span className="text-ink-2 text-sm">{sub}</span>
       </span>
-      <ArrowRight aria-hidden="true" className="size-5 shrink-0" />
+      <span
+        aria-hidden="true"
+        className={cx(
+          "grid size-11 shrink-0 place-items-center rounded-full [&_svg]:size-5",
+          primary ? "bg-brand text-on-brand shadow-xs" : "bg-surface-2 text-ink",
+        )}
+      >
+        <ArrowRight />
+      </span>
     </AriaLink>
   );
 }

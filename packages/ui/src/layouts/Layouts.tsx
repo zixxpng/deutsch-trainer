@@ -53,7 +53,7 @@ export function PageHeader({ title, lead, meta, back, actions, level = 1, classN
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
         <div className="flex min-w-0 flex-col gap-2">
           {meta && <div className="flex flex-wrap items-center gap-2 text-ink-2 text-sm">{meta}</div>}
-          <H className={level === 1 ? "type-title" : "type-heading"}>{title}</H>
+          <H className={level === 1 ? "type-display" : "type-heading"}>{title}</H>
           {lead && <p className="max-w-reader text-ink-2">{lead}</p>}
         </div>
         {actions && <div className="flex flex-wrap gap-2">{actions}</div>}

@@ -66,7 +66,7 @@ export function Flashcard({
       <Button
         onPress={flip}
         className={cx(
-          "inline-flex min-h-touch items-center justify-center gap-2 self-center rounded-md px-4 font-semibold text-ink",
+          "inline-flex min-h-touch items-center justify-center gap-2 self-center rounded-full px-5 font-semibold text-ink",
           "transition-colors duration-fast data-hovered:bg-surface-2",
           // Stretch the hit area over the card; the outline still draws around the button itself.
           "after:absolute after:inset-0 after:content-['']",

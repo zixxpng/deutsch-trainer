@@ -12,20 +12,24 @@ import {
 import { cx, withBase } from "../lib/cx.js";
 import { Tooltip, TooltipTrigger } from "./Tooltip.js";
 
-/** `raised` is the secondary action on a tinted panel (feedback, highlight card), where `secondary` would vanish. */
-export type ButtonVariant = "primary" | "secondary" | "raised" | "ghost" | "danger";
+/**
+ * `raised` is the secondary action on a tinted panel (feedback, highlight card), where `secondary` would vanish.
+ * `ink` is the strong second action on a feature panel ("Weiter"), a dark pill next to the violet one.
+ */
+export type ButtonVariant = "primary" | "secondary" | "raised" | "ink" | "ghost" | "danger";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-brand text-on-brand data-hovered:bg-brand/90",
+  primary: "bg-brand text-on-brand shadow-xs data-hovered:bg-brand/90",
   secondary: "bg-surface-2 text-ink data-hovered:bg-surface-3",
   ghost: "bg-transparent text-ink data-hovered:bg-surface-2",
-  raised: "bg-surface text-ink data-hovered:bg-surface-3",
+  raised: "bg-surface text-ink shadow-xs data-hovered:bg-surface-2",
+  ink: "bg-ink text-on-ink data-hovered:bg-ink/85",
   danger: "bg-surface-2 text-bad data-hovered:bg-bad-soft",
 };
 
 const base =
-  "relative inline-flex select-none items-center justify-center gap-2 rounded-md font-semibold " +
-  "transition-[background-color,color,transform] duration-fast data-pressed:scale-[0.98] " +
+  "relative inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold " +
+  "transition-[background-color,color,transform] duration-fast data-pressed:scale-[0.97] " +
   "data-disabled:cursor-default data-disabled:opacity-40 [&_svg]:size-5 [&_svg]:shrink-0";
 
 export interface ButtonProps extends AriaButtonProps {
@@ -45,7 +49,7 @@ export function Button({ variant = "primary", size = "md", fullWidth, className,
         cx(
           base,
           variants[variant],
-          size === "lg" ? "min-h-[3.125rem] px-5 text-base" : "min-h-touch px-4 text-base",
+          size === "lg" ? "min-h-[3.25rem] px-6 text-base" : "min-h-touch px-5 text-base",
           fullWidth && "w-full",
         ),
       )}

@@ -14,9 +14,35 @@ const ICON_NAME: Record<SectionTone, string> = {
   sprechen: "Mic",
 };
 
-export function SectionIcon({ section, className }: { section: SectionTone; className?: string }) {
+export function SectionIcon({
+  section,
+  well,
+  className,
+}: {
+  section: SectionTone;
+  /**
+   * Lavendel icon well: the icon sits in a round 44 px well, `soft` in the section's tint (on a white card),
+   * `surface` in white (on a feature panel).
+   */
+  well?: "soft" | "surface";
+  className?: string;
+}) {
   const Icon = iconFor(ICON_NAME[section]);
+  const tone = toneClasses(section);
+  const icon = (
+    <Icon aria-hidden="true" strokeWidth={2} className={cx("size-5 shrink-0", tone?.icon, !well && className)} />
+  );
+  if (!well) return icon;
   return (
-    <Icon aria-hidden="true" strokeWidth={2} className={cx("size-5 shrink-0", toneClasses(section)?.icon, className)} />
+    <span
+      aria-hidden="true"
+      className={cx(
+        "grid size-11 shrink-0 place-items-center rounded-full",
+        well === "soft" ? tone?.soft : "bg-surface shadow-xs",
+        className,
+      )}
+    >
+      {icon}
+    </span>
   );
 }

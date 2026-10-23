@@ -19,7 +19,7 @@ export function Chip({ className, children, ...props }: ToggleButtonProps) {
         "inline-flex min-h-touch shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 font-semibold " +
           "text-sm transition-[background-color,color,transform] duration-fast data-pressed:scale-[0.98] " +
           "bg-surface-2 text-ink data-hovered:bg-surface-3 " +
-          "data-selected:bg-brand data-selected:text-on-brand " +
+          "data-selected:bg-ink data-selected:text-on-ink " +
           "data-disabled:cursor-default data-disabled:opacity-40",
       )}
     >

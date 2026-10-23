@@ -49,7 +49,7 @@ export function UmlautBar({
   };
 
   const key =
-    "grid size-touch place-items-center rounded-sm bg-surface-2 font-serif text-lg transition-[background-color,transform] duration-fast data-hovered:bg-surface-3 data-pressed:scale-95 data-disabled:opacity-40";
+    "grid size-touch place-items-center rounded-full bg-surface-2 font-serif text-lg transition-[background-color,transform] duration-fast data-hovered:bg-surface-3 data-pressed:scale-95 data-disabled:opacity-40";
 
   return (
     <fieldset aria-label={label} className={cx("flex min-w-0 flex-wrap gap-1.5", className)}>

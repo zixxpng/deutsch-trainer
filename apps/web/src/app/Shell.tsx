@@ -169,7 +169,7 @@ export function Shell({ nav, search, children }: ShellProps) {
       <div
         data-target={buildTarget}
         data-layout={session ? "session" : desktop ? "rail" : "tabs"}
-        className="min-h-dvh bg-bg text-ink lg:flex"
+        className="min-h-dvh text-ink lg:flex"
       >
         <SkipLink targetId={MAIN_ID} />
         {!session && desktop && (

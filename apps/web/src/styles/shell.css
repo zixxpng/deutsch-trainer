@@ -22,7 +22,7 @@
   }
 
   :root:has([data-app-tabbar]) {
-    --app-bottom-inset: 4rem;
+    --app-bottom-inset: 4.75rem;
   }
 }
 

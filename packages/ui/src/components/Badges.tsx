@@ -23,7 +23,7 @@ export function LevelBadge({ level, srPrefix = uiStrings.level, className }: Lev
   return (
     <span
       className={cx(
-        "inline-flex items-center rounded-xs px-1.5 py-0.5 font-bold text-xs leading-none",
+        "inline-flex items-center rounded-full px-2 py-0.5 font-bold text-xs leading-none",
         LEVEL_TONE[level],
         className,
       )}

@@ -181,7 +181,7 @@ export function Tile({ state = "idle", className, children, isDisabled, ...props
       className={withBase<ButtonRenderProps>(
         className,
         cx(
-          "inline-flex min-h-touch items-center gap-1.5 rounded-sm px-3 font-serif text-lg",
+          "inline-flex min-h-touch items-center gap-1.5 rounded-full px-4 font-serif text-lg",
           "transition-[background-color,opacity,transform] duration-fast data-pressed:scale-[0.97]",
           "data-disabled:cursor-default",
           TILE_STATE[state],

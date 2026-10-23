@@ -81,7 +81,7 @@ export function ToastRegion({ queue = toastQueue, closeLabel = uiStrings.close }
                 toast.content.action?.onAction();
                 queue.close(toast.key);
               }}
-              className="min-h-touch shrink-0 self-center rounded-md bg-ink px-3 font-semibold text-on-ink outline-none transition-colors duration-fast data-hovered:bg-ink/85 data-focus-visible:focus-ring"
+              className="min-h-touch shrink-0 self-center rounded-full bg-ink px-3 font-semibold text-on-ink outline-none transition-colors duration-fast data-hovered:bg-ink/85 data-focus-visible:focus-ring"
             >
               {toast.content.action.label}
             </Button>
@@ -89,7 +89,7 @@ export function ToastRegion({ queue = toastQueue, closeLabel = uiStrings.close }
           <Button
             slot="close"
             aria-label={closeLabel}
-            className="grid size-touch shrink-0 place-items-center rounded-md text-ink-2 transition-colors duration-fast data-hovered:bg-surface-2 data-hovered:text-ink"
+            className="grid size-touch shrink-0 place-items-center rounded-full text-ink-2 transition-colors duration-fast data-hovered:bg-surface-2 data-hovered:text-ink"
           >
             <X aria-hidden="true" className="size-5" />
           </Button>

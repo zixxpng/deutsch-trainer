@@ -37,8 +37,9 @@ export interface TabBarProps {
 }
 
 /**
- * Bottom tab bar for phones and tablets. Fixed to the bottom edge above the home indicator; the app reserves its
- * height with `--app-bottom-inset` (set while `[data-app-tabbar]` is in the page, see apps/web/src/styles).
+ * Bottom tab dock for phones and tablets (Lavendel): a white pill floating above the home indicator. The current
+ * section's icon sits in a filled pill of its hue. The app reserves the dock's height and margin with
+ * `--app-bottom-inset` (set while `[data-app-tabbar]` is in the page, see apps/web/src/styles).
  */
 export function TabBar({ items, onReselect, label = uiStrings.mainNav, className }: TabBarProps) {
   return (
@@ -46,13 +47,13 @@ export function TabBar({ items, onReselect, label = uiStrings.mainNav, className
       aria-label={label}
       data-app-tabbar=""
       className={cx(
-        "fixed inset-x-0 bottom-0 z-40 bg-surface shadow-[0_-1px_0_var(--color-line)]",
-        "pr-[max(0.5rem,env(safe-area-inset-right))] pb-[env(safe-area-inset-bottom)] pl-[max(0.5rem,env(safe-area-inset-left))]",
+        "pointer-events-none fixed inset-x-0 bottom-0 z-40",
+        "pr-[max(0.75rem,env(safe-area-inset-right))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))]",
         className,
       )}
     >
       <ul
-        className="mx-auto grid h-16 max-w-xl"
+        className="pointer-events-auto mx-auto grid h-16 max-w-xl rounded-full bg-surface px-1.5 shadow-overlay"
         style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
       >
         {items.map((item) => {
@@ -65,7 +66,7 @@ export function TabBar({ items, onReselect, label = uiStrings.mainNav, className
                 {...ariaCurrent(item)}
                 {...(onReselect && active ? { onPress: () => onReselect(item) } : {})}
                 className={cx(
-                  "flex flex-1 flex-col items-center justify-center gap-1 rounded-md px-0.5 text-xs outline-none",
+                  "flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-0.5 text-xs outline-none",
                   "transition-colors duration-fast data-focus-visible:focus-ring data-focus-visible:-outline-offset-2",
                   active ? "font-bold text-ink" : "font-semibold text-ink-2 data-hovered:text-ink",
                 )}
@@ -73,9 +74,8 @@ export function TabBar({ items, onReselect, label = uiStrings.mainNav, className
                 <span
                   aria-hidden="true"
                   className={cx(
-                    "grid h-8 w-14 place-items-center rounded-full transition-colors duration-fast [&_svg]:size-[1.375rem]",
-                    tone?.icon,
-                    active && (tone ? tone.soft : "bg-surface-3"),
+                    "grid h-8 w-12 place-items-center rounded-full transition-colors duration-fast [&_svg]:size-5",
+                    active ? cx(tone ? tone.mark : "bg-ink", "text-on-brand") : tone?.icon,
                   )}
                 >
                   {item.icon}
@@ -101,22 +101,11 @@ export interface NavRailProps {
 }
 
 const railLink =
-  "relative flex min-h-touch items-center gap-3 rounded-md px-3 outline-none transition-colors duration-fast " +
+  "relative flex min-h-touch items-center gap-3 rounded-full px-3.5 outline-none transition-colors duration-fast " +
   "data-focus-visible:focus-ring [&_svg]:size-5 [&_svg]:shrink-0";
 
-/** A short stripe in the section hue on the leading edge of the current row. */
-const stripe = "before:absolute before:inset-y-2.5 before:left-0 before:w-1 before:rounded-full before:content-['']";
-const STRIPE: Record<SectionTone, string> = {
-  heute: "before:bg-heute",
-  kurs: "before:bg-kurs",
-  ueben: "before:bg-ueben",
-  medien: "before:bg-medien",
-  sprechen: "before:bg-sprechen",
-};
-
 function railTone(item: ShellNavItem, tone: SectionTone | undefined): string {
-  if (item.current === "page")
-    return cx("font-semibold text-ink", tone ? cx(toneClasses(tone)?.soft, stripe, STRIPE[tone]) : "bg-surface-3");
+  if (item.current === "page") return cx("font-semibold text-ink", tone ? toneClasses(tone)?.soft : "bg-surface-2");
   if (item.current === "section") return "font-semibold text-ink data-hovered:bg-surface-2";
   return "text-ink-2 data-hovered:bg-surface-2 data-hovered:text-ink";
 }
@@ -130,7 +119,7 @@ export function NavRail({ items, header, footer, label = uiStrings.mainNav, clas
     <div
       data-app-rail=""
       className={cx(
-        "sticky top-0 flex h-dvh w-64 shrink-0 flex-col gap-5 overflow-y-auto bg-surface",
+        "sticky top-3 m-3 mr-0 flex h-[calc(100dvh-1.5rem)] w-64 shrink-0 flex-col gap-5 overflow-y-auto rounded-xl bg-surface shadow-card",
         "pt-[max(1.25rem,env(safe-area-inset-top))] pr-3 pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))]",
         className,
       )}
@@ -174,24 +163,16 @@ export interface SubNavProps {
   /** Names the navigation, usually the section ("Üben", "Medien"). */
   label: string;
   items: ShellNavItem[];
-  /** The section's hue for the current pill. */
+  /** The section's hue. The current pill is ink in every section (Lavendel: ink marks where you are). */
   tone?: SectionTone | undefined;
   className?: string;
 }
-
-const PILL_RING: Record<SectionTone, string> = {
-  heute: "ring-heute",
-  kurs: "ring-kurs",
-  ueben: "ring-ueben",
-  medien: "ring-medien",
-  sprechen: "ring-sprechen",
-};
 
 /**
  * The destinations of one section as a row of pills under the header, on phones and tablets (the rail shows them
  * on desktops). The row scrolls sideways when it does not fit; the current pill is scrolled into view.
  */
-export function SubNav({ label, items, tone, className }: SubNavProps) {
+export function SubNav({ label, items, className }: SubNavProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const currentId = items.find((i) => i.current === "page")?.id;
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs again when another pill becomes the current one
@@ -220,10 +201,8 @@ export function SubNav({ label, items, tone, className }: SubNavProps) {
                 "flex min-h-touch items-center whitespace-nowrap rounded-full px-4 font-semibold text-sm outline-none",
                 "transition-colors duration-fast data-focus-visible:focus-ring",
                 item.current === "page"
-                  ? tone
-                    ? cx(toneClasses(tone)?.soft, "text-ink ring-2 ring-inset", PILL_RING[tone])
-                    : "bg-ink text-on-ink"
-                  : "bg-surface-2 text-ink-2 data-hovered:bg-surface-3 data-hovered:text-ink",
+                  ? "bg-ink text-on-ink shadow-xs"
+                  : "bg-surface text-ink-2 shadow-xs data-hovered:bg-surface-2 data-hovered:text-ink",
               )}
             >
               {item.label}
