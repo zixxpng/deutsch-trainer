@@ -1,10 +1,11 @@
 // Lesen (WS-05) with mocked sources: the hub shows the learner's own texts next to the day's texts and filters them,
-// the reader highlights words in five colours (kept across a reload), the word sheet saves a flashcard, own texts
-// bring their highlights and notes, the Selbsttest and telc Teil 1 run and record `lesen` events, and a pasted or
-// imported text can be read and deleted again. Plus axe in light and dark and 360 px without horizontal scrolling.
+// Deutsch-Lesen.com texts come whole through the local server's relay, the reader highlights words in five colours
+// (kept across a reload), the word sheet saves a flashcard, own texts bring their highlights and notes, the Selbsttest
+// and telc Teil 1 run and record `lesen` events, and a pasted or imported text can be read and deleted again. Plus axe
+// in light and dark and 360 px without horizontal scrolling.
 
 import { type Page, expect, test } from "@playwright/test";
-import { isDailySource, mockDailySources } from "./fixtures/daily-sources.js";
+import { isDailySource, mockDailySources, mockLocalRelay } from "./fixtures/daily-sources.js";
 import {
   emulateScheme,
   expectNoHorizontalScroll,
@@ -15,6 +16,7 @@ import {
 const OWN = "/lesen/mein-der-schritt-in-die-selbststandigkeit";
 const OWN_TITLE = "Der Schritt in die Selbstständigkeit";
 const TELC = "/lesen/mein-ki-assistenten-die-stille-revolution-der-menschlichen-kognit";
+const DEUTSCH_LESEN = "/lesen/deutsch-lesen-gruene-daecher-b2";
 
 async function lesenEvents(page: Page): Promise<{ itemKey?: string; meta?: Record<string, unknown> }[]> {
   return page.evaluate(
@@ -94,8 +96,8 @@ test("the hub shows own texts and the day's texts and filters them by source, le
   await expect(all.getByRole("link")).toHaveCount(25);
   await expect(page.getByText("Leg dein Niveau im Profil fest")).toBeVisible();
 
-  // Deutsch-Lesen.com sends no CORS headers: the browser leaves it out without calling it unreachable (and the axe
-  // test above fails on any request to it).
+  // Deutsch-Lesen.com sends no CORS headers: on a static host (no local relay) the browser leaves it out without
+  // calling it unreachable, and the axe test above fails on any request to the site itself.
   const sources = page.getByRole("radiogroup", { name: "Quelle filtern" });
   await expect(sources.getByRole("radio", { name: "Deutsch-Lesen.com" })).toHaveCount(0);
   await expect(page.getByText(/Nicht erreichbar/)).toHaveCount(0);
@@ -186,6 +188,39 @@ test("an own text brings its highlights and notes, and its Selbsttest asks them"
   await expect(page.getByRole("button", { name: "Weiter" })).toBeVisible();
   await page.keyboard.press("Enter");
   await expect.poll(async () => (await lesenEvents(page)).filter((e) => e.meta?.article).length).toBe(1);
+});
+
+test("through the local server, Deutsch-Lesen.com texts come whole, with sections, licence and telc Teil 1", async ({
+  page,
+}) => {
+  await mockLocalRelay(page);
+  await page.goto("/lesen");
+  await expect(page.getByRole("list", { name: /^\d+ Texte$/ }).getByRole("link")).toHaveCount(27);
+  await page
+    .getByRole("radiogroup", { name: "Quelle filtern" })
+    .getByRole("radio", { name: "Deutsch-Lesen.com" })
+    .click();
+  await expect(page.getByRole("list", { name: "2 Texte" }).getByRole("link", { name: /Viertagewoche/ })).toBeVisible();
+
+  await page.goto(DEUTSCH_LESEN);
+  await expect(page.getByRole("heading", { level: 1, name: "Mehr Grün auf den Dächern" })).toBeVisible();
+  for (const h of ["Ein Programm für die ganze Stadt", "Kühler im Sommer", "Nicht jedes Dach ist geeignet"]) {
+    await expect(readerText(page).getByRole("heading", { name: h })).toBeVisible();
+  }
+  await expect(readerText(page)).toContainText("Diese Prüfung bezahlt die Stadt ebenfalls.");
+  await expect(readerText(page)).not.toContainText(/Quiz|Lizenz/);
+  await expect(page.getByRole("link", { name: "CC BY-NC 4.0" })).toHaveAttribute(
+    "href",
+    "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+  );
+  await expect(page.getByRole("link", { name: /^Quiz und andere Niveaus auf Deutsch-Lesen\.com/ })).toHaveAttribute(
+    "href",
+    "https://deutsch-lesen.com/article/gruene-daecher/B2/",
+  );
+  await expectNoSeriousA11yViolations(page);
+  await page.getByRole("link", { name: /telc B2 Teil 1/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "telc Teil 1: Mehr Grün auf den Dächern" })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Überschrift wählen" })).toHaveCount(3);
 });
 
 test("telc Teil 1 matches headings to sections and records the answers", async ({ page }) => {

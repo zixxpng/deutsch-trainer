@@ -13,8 +13,8 @@ export interface WebSource {
 
 export const WEB_SOURCES: readonly WebSource[] = [
   {
-    // CC BY-NC 4.0: where the platform can read sites without CORS headers (the apps), the newest B1–C1 texts also
-    // come into Lesen in full (packages/daily, CLAUDE.md §7). The link is for the browser, the other levels and the quiz.
+    // CC BY-NC 4.0: the newest B1–C1 texts also come into Lesen in full where the app can reach the site (the local
+    // server's relay, later the apps; CLAUDE.md §7). The link is for static hosts, the other levels and the quiz.
     name: "Deutsch-Lesen.com",
     url: "https://deutsch-lesen.com/B2/",
     levels: "A1–C2",
