@@ -14,7 +14,7 @@ import {
   RedemittelCategorySchema,
   RedemittelSchema,
   ScenarioGroupSchema,
-  ScenarioV1Schema,
+  ScenarioSchema,
   TopicCategorySchema,
   TopicEntrySchema,
   VocabEntrySchema,
@@ -84,7 +84,7 @@ export const VocabChunkEntrySchema = VocabEntrySchema.extend({
 
 export const VocabChunkSchema = z.object({ level: LevelSchema, entries: z.array(VocabChunkEntrySchema) }).strict();
 
-export const ScenariosChunkSchema = z.object({ level: LevelSchema, scenarios: z.array(ScenarioV1Schema) }).strict();
+export const ScenariosChunkSchema = z.object({ level: LevelSchema, scenarios: z.array(ScenarioSchema) }).strict();
 
 export const ScenarioMetaChunkSchema = z
   .object({

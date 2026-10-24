@@ -8,11 +8,22 @@
       "type": "monolog",
       "title": "Kann Sport gegen Gewalt helfen?",
       "situation": "In einer Bürgerversammlung wird diskutiert, ob die Stadt Geld für ein Sportprojekt mit Jugendlichen aus einem schwierigen Viertel ausgeben soll. Sag deine Meinung.",
-      "points": [
-        "Deine Meinung zu solchen Projekten",
-        "Warum Sport helfen kann (oder nicht)",
-        "Was außer Sport noch nötig ist"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Deine Meinung zu solchen Projekten"
+        },
+        {
+          "id": "g2",
+          "text": "Warum Sport helfen kann (oder nicht)"
+        },
+        {
+          "id": "g3",
+          "text": "Was außer Sport noch nötig ist"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_meinung", "w_begr"],
       "grammarFocus": "Relativsätze mit wer: Wer …, (der) …",
       "minWords": 90,
@@ -30,12 +41,26 @@
       "type": "monolog",
       "title": "Armut in einem reichen Land",
       "situation": "Im Seminar „Gesellschaft heute“ sollst du in einem kurzen Statement erklären, was Armut in Deutschland oder deinem Land bedeutet und was man dagegen tun kann.",
-      "points": [
-        "Was bedeutet Armut für dich?",
-        "Welche Ursachen siehst du?",
-        "Welche Folgen hat Armut, besonders für Kinder?",
-        "Ein konkreter Vorschlag"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Was bedeutet Armut für dich?"
+        },
+        {
+          "id": "g2",
+          "text": "Welche Ursachen siehst du?"
+        },
+        {
+          "id": "g3",
+          "text": "Welche Folgen hat Armut, besonders für Kinder?"
+        },
+        {
+          "id": "g4",
+          "text": "Ein konkreter Vorschlag"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_meinung", "w_folge", "s_plan"],
       "grammarFocus": "Nomen-Verb-Verbindungen: eine Rolle spielen, Hilfe leisten, Maßnahmen ergreifen",
       "minWords": 110,
@@ -53,14 +78,46 @@
       "type": "dialog",
       "title": "Ein Freund ist ständig online",
       "situation": "Dein Freund spielt jede Nacht bis drei Uhr Onlinespiele, schwänzt Vorlesungen und sagt Treffen ab. Du machst dir Sorgen und sprichst ihn an.",
-      "partnerRole": "Der Freund Kevin: spielt das Problem herunter, reagiert anfangs genervt („Ist doch mein Hobby“), öffnet sich aber langsam, wenn man verständnisvoll bleibt.",
-      "opening": "Na? Sorry, dass ich gestern abgesagt habe. Wir hatten noch ein wichtiges Match im Team.",
-      "points": [
-        "Deine Sorge freundlich ansprechen",
-        "Konkrete Beobachtungen nennen, keine Vorwürfe",
-        "Auf seine Ausreden reagieren",
-        "Hilfe oder einen Plan vorschlagen"
+      "learnerRole": "Gesprächspartner/in",
+      "persona": {
+        "name": "Freund Kevin",
+        "role": "Freund Kevin",
+        "register": "Sie",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "spielt das Problem herunter, reagiert anfangs genervt („Ist doch mein Hobby“), öffnet sich aber langsam, wenn man verständnisvoll bleibt.",
+        "opening": "Na? Sorry, dass ich gestern abgesagt habe. Wir hatten noch ein wichtiges Match im Team."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Deine Sorge freundlich ansprechen"
+        },
+        {
+          "id": "g2",
+          "text": "Konkrete Beobachtungen nennen, keine Vorwürfe"
+        },
+        {
+          "id": "g3",
+          "text": "Auf seine Ausreden reagieren"
+        },
+        {
+          "id": "g4",
+          "text": "Hilfe oder einen Plan vorschlagen"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_rat", "s_problem", "s_gefuehl"],
       "grammarFocus": "Ratschläge: Hast du schon mal darüber nachgedacht, …? Ich würde dir raten, …",
       "minWords": 0,
@@ -78,12 +135,26 @@
       "type": "text",
       "title": "Meine Wünsche für die Zukunft",
       "situation": "Eine Zeitschrift sammelt Texte zum Thema „So möchte ich in zehn Jahren leben“. Schreib einen Beitrag.",
-      "points": [
-        "Beruf und Arbeit",
-        "Familie, Wohnen, Freunde",
-        "Wie Männer und Frauen sich Aufgaben teilen sollten",
-        "Was du dafür tun willst"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Beruf und Arbeit"
+        },
+        {
+          "id": "g2",
+          "text": "Familie, Wohnen, Freunde"
+        },
+        {
+          "id": "g3",
+          "text": "Wie Männer und Frauen sich Aufgaben teilen sollten"
+        },
+        {
+          "id": "g4",
+          "text": "Was du dafür tun willst"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_gefuehl", "w_these"],
       "grammarFocus": "Konjunktiv II für Wünsche: Ich würde gern …, Es wäre schön, wenn …",
       "minWords": 120,
@@ -101,14 +172,46 @@
       "type": "dialog",
       "title": "Rollenspiel: Das stört mich an dir",
       "situation": "Du wohnst mit deinem Partner zusammen. Er lässt ständig seine Sachen herumliegen und vergisst, was ihr ausgemacht habt. Du sprichst das Thema an.",
-      "partnerRole": "Der Partner Tom: liebevoll, aber etwas chaotisch. Er findet, dass auch du Dinge machst, die ihn stören (z. B. lange telefonieren), und bringt das ins Gespräch.",
-      "opening": "Hey, du bist schon da! Wie war dein Tag? Ich wollte gleich noch kurz eine Runde zocken.",
-      "points": [
-        "Das Problem sachlich ansprechen",
-        "Ich-Botschaften benutzen",
-        "Auf seine Kritik reagieren",
-        "Eine gemeinsame Lösung finden"
+      "learnerRole": "Gesprächspartner/in",
+      "persona": {
+        "name": "Partner Tom",
+        "role": "Partner Tom",
+        "register": "du",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "liebevoll, aber etwas chaotisch. Er findet, dass auch du Dinge machst, die ihn stören (z. B. lange telefonieren), und bringt das ins Gespräch.",
+        "opening": "Hey, du bist schon da! Wie war dein Tag? Ich wollte gleich noch kurz eine Runde zocken."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Das Problem sachlich ansprechen"
+        },
+        {
+          "id": "g2",
+          "text": "Ich-Botschaften benutzen"
+        },
+        {
+          "id": "g3",
+          "text": "Auf seine Kritik reagieren"
+        },
+        {
+          "id": "g4",
+          "text": "Eine gemeinsame Lösung finden"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_kritik", "s_gefuehl", "s_plan"],
       "grammarFocus": "Nomen-Verb-Verbindungen: Rücksicht nehmen, eine Lösung finden, Bescheid sagen",
       "minWords": 0,

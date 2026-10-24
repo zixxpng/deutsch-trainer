@@ -8,12 +8,26 @@
       "type": "monolog",
       "title": "Ein Hobby, für das du dich begeisterst",
       "situation": "In einer Vorstellungsrunde sollst du von einem Hobby oder Interesse erzählen, für das du dich besonders begeisterst.",
-      "points": [
-        "Was ist es und seit wann?",
-        "Wie bist du dazu gekommen?",
-        "Was fasziniert dich daran?",
-        "Was hast du dadurch gelernt?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Was ist es und seit wann?"
+        },
+        {
+          "id": "g2",
+          "text": "Wie bist du dazu gekommen?"
+        },
+        {
+          "id": "g3",
+          "text": "Was fasziniert dich daran?"
+        },
+        {
+          "id": "g4",
+          "text": "Was hast du dadurch gelernt?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_erfahr"],
       "grammarFocus": "Verben, Nomen und Adjektive mit Präposition: sich begeistern für, Interesse an, stolz auf",
       "minWords": 90,
@@ -31,12 +45,26 @@
       "type": "monolog",
       "title": "Kurzpräsentation: ein wichtiges Ereignis aus deinem Land",
       "situation": "Du sollst in einer Kurzpräsentation ein historisches Ereignis aus deinem Land vorstellen, das bis heute wichtig ist.",
-      "points": [
-        "Was ist wann passiert?",
-        "Wie kam es dazu?",
-        "Welche Folgen hatte es?",
-        "Warum ist es heute noch wichtig, und was denkst du darüber?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Was ist wann passiert?"
+        },
+        {
+          "id": "g2",
+          "text": "Wie kam es dazu?"
+        },
+        {
+          "id": "g3",
+          "text": "Welche Folgen hatte es?"
+        },
+        {
+          "id": "g4",
+          "text": "Warum ist es heute noch wichtig, und was denkst du darüber?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_histor", "s_praes"],
       "grammarFocus": "Daten nennen, Präteritum, Plusquamperfekt mit nachdem",
       "minWords": 120,
@@ -54,12 +82,26 @@
       "type": "monolog",
       "title": "Über einen verbreiteten Irrtum berichten",
       "situation": "Du erzählst von einem Mythos oder Irrtum, den viele Menschen glauben (aus Geschichte, Wissenschaft oder Alltag), und gibst wieder, was Experten dazu sagen.",
-      "points": [
-        "Welcher Irrtum ist es?",
-        "Was glauben viele Menschen?",
-        "Was sagen Experten dazu? (indirekte Rede)",
-        "Warum hält sich der Irrtum so hartnäckig?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Welcher Irrtum ist es?"
+        },
+        {
+          "id": "g2",
+          "text": "Was glauben viele Menschen?"
+        },
+        {
+          "id": "g3",
+          "text": "Was sagen Experten dazu? (indirekte Rede)"
+        },
+        {
+          "id": "g4",
+          "text": "Warum hält sich der Irrtum so hartnäckig?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_histor", "s_zweifel"],
       "grammarFocus": "indirekte Rede: Experten sagen, das sei …, man habe …",
       "minWords": 100,
@@ -77,14 +119,46 @@
       "type": "dialog",
       "title": "Interview mit einer Zeitzeugin des Mauerfalls",
       "situation": "Du machst für ein Schulprojekt ein Interview mit einer Frau, die 1989 in Ostberlin lebte. Stell ihr Fragen und reagiere auf ihre Antworten.",
-      "partnerRole": "Die Zeitzeugin Frau Krüger, Jahrgang 1962: erzählt lebendig, aber knapp von ihrem Leben in der DDR, dem 9. November 1989 und der Zeit danach. Sie beantwortet jeweils nur die gestellte Frage und wartet auf die nächste.",
-      "opening": "Guten Tag! Schön, dass sich junge Leute für diese Zeit interessieren. Fragen Sie ruhig, was Sie wissen möchten.",
-      "points": [
-        "Dich vorstellen und das Projekt erklären",
-        "Offene Fragen zu Alltag, 9. November und danach stellen",
-        "Nachfragen und Interesse zeigen",
-        "Dich bedanken"
+      "learnerRole": "Gesprächspartner/in",
+      "persona": {
+        "name": "Frau Krüger",
+        "role": "Zeitzeugin Frau Krüger",
+        "register": "Sie",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "erzählt lebendig, aber knapp von ihrem Leben in der DDR, dem 9. November 1989 und der Zeit danach. Sie beantwortet jeweils nur die gestellte Frage und wartet auf die nächste.",
+        "opening": "Guten Tag! Schön, dass sich junge Leute für diese Zeit interessieren. Fragen Sie ruhig, was Sie wissen möchten."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Dich vorstellen und das Projekt erklären"
+        },
+        {
+          "id": "g2",
+          "text": "Offene Fragen zu Alltag, 9. November und danach stellen"
+        },
+        {
+          "id": "g3",
+          "text": "Nachfragen und Interesse zeigen"
+        },
+        {
+          "id": "g4",
+          "text": "Dich bedanken"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_nachfr", "s_dank", "s_histor"],
       "grammarFocus": "indirekte Fragen: Können Sie mir erzählen, wie …? Ich würde gern wissen, ob …",
       "minWords": 0,
@@ -102,12 +176,26 @@
       "type": "text",
       "title": "Zeitungsbericht in indirekter Rede",
       "situation": "Für die Schülerzeitung schreibst du einen kurzen Bericht über ein Gespräch mit einem Zeitzeugen. Gib seine Aussagen in indirekter Rede wieder.",
-      "points": [
-        "Wer ist der Zeitzeuge?",
-        "Was hat er über die Zeit vor dem Ereignis erzählt?",
-        "Was hat er über den Tag selbst gesagt?",
-        "Wie sieht er das Ereignis heute?"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Wer ist der Zeitzeuge?"
+        },
+        {
+          "id": "g2",
+          "text": "Was hat er über die Zeit vor dem Ereignis erzählt?"
+        },
+        {
+          "id": "g3",
+          "text": "Was hat er über den Tag selbst gesagt?"
+        },
+        {
+          "id": "g4",
+          "text": "Wie sieht er das Ereignis heute?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["w_zusammen", "s_histor"],
       "grammarFocus": "Konjunktiv I: Er sagt, er sei …, er habe …; Ersatzform Konjunktiv II im Plural",
       "minWords": 130,

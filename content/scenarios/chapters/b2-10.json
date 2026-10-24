@@ -8,14 +8,46 @@
       "type": "dialog",
       "title": "Diskussion: Roboter in der Pflege?",
       "situation": "Bei einem Familienessen sagt deine Tante, sie würde sich im Alter niemals von einem Roboter pflegen lassen. Ihr diskutiert.",
-      "partnerRole": "Die Tante Brigitte, 58: misstrauisch gegenüber Technik, findet, dass Pflege menschliche Wärme braucht. Sie hört zu und lässt sich bei manchen Punkten überzeugen.",
-      "opening": "Also, wenn ich mal alt bin und mich ein Roboter waschen soll, dann ziehe ich lieber zu euch! Das ist doch unmenschlich, oder nicht?",
-      "points": [
-        "Deine Meinung sagen",
-        "Vorteile von Robotern nennen (z. B. Personalmangel)",
-        "Ihre Bedenken ernst nehmen",
-        "Eine Lösung beschreiben, wie Mensch und Technik zusammenarbeiten"
+      "learnerRole": "Gast",
+      "persona": {
+        "name": "Tante Brigitte",
+        "role": "Tante Brigitte",
+        "register": "Sie",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "misstrauisch gegenüber Technik, findet, dass Pflege menschliche Wärme braucht. Sie hört zu und lässt sich bei manchen Punkten überzeugen.",
+        "opening": "Also, wenn ich mal alt bin und mich ein Roboter waschen soll, dann ziehe ich lieber zu euch! Das ist doch unmenschlich, oder nicht?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Deine Meinung sagen"
+        },
+        {
+          "id": "g2",
+          "text": "Vorteile von Robotern nennen (z. B. Personalmangel)"
+        },
+        {
+          "id": "g3",
+          "text": "Ihre Bedenken ernst nehmen"
+        },
+        {
+          "id": "g4",
+          "text": "Eine Lösung beschreiben, wie Mensch und Technik zusammenarbeiten"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_meinung", "s_zust", "s_wider"],
       "grammarFocus": "Partizipien als Adjektive: die fehlenden Pflegekräfte, die überlasteten Heime",
       "minWords": 0,
@@ -33,12 +65,26 @@
       "type": "monolog",
       "title": "Gesundheits-Apps: Hilfe oder Kontrolle?",
       "situation": "Deine Krankenkasse bietet dir einen Rabatt an, wenn du eine App nutzt, die deine Schritte, deinen Schlaf und deinen Puls an sie schickt. Erkläre, wie du dich entscheidest.",
-      "points": [
-        "Was spricht dafür?",
-        "Was spricht dagegen?",
-        "Wie wichtig ist dir Datenschutz?",
-        "Deine Entscheidung mit Begründung"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Was spricht dafür?"
+        },
+        {
+          "id": "g2",
+          "text": "Was spricht dagegen?"
+        },
+        {
+          "id": "g3",
+          "text": "Wie wichtig ist dir Datenschutz?"
+        },
+        {
+          "id": "g4",
+          "text": "Deine Entscheidung mit Begründung"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_meinung", "w_begr", "w_gegen"],
       "grammarFocus": "Präpositionen mit Genitiv: aufgrund, trotz, wegen, innerhalb",
       "minWords": 100,
@@ -56,12 +102,26 @@
       "type": "monolog",
       "title": "Mein Beruf in zwanzig Jahren",
       "situation": "In einem Workshop zur Berufsplanung wirst du gefragt, wie sich dein (Wunsch-)Beruf in den nächsten zwanzig Jahren verändern wird.",
-      "points": [
-        "Welcher Beruf?",
-        "Was wird sich durch Technik verändern?",
-        "Was können Maschinen nicht ersetzen?",
-        "Was willst du lernen, um vorbereitet zu sein?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Welcher Beruf?"
+        },
+        {
+          "id": "g2",
+          "text": "Was wird sich durch Technik verändern?"
+        },
+        {
+          "id": "g3",
+          "text": "Was können Maschinen nicht ersetzen?"
+        },
+        {
+          "id": "g4",
+          "text": "Was willst du lernen, um vorbereitet zu sein?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_vermut", "s_meinung"],
       "grammarFocus": "Vermutungen mit werden und Futur I; während (Gegensatz)",
       "minWords": 100,
@@ -79,12 +139,26 @@
       "type": "text",
       "title": "Beschwerdebrief: Das Gerät hält nicht, was es verspricht",
       "situation": "Du hast einen teuren Saugroboter gekauft. Laut Werbung reinigt er „die ganze Wohnung selbstständig“. In Wirklichkeit bleibt er ständig hängen und die App stürzt ab. Schreib an den Hersteller.",
-      "points": [
-        "Was hast du wann gekauft?",
-        "Was hat die Werbung versprochen?",
-        "Welche Probleme gibt es?",
-        "Was forderst du? (Frist nennen)"
+      "learnerRole": "Mieter/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Was hast du wann gekauft?"
+        },
+        {
+          "id": "g2",
+          "text": "Was hat die Werbung versprochen?"
+        },
+        {
+          "id": "g3",
+          "text": "Welche Probleme gibt es?"
+        },
+        {
+          "id": "g4",
+          "text": "Was forderst du? (Frist nennen)"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["w_beschw", "w_brief_a", "w_brief_c"],
       "grammarFocus": "Passiv und Partizipien: das versprochene Ergebnis, das gelieferte Gerät",
       "minWords": 150,
@@ -102,12 +176,26 @@
       "type": "monolog",
       "title": "Ein Tag im Jahr 2050",
       "situation": "Für einen Kreativwettbewerb sollst du beschreiben, wie ein ganz normaler Tag im Jahr 2050 aussehen könnte, positiv oder negativ.",
-      "points": [
-        "Morgens: Wohnen und Technik",
-        "Arbeit oder Studium",
-        "Kommunikation und Freizeit",
-        "Was ist besser, was schlechter als heute?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Morgens: Wohnen und Technik"
+        },
+        {
+          "id": "g2",
+          "text": "Arbeit oder Studium"
+        },
+        {
+          "id": "g3",
+          "text": "Kommunikation und Freizeit"
+        },
+        {
+          "id": "g4",
+          "text": "Was ist besser, was schlechter als heute?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_vermut"],
       "grammarFocus": "Futur I, Konjunktiv II, Partizipien als Adjektive",
       "minWords": 110,

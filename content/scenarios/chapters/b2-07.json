@@ -8,12 +8,26 @@
       "type": "monolog",
       "title": "Eine Sehenswürdigkeit aus deiner Heimat vorstellen",
       "situation": "In einer internationalen Gruppe stellt jeder eine Sehenswürdigkeit oder ein Welterbe aus seinem Land in zwei Minuten vor.",
-      "points": [
-        "Was ist es und wo liegt es?",
-        "Ein bisschen Geschichte",
-        "Was macht den Ort besonders?",
-        "Tipp für einen Besuch"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Was ist es und wo liegt es?"
+        },
+        {
+          "id": "g2",
+          "text": "Ein bisschen Geschichte"
+        },
+        {
+          "id": "g3",
+          "text": "Was macht den Ort besonders?"
+        },
+        {
+          "id": "g4",
+          "text": "Tipp für einen Besuch"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_praes", "s_histor"],
       "grammarFocus": "Textzusammenhang: Verweiswörter (dort, damals, dieser, deren) und Synonyme",
       "minWords": 100,
@@ -31,12 +45,26 @@
       "type": "text",
       "title": "Eine kurze Kriminalgeschichte schreiben",
       "situation": "Schreib eine kurze Krimigeschichte über einen Kunstraub. Beginne mit: „Als die Direktorin am Morgen das Museum betrat, war es merkwürdig still.“",
-      "points": [
-        "Was wurde gestohlen und wie?",
-        "Wer ermittelt?",
-        "Welche Spur führt zum Täter?",
-        "Überraschende Auflösung"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Was wurde gestohlen und wie?"
+        },
+        {
+          "id": "g2",
+          "text": "Wer ermittelt?"
+        },
+        {
+          "id": "g3",
+          "text": "Welche Spur führt zum Täter?"
+        },
+        {
+          "id": "g4",
+          "text": "Überraschende Auflösung"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["w_spannung"],
       "grammarFocus": "Präteritum, Plusquamperfekt, Textzusammenhang (danach, kurz darauf, dabei)",
       "minWords": 150,
@@ -54,14 +82,46 @@
       "type": "dialog",
       "title": "Diskussion: Lohnt es sich, kleine Sprachen zu retten?",
       "situation": "Im Seminar sagt ein Kommilitone, es sei egal, wenn kleine Sprachen aussterben. Englisch reiche doch für alle.",
-      "partnerRole": "Der Kommilitone Felix: pragmatisch, findet, dass eine gemeinsame Weltsprache Kosten spart und Verständigung erleichtert. Er ist offen für gute Gegenargumente.",
-      "opening": "Mal ehrlich: Wenn irgendwo eine Sprache mit 200 Sprechern ausstirbt, ist das doch nicht so schlimm. Mit Englisch können sich alle verständigen. Wozu der Aufwand?",
-      "points": [
-        "Deine Position erklären",
-        "Gründe nennen (Kultur, Identität, Wissen)",
-        "Auf seine Argumente reagieren",
-        "Einen realistischen Vorschlag machen"
+      "learnerRole": "Kursteilnehmer/in",
+      "persona": {
+        "name": "Kommilitone Felix",
+        "role": "Kommilitone Felix",
+        "register": "Sie",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "pragmatisch, findet, dass eine gemeinsame Weltsprache Kosten spart und Verständigung erleichtert. Er ist offen für gute Gegenargumente.",
+        "opening": "Mal ehrlich: Wenn irgendwo eine Sprache mit 200 Sprechern ausstirbt, ist das doch nicht so schlimm. Mit Englisch können sich alle verständigen. Wozu der Aufwand?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Deine Position erklären"
+        },
+        {
+          "id": "g2",
+          "text": "Gründe nennen (Kultur, Identität, Wissen)"
+        },
+        {
+          "id": "g3",
+          "text": "Auf seine Argumente reagieren"
+        },
+        {
+          "id": "g4",
+          "text": "Einen realistischen Vorschlag machen"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_meinung", "s_wider", "w_folge"],
       "grammarFocus": "Modalsätze: Man kann eine Sprache retten, indem man …",
       "minWords": 0,
@@ -79,12 +139,26 @@
       "type": "monolog",
       "title": "Ein Buch oder einen Film vorstellen",
       "situation": "In deinem Deutschkurs stellt jeder ein Buch, einen Film oder eine Serie vor, die ihn beeindruckt hat.",
-      "points": [
-        "Titel, Autor/Regie, Genre",
-        "Worum geht es? (ohne das Ende zu verraten)",
-        "Was hat dir gefallen, was nicht?",
-        "Für wen ist es empfehlenswert?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Titel, Autor/Regie, Genre"
+        },
+        {
+          "id": "g2",
+          "text": "Worum geht es? (ohne das Ende zu verraten)"
+        },
+        {
+          "id": "g3",
+          "text": "Was hat dir gefallen, was nicht?"
+        },
+        {
+          "id": "g4",
+          "text": "Für wen ist es empfehlenswert?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_praes", "s_meinung"],
       "grammarFocus": "Bewertungen: fesselnd, gelungen, allerdings, trotzdem",
       "minWords": 110,

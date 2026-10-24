@@ -8,14 +8,46 @@
       "type": "dialog",
       "title": "Vorstellungsgespräch: Fragen zum Lebenslauf",
       "situation": "Du bewirbst dich auf eine Stelle als Projektkoordinator/in. In deinem Lebenslauf gibt es einen Studienfachwechsel und ein Jahr, in dem du gejobbt und gereist bist. Die Personalleiterin fragt kritisch nach.",
-      "partnerRole": "Die Personalleiterin Frau Dr. Wendt: freundlich, aber gründlich. Sie fragt nacheinander nach Lücken, Gründen für den Fachwechsel, Stärken und einem Beispiel für Konfliktlösung, jeweils eine Frage pro Nachricht, und hakt nach, wenn Antworten vage sind.",
-      "opening": "Mir ist aufgefallen, dass Sie zuerst Chemie studiert und dann gewechselt haben. Und dann gibt es noch ein Jahr, in dem Sie gereist sind. Erzählen Sie mal.",
-      "points": [
-        "Brüche selbstbewusst erklären",
-        "Gelerntes mit der Stelle verbinden",
-        "Konkrete Beispiele geben",
-        "Souverän auf Nachfragen reagieren"
+      "learnerRole": "Bewerber/in",
+      "persona": {
+        "name": "Frau Weber",
+        "role": "Personalverantwortliche",
+        "register": "Sie",
+        "traits": ["gründlich", "freundlich"],
+        "speakingStyle": "freundlich, aber gründlich. Sie fragt nacheinander nach Lücken, Gründen für den Fachwechsel, Stärken und einem Beispiel für Konfliktlösung, jeweils eine Frage pro Nachricht, und hakt nach, wenn Antworten vage sind.",
+        "opening": "Mir ist aufgefallen, dass Sie zuerst Chemie studiert und dann gewechselt haben. Und dann gibt es noch ein Jahr, in dem Sie gereist sind. Erzählen Sie mal."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Brüche selbstbewusst erklären"
+        },
+        {
+          "id": "g2",
+          "text": "Gelerntes mit der Stelle verbinden"
+        },
+        {
+          "id": "g3",
+          "text": "Konkrete Beispiele geben"
+        },
+        {
+          "id": "g4",
+          "text": "Souverän auf Nachfragen reagieren"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["w_bewerb", "s_erfahr"],
       "grammarFocus": "Subjekt- und Objektsätze: Mir ist wichtig, dass … Es fiel mir leicht, … zu …",
       "minWords": 0,
@@ -33,14 +65,46 @@
       "type": "dialog",
       "title": "Beratungsgespräch: Studium oder Ausbildung?",
       "situation": "Dein jüngerer Cousin kann sich nicht zwischen einem Informatikstudium und einer Ausbildung zum Fachinformatiker entscheiden und bittet dich um ein Gespräch.",
-      "partnerRole": "Der Cousin Adam, 18: unsicher, möchte schnell Geld verdienen, aber seine Eltern erwarten ein Studium. Er stellt viele Fragen und nennt seine Ängste.",
-      "opening": "Danke, dass du Zeit hast. Ich bin echt hin- und hergerissen. Meine Eltern wollen unbedingt, dass ich studiere, aber eigentlich hätte ich Lust, gleich zu arbeiten. Was würdest du machen?",
-      "points": [
-        "Nachfragen, was ihm wichtig ist",
-        "Vor- und Nachteile beider Wege erklären",
-        "Die Erwartungen der Eltern ansprechen",
-        "Konkrete nächste Schritte vorschlagen"
+      "learnerRole": "Studierende/r",
+      "persona": {
+        "name": "Cousin Adam",
+        "role": "Cousin Adam",
+        "register": "du",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "unsicher, möchte schnell Geld verdienen, aber seine Eltern erwarten ein Studium. Er stellt viele Fragen und nennt seine Ängste.",
+        "opening": "Danke, dass du Zeit hast. Ich bin echt hin- und hergerissen. Meine Eltern wollen unbedingt, dass ich studiere, aber eigentlich hätte ich Lust, gleich zu arbeiten. Was würdest du machen?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Nachfragen, was ihm wichtig ist"
+        },
+        {
+          "id": "g2",
+          "text": "Vor- und Nachteile beider Wege erklären"
+        },
+        {
+          "id": "g3",
+          "text": "Die Erwartungen der Eltern ansprechen"
+        },
+        {
+          "id": "g4",
+          "text": "Konkrete nächste Schritte vorschlagen"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_rat", "s_nachfr", "s_meinung"],
       "grammarFocus": "Subjekt- und Objektsätze, Konjunktiv II",
       "minWords": 0,
@@ -58,12 +122,26 @@
       "type": "monolog",
       "title": "Ist Multitasking eine Stärke?",
       "situation": "In einem Bewerbungsassessment sollst du dich spontan zu folgender Aussage äußern: „Wer erfolgreich sein will, muss mehrere Dinge gleichzeitig erledigen können.“",
-      "points": [
-        "Deine Haltung zur Aussage",
-        "Argumente aus der Forschung",
-        "Eigene Erfahrungen",
-        "Wie du selbst Aufgaben organisierst"
+      "learnerRole": "Bewerber/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Deine Haltung zur Aussage"
+        },
+        {
+          "id": "g2",
+          "text": "Argumente aus der Forschung"
+        },
+        {
+          "id": "g3",
+          "text": "Eigene Erfahrungen"
+        },
+        {
+          "id": "g4",
+          "text": "Wie du selbst Aufgaben organisierst"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_meinung", "w_begr"],
       "grammarFocus": "weiterführende Nebensätze: was, worüber, weshalb",
       "minWords": 130,
@@ -81,13 +159,30 @@
       "type": "monolog",
       "title": "Kurzvortrag: Flexible Arbeitsplätze",
       "situation": "Du hältst einen Kurzvortrag (Goethe C1 Sprechen Teil 1) zum Thema „Flexible Arbeitsplätze: Desk-Sharing und Homeoffice“.",
-      "points": [
-        "Einleitung und Gliederung",
-        "Situation und Entwicklung",
-        "Vor- und Nachteile für Beschäftigte und Firmen",
-        "Beispiel und persönliche Einschätzung",
-        "Schluss"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Einleitung und Gliederung"
+        },
+        {
+          "id": "g2",
+          "text": "Situation und Entwicklung"
+        },
+        {
+          "id": "g3",
+          "text": "Vor- und Nachteile für Beschäftigte und Firmen"
+        },
+        {
+          "id": "g4",
+          "text": "Beispiel und persönliche Einschätzung"
+        },
+        {
+          "id": "g5",
+          "text": "Schluss"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_praes", "w_ueber", "w_fazit"],
       "grammarFocus": "Redemittel zur Strukturierung, Subjekt- und Objektsätze",
       "minWords": 180,
@@ -105,12 +200,26 @@
       "type": "text",
       "title": "Forumsbeitrag: Sind Soft Skills wichtiger als Fachwissen?",
       "situation": "In einem Karriereforum lautet die Frage der Woche: „Sind Soft Skills inzwischen wichtiger als Fachwissen?“ Schreib einen Beitrag. Erstelle vorher einen kurzen Schreibplan.",
-      "points": [
-        "Deine Position",
-        "Argumente für die Bedeutung von Soft Skills",
-        "Grenzen: wo Fachwissen unverzichtbar bleibt",
-        "Beispiel und Fazit"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Deine Position"
+        },
+        {
+          "id": "g2",
+          "text": "Argumente für die Bedeutung von Soft Skills"
+        },
+        {
+          "id": "g3",
+          "text": "Grenzen: wo Fachwissen unverzichtbar bleibt"
+        },
+        {
+          "id": "g4",
+          "text": "Beispiel und Fazit"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["w_these", "w_begr", "w_gegen", "w_bsp", "w_fazit"],
       "grammarFocus": "Subjektsätze (Es ist unbestritten, dass …), weiterführende Nebensätze",
       "minWords": 180,

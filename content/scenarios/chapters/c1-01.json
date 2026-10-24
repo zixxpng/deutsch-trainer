@@ -8,12 +8,26 @@
       "type": "monolog",
       "title": "Zeitempfinden: Rast die Zeit auch für dich?",
       "situation": "In einer Gesprächsrunde wird gefragt, wie ihr Zeit erlebt und was ihr tut, damit sie nicht einfach verfliegt.",
-      "points": [
-        "Wann vergeht für dich die Zeit besonders schnell oder langsam?",
-        "Wie erklärst du dir das?",
-        "Welche Rolle spielen Routinen?",
-        "Was tust du bewusst dagegen?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Wann vergeht für dich die Zeit besonders schnell oder langsam?"
+        },
+        {
+          "id": "g2",
+          "text": "Wie erklärst du dir das?"
+        },
+        {
+          "id": "g3",
+          "text": "Welche Rolle spielen Routinen?"
+        },
+        {
+          "id": "g4",
+          "text": "Was tust du bewusst dagegen?"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_erfahr", "s_meinung"],
       "grammarFocus": "Konnektoren: folglich, andernfalls, außer wenn, es sei denn",
       "minWords": 120,
@@ -31,14 +45,46 @@
       "type": "dialog",
       "title": "Jemanden für einen Verein gewinnen",
       "situation": "Du engagierst dich in einem Verein (z. B. Sprachcafé, Sportverein, Tafel) und versuchst, einen Kollegen zum Mitmachen zu überreden.",
-      "partnerRole": "Der Kollege Martin: sympathisch, aber skeptisch, hat wenig Zeit, mag keine festen Verpflichtungen und hält Vereine für altmodisch. Er bringt immer wieder Einwände.",
-      "opening": "Ein Verein? Ach nee, ich weiß nicht. Das ist doch alles so verstaubt, mit Vorstand und Protokoll und so. Und ehrlich gesagt habe ich auch gar keine Zeit.",
-      "points": [
-        "Den Verein kurz und anschaulich vorstellen",
-        "Auf seine Einwände eingehen",
-        "Persönliche Vorteile für ihn nennen",
-        "Ihn zu einem unverbindlichen Termin einladen"
+      "learnerRole": "Gast",
+      "persona": {
+        "name": "Florian",
+        "role": "Kurskollege",
+        "register": "Sie",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "sympathisch, aber skeptisch, hat wenig Zeit, mag keine festen Verpflichtungen und hält Vereine für altmodisch. Er bringt immer wieder Einwände.",
+        "opening": "Ein Verein? Ach nee, ich weiß nicht. Das ist doch alles so verstaubt, mit Vorstand und Protokoll und so. Und ehrlich gesagt habe ich auch gar keine Zeit."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Den Verein kurz und anschaulich vorstellen"
+        },
+        {
+          "id": "g2",
+          "text": "Auf seine Einwände eingehen"
+        },
+        {
+          "id": "g3",
+          "text": "Persönliche Vorteile für ihn nennen"
+        },
+        {
+          "id": "g4",
+          "text": "Ihn zu einem unverbindlichen Termin einladen"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_ueberz", "s_wider"],
       "grammarFocus": "Konnektoren: es sei denn, außer wenn; Konjunktiv II für Vorschläge",
       "minWords": 0,
@@ -56,12 +102,26 @@
       "type": "text",
       "title": "Kommentar: Brauchen wir ein Recht auf Unerreichbarkeit?",
       "situation": "Eine Gewerkschaft fordert, dass Arbeitgeber nach Feierabend keine E-Mails und Nachrichten mehr schicken dürfen. Schreib einen Kommentar für einen Blog.",
-      "points": [
-        "Worum geht es?",
-        "Argumente dafür",
-        "Argumente dagegen bzw. Probleme bei der Umsetzung",
-        "Deine begründete Position"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Worum geht es?"
+        },
+        {
+          "id": "g2",
+          "text": "Argumente dafür"
+        },
+        {
+          "id": "g3",
+          "text": "Argumente dagegen bzw. Probleme bei der Umsetzung"
+        },
+        {
+          "id": "g4",
+          "text": "Deine begründete Position"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["w_these", "w_begr", "w_gegen", "w_fazit"],
       "grammarFocus": "Nominalstil, Konnektoren (folglich, dennoch, vielmehr), trennbare/untrennbare Verben",
       "minWords": 180,
@@ -79,14 +139,46 @@
       "type": "dialog",
       "title": "WG-Besprechung: Wer macht was?",
       "situation": "In eurer WG gibt es Streit über Putzen, Lärm und Besuch. Ihr setzt euch zusammen, um Regeln festzulegen.",
-      "partnerRole": "Die Mitbewohnerin Svenja: arbeitet im Schichtdienst, braucht tagsüber Ruhe, findet den Putzplan unnötig („Jeder räumt einfach auf, wenn es dreckig ist“), ist aber zu Kompromissen bereit.",
-      "opening": "Okay, wir wollten ja mal über die Regeln reden. Also, ich finde, wir brauchen keinen Putzplan. Das ist so kindisch. Jeder macht halt, wenn es nötig ist, oder?",
-      "points": [
-        "Die Probleme sachlich benennen",
-        "Vorschläge machen und begründen",
-        "Auf ihre Bedürfnisse eingehen",
-        "Konkrete Vereinbarungen festhalten"
+      "learnerRole": "Mitbewohner/in",
+      "persona": {
+        "name": "Mitbewohnerin Svenja",
+        "role": "Mitbewohnerin Svenja",
+        "register": "Sie",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "arbeitet im Schichtdienst, braucht tagsüber Ruhe, findet den Putzplan unnötig („Jeder räumt einfach auf, wenn es dreckig ist“), ist aber zu Kompromissen bereit.",
+        "opening": "Okay, wir wollten ja mal über die Regeln reden. Also, ich finde, wir brauchen keinen Putzplan. Das ist so kindisch. Jeder macht halt, wenn es nötig ist, oder?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Die Probleme sachlich benennen"
+        },
+        {
+          "id": "g2",
+          "text": "Vorschläge machen und begründen"
+        },
+        {
+          "id": "g3",
+          "text": "Auf ihre Bedürfnisse eingehen"
+        },
+        {
+          "id": "g4",
+          "text": "Konkrete Vereinbarungen festhalten"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_plan", "s_kritik", "s_problem"],
       "grammarFocus": "Konnektoren: sonst, andernfalls, folglich",
       "minWords": 0,
@@ -104,12 +196,26 @@
       "type": "text",
       "title": "Beschwerdebrief an die Hausverwaltung",
       "situation": "In deiner Wohnung ist seit drei Wochen Schimmel im Bad, und das Fenster im Schlafzimmer schließt nicht richtig. Deine mündliche Meldung blieb ohne Reaktion. Schreib an die Hausverwaltung.",
-      "points": [
-        "Bezug auf deine erste Meldung",
-        "Genaue Beschreibung der Mängel und Folgen",
-        "Forderung mit Frist",
-        "Hinweis auf mögliche Konsequenzen (Mietminderung)"
+      "learnerRole": "Mieter/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Bezug auf deine erste Meldung"
+        },
+        {
+          "id": "g2",
+          "text": "Genaue Beschreibung der Mängel und Folgen"
+        },
+        {
+          "id": "g3",
+          "text": "Forderung mit Frist"
+        },
+        {
+          "id": "g4",
+          "text": "Hinweis auf mögliche Konsequenzen (Mietminderung)"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["w_beschw", "w_brief_a", "w_brief_c"],
       "grammarFocus": "formeller Stil, Passiv, Nominalisierung (die Behebung der Mängel)",
       "minWords": 180,

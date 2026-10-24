@@ -8,14 +8,46 @@
       "type": "dialog",
       "title": "Diskussion: Dürfen Ärzte Placebos geben?",
       "situation": "In einem Seminar zur Medizinethik diskutiert ihr, ob Ärztinnen und Ärzte bewusst Placebos verschreiben dürfen.",
-      "partnerRole": "Die Kommilitonin Dana: Medizinstudentin, hält Placebos ohne Aufklärung für Betrug am Patienten und betont das Vertrauensverhältnis. Sie argumentiert präzise und fragt nach Belegen.",
-      "opening": "Ich finde, ein Arzt, der wissentlich ein Scheinmedikament gibt, belügt seinen Patienten. Da kann der Effekt noch so groß sein, das ist ethisch nicht vertretbar. Oder siehst du das anders?",
-      "points": [
-        "Deine Position klar formulieren",
-        "Auf das Argument des Vertrauens eingehen",
-        "Forschungsergebnisse anführen (z. B. offene Placebos)",
-        "Eine differenzierte Lösung vorschlagen"
+      "learnerRole": "Kursteilnehmer/in",
+      "persona": {
+        "name": "Kommilitonin Dana",
+        "role": "Kommilitonin Dana",
+        "register": "du",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "Medizinstudentin, hält Placebos ohne Aufklärung für Betrug am Patienten und betont das Vertrauensverhältnis. Sie argumentiert präzise und fragt nach Belegen.",
+        "opening": "Ich finde, ein Arzt, der wissentlich ein Scheinmedikament gibt, belügt seinen Patienten. Da kann der Effekt noch so groß sein, das ist ethisch nicht vertretbar. Oder siehst du das anders?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Deine Position klar formulieren"
+        },
+        {
+          "id": "g2",
+          "text": "Auf das Argument des Vertrauens eingehen"
+        },
+        {
+          "id": "g3",
+          "text": "Forschungsergebnisse anführen (z. B. offene Placebos)"
+        },
+        {
+          "id": "g4",
+          "text": "Eine differenzierte Lösung vorschlagen"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_meinung", "s_wider", "s_disk"],
       "grammarFocus": "Infinitivsätze: Es ist vertretbar, … zu …; Patienten berichten, geholfen worden zu sein",
       "minWords": 0,
@@ -33,12 +65,26 @@
       "type": "text",
       "title": "Zusammenfassung: Gesundheit von Männern und Frauen",
       "situation": "Fasse für ein Gesundheitsportal den Artikel „Warum Frauen länger leben“ (siehe Modul 2) in einem Absatz zusammen und ergänze eine kurze eigene Einschätzung.",
-      "points": [
-        "Thema und Hauptaussage",
-        "Wichtigste Befunde",
-        "Mögliche Ursachen",
-        "Eigene Einschätzung in einem Satz"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Thema und Hauptaussage"
+        },
+        {
+          "id": "g2",
+          "text": "Wichtigste Befunde"
+        },
+        {
+          "id": "g3",
+          "text": "Mögliche Ursachen"
+        },
+        {
+          "id": "g4",
+          "text": "Eigene Einschätzung in einem Satz"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["w_zusammen", "w_fazit"],
       "grammarFocus": "Redewiedergabe und Nominalstil; keine wörtlichen Zitate",
       "minWords": 130,
@@ -56,12 +102,26 @@
       "type": "monolog",
       "title": "Lebensmittel: Vergleich mit deinem Land",
       "situation": "In einer internationalen Gruppe vergleicht ihr, wie in euren Ländern mit Lebensmitteln umgegangen wird: Einkauf, Qualität, Kontrolle und Verschwendung.",
-      "points": [
-        "Wo und wie kauft man bei dir ein?",
-        "Vertrauen in Qualität und Kontrollen",
-        "Umgang mit Resten und Haltbarkeit",
-        "Was könnte Deutschland von deinem Land lernen (oder umgekehrt)?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Wo und wie kauft man bei dir ein?"
+        },
+        {
+          "id": "g2",
+          "text": "Vertrauen in Qualität und Kontrollen"
+        },
+        {
+          "id": "g3",
+          "text": "Umgang mit Resten und Haltbarkeit"
+        },
+        {
+          "id": "g4",
+          "text": "Was könnte Deutschland von deinem Land lernen (oder umgekehrt)?"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["w_vergl", "s_erfahr"],
       "grammarFocus": "Konditionalsätze nominal/verbal: bei Überschreitung / wenn … überschritten wird; ohne Kontrolle / wenn nicht kontrolliert wird",
       "minWords": 150,
@@ -79,12 +139,26 @@
       "type": "text",
       "title": "Kommentar: Selbstoptimierung, gesund oder krankhaft?",
       "situation": "Eine Gesundheitszeitschrift veröffentlicht die Schlagzeile „Fitnessarmband und Kalorien-App: Wir optimieren uns krank“. Schreib einen Kommentar.",
-      "points": [
-        "Bezug auf die These",
-        "Positive Aspekte der Selbstvermessung",
-        "Risiken (Druck, Schönheitsideale, Daten)",
-        "Deine Schlussfolgerung"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Bezug auf die These"
+        },
+        {
+          "id": "g2",
+          "text": "Positive Aspekte der Selbstvermessung"
+        },
+        {
+          "id": "g3",
+          "text": "Risiken (Druck, Schönheitsideale, Daten)"
+        },
+        {
+          "id": "g4",
+          "text": "Deine Schlussfolgerung"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["w_leser", "w_begr", "w_gegen", "w_fazit"],
       "grammarFocus": "Infinitivsätze in Gegenwart und Vergangenheit; Konditionalsätze nominal",
       "minWords": 180,
@@ -102,13 +176,30 @@
       "type": "monolog",
       "title": "Referat mit Handout: Schlaf und Leistungsfähigkeit",
       "situation": "Du hältst ein Referat (ca. 3 Minuten) zum Thema „Schlaf und Leistungsfähigkeit“. Stell dir vor, dein Publikum hat ein Handout mit deiner Gliederung vor sich.",
-      "points": [
-        "Einleitung und Gliederung",
-        "Was passiert im Schlaf?",
-        "Folgen von Schlafmangel",
-        "Tipps für besseren Schlaf",
-        "Zusammenfassung und Frage ans Publikum"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Einleitung und Gliederung"
+        },
+        {
+          "id": "g2",
+          "text": "Was passiert im Schlaf?"
+        },
+        {
+          "id": "g3",
+          "text": "Folgen von Schlafmangel"
+        },
+        {
+          "id": "g4",
+          "text": "Tipps für besseren Schlaf"
+        },
+        {
+          "id": "g5",
+          "text": "Zusammenfassung und Frage ans Publikum"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_praes", "w_ueber", "w_fazit"],
       "grammarFocus": "Strukturierungsredemittel, Nominalstil, Konditionalsätze ohne wenn",
       "minWords": 200,

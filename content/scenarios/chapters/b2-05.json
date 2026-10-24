@@ -8,12 +8,26 @@
       "type": "monolog",
       "title": "Ein einfaches Experiment erklären",
       "situation": "Du sollst einer Gruppe Kinder (oder deinem kleinen Neffen) ein einfaches Experiment erklären, das man zu Hause machen kann.",
-      "points": [
-        "Was braucht man?",
-        "Wie wird das Experiment durchgeführt? (Schritte)",
-        "Was kann man beobachten?",
-        "Wie lässt sich das erklären?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Was braucht man?"
+        },
+        {
+          "id": "g2",
+          "text": "Wie wird das Experiment durchgeführt? (Schritte)"
+        },
+        {
+          "id": "g3",
+          "text": "Was kann man beobachten?"
+        },
+        {
+          "id": "g4",
+          "text": "Wie lässt sich das erklären?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_begriff"],
       "grammarFocus": "Passiv: Zuerst wird … in ein Glas gefüllt. Dann wird … hinzugefügt.",
       "minWords": 90,
@@ -31,12 +45,26 @@
       "type": "text",
       "title": "Eine kurze Geschichte: Die Lüge",
       "situation": "Schreib eine kurze Geschichte, in der eine kleine Lüge große Folgen hat. Sie kann lustig oder spannend sein.",
-      "points": [
-        "Wer lügt und warum?",
-        "Was passiert dann?",
-        "Wie kommt die Wahrheit heraus?",
-        "Wie endet die Geschichte?"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Wer lügt und warum?"
+        },
+        {
+          "id": "g2",
+          "text": "Was passiert dann?"
+        },
+        {
+          "id": "g3",
+          "text": "Wie kommt die Wahrheit heraus?"
+        },
+        {
+          "id": "g4",
+          "text": "Wie endet die Geschichte?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["w_spannung"],
       "grammarFocus": "Präteritum, Plusquamperfekt mit nachdem, Indefinitpronomen (jemand, niemand)",
       "minWords": 150,
@@ -54,14 +82,46 @@
       "type": "dialog",
       "title": "Diskussion: Sind Notlügen in Ordnung?",
       "situation": "Eine Freundin behauptet, dass man nie lügen darf, auch nicht ein bisschen. Ihr diskutiert beim Kaffee.",
-      "partnerRole": "Die Freundin Hanna: hält Ehrlichkeit für den wichtigsten Wert. Sie bringt Beispiele, fragt nach und lässt sich nur durch gute Argumente überzeugen.",
-      "opening": "Ich finde, Lügen ist immer falsch. Auch so kleine Notlügen. Wenn mir jemand ein hässliches Geschenk macht, sage ich das ehrlich. Du nicht?",
-      "points": [
-        "Deine Meinung zu Notlügen",
-        "Ein Beispiel, wo eine Notlüge sinnvoll ist",
-        "Auf ihre Argumente eingehen",
-        "Eine Grenze ziehen: Wann ist Lügen nicht mehr okay?"
+      "learnerRole": "Kursteilnehmer/in",
+      "persona": {
+        "name": "Freundin Hanna",
+        "role": "Freundin Hanna",
+        "register": "du",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "hält Ehrlichkeit für den wichtigsten Wert. Sie bringt Beispiele, fragt nach und lässt sich nur durch gute Argumente überzeugen.",
+        "opening": "Ich finde, Lügen ist immer falsch. Auch so kleine Notlügen. Wenn mir jemand ein hässliches Geschenk macht, sage ich das ehrlich. Du nicht?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Deine Meinung zu Notlügen"
+        },
+        {
+          "id": "g2",
+          "text": "Ein Beispiel, wo eine Notlüge sinnvoll ist"
+        },
+        {
+          "id": "g3",
+          "text": "Auf ihre Argumente eingehen"
+        },
+        {
+          "id": "g4",
+          "text": "Eine Grenze ziehen: Wann ist Lügen nicht mehr okay?"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_meinung", "s_wider", "s_zust"],
       "grammarFocus": "Konjunktiv II: Was würdest du machen, wenn …?",
       "minWords": 0,
@@ -79,12 +139,26 @@
       "type": "monolog",
       "title": "Szenario: Die erste Nachricht aus dem All",
       "situation": "Stell dir vor: Morgen meldet die Tagesschau, dass Forscher eine eindeutige Nachricht von Außerirdischen empfangen haben. Beschreibe, was dann passieren würde.",
-      "points": [
-        "Wie reagieren die Menschen?",
-        "Was machen Regierungen und Wissenschaft?",
-        "Was würdest du selbst tun?",
-        "Wäre es gut oder gefährlich, zu antworten?"
+      "learnerRole": "Bürger/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Wie reagieren die Menschen?"
+        },
+        {
+          "id": "g2",
+          "text": "Was machen Regierungen und Wissenschaft?"
+        },
+        {
+          "id": "g3",
+          "text": "Was würdest du selbst tun?"
+        },
+        {
+          "id": "g4",
+          "text": "Wäre es gut oder gefährlich, zu antworten?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_vermut"],
       "grammarFocus": "Vermutungen: wahrscheinlich, vermutlich; Indefinitpronomen: jemand, irgendwo, niemand",
       "minWords": 100,
@@ -102,12 +176,26 @@
       "type": "text",
       "title": "Leserbrief: Mittagsschlaf im Büro?",
       "situation": "In einer Zeitung erschien ein Artikel mit dem Titel „Schlafen am Arbeitsplatz: Firmen sollten Ruheräume einrichten“. Schreib einen Leserbrief.",
-      "points": [
-        "Reaktion auf den Artikel",
-        "Deine Meinung mit Argumenten",
-        "Eigene Erfahrungen",
-        "Ein Vorschlag oder Fazit"
+      "learnerRole": "Mitarbeiter/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Reaktion auf den Artikel"
+        },
+        {
+          "id": "g2",
+          "text": "Deine Meinung mit Argumenten"
+        },
+        {
+          "id": "g3",
+          "text": "Eigene Erfahrungen"
+        },
+        {
+          "id": "g4",
+          "text": "Ein Vorschlag oder Fazit"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["w_leser", "s_meinung", "w_fazit"],
       "grammarFocus": "Passiversatz: Das lässt sich leicht umsetzen. Das ist kaum vorstellbar.",
       "minWords": 150,

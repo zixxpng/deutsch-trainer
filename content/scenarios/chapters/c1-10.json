@@ -8,12 +8,26 @@
       "type": "monolog",
       "title": "Wie merkst du dir Dinge am besten?",
       "situation": "In einer Lerngruppe tauscht ihr euch darüber aus, wie man sich Vokabeln, Namen oder Prüfungsstoff am besten merkt.",
-      "points": [
-        "Welche Methoden nutzt du?",
-        "Was funktioniert bei dir gar nicht?",
-        "Was weißt du darüber, wie das Gedächtnis funktioniert?",
-        "Ein Tipp für die anderen"
+      "learnerRole": "Prüfungskandidat/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Welche Methoden nutzt du?"
+        },
+        {
+          "id": "g2",
+          "text": "Was funktioniert bei dir gar nicht?"
+        },
+        {
+          "id": "g3",
+          "text": "Was weißt du darüber, wie das Gedächtnis funktioniert?"
+        },
+        {
+          "id": "g4",
+          "text": "Ein Tipp für die anderen"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_erfahr", "s_rat"],
       "grammarFocus": "Konditionalsätze ohne wenn: Wiederholt man …, (dann) …; Partizipialgruppen: grob gesagt, genau genommen",
       "minWords": 130,
@@ -31,12 +45,26 @@
       "type": "text",
       "title": "Forumsbeitrag: Kann man seinen Erinnerungen trauen?",
       "situation": "Nach einer Radiosendung über falsche Erinnerungen fragt das Forum des Senders: „Kann man seinen eigenen Erinnerungen überhaupt trauen?“ Schreib einen Beitrag.",
-      "points": [
-        "Verständnis für die Frage zeigen",
-        "Was die Forschung sagt (Bezug nehmen)",
-        "Eigene Erfahrung mit einer ungenauen Erinnerung",
-        "Folgerung: Wie sollte man mit Erinnerungen umgehen?"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Verständnis für die Frage zeigen"
+        },
+        {
+          "id": "g2",
+          "text": "Was die Forschung sagt (Bezug nehmen)"
+        },
+        {
+          "id": "g3",
+          "text": "Eigene Erfahrung mit einer ungenauen Erinnerung"
+        },
+        {
+          "id": "g4",
+          "text": "Folgerung: Wie sollte man mit Erinnerungen umgehen?"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["w_forum", "s_erfahr", "w_fazit"],
       "grammarFocus": "Redewiedergabe und Konditionalsätze ohne wenn",
       "minWords": 170,
@@ -54,14 +82,46 @@
       "type": "dialog",
       "title": "Interview: Leben mit Gesichtsblindheit",
       "situation": "Für einen Podcast interviewst du eine Frau mit Gesichtsblindheit. Stell gezielte Fragen und reagiere einfühlsam auf ihre Antworten.",
-      "partnerRole": "Die Betroffene Frau Hartmann, 42, Lehrerin: erzählt offen und mit Humor von peinlichen Situationen, ihren Strategien (Stimmen, Kleidung, Namensschilder) und davon, wie sie die Diagnose erst mit 35 bekam. Sie beantwortet jeweils nur die gestellte Frage.",
-      "opening": "Hallo! Schön, dass Sie sich für das Thema interessieren. Nur damit Sie es wissen: Wenn wir uns nächste Woche zufällig auf der Straße begegnen, werde ich Sie wahrscheinlich nicht erkennen. Das ist nicht persönlich gemeint!",
-      "points": [
-        "Offene, präzise Fragen stellen",
-        "Nachfragen zu Gefühlen und Strategien",
-        "Einfühlsam reagieren",
-        "Das Gespräch zusammenfassen und dich bedanken"
+      "learnerRole": "Gesprächspartner/in",
+      "persona": {
+        "name": "Frau Hartmann",
+        "role": "Betroffene Frau Hartmann",
+        "register": "Sie",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "erzählt offen und mit Humor von peinlichen Situationen, ihren Strategien (Stimmen, Kleidung, Namensschilder) und davon, wie sie die Diagnose erst mit 35 bekam. Sie beantwortet jeweils nur die gestellte Frage.",
+        "opening": "Hallo! Schön, dass Sie sich für das Thema interessieren. Nur damit Sie es wissen: Wenn wir uns nächste Woche zufällig auf der Straße begegnen, werde ich Sie wahrscheinlich nicht erkennen. Das ist nicht persönlich gemeint!"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Offene, präzise Fragen stellen"
+        },
+        {
+          "id": "g2",
+          "text": "Nachfragen zu Gefühlen und Strategien"
+        },
+        {
+          "id": "g3",
+          "text": "Einfühlsam reagieren"
+        },
+        {
+          "id": "g4",
+          "text": "Das Gespräch zusammenfassen und dich bedanken"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_nachfr", "s_gefuehl", "s_dank"],
       "grammarFocus": "Modalitätsverben: Es scheint …, Das ist kaum zu glauben, Sie haben … zu …",
       "minWords": 0,
@@ -79,12 +139,26 @@
       "type": "text",
       "title": "Eine Kindheitserinnerung erzählen",
       "situation": "Für eine Anthologie mit dem Titel „Ein Moment, der bleibt“ schreibst du einen kurzen literarischen Text über eine Kindheitserinnerung, die durch einen Geruch, ein Geräusch oder ein Lied ausgelöst wird.",
-      "points": [
-        "Auslöser der Erinnerung in der Gegenwart",
-        "Die Szene aus der Kindheit mit Sinneseindrücken",
-        "Eine Person, die dabei wichtig ist",
-        "Rückkehr in die Gegenwart und Gefühl"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Auslöser der Erinnerung in der Gegenwart"
+        },
+        {
+          "id": "g2",
+          "text": "Die Szene aus der Kindheit mit Sinneseindrücken"
+        },
+        {
+          "id": "g3",
+          "text": "Eine Person, die dabei wichtig ist"
+        },
+        {
+          "id": "g4",
+          "text": "Rückkehr in die Gegenwart und Gefühl"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["w_erinner", "w_spannung"],
       "grammarFocus": "Wechsel zwischen Präsens und Präteritum, Relativsätze, anschauliche Adjektive",
       "minWords": 170,
@@ -102,12 +176,26 @@
       "type": "monolog",
       "title": "Woran wirst du dich in fünf Jahren erinnern?",
       "situation": "In einer Gesprächsrunde lautet die Frage: „Was aus diesem Jahr wird dir in fünf Jahren noch in Erinnerung sein, und warum?“",
-      "points": [
-        "Ein oder zwei Erlebnisse aus diesem Jahr",
-        "Warum gerade diese?",
-        "Was hast du dabei gefühlt oder gelernt?",
-        "Was möchtest du nicht vergessen?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Ein oder zwei Erlebnisse aus diesem Jahr"
+        },
+        {
+          "id": "g2",
+          "text": "Warum gerade diese?"
+        },
+        {
+          "id": "g3",
+          "text": "Was hast du dabei gefühlt oder gelernt?"
+        },
+        {
+          "id": "g4",
+          "text": "Was möchtest du nicht vergessen?"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["w_erinner", "s_erfahr"],
       "grammarFocus": "Futur II als Vermutung (Ich werde … vergessen haben), Konditionalsätze ohne wenn",
       "minWords": 130,

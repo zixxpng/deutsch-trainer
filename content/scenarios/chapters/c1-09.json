@@ -8,12 +8,26 @@
       "type": "monolog",
       "title": "Wie entstehen bei dir gute Ideen?",
       "situation": "In einem Workshop zum Thema Kreativität wirst du gefragt, wie du auf neue Ideen kommst und was dich blockiert.",
-      "points": [
-        "Wo und wann kommen dir Ideen?",
-        "Welche Methoden nutzt du?",
-        "Was blockiert dich?",
-        "Ein Fazit: Ist Kreativität lernbar?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Wo und wann kommen dir Ideen?"
+        },
+        {
+          "id": "g2",
+          "text": "Welche Methoden nutzt du?"
+        },
+        {
+          "id": "g3",
+          "text": "Was blockiert dich?"
+        },
+        {
+          "id": "g4",
+          "text": "Ein Fazit: Ist Kreativität lernbar?"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_erfahr", "w_fazit"],
       "grammarFocus": "Präpositionalergänzungen verbal: Ich achte darauf, dass … Es hilft mir dabei, … zu …",
       "minWords": 130,
@@ -31,12 +45,26 @@
       "type": "text",
       "title": "Eine Grafik beschreiben: Wie wir Filme sehen",
       "situation": "Beschreibe folgende (vereinfachte) Grafik und ziehe eine Schlussfolgerung: Anteil der Befragten, die mindestens einmal pro Monat Filme schauen über … Streaming: 2015 28 %, 2024 71 % · Kino: 2015 31 %, 2024 19 % · lineares Fernsehen: 2015 68 %, 2024 42 %.",
-      "points": [
-        "Einleitung: Thema, Zeitraum, Quelle",
-        "Wichtigste Entwicklungen",
-        "Vergleich der Kategorien",
-        "Mögliche Gründe und Fazit"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Einleitung: Thema, Zeitraum, Quelle"
+        },
+        {
+          "id": "g2",
+          "text": "Wichtigste Entwicklungen"
+        },
+        {
+          "id": "g3",
+          "text": "Vergleich der Kategorien"
+        },
+        {
+          "id": "g4",
+          "text": "Mögliche Gründe und Fazit"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["w_grafik", "w_fazit"],
       "grammarFocus": "Grafikbeschreibung: steigen um, sinken auf, sich mehr als verdoppeln, im Vergleich zu",
       "minWords": 160,
@@ -54,12 +82,26 @@
       "type": "text",
       "title": "E-Mail: Rat für eine Freundin, die Künstlerin werden will",
       "situation": "Eine Freundin möchte ihren sicheren Job als Grafikdesignerin kündigen, um als freie Malerin zu arbeiten. Sie bittet dich per E-Mail um deine ehrliche Meinung.",
-      "points": [
-        "Verständnis und Anerkennung ihres Mutes",
-        "Risiken offen ansprechen",
-        "Konkrete Ratschläge (Übergangslösung, Netzwerk, Finanzen)",
-        "Ermutigender Schluss"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Verständnis und Anerkennung ihres Mutes"
+        },
+        {
+          "id": "g2",
+          "text": "Risiken offen ansprechen"
+        },
+        {
+          "id": "g3",
+          "text": "Konkrete Ratschläge (Übergangslösung, Netzwerk, Finanzen)"
+        },
+        {
+          "id": "g4",
+          "text": "Ermutigender Schluss"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_rat", "w_brief_a", "w_brief_c"],
       "grammarFocus": "Konnektoren: allerdings, stattdessen, vielmehr, bis dahin",
       "minWords": 170,
@@ -77,14 +119,46 @@
       "type": "dialog",
       "title": "Gespräch über Lesegewohnheiten",
       "situation": "Ein Buchhändler macht für eine Umfrage kurze Interviews mit Kunden über ihre Lesegewohnheiten und fragt dich.",
-      "partnerRole": "Der Buchhändler Herr Vogel: neugierig und gesprächig, stellt nacheinander Fragen (Was lesen Sie? Papier oder digital? Wann lesen Sie? Ein Buch, das Sie geprägt hat?) und erzählt gelegentlich selbst etwas.",
-      "opening": "Guten Tag! Hätten Sie zwei Minuten für eine kleine Umfrage? Mich interessiert, was und wie unsere Kundinnen und Kunden lesen. Was lesen Sie denn gerade?",
-      "points": [
-        "Ausführlich und abwechslungsreich antworten",
-        "Begründen und Beispiele geben",
-        "Gegenfragen stellen",
-        "Ein Buch empfehlen"
+      "learnerRole": "Kunde / Kundin",
+      "persona": {
+        "name": "Herr Vogel",
+        "role": "Buchhändler Herr Vogel",
+        "register": "Sie",
+        "traits": ["gesprächig", "realistisch"],
+        "speakingStyle": "neugierig und gesprächig, stellt nacheinander Fragen (Was lesen Sie? Papier oder digital? Wann lesen Sie? Ein Buch, das Sie geprägt hat?) und erzählt gelegentlich selbst etwas.",
+        "opening": "Guten Tag! Hätten Sie zwei Minuten für eine kleine Umfrage? Mich interessiert, was und wie unsere Kundinnen und Kunden lesen. Was lesen Sie denn gerade?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Ausführlich und abwechslungsreich antworten"
+        },
+        {
+          "id": "g2",
+          "text": "Begründen und Beispiele geben"
+        },
+        {
+          "id": "g3",
+          "text": "Gegenfragen stellen"
+        },
+        {
+          "id": "g4",
+          "text": "Ein Buch empfehlen"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_erfahr", "s_praes", "s_small"],
       "grammarFocus": "Abwechslung durch Konnektoren und Satzanfänge, Präpositionalergänzungen",
       "minWords": 0,

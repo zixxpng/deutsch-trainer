@@ -119,26 +119,43 @@ export interface DailyStatusProps {
   className?: string;
 }
 
-/** Goal ring and streak for the header and the rail. Read-only; the numbers come from the learner model. */
+/**
+ * Goal ring and streak for the header and the rail. Read-only; the numbers come from the learner model. In the rail
+ * (`row`) it is a small panel with both values written out in ink, so it reads at a glance in light and dark.
+ */
 export function DailyStatus({ goal, streakDays, variant = "compact", className }: DailyStatusProps) {
   const reached = goal.target > 0 && goal.done >= goal.target;
+  const ring = (
+    <ProgressRing
+      size="sm"
+      aria-label={uiStrings.dailyGoal}
+      value={Math.min(goal.done, goal.target)}
+      maxValue={goal.target}
+      valueLabel={uiStrings.goalValue(goal.done, goal.target)}
+      tone={reached ? "ok" : "ink"}
+    >
+      <span aria-hidden="true">{goal.done}</span>
+    </ProgressRing>
+  );
+  if (variant === "row") {
+    return (
+      <div className={cx("flex items-center gap-3 rounded-lg bg-surface-2 p-3", className)}>
+        {ring}
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5 text-sm leading-tight">
+          <span aria-hidden="true" className="font-semibold text-ink">
+            {uiStrings.goalValue(goal.done, goal.target)}
+          </span>
+          <span className="flex items-center gap-1 text-ink-2">
+            <Flame aria-hidden="true" className={cx("size-4 shrink-0", streakDays > 0 && "text-heute")} />
+            {uiStrings.streak(streakDays)}
+          </span>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={cx("flex items-center gap-1.5", className)}>
-      <ProgressRing
-        size="sm"
-        aria-label={uiStrings.dailyGoal}
-        value={Math.min(goal.done, goal.target)}
-        maxValue={goal.target}
-        valueLabel={uiStrings.goalValue(goal.done, goal.target)}
-        tone={reached ? "ok" : "ink"}
-      >
-        {variant === "compact" ? <span aria-hidden="true">{goal.done}</span> : null}
-      </ProgressRing>
-      {variant === "row" && (
-        <span aria-hidden="true" className="flex-1 text-ink-2 text-sm leading-tight">
-          {uiStrings.goalValue(goal.done, goal.target)}
-        </span>
-      )}
+      {ring}
       <span className="flex items-center gap-0.5 pr-1 font-semibold text-ink-2 text-sm">
         <Flame aria-hidden="true" className="size-5" />
         <span aria-hidden="true">{streakDays}</span>

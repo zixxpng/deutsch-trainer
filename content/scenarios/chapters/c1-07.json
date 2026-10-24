@@ -8,7 +8,26 @@
       "type": "text",
       "title": "Eine Zeitungsmeldung über ein missglücktes Verbrechen",
       "situation": "Schreib eine kurze, humorvolle Zeitungsmeldung über ein (erfundenes) missglücktes Verbrechen im Stil einer Lokalzeitung.",
-      "points": ["Was, wann, wo?", "Wie gingen die Täter vor?", "Was ging schief?", "Wie endete die Geschichte?"],
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Was, wann, wo?"
+        },
+        {
+          "id": "g2",
+          "text": "Wie gingen die Täter vor?"
+        },
+        {
+          "id": "g3",
+          "text": "Was ging schief?"
+        },
+        {
+          "id": "g4",
+          "text": "Wie endete die Geschichte?"
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["w_spannung"],
       "grammarFocus": "Passiv: unpersönliches Passiv (Es wurde eingebrochen), Passiv mit Modalverb, Passiv Perfekt",
       "minWords": 120,
@@ -26,14 +45,46 @@
       "type": "dialog",
       "title": "Diskussion: Härtere Strafen für Jugendliche?",
       "situation": "In einer Talkshow für junge Leute diskutierst du mit einem Gast, der härtere Strafen für jugendliche Straftäter fordert.",
-      "partnerRole": "Der Lokalpolitiker Herr Merz: fordert konsequente Strafen und mehr Abschreckung, verweist auf Opfer und das Sicherheitsgefühl der Bürger. Er argumentiert pointiert und unterbricht gelegentlich.",
-      "opening": "Wir müssen endlich ehrlich sein: Viele Jugendliche lachen über Sozialstunden. Wer andere bedroht oder ausraubt, gehört bestraft, und zwar so, dass es wehtut. Alles andere ist Kuschelpädagogik.",
-      "points": [
-        "Das Wort ergreifen und widersprechen",
-        "Mit Fakten argumentieren (Rückfall, Erziehung)",
-        "Die Perspektive der Opfer ernst nehmen",
-        "Sich nicht unterbrechen lassen und einen Kompromiss formulieren"
+      "learnerRole": "Kursteilnehmer/in",
+      "persona": {
+        "name": "Herr Merz",
+        "role": "Lokalpolitiker Herr Merz",
+        "register": "Sie",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "fordert konsequente Strafen und mehr Abschreckung, verweist auf Opfer und das Sicherheitsgefühl der Bürger. Er argumentiert pointiert und unterbricht gelegentlich.",
+        "opening": "Wir müssen endlich ehrlich sein: Viele Jugendliche lachen über Sozialstunden. Wer andere bedroht oder ausraubt, gehört bestraft, und zwar so, dass es wehtut. Alles andere ist Kuschelpädagogik."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Das Wort ergreifen und widersprechen"
+        },
+        {
+          "id": "g2",
+          "text": "Mit Fakten argumentieren (Rückfall, Erziehung)"
+        },
+        {
+          "id": "g3",
+          "text": "Die Perspektive der Opfer ernst nehmen"
+        },
+        {
+          "id": "g4",
+          "text": "Sich nicht unterbrechen lassen und einen Kompromiss formulieren"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_disk", "s_wider", "w_grafik"],
       "grammarFocus": "Passiv mit Modalverb: Straftaten müssen verhindert werden; modales Partizip",
       "minWords": 0,
@@ -51,12 +102,26 @@
       "type": "monolog",
       "title": "Eine Regel, die du absurd (oder sinnvoll) findest",
       "situation": "In einer lockeren Runde erzählt jeder von einer Vorschrift oder Regel (in Deutschland oder anderswo), die er absurd oder überraschend sinnvoll findet.",
-      "points": [
-        "Welche Regel ist es?",
-        "Wie hast du davon erfahren?",
-        "Warum gibt es sie vermutlich?",
-        "Deine Bewertung"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Welche Regel ist es?"
+        },
+        {
+          "id": "g2",
+          "text": "Wie hast du davon erfahren?"
+        },
+        {
+          "id": "g3",
+          "text": "Warum gibt es sie vermutlich?"
+        },
+        {
+          "id": "g4",
+          "text": "Deine Bewertung"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_erfahr", "s_meinung"],
       "grammarFocus": "modales Partizip: die einzuhaltenden Ruhezeiten, die zu trennenden Abfälle",
       "minWords": 110,
@@ -74,12 +139,26 @@
       "type": "text",
       "title": "Zusammenfassung: Warum wir Krimis lieben",
       "situation": "Fasse den Artikel „Warum wir Mord und Totschlag lieben“ (Modul 4) in einem sachlichen Absatz zusammen, ohne eigene Meinung.",
-      "points": [
-        "Einleitungssatz mit Thema",
-        "Hauptaussagen in logischer Reihenfolge",
-        "Erklärungen der Fachleute",
-        "Abschlusssatz"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Einleitungssatz mit Thema"
+        },
+        {
+          "id": "g2",
+          "text": "Hauptaussagen in logischer Reihenfolge"
+        },
+        {
+          "id": "g3",
+          "text": "Erklärungen der Fachleute"
+        },
+        {
+          "id": "g4",
+          "text": "Abschlusssatz"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["w_zusammen"],
       "grammarFocus": "Präsens, Redewiedergabe, Nominalstil; keine Zitate",
       "minWords": 120,
@@ -97,14 +176,46 @@
       "type": "dialog",
       "title": "Eine Entscheidung aushandeln: Krimiabend planen",
       "situation": "Dein Kurs plant einen deutschsprachigen Krimiabend. Ihr müsst euch auf einen Film oder ein Format, einen Ort und das Programm einigen.",
-      "partnerRole": "Die Kursteilnehmerin Milena: möchte unbedingt einen Klassiker im Kino zeigen, lehnt manche Vorschläge mit Begründung ab und macht Gegenvorschläge, will aber zu einer Lösung kommen.",
-      "opening": "Also, ich wäre ganz klar für einen klassischen Krimi im Kino der Uni. Großleinwand, Popcorn, alle sitzen zusammen. Was meinst du?",
-      "points": [
-        "Eigene Vorschläge machen und begründen",
-        "Auf Gegenvorschläge eingehen",
-        "Abwägen und Kompromisse anbieten",
-        "Das Ergebnis zusammenfassen"
+      "learnerRole": "Gesprächspartner/in",
+      "persona": {
+        "name": "Sara",
+        "role": "Kursteilnehmerin",
+        "register": "du",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "möchte unbedingt einen Klassiker im Kino zeigen, lehnt manche Vorschläge mit Begründung ab und macht Gegenvorschläge, will aber zu einer Lösung kommen.",
+        "opening": "Also, ich wäre ganz klar für einen klassischen Krimi im Kino der Uni. Großleinwand, Popcorn, alle sitzen zusammen. Was meinst du?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Eigene Vorschläge machen und begründen"
+        },
+        {
+          "id": "g2",
+          "text": "Auf Gegenvorschläge eingehen"
+        },
+        {
+          "id": "g3",
+          "text": "Abwägen und Kompromisse anbieten"
+        },
+        {
+          "id": "g4",
+          "text": "Das Ergebnis zusammenfassen"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_plan", "s_disk"],
       "grammarFocus": "Konjunktiv II, Konnektoren (allerdings, stattdessen)",
       "minWords": 0,

@@ -8,12 +8,26 @@
       "type": "monolog",
       "title": "Wie hast du deine Stelle gefunden?",
       "situation": "In einem Forum für Berufseinsteiger erzählst du, wie du deine letzte Stelle oder einen Nebenjob gefunden hast.",
-      "points": [
-        "Wie hast du gesucht?",
-        "Welche Schwierigkeiten gab es?",
-        "Was hat am Ende geklappt?",
-        "Welchen Tipp gibst du anderen?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Wie hast du gesucht?"
+        },
+        {
+          "id": "g2",
+          "text": "Welche Schwierigkeiten gab es?"
+        },
+        {
+          "id": "g3",
+          "text": "Was hat am Ende geklappt?"
+        },
+        {
+          "id": "g4",
+          "text": "Welchen Tipp gibst du anderen?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_erfahr", "s_rat"],
       "grammarFocus": "zweiteilige Konnektoren: nicht nur … sondern auch, weder … noch, je … desto",
       "minWords": 100,
@@ -31,14 +45,46 @@
       "type": "dialog",
       "title": "Diskussion: Was macht im Job glücklich?",
       "situation": "Ein Freund hat ein Angebot mit viel mehr Gehalt, aber langweiligen Aufgaben. Er fragt dich um Rat. Ihr diskutiert, was im Beruf wichtiger ist.",
-      "partnerRole": "Der Freund Malte: findet Geld am wichtigsten, weil er sparen will. Er hört zu, bringt aber Gegenargumente und fragt nach deiner Erfahrung.",
-      "opening": "Ich habe das Angebot bekommen: 800 Euro mehr im Monat! Okay, die Arbeit ist ziemlich eintönig, aber Geld ist doch das Wichtigste, oder?",
-      "points": [
-        "Deine Meinung zu Geld und Sinn",
-        "Ein Beispiel aus deiner Erfahrung",
-        "Auf seine Argumente reagieren",
-        "Einen Rat geben"
+      "learnerRole": "Kursteilnehmer/in",
+      "persona": {
+        "name": "Freund Malte",
+        "role": "Freund Malte",
+        "register": "Sie",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "findet Geld am wichtigsten, weil er sparen will. Er hört zu, bringt aber Gegenargumente und fragt nach deiner Erfahrung.",
+        "opening": "Ich habe das Angebot bekommen: 800 Euro mehr im Monat! Okay, die Arbeit ist ziemlich eintönig, aber Geld ist doch das Wichtigste, oder?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Deine Meinung zu Geld und Sinn"
+        },
+        {
+          "id": "g2",
+          "text": "Ein Beispiel aus deiner Erfahrung"
+        },
+        {
+          "id": "g3",
+          "text": "Auf seine Argumente reagieren"
+        },
+        {
+          "id": "g4",
+          "text": "Einen Rat geben"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_meinung", "s_wider", "s_rat"],
       "grammarFocus": "zwar … aber, entweder … oder, einerseits … andererseits",
       "minWords": 0,
@@ -56,11 +102,22 @@
       "type": "monolog",
       "title": "Deine Meinung zu Teambildungsevents",
       "situation": "Deine Firma plant ein Teamevent (Klettern, Kochen oder ein Escape-Room) am Samstag. Im Team-Meeting sollst du deine Meinung sagen.",
-      "points": [
-        "Wie findest du solche Events?",
-        "Was gefällt dir daran, was nicht?",
-        "Welches Event würdest du vorschlagen und warum?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Wie findest du solche Events?"
+        },
+        {
+          "id": "g2",
+          "text": "Was gefällt dir daran, was nicht?"
+        },
+        {
+          "id": "g3",
+          "text": "Welches Event würdest du vorschlagen und warum?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_meinung", "s_plan"],
       "grammarFocus": "um … zu, ohne … zu, anstatt … zu",
       "minWords": 90,
@@ -78,12 +135,26 @@
       "type": "text",
       "title": "Bewerbung: Rezeptionist/in in einem Stadthotel",
       "situation": "Ein Hotel in Dresden sucht Mitarbeitende für die Rezeption (Teilzeit, Schichtdienst, Englisch erwünscht). Schreib das Anschreiben.",
-      "points": [
-        "Grund für die Bewerbung",
-        "Bisherige Erfahrung und Stärken",
-        "Sprachkenntnisse",
-        "Möglicher Eintrittstermin und Schluss"
+      "learnerRole": "Bewerber/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Grund für die Bewerbung"
+        },
+        {
+          "id": "g2",
+          "text": "Bisherige Erfahrung und Stärken"
+        },
+        {
+          "id": "g3",
+          "text": "Sprachkenntnisse"
+        },
+        {
+          "id": "g4",
+          "text": "Möglicher Eintrittstermin und Schluss"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["w_bewerb", "w_brief_a", "w_brief_c"],
       "grammarFocus": "formelle Sprache, Nomen-Verb-Verbindungen, um … zu",
       "minWords": 150,
@@ -101,14 +172,46 @@
       "type": "dialog",
       "title": "Vorstellungsgespräch",
       "situation": "Du hast dich als Rezeptionist/in beworben und sitzt jetzt im Vorstellungsgespräch.",
-      "partnerRole": "Die Personalleiterin Frau Neumann: professionell und freundlich. Sie stellt typische Fragen (über dich, Stärken und Schwächen, Umgang mit schwierigen Gästen, Gehalt) nacheinander, eine Frage pro Nachricht, und geht auf die Antworten ein.",
-      "opening": "Guten Tag und herzlich willkommen! Schön, dass Sie da sind. Erzählen Sie doch zuerst ein bisschen über sich.",
-      "points": [
-        "Dich kurz und strukturiert vorstellen",
-        "Stärken mit Beispielen belegen",
-        "Eine Schwäche ehrlich nennen",
-        "Am Ende eigene Fragen stellen"
+      "learnerRole": "Bewerber/in",
+      "persona": {
+        "name": "Frau Weber",
+        "role": "Personalverantwortliche",
+        "register": "Sie",
+        "traits": ["freundlich", "realistisch"],
+        "speakingStyle": "professionell und freundlich. Sie stellt typische Fragen (über dich, Stärken und Schwächen, Umgang mit schwierigen Gästen, Gehalt) nacheinander, eine Frage pro Nachricht, und geht auf die Antworten ein.",
+        "opening": "Guten Tag und herzlich willkommen! Schön, dass Sie da sind. Erzählen Sie doch zuerst ein bisschen über sich."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Dich kurz und strukturiert vorstellen"
+        },
+        {
+          "id": "g2",
+          "text": "Stärken mit Beispielen belegen"
+        },
+        {
+          "id": "g3",
+          "text": "Eine Schwäche ehrlich nennen"
+        },
+        {
+          "id": "g4",
+          "text": "Am Ende eigene Fragen stellen"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["w_bewerb", "s_erfahr"],
       "grammarFocus": "Perfekt für Erfahrungen, Konjunktiv II für höfliche Fragen (Könnten Sie mir sagen, …?)",
       "minWords": 0,

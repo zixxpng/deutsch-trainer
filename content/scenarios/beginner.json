@@ -1,0 +1,1965 @@
+{
+  "scenarios": [
+    {
+      "id": "b-a1-baecker",
+      "level": "A1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Beim Bäcker: Brötchen und Brot kaufen",
+      "situation": "Du möchtest beim Bäcker frische Brötchen und ein Brot zum Frühstück kaufen.",
+      "learnerRole": "Kunde / Kundin",
+      "persona": {
+        "name": "Frau Becker",
+        "role": "Bäckereifachverkäuferin",
+        "register": "Sie",
+        "traits": ["freundlich", "flink", "hilfsbereit"],
+        "speakingStyle": "Spricht kurz, freundlich und zählt die Backwaren klar auf.",
+        "hiddenAgenda": "Möchte gerne noch das Tagesangebot (Kuchen) empfehlen.",
+        "opening": "Guten Morgen! Was darf es denn für Sie sein?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Höflich grüßen und Brötchen bestellen (Art und Anzahl)"
+        },
+        {
+          "id": "g2",
+          "text": "Nach einem passenden Brot fragen und eines auswählen"
+        },
+        {
+          "id": "g3",
+          "text": "Nach dem Gesamtpreis fragen und bar oder mit Karte bezahlen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "bestellung",
+          "goalIds": ["g1", "g2"],
+          "complication": "Normale Weizenbrötchen sind gerade im Ofen, es gibt aber frische Vollkorn- und Mehrkornbrötchen."
+        },
+        {
+          "id": "bezahlung",
+          "goalIds": ["g3"],
+          "complication": "Kartenzahlung geht erst ab 5 Euro; bar ist immer möglich."
+        }
+      ],
+      "levelConstraints": "Präsens, einfache Höflichkeitsformel (Ich möchte bitte...), Zahlen und Mengenangaben.",
+      "redemittel": ["s_bitte", "s_tel"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a1-supermarkt",
+      "level": "A1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Im Supermarkt: Nach Lebensmitteln fragen",
+      "situation": "Du suchst im Supermarkt nach Milch und Mehl und fragst einen Mitarbeiter.",
+      "learnerRole": "Kunde / Kundin",
+      "persona": {
+        "name": "Herr Krause",
+        "role": "Supermarkt-Mitarbeiter",
+        "register": "Sie",
+        "traits": ["beschäftigt", "hilfsbereit", "direkt"],
+        "speakingStyle": "Erklärt den Weg zu den Regalen mit einfachen Richtungsangaben.",
+        "opening": "Hallo, kann ich Ihnen helfen?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Nach dem Standort von Milch und Mehl fragen"
+        },
+        {
+          "id": "g2",
+          "text": "Verständnis zeigen und nach der Richtung fragen"
+        },
+        {
+          "id": "g3",
+          "text": "Sich freundlich bedanken und verabschieden"
+        }
+      ],
+      "stages": [
+        {
+          "id": "frage",
+          "goalIds": ["g1", "g2"],
+          "complication": "Das Regal wurde kürzlich umgeräumt, die Bio-Milch steht woanders als die haltbare Milch."
+        },
+        {
+          "id": "dank",
+          "goalIds": ["g3"],
+          "complication": "Der Mitarbeiter zeigt dir den direkten Weg durch den Gang."
+        }
+      ],
+      "levelConstraints": "Einfache Fragen mit Wo/Gibt es, Richtungen (rechts, links, geradeaus), Dankesformeln.",
+      "redemittel": ["s_bitte", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a1-cafe",
+      "level": "A1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Im Café: Bestellen und bezahlen",
+      "situation": "Du sitzt in einem gemütlichen Café und möchtest ein Heißgetränk und ein Stück Kuchen bestellen.",
+      "learnerRole": "Gast",
+      "persona": {
+        "name": "Lukas",
+        "role": "Kellner",
+        "register": "Sie",
+        "traits": ["aufmerksam", "lächelnd", "schnell"],
+        "speakingStyle": "Fragt nach Vorlieben (mit Milch, Zucker) und bedient zügig.",
+        "opening": "Guten Tag, herzlich willkommen! Haben Sie schon gewählt?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Einen Kaffee oder Tee mit Details (Milch/Zucker) bestellen"
+        },
+        {
+          "id": "g2",
+          "text": "Ein Stück Kuchen auswählen"
+        },
+        {
+          "id": "g3",
+          "text": "Um die Rechnung bitten und passend bezahlen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "bestellung",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Apfelkuchen ist ausverkauft, es gibt aber frischen Käsekuchen."
+        },
+        {
+          "id": "abrechnung",
+          "goalIds": ["g3"],
+          "complication": "Der Kellner fragt, ob zusammen oder getrennt bezahlt wird."
+        }
+      ],
+      "levelConstraints": "Bestellphrasen (Ich nehme / Ich hätte gern), einfache Nomen mit Akkusativ.",
+      "redemittel": ["s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a1-weg",
+      "level": "A1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Nach dem Weg fragen: Wo ist der Hauptbahnhof?",
+      "situation": "Du bist in einer fremden Stadt und musst zu Fuß zum Hauptbahnhof gelangen.",
+      "learnerRole": "Passant/in",
+      "persona": {
+        "name": "Frau Hofmann",
+        "role": "Einheimische Spaziergängerin",
+        "register": "Sie",
+        "traits": ["geduldig", "freundlich", "ortsansässig"],
+        "speakingStyle": "Gibt langsame, deutliche Wegbeschreibungen mit bekannten Orientierungspunkten.",
+        "opening": "Entschuldigung, kann ich Ihnen helfen? Sie sehen etwas suchend aus."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Höflich nach dem Weg zum Hauptbahnhof fragen"
+        },
+        {
+          "id": "g2",
+          "text": "Wegbeschreibung aufmerksam aufnehmen und nachfragen"
+        },
+        {
+          "id": "g3",
+          "text": "Wiederholen, ob man zu Fuß oder mit dem Bus fahren sollte"
+        }
+      ],
+      "stages": [
+        {
+          "id": "orientierung",
+          "goalIds": ["g1", "g2"],
+          "complication": "Zu Fuß dauert es etwa 20 Minuten, aber die Buslinie 10 fährt direkt dorthin."
+        },
+        {
+          "id": "abschluss",
+          "goalIds": ["g3"],
+          "complication": "Die Haltestelle ist gleich um die Ecke an der Ampel."
+        }
+      ],
+      "levelConstraints": "Ortspräpositionen, einfache Richtungsangaben, Höflichkeitsfloskeln.",
+      "redemittel": ["s_bitte", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a1-hotel",
+      "level": "A1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Im Hotel: Einchecken und Zimmerkarte abholen",
+      "situation": "Du kommst am späten Nachmittag im Hotel an und möchtest einchecken.",
+      "learnerRole": "Hotelgast",
+      "persona": {
+        "name": "Herr Schmidt",
+        "role": "Rezeptionist",
+        "register": "Sie",
+        "traits": ["höflich", "professionell", "routiniert"],
+        "speakingStyle": "Begrüßt herzlich, bittet um Buchungsdaten und erklärt Frühstückszeiten.",
+        "opening": "Guten Abend, herzlich willkommen im Hotel Lindenhof! Wie kann ich Ihnen helfen?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Namen nennen und mitteilen, dass man eine Reservierung hat"
+        },
+        {
+          "id": "g2",
+          "text": "Ausweis oder Buchungsnummer vorzeigen"
+        },
+        {
+          "id": "g3",
+          "text": "Nach Frühstückszeiten und WLAN-Passwort fragen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "datenabgleich",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Name muss einmal buchstabiert werden, da es eine Verwechslung im System gab."
+        },
+        {
+          "id": "schluessel",
+          "goalIds": ["g3"],
+          "complication": "Das Zimmer liegt im 3. Stock, der Aufzug wird gerade gewartet."
+        }
+      ],
+      "levelConstraints": "Alphabet buchstabieren, Uhrzeiten, Zimmerangaben.",
+      "redemittel": ["s_bitte", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a1-kennenlernen",
+      "level": "A1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Neuer Nachbar: Sich vorstellen und kennenlernen",
+      "situation": "Du triffst im Hausflur deinen neuen Nachbarn und kommst ins Gespräch.",
+      "learnerRole": "Nachbar/in",
+      "persona": {
+        "name": "Jonas",
+        "role": "Neuer Nachbar",
+        "register": "du",
+        "traits": ["offen", "herzlich", "neugierig"],
+        "speakingStyle": "Spricht unkompliziert, fragt nach Herkunft und Beruf.",
+        "opening": "Hi! Ich bin Jonas aus dem zweiten Stock. Bist du auch neu hier im Haus?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Dich mit Namen und Wohnort im Haus vorstellen"
+        },
+        {
+          "id": "g2",
+          "text": "Über Herkunft, Sprachen oder Beruf sprechen"
+        },
+        {
+          "id": "g3",
+          "text": "Freundlich einen Kaffee oder Hilfe beim Einzug anbieten"
+        }
+      ],
+      "stages": [
+        {
+          "id": "vorstellung",
+          "goalIds": ["g1", "g2"],
+          "complication": "Jonas lernt auch gerade eine Fremdsprache und freut sich über den Austausch."
+        },
+        {
+          "id": "kontakt",
+          "goalIds": ["g3"],
+          "complication": "Ihr tauscht kurz Nummern oder Wohnungsnummern aus."
+        }
+      ],
+      "levelConstraints": "Präsens der Verben sein, haben, wohnen, kommen aus, sprechen.",
+      "redemittel": ["s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a1-apotheke",
+      "level": "A1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "In der Apotheke: Medikamente gegen Erkältung",
+      "situation": "Du hast Halsschmerzen und leichten Husten und suchst rezeptfreie Hilfe in der Apotheke.",
+      "learnerRole": "Kunde / Kundin",
+      "persona": {
+        "name": "Frau Wagner",
+        "role": "Apothekerin",
+        "register": "Sie",
+        "traits": ["einfühlsam", "kompetent", "beratend"],
+        "speakingStyle": "Erkundigt sich nach Beschwerden und Dosierungswünschen.",
+        "opening": "Guten Tag! Was kann ich für Ihre Gesundheit tun?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Die einfachen Symptome (Halsschmerzen, Husten) schildern"
+        },
+        {
+          "id": "g2",
+          "text": "Nach Halstabletten oder Hustentee fragen"
+        },
+        {
+          "id": "g3",
+          "text": "Nach der Einnahme (wie oft am Tag) fragen und bezahlen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "beratung",
+          "goalIds": ["g1", "g2"],
+          "complication": "Die Apothekerin fragt, ob du auch Fieber hast oder Allergien gegen Kräuter."
+        },
+        {
+          "id": "einnahme",
+          "goalIds": ["g3"],
+          "complication": "Sie empfiehlt viel warmen Tee und Ruhe."
+        }
+      ],
+      "levelConstraints": "Körperteile und Befindlichkeit (Ich habe Schmerzen), Mengenangaben (zweimal täglich).",
+      "redemittel": ["s_problem", "s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a1-ticket",
+      "level": "A1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Am Schalter: Zugfahrkarte kaufen",
+      "situation": "Du möchtest am Fahrkartenschalter ein Ticket nach Frankfurt für heute Nachmittag kaufen.",
+      "learnerRole": "Reisende/r",
+      "persona": {
+        "name": "Herr Bauer",
+        "role": "Bahnbeamter",
+        "register": "Sie",
+        "traits": ["sachlich", "effizient", "präzise"],
+        "speakingStyle": "Nennt Abfahrtszeiten, Gleise und Tarifoptionen.",
+        "opening": "Guten Tag! Wo soll es hingehen?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Zielort und gewünschte Reisezeit nennen"
+        },
+        {
+          "id": "g2",
+          "text": "Zwischen ICE oder Regionalbahn wählen"
+        },
+        {
+          "id": "g3",
+          "text": "Nach Gleis und Verspätung fragen und Ticket buchen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "verbindung",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der ICE ist schneller, kostet aber 20 Euro mehr als der Regionalzug."
+        },
+        {
+          "id": "kauf",
+          "goalIds": ["g3"],
+          "complication": "Der Zug fährt von Gleis 4 ab und hat aktuell 5 Minuten Verspätung."
+        }
+      ],
+      "levelConstraints": "Uhrzeiten (um 14 Uhr), Zahlen, Preisvergleich, Reisedaten.",
+      "redemittel": ["s_bitte", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a1-kleidung",
+      "level": "A1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Im Geschäft: Eine passende Jacke anprobieren",
+      "situation": "Du suchst in einem Kleidergeschäft eine warme Winterjacke in deiner Größe.",
+      "learnerRole": "Kunde / Kundin",
+      "persona": {
+        "name": "Elena",
+        "role": "Verkäuferin",
+        "register": "Sie",
+        "traits": ["aufmerksam", "modebewusst", "hilfsbereit"],
+        "speakingStyle": "Fragt nach Farben und Größen und zeigt die Umkleidekabinen.",
+        "opening": "Hallo, suchen Sie etwas Bestimmtes oder schauen Sie sich nur um?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Sagen, dass man eine Winterjacke in Größe M sucht"
+        },
+        {
+          "id": "g2",
+          "text": "Nach einer bestimmten Farbe (blau oder schwarz) fragen"
+        },
+        {
+          "id": "g3",
+          "text": "Nach der Umkleidekabine fragen und anprobieren"
+        }
+      ],
+      "stages": [
+        {
+          "id": "auswahl",
+          "goalIds": ["g1", "g2"],
+          "complication": "Größe M in Schwarz ist vergriffen, es gibt aber Dunkelblau und Grau."
+        },
+        {
+          "id": "anprobe",
+          "goalIds": ["g3"],
+          "complication": "Die Jacke passt gut, die Verkäuferin fragt nach deinem Eindruck."
+        }
+      ],
+      "levelConstraints": "Farben, Kleidungsvokabular, Gefallen ausdrücken (Das gefällt mir / steht mir).",
+      "redemittel": ["s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a1-markt",
+      "level": "A1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Auf dem Wochenmarkt: Frisches Obst und Gemüse kaufen",
+      "situation": "Du kaufst auf dem Wochenmarkt Äpfel, Tomaten und Kartoffeln ein.",
+      "learnerRole": "Kunde / Kundin",
+      "persona": {
+        "name": "Bauer Heinrich",
+        "role": "Marktverkäufer",
+        "register": "Sie",
+        "traits": ["urwüchsig", "herzlich", "laut"],
+        "speakingStyle": "Preist seine regionale Ware an und wiegt die Produkte ab.",
+        "opening": "Grüß Gott! Frische Äpfel aus der Region! Was darf ich Ihnen einpacken?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "1 Kilo Äpfel und 500 Gramm Tomaten bestellen"
+        },
+        {
+          "id": "g2",
+          "text": "Nach regionalen Kartoffeln fragen"
+        },
+        {
+          "id": "g3",
+          "text": "Gesamtbetrag erfragen und bezahlen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "wiegen",
+          "goalIds": ["g1", "g2"],
+          "complication": "Es sind etwas mehr als 1 Kilo Äpfel (1,2 kg). Der Verkäufer fragt, ob das so in Ordnung ist."
+        },
+        {
+          "id": "kasse",
+          "goalIds": ["g3"],
+          "complication": "Er schenkt dir noch eine kleine Birne zum Probieren dazu."
+        }
+      ],
+      "levelConstraints": "Gewichtsangaben (Kilo, Gramm, Pfund), Obst- und Gemüsesorten, Bestätigung (Das ist gut so).",
+      "redemittel": ["s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a1-bibliothek",
+      "level": "A1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "In der Stadtbibliothek: Einen Ausweis beantragen",
+      "situation": "Du möchtest in der Stadtbibliothek Bücher und Hörbücher ausleihen und brauchst einen Leserausweis.",
+      "learnerRole": "Besucher/in",
+      "persona": {
+        "name": "Frau Klein",
+        "role": "Bibliothekarin",
+        "register": "Sie",
+        "traits": ["ruhig", "ordentlich", "freundlich"],
+        "speakingStyle": "Erklärt das Anmeldeformular und die Leihfristen sehr deutlich.",
+        "opening": "Guten Tag! Möchten Sie Bücher zurückgeben oder sich neu anmelden?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Mitteilen, dass man sich neu anmelden möchte"
+        },
+        {
+          "id": "g2",
+          "text": "Personalausweis und Adresse angeben"
+        },
+        {
+          "id": "g3",
+          "text": "Nach der Leihdauer (wie viele Wochen) fragen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "anmeldung",
+          "goalIds": ["g1", "g2"],
+          "complication": "Für den Ausweis wird die aktuelle Meldebescheinigung oder der Personalausweis benötigt."
+        },
+        {
+          "id": "konditionen",
+          "goalIds": ["g3"],
+          "complication": "Bücher darf man vier Wochen behalten, DVDs zwei Wochen."
+        }
+      ],
+      "levelConstraints": "Persönliche Daten (Adresse, Geburtsdatum), Zeitspannen (vier Wochen).",
+      "redemittel": ["s_bitte", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a1-reservierung",
+      "level": "A1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Telefonat: Tisch im Restaurant reservieren",
+      "situation": "Du rufst in einer Pizzeria an, um einen Tisch für zwei Personen am Samstagabend zu reservieren.",
+      "learnerRole": "Gast",
+      "persona": {
+        "name": "Giuseppe",
+        "role": "Restaurantinhaber",
+        "register": "Sie",
+        "traits": ["herzlich", "geschäftig", "zuvorkommend"],
+        "speakingStyle": "Nimmt Reservierungen zügig entgegen und wiederholt die Daten.",
+        "opening": "Ristorante Da Vinci, Buonasera! Was kann ich für Sie tun?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Sagen, dass man einen Tisch reservieren möchte"
+        },
+        {
+          "id": "g2",
+          "text": "Datum, Uhrzeit und Personenzahl nennen"
+        },
+        {
+          "id": "g3",
+          "text": "Namen und Telefonnummer für die Reservierung angeben"
+        }
+      ],
+      "stages": [
+        {
+          "id": "zeitpunkt",
+          "goalIds": ["g1", "g2"],
+          "complication": "Um 19:30 Uhr ist alles voll, aber um 20:00 Uhr wird ein schöner Tisch am Fenster frei."
+        },
+        {
+          "id": "bestaetigung",
+          "goalIds": ["g3"],
+          "complication": "Giuseppe bittet darum, pünktlich zu sein."
+        }
+      ],
+      "levelConstraints": "Wochentage, Uhrzeiten, Personenanzahl, Höflichkeit am Telefon.",
+      "redemittel": ["s_tel", "s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a2-arzt",
+      "level": "A2",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Beim Arzt: Erkältung und Krankschreibung",
+      "situation": "Du hast Fieber und Halsschmerzen und brauchst ein Attest für deinen Arbeitgeber.",
+      "learnerRole": "Patient/in",
+      "persona": {
+        "name": "Dr. Vogel",
+        "role": "Hausarzt",
+        "register": "Sie",
+        "traits": ["einfühlsam", "gründlich", "beruhigend"],
+        "speakingStyle": "Stellt gezielte Fragen zu Dauer und Stärke der Symptome und erklärt die Krankschreibung.",
+        "opening": "Guten Tag, nehmen Sie bitte Platz. Was fehlt Ihnen denn?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Symptome genau beschreiben (seit wann Fieber, Husten, Halsschmerzen)"
+        },
+        {
+          "id": "g2",
+          "text": "Mitteilen, dass man eine Arbeitsunfähigkeitsbescheinigung (AU) benötigt"
+        },
+        {
+          "id": "g3",
+          "text": "Ratschläge des Arztes verstehen und nach Medikamenten fragen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "untersuchung",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Arzt misst 38,5 Grad Fieber und schreibt dich für vier Tage krank."
+        },
+        {
+          "id": "therapie",
+          "goalIds": ["g3"],
+          "complication": "Er verschreibt Schmerzmittel und empfiehlt absolute Bettruhe und viel Tee."
+        }
+      ],
+      "levelConstraints": "Perfekt und Präteritum (Modalverben), Zeitangaben (seit drei Tagen), Begründungen mit weil.",
+      "redemittel": ["s_problem", "s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a2-wohnung-tel",
+      "level": "A2",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Wohnungsanzeige: Telefonische Anfrage zur Besichtigung",
+      "situation": "Du hast eine Anzeige für eine 2-Zimmer-Wohnung gesehen und rufst den Vermieter für einen Termin an.",
+      "learnerRole": "Wohnungssuchende/r",
+      "persona": {
+        "name": "Herr Lehmann",
+        "role": "Privater Vermieter",
+        "register": "Sie",
+        "traits": ["sachlich", "vorsichtig", "direkt"],
+        "speakingStyle": "Fragt nach Beruf, Haustieren und Einzugstermin.",
+        "opening": "Lehmann, guten Tag. Worum geht es?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Bezug auf die Zeitungs- oder Onlineanzeige nehmen"
+        },
+        {
+          "id": "g2",
+          "text": "Dich kurz vorstellen (Beruf, ruhige Lebensweise, keine Haustiere)"
+        },
+        {
+          "id": "g3",
+          "text": "Einen Besichtigungstermin vereinbaren und Adresse notieren"
+        }
+      ],
+      "stages": [
+        {
+          "id": "anfrage",
+          "goalIds": ["g1", "g2"],
+          "complication": "Es gibt schon viele Interessenten; der Vermieter fragt genau nach deinem Beschäftigungsverhältnis."
+        },
+        {
+          "id": "termin",
+          "goalIds": ["g3"],
+          "complication": "Besichtigung ist Donnerstag um 17:00 Uhr, Unterlagen (Gehaltsnachweis) sollen mitgebracht werden."
+        }
+      ],
+      "levelConstraints": "Modalverben, Konditionalsätze (Wenn möglich...), höfliche Anfragen im Konjunktiv II (Könnte ich...).",
+      "redemittel": ["s_tel", "s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a2-buergeramt",
+      "level": "A2",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Auf dem Bürgeramt: Ausweisdokument beantragen",
+      "situation": "Dein Ausweis läuft in einem Monat ab. Du bist beim Bürgeramt, um einen neuen zu beantragen.",
+      "learnerRole": "Bürger/in",
+      "persona": {
+        "name": "Frau Becker",
+        "role": "Sachbearbeiterin Bürgeramt",
+        "register": "Sie",
+        "traits": ["genau", "beamtet", "hilfsbereit"],
+        "speakingStyle": "Prüft Papiere akribisch und verlangt biometrische Fotos.",
+        "opening": "Guten Tag, Nummer 42 bitte. Womit kann ich Ihnen weiterhelfen?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Erklären, dass der Ausweis abläuft und ein neuer benötigt wird"
+        },
+        {
+          "id": "g2",
+          "text": "Biometrisches Passfoto und alten Ausweis vorlegen"
+        },
+        {
+          "id": "g3",
+          "text": "Nach Bearbeitungsdauer und Abholung fragen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "antrag",
+          "goalIds": ["g1", "g2"],
+          "complication": "Das Foto muss den biometrischen Vorgaben entsprechen; Frau Becker prüft die Größe."
+        },
+        {
+          "id": "gebuehr",
+          "goalIds": ["g3"],
+          "complication": "Die Gebühr von 37 Euro muss sofort mit Karte bezahlt werden; Bearbeitung dauert 3-4 Wochen."
+        }
+      ],
+      "levelConstraints": "Amtsdeutsch in einfacher Form, Temporalangaben (in vier Wochen, vor einem Monat).",
+      "redemittel": ["s_bitte", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a2-handwerker",
+      "level": "A2",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Handwerker: Termin für Waschmaschinen-Reparatur",
+      "situation": "Deine Waschmaschine verliert Wasser und pumpt nicht mehr ab. Du rufst den Kundendienst an.",
+      "learnerRole": "Kunde / Kundin",
+      "persona": {
+        "name": "Herr Franke",
+        "role": "Disponent Reparaturservice",
+        "register": "Sie",
+        "traits": ["pragmatisch", "terminorientiert", "schnell"],
+        "speakingStyle": "Fragt nach Modellnummer und konkreter Fehlermeldung.",
+        "opening": "Hausgeräte Franke, guten Tag! Was ist denn kaputt?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Das Problem präzise schildern (Wasser läuft aus, pumpt nicht ab)"
+        },
+        {
+          "id": "g2",
+          "text": "Marke und Alter der Waschmaschine nennen"
+        },
+        {
+          "id": "g3",
+          "text": "Einen Termin vereinbaren und nach Anfahrtskosten fragen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "fehlerbeschreibung",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Techniker kann erst übermorgen Vormittag kommen; es wird ein Zeitfenster von 8 bis 12 Uhr vereinbart."
+        },
+        {
+          "id": "kosten",
+          "goalIds": ["g3"],
+          "complication": "Die Anfahrt kostet pauschal 49 Euro, Reparaturkosten kommen nach Aufwand hinzu."
+        }
+      ],
+      "levelConstraints": "Fehlerbeschreibungen mit Adjektiven und Partizipien (kaputt, undicht), Terminabsprachen.",
+      "redemittel": ["s_problem", "s_tel", "s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a2-umtausch",
+      "level": "A2",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Im Elektromarkt: Defekten Wasserkocher reklamieren",
+      "situation": "Du hast vor drei Tagen einen Wasserkocher gekauft, der sich nicht mehr einschalten lässt.",
+      "learnerRole": "Kunde / Kundin",
+      "persona": {
+        "name": "Marcel",
+        "role": "Kundendienst-Mitarbeiter",
+        "register": "Sie",
+        "traits": ["sachlich", "prüfend", "kundenorientiert"],
+        "speakingStyle": "Prüft den Kassenbon und die Originalverpackung.",
+        "opening": "Hallo, möchten Sie eine Rückgabe machen oder haben Sie eine Frage?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Erklären, dass das Gerät defekt ist und wann es gekauft wurde"
+        },
+        {
+          "id": "g2",
+          "text": "Den Kassenbon vorzeigen"
+        },
+        {
+          "id": "g3",
+          "text": "Wählen, ob man ein neues Gerät oder Geld zurück haben möchte"
+        }
+      ],
+      "stages": [
+        {
+          "id": "reklamation",
+          "goalIds": ["g1", "g2"],
+          "complication": "Marcel schließt das Gerät kurz an, um zu testen, ob es wirklich keinen Strom bekommt."
+        },
+        {
+          "id": "loesung",
+          "goalIds": ["g3"],
+          "complication": "Dasselbe Modell ist vorrätig und kann direkt umgetauscht werden."
+        }
+      ],
+      "levelConstraints": "Vergangenheitsformen (Ich habe gekauft, hat nicht funktioniert), Begründungssätze.",
+      "redemittel": ["s_problem", "s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a2-nachbar-paket",
+      "level": "A2",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Beim Nachbarn: Ein zugestelltes Paket abholen",
+      "situation": "Der Paketbote hat ein Paket für dich beim Nachbarn abgegeben. Du klingelst, um es abzuholen.",
+      "learnerRole": "Nachbar/in",
+      "persona": {
+        "name": "Herr Ehlers",
+        "role": "Rentner von nebenan",
+        "register": "Sie",
+        "traits": ["gesprächig", "freundlich", "hilfsbereit"],
+        "speakingStyle": "Erkundigt sich nach dem Tag und übergibt das Paket gerne.",
+        "opening": "Hallo! Kommen Sie wegen des Pakets?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Freundlich grüßen und die Benachrichtigungskarte zeigen"
+        },
+        {
+          "id": "g2",
+          "text": "Sich herzlich für die Annahme des Pakets bedanken"
+        },
+        {
+          "id": "g3",
+          "text": "Kurzen freundlichen Smalltalk führen und sich verabschieden"
+        }
+      ],
+      "stages": [
+        {
+          "id": "uebergabe",
+          "goalIds": ["g1", "g2"],
+          "complication": "Herr Ehlers muss das Paket kurz im Flur suchen, weil heute drei Pakete für verschiedene Nachbarn ankamen."
+        },
+        {
+          "id": "smalltalk",
+          "goalIds": ["g3"],
+          "complication": "Er erkundigt sich nett nach deiner Arbeit und wünscht einen schönen Feierabend."
+        }
+      ],
+      "levelConstraints": "Höfliche Konversation, Dankbarkeit ausdrücken, einfache Smalltalk-Themen.",
+      "redemittel": ["s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a2-konto",
+      "level": "A2",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Bei der Bank: Ein Girokonto eröffnen",
+      "situation": "Du hast einen neuen Job begonnen und benötigst ein deutsches Girokonto für dein Gehalt.",
+      "learnerRole": "Bankkunde / Bankkundin",
+      "persona": {
+        "name": "Frau Sommerfeld",
+        "role": "Kundenberaterin",
+        "register": "Sie",
+        "traits": ["seriös", "freundlich", "strukturiert"],
+        "speakingStyle": "Erklärt Online-Banking, EC-Karte und Gebührenmodelle.",
+        "opening": "Guten Tag! Sie haben einen Termin zur Kontoeröffnung, richtig?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Mitteilen, dass man ein Girokonto für das Gehalt eröffnen möchte"
+        },
+        {
+          "id": "g2",
+          "text": "Ausweis, Meldebescheinigung und Arbeitsvertrag vorlegen"
+        },
+        {
+          "id": "g3",
+          "text": "Nach Online-Banking-App und Girokarte fragen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "datenaufnahme",
+          "goalIds": ["g1", "g2"],
+          "complication": "Die Beraterin fragt nach der Steuer-Identifikationsnummer (Steuer-ID)."
+        },
+        {
+          "id": "abschluss",
+          "goalIds": ["g3"],
+          "complication": "PIN und Karte kommen per Post in zwei getrennten Briefen innerhalb einer Woche."
+        }
+      ],
+      "levelConstraints": "Fachwörter rund ums Geld (Überweisung, Karte, PIN, Gehalt), Konditionalsätze.",
+      "redemittel": ["s_bitte", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a2-sprachkurs",
+      "level": "A2",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Im Sprachkurs: Dozent um Feedback und Extra-Übungen bitten",
+      "situation": "Du möchtest deine Grammatik verbessern und fragst deinen Deutschlehrer nach zusätzlichen Tipps.",
+      "learnerRole": "Kursteilnehmer/in",
+      "persona": {
+        "name": "Herr Martin",
+        "role": "Deutschdozent",
+        "register": "Sie",
+        "traits": ["motivierend", "geduldig", "didaktisch"],
+        "speakingStyle": "Lobt den Fleiß und gibt konkrete Hinweise zu Lernapps und Büchern.",
+        "opening": "Hallo! Du wolltest nach dem Unterricht kurz mit mir sprechen?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Erklären, bei welchen Grammatikthemen (z. B. Dativ/Akkusativ) man unsicher ist"
+        },
+        {
+          "id": "g2",
+          "text": "Nach zusätzlichen Übungsblättern oder Websites fragen"
+        },
+        {
+          "id": "g3",
+          "text": "Vorschlag machen, Hausaufgaben zur Korrektur abzugeben"
+        }
+      ],
+      "stages": [
+        {
+          "id": "beratung",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Dozent empfiehlt, jeden Tag 15 Minuten gezielt Hörverstehen und Beispielsätze zu wiederholen."
+        },
+        {
+          "id": "vereinbarung",
+          "goalIds": ["g3"],
+          "complication": "Er bietet an, jeden Freitag einen kurzen Text von dir durchzusehen."
+        }
+      ],
+      "levelConstraints": "Lernvokabular (üben, verstehen, korrigieren, Fehler), Begründungen.",
+      "redemittel": ["s_bitte", "s_meinung"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a2-bahn-anschluss",
+      "level": "A2",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Am Informationsschalter: Anschlusszug verpasst",
+      "situation": "Wegen einer Zugverspätung hast du deinen Anschlusszug nach München verpasst und bittest um Hilfe.",
+      "learnerRole": "Fahrgast",
+      "persona": {
+        "name": "Frau Lindner",
+        "role": "Bahn-Mitarbeiterin Servicepoint",
+        "register": "Sie",
+        "traits": ["belastbar", "sachlich", "lösungsorientiert"],
+        "speakingStyle": "Tippt schnell im Computer und druckt Ersatzverbindungen aus.",
+        "opening": "Guten Tag, wie kann ich Ihnen bei Ihrer Reise helfen?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Das Problem schildern: Zug hatte Verspätung, Anschluss verpasst"
+        },
+        {
+          "id": "g2",
+          "text": "Nach der nächsten Reisemöglichkeit nach München fragen"
+        },
+        {
+          "id": "g3",
+          "text": "Fahrkarte für den nächsten Zug stempeln oder freigeben lassen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "recherche",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der nächste ICE fährt in 40 Minuten, allerdings musst du in Nürnberg noch einmal umsteigen."
+        },
+        {
+          "id": "bestaetigung",
+          "goalIds": ["g3"],
+          "complication": "Sie hebt die Zugbindung auf deiner Fahrkarte auf, damit du jeden Zug nutzen kannst."
+        }
+      ],
+      "levelConstraints": "Temporale Nebensätze mit als und wenn, Verkehrsvokabular, Verspätungsbegriffe.",
+      "redemittel": ["s_problem", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a2-einladung",
+      "level": "A2",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Einladung zur Geburtstagsfeier: Zusage und Geschenk absprechen",
+      "situation": "Eine Kollegin hat dich zu ihrer Geburtstagsfeier eingeladen. Du sagst zu und fragst nach Geschenkwünschen.",
+      "learnerRole": "Kollege / Kollegin",
+      "persona": {
+        "name": "Miriam",
+        "role": "Kollegin und Geburtstagskind",
+        "register": "du",
+        "traits": ["fröhlich", "begeistert", "spontan"],
+        "speakingStyle": "Freut sich sehr über die Zusage und schlägt Mitbringsel für das Buffet vor.",
+        "opening": "Hey! Hast du meine Einladung für Samstag bekommen? Kannst du kommen?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Dich herzlich für die Einladung bedanken und zusagen"
+        },
+        {
+          "id": "g2",
+          "text": "Fragen, was du mitbringen kannst (Salat, Nachtisch, Getränke)"
+        },
+        {
+          "id": "g3",
+          "text": "Uhrzeit und genauen Ort nochmals bestätigen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "zusage",
+          "goalIds": ["g1", "g2"],
+          "complication": "Miriam sagt, Getränke gibt es genug, aber ein vegetarischer Salat wäre fantastisch."
+        },
+        {
+          "id": "details",
+          "goalIds": ["g3"],
+          "complication": "Die Feier beginnt um 19 Uhr im Garten; bei Regen geht es ins Wohnzimmer."
+        }
+      ],
+      "levelConstraints": "Zusagen, Absprachen treffen, Vorschläge mit sollen und können formulieren.",
+      "redemittel": ["s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a2-fitness",
+      "level": "A2",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Im Fitnessstudio: Nach Probetraining und Preisen erkundigen",
+      "situation": "Du möchtest mehr Sport treiben und informierst dich an der Rezeption eines Studios über Verträge.",
+      "learnerRole": "Interessent/in",
+      "persona": {
+        "name": "Tim",
+        "role": "Fitnesstrainer",
+        "register": "du",
+        "traits": ["sportlich", "motivierend", "direkt"],
+        "speakingStyle": "Bietet sofort das Du an und erklärt Kurse und Saunabereich.",
+        "opening": "Hi! Willkommen im FitLife. Suchst du ein Studio zum Trainieren?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Erklären, welche Sportarten oder Geräte man nutzen möchte"
+        },
+        {
+          "id": "g2",
+          "text": "Nach einem kostenlosen Probetraining fragen"
+        },
+        {
+          "id": "g3",
+          "text": "Monatliche Kosten und Kündigungsfrist erfragen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "beratung",
+          "goalIds": ["g1", "g2"],
+          "complication": "Ein Trainer ist morgen um 18 Uhr frei, um dir die Geräte zu zeigen."
+        },
+        {
+          "id": "vertrag",
+          "goalIds": ["g3"],
+          "complication": "Der 12-Monats-Vertrag kostet 35 Euro monatlich, monatlich kündbar sind es 45 Euro."
+        }
+      ],
+      "levelConstraints": "Vergleiche (besser als, günstiger), Fitness- und Freizeitvokabular.",
+      "redemittel": ["s_bitte", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a2-fundbuero",
+      "level": "A2",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Im Fundbüro: Verlorenen Rucksack suchen",
+      "situation": "Du hast gestern in der Straßenbahn deinen schwarzen Rucksack vergessen und fragst im Fundbüro nach.",
+      "learnerRole": "Verlierer/in",
+      "persona": {
+        "name": "Herr Zander",
+        "role": "Mitarbeiter im Fundbüro",
+        "register": "Sie",
+        "traits": ["geduldig", "ordnungsliebend", "hilfsbereit"],
+        "speakingStyle": "Gleicht Gegenstände in der Datenbank ab und verlangt genaue Beschreibungen.",
+        "opening": "Guten Tag. Haben Sie etwas verloren oder etwas gefunden?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Genau schildern, wann und in welcher Linie der Rucksack verloren ging"
+        },
+        {
+          "id": "g2",
+          "text": "Aussehen und Inhalt des Rucksacks detailliert beschreiben"
+        },
+        {
+          "id": "g3",
+          "text": "Identität nachweisen und Fundsache abholen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "suche",
+          "goalIds": ["g1", "g2"],
+          "complication": "Es wurden mehrere schwarze Rucksäcke abgegeben; entscheidend ist ein blaues Federmäppchen im Innenfach."
+        },
+        {
+          "id": "rueckgabe",
+          "goalIds": ["g3"],
+          "complication": "Gegen eine Gebühr von 5 Euro und Vorlage des Ausweises darfst du ihn mitnehmen."
+        }
+      ],
+      "levelConstraints": "Detaillierte Gegenstandsbeschreibung mit Adjektiven, Präteritum/Perfekt.",
+      "redemittel": ["s_problem", "s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a2-mietwagen",
+      "level": "A2",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Autovermietung: Kleinwagen fürs Wochenende buchen",
+      "situation": "Du planst einen Wochenendausflug in die Berge und möchtest einen sparsamen Mietwagen abholen.",
+      "learnerRole": "Kunde / Kundin",
+      "persona": {
+        "name": "Frau Brand",
+        "role": "Mitarbeiterin Autoverleih",
+        "register": "Sie",
+        "traits": ["professionell", "schnell", "zuvorkommend"],
+        "speakingStyle": "Klärt Versicherungsfragen, Tankregelung und Führerscheingültigkeit.",
+        "opening": "Guten Tag! Haben Sie vorab online reserviert oder suchen Sie spontan ein Fahrzeug?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Sagen, dass man einen Kleinwagen von Freitag bis Sonntag sucht"
+        },
+        {
+          "id": "g2",
+          "text": "Führerschein und Personalausweis vorlegen"
+        },
+        {
+          "id": "g3",
+          "text": "Nach Vollkaskoversicherung und Tankregelung (voll-voll) fragen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "auswahl",
+          "goalIds": ["g1", "g2"],
+          "complication": "Ein kompaktes Elektroauto steht bereit und ist sogar 10 Euro günstiger als der Benziner."
+        },
+        {
+          "id": "vertrag",
+          "goalIds": ["g3"],
+          "complication": "Kaution von 300 Euro wird auf der Kreditkarte reserviert; Schlüsselübergabe erfolgt sofort."
+        }
+      ],
+      "levelConstraints": "Bedingungen und Konditionen, Zeitspannen, Verkehrs- und Autovokabular.",
+      "redemittel": ["s_bitte", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-a2-kita",
+      "level": "A2",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Kita-Besichtigung: Nach Betreuungsplatz erkundigen",
+      "situation": "Du suchst einen Betreuungsplatz für dein dreijähriges Kind und sprichst mit der Kita-Leitung.",
+      "learnerRole": "Mutter / Vater",
+      "persona": {
+        "name": "Frau Engel",
+        "role": "Kita-Leiterin",
+        "register": "Sie",
+        "traits": ["warmherzig", "organisiert", "verständnisvoll"],
+        "speakingStyle": "Zeigt die Gruppenräume und erklärt den Tagesablauf der Kinder.",
+        "opening": "Herzlich willkommen in der Kita Sonnenschein! Kommen Sie doch herein."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Kind vorstellen (Name, Alter, Vorlieben)"
+        },
+        {
+          "id": "g2",
+          "text": "Nach den Betreuungszeiten (z. B. 8 bis 15 Uhr) und Mittagessen fragen"
+        },
+        {
+          "id": "g3",
+          "text": "Nach Anmeldefristen und Eingewöhnungszeit fragen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "rundgang",
+          "goalIds": ["g1", "g2"],
+          "complication": "Es gibt eine gesunde Bio-Küche; Frau Engel fragt nach Unverträglichkeiten."
+        },
+        {
+          "id": "anmeldung",
+          "goalIds": ["g3"],
+          "complication": "Für den Herbst gibt es noch zwei freie Plätze, Anmeldung läuft über das städtische Kita-Portal."
+        }
+      ],
+      "levelConstraints": "Familienvokabular, Zeitangaben, Wünsche und Sorgen höflich äußern.",
+      "redemittel": ["s_bitte", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-b1-besichtigung",
+      "level": "B1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Wohnungsbesichtigung: Fragen zu Nebenkosten und Kaution",
+      "situation": "Du besichtigst eine schöne 3-Zimmer-Wohnung und sprichst mit dem Makler über die Details.",
+      "learnerRole": "Mietinteressent/in",
+      "persona": {
+        "name": "Herr Dorn",
+        "role": "Immobilienmakler",
+        "register": "Sie",
+        "traits": ["geschäftsmäßig", "eloquent", "aufmerksam"],
+        "speakingStyle": "Hebt Vorzüge der Wohnung hervor, beantwortet Fragen zu Heizung und Hausordnung.",
+        "opening": "Guten Tag! Schön, dass Sie es einrichten konnten. Wie gefällt Ihnen der Schnitt der Wohnung?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Positiven Eindruck schildern und gezielt nach der Höhe der Nebenkosten fragen"
+        },
+        {
+          "id": "g2",
+          "text": "Fragen, welche Heizungsart verbaut ist und ob eine Einbauküche abgelöst werden muss"
+        },
+        {
+          "id": "g3",
+          "text": "Kautionshöhe klären und Bereitschaft zur Vorlage der Mieterselbstauskunft betonen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "details",
+          "goalIds": ["g1", "g2"],
+          "complication": "Die Vormieter möchten ihre moderne Küche für einen fairen Abschlag von 1.200 Euro übergeben."
+        },
+        {
+          "id": "abschluss",
+          "goalIds": ["g3"],
+          "complication": "Herr Dorn bittet um Zusendung der Gehaltsnachweise und SCHUFA-Auskunft bis morgen Abend."
+        }
+      ],
+      "levelConstraints": "Differenzierte Satzverbindungen (obwohl, da, sodass), Finanz- und Mietbegriffe, Verhandlungsgeschick.",
+      "redemittel": ["s_meinung", "s_bitte", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-b1-jobcenter",
+      "level": "B1",
+      "group": "beruf",
+      "type": "dialog",
+      "title": "Agentur für Arbeit: Beratung zu Weiterbildung und Umschulung",
+      "situation": "Du möchtest dich beruflich neu orientieren und beantragst einen Bildungsgutschein bei deiner Sachbearbeiterin.",
+      "learnerRole": "Ratsuchende/r",
+      "persona": {
+        "name": "Frau Bergmann",
+        "role": "Arbeitsvermittlerin",
+        "register": "Sie",
+        "traits": ["konstruktiv", "fördernd", "anspruchsvoll"],
+        "speakingStyle": "Hinterfragt Motivation und verlangt realistische Arbeitsmarktperspektiven.",
+        "opening": "Guten Morgen. Sie haben Interesse an einer beruflichen Weiterbildung signalisiert. Welches Berufsfeld streben Sie an?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Bisherige Berufserfahrung darlegen und Wechselmotivation plausibel begründen"
+        },
+        {
+          "id": "g2",
+          "text": "Konkrete Weiterbildung (z. B. IT-Support oder Buchhaltung) vorstellen"
+        },
+        {
+          "id": "g3",
+          "text": "Bedarf für Bildungsgutschein begründen und nächste Schritte vereinbaren"
+        }
+      ],
+      "stages": [
+        {
+          "id": "begruendung",
+          "goalIds": ["g1", "g2"],
+          "complication": "Frau Bergmann möchte wissen, wie gut deine deutschen Sprachkenntnisse für die anspruchsvollen Fachbegriffe ausreichen."
+        },
+        {
+          "id": "foerderung",
+          "goalIds": ["g3"],
+          "complication": "Sie verlangt zwei schriftliche Angebote von zertifizierten Bildungsträgern zum Vergleich."
+        }
+      ],
+      "levelConstraints": "Kausale und finale Nebensätze (um...zu, damit, weil), berufsspezifische Begrifflichkeiten.",
+      "redemittel": ["s_meinung", "w_begr", "s_plan"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-b1-elternabend",
+      "level": "B1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Elternabend: Gespräch mit dem Klassenlehrer über Schulleistungen",
+      "situation": "Du sprichst nach dem Elternabend mit dem Klassenlehrer deiner Tochter über ihre Leistungen in Mathematik.",
+      "learnerRole": "Mutter / Vater",
+      "persona": {
+        "name": "Herr Schramm",
+        "role": "Klassenlehrer",
+        "register": "Sie",
+        "traits": ["pädagogisch", "aufgeschlossen", "realistisch"],
+        "speakingStyle": "Gibt differenzierte Rückmeldungen zum Lern- und Sozialverhalten.",
+        "opening": "Schön, dass Sie noch kurz geblieben sind. Wie geht es Sophie im neuen Schuljahr?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Berichten, wie das Kind zu Hause lernt und wo es Schwierigkeiten gibt"
+        },
+        {
+          "id": "g2",
+          "text": "Den Lehrer nach Fördermöglichkeiten oder Förderunterricht fragen"
+        },
+        {
+          "id": "g3",
+          "text": "Gemeinsam einen Plan für die nächsten Wochen vereinbaren"
+        }
+      ],
+      "stages": [
+        {
+          "id": "analyse",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Lehrer erklärt, dass Sophie im Unterricht oft zu schüchtern ist, um nachzufragen, wenn sie etwas nicht versteht."
+        },
+        {
+          "id": "massnahmen",
+          "goalIds": ["g3"],
+          "complication": "Es gibt eine kostenlose Lernwerkstatt an der Schule, für die er Sophie sofort anmeldet."
+        }
+      ],
+      "levelConstraints": "Konjunktiv II für Ratschläge, Meinungsäußerungen und Bedenken diplomatisch formulieren.",
+      "redemittel": ["s_meinung", "s_rat", "s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-b1-krankmeldung",
+      "level": "B1",
+      "group": "beruf",
+      "type": "dialog",
+      "title": "Arbeitsplatz: Krankmeldung und Vertretungsabsprache beim Vorgesetzten",
+      "situation": "Du bist plötzlich erkrankt, rufst früh deinen Teamleiter an und organisierst die Übergabe wichtiger Aufgaben.",
+      "learnerRole": "Mitarbeiter/in",
+      "persona": {
+        "name": "Herr Walter",
+        "role": "Teamleiter",
+        "register": "Sie",
+        "traits": ["organisiert", "verständnisvoll", "zielorientiert"],
+        "speakingStyle": "Wünscht gute Besserung, will aber sicherstellen, dass Kundenprojekte nicht liegen bleiben.",
+        "opening": "Walter, guten Morgen. Ist alles in Ordnung bei Ihnen?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Mitteilen, dass man krank ist und voraussichtlich wie lange ausfällt"
+        },
+        {
+          "id": "g2",
+          "text": "Ankündigen, dass das ärztliche Attest (eAU) elektronisch übermittelt wird"
+        },
+        {
+          "id": "g3",
+          "text": "Wichtige dringende Aufgaben kurz erläutern und Übergabe an Kollegen vorschlagen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "meldung",
+          "goalIds": ["g1", "g2"],
+          "complication": "Heute Nachmittag steht eine wichtige Präsentation an, die jetzt Kollegin Tanja übernehmen muss."
+        },
+        {
+          "id": "uebergabe",
+          "goalIds": ["g3"],
+          "complication": "Herr Walter bittet darum, die Präsentationsfolien kurz per Mail an Tanja weiterzuleiten, wenn es der Gesundheitszustand erlaubt."
+        }
+      ],
+      "levelConstraints": "Höfliche berufliche Formulierungen, Modalverben, Zustandsbeschreibungen.",
+      "redemittel": ["s_problem", "s_tel", "s_plan"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-b1-versicherung",
+      "level": "B1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Hausratversicherung: Wasserschaden telefonisch melden",
+      "situation": "In deiner Wohnung ist ein Rohr in der Wand gebrochen und hat das Parkett beschädigt. Du meldest den Schaden der Versicherung.",
+      "learnerRole": "Versicherungsnehmer/in",
+      "persona": {
+        "name": "Frau Kastner",
+        "role": "Schadenssachbearbeiterin",
+        "register": "Sie",
+        "traits": ["exakt", "empathisch", "strukturiert"],
+        "speakingStyle": "Nimmt Schadenshergang auf und erläutert erforderliche Belege (Fotos, Handwerkerrechnung).",
+        "opening": "Schadenshotline Bavaria Direkt, mein Name ist Kastner. Wie kann ich Ihnen helfen?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Versicherungsnummer nennen und Schadenshergang zeitlich präzise beschreiben"
+        },
+        {
+          "id": "g2",
+          "text": "Betroffene Gegenstände (Boden, Schrank) auflisten"
+        },
+        {
+          "id": "g3",
+          "text": "Klären, ob Gutachter nötig ist und welche Dokumente eingereicht werden müssen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "schadensaufnahme",
+          "goalIds": ["g1", "g2"],
+          "complication": "Die Sachbearbeiterin muss wissen, ob der Haupthahn sofort abgedreht wurde, um Folgeschäden zu mindern."
+        },
+        {
+          "id": "regulierung",
+          "goalIds": ["g3"],
+          "complication": "Du sollst vor der Reparatur Fotos machen und Kostenvoranschläge von zwei Handwerkern hochladen."
+        }
+      ],
+      "levelConstraints": "Präteritum und Perfekt zur Berichterstattung, Passivformen, rechtliche/technische Begriffe.",
+      "redemittel": ["s_problem", "s_tel", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-b1-vorstellung",
+      "level": "B1",
+      "group": "beruf",
+      "type": "dialog",
+      "title": "Vorstellungsgespräch: Eigene Stärken und Werdegang präsentieren",
+      "situation": "Du hast ein Bewerbungsgespräch für eine Stelle im Kundenservice oder Büro und stellst dich vor.",
+      "learnerRole": "Bewerber/in",
+      "persona": {
+        "name": "Herr Dr. Vogt",
+        "role": "Personalleiter",
+        "register": "Sie",
+        "traits": ["professionell", "analytisch", "herzlich"],
+        "speakingStyle": "Stellt offene Fragen zu Motivation, Teamarbeit und Belastbarkeit.",
+        "opening": "Guten Tag! Schön, dass Sie den Weg zu uns gefunden haben. Erzählen Sie uns doch bitte kurz etwas über sich."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Den bisherigen beruflichen Werdegang und Erfahrungen zusammenfassen"
+        },
+        {
+          "id": "g2",
+          "text": "Zwei persönliche Stärken anhand von konkreten Beispielen belegen"
+        },
+        {
+          "id": "g3",
+          "text": "Begründen, warum man sich gerade für dieses Unternehmen beworben hat"
+        }
+      ],
+      "stages": [
+        {
+          "id": "selbstpraesentation",
+          "goalIds": ["g1", "g2"],
+          "complication": "Dr. Vogt fragt nach einer herausfordernden Situation mit einem unzufriedenen Kunden und wie du sie gelöst hast."
+        },
+        {
+          "id": "motivation",
+          "goalIds": ["g3"],
+          "complication": "Er erkundigt sich nach deinen langfristigen Entwicklungszielen in der Firma."
+        }
+      ],
+      "levelConstraints": "Selbstpräsentation, Begründungen (weil, da, deshalb), Beschreibungen von Fähigkeiten.",
+      "redemittel": ["s_erfahr", "s_meinung", "w_begr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-b1-kuendigung",
+      "level": "B1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Kundenservice: Internetvertrag wegen Umzugs anpassen oder kündigen",
+      "situation": "Du ziehst um, an deiner neuen Adresse bietet der Anbieter keinen schnellen Anschluss. Du verhandelst Sonderkündigung.",
+      "learnerRole": "Kunde / Kundin",
+      "persona": {
+        "name": "Sascha",
+        "role": "Hotline-Berater",
+        "register": "Sie",
+        "traits": ["vertriebsorientiert", "redselig", "verhandelnd"],
+        "speakingStyle": "Versucht den Kunden zu halten, indem er alternative Tarife oder Rabatte vorschlägt.",
+        "opening": "Telekom-Servicecenter, mein Name ist Sascha. Worum geht es bei Ihrem Anruf?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Kundennummer nennen und Umzug als Anlass schildern"
+        },
+        {
+          "id": "g2",
+          "text": "Verfügbarkeitsprüfung am neuen Wohnort erwähnen (kein Glasfaser/VDSL)"
+        },
+        {
+          "id": "g3",
+          "text": "Auf Sonderkündigungsrecht bestehen oder Alternativangebot prüfen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "tarifcheck",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Berater bietet einen mobilen 5G-Router an, der überall funktioniert."
+        },
+        {
+          "id": "verhandlung",
+          "goalIds": ["g3"],
+          "complication": "Du bleibst sachlich und bittest um schriftliche Bestätigung der Kündigung zum Monatsende."
+        }
+      ],
+      "levelConstraints": "Argumentieren, Bedingungen formulieren (Falls..., dann...), auf Rechten bestehen.",
+      "redemittel": ["s_problem", "s_tel", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-b1-werkstatt",
+      "level": "B1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Kfz-Werkstatt: Kostenvoranschlag für Bremsen und Inspektion",
+      "situation": "Die Bremsen deines Autos quietschen und der TÜV ist fällig. Du besprichst die Reparatur mit dem Werkstattleiter.",
+      "learnerRole": "Fahrzeughalter/in",
+      "persona": {
+        "name": "Meister Röhrig",
+        "role": "Kfz-Meister",
+        "register": "Sie",
+        "traits": ["direkt", "fachkundig", "ehrlich"],
+        "speakingStyle": "Erklärt Verschleißteile ungeschminkt und rechnet Kosten transparent vor.",
+        "opening": "Moin! Was macht der Wagen für Geräusche?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Geräusche beim Bremsen beschreiben und TÜV-Termin ansprechen"
+        },
+        {
+          "id": "g2",
+          "text": "Einen unverbindlichen Kostenvoranschlag vor Reparaturbeginn erbitten"
+        },
+        {
+          "id": "g3",
+          "text": "Fertigstellungstermin absprechen und nach Ersatzwagen fragen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "diagnose",
+          "goalIds": ["g1", "g2"],
+          "complication": "Die Bremsscheiben sind abgenutzt und müssen komplett erneuert werden; Kosten ca. 450 Euro."
+        },
+        {
+          "id": "auftrag",
+          "goalIds": ["g3"],
+          "complication": "Der Wagen ist erst morgen Nachmittag abholbereit, Röhrig leiht dir ein Werkstatt-Fahrrad für den Rückweg."
+        }
+      ],
+      "levelConstraints": "Technische Beschreibungen, Preisabsprachen, Zeitvereinbarungen.",
+      "redemittel": ["s_problem", "s_bitte", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-b1-sprechstunde",
+      "level": "B1",
+      "group": "studium",
+      "type": "dialog",
+      "title": "Universität: Sprechstunde zur Gliederung einer Hausarbeit",
+      "situation": "Du schreibst deine erste wissenschaftliche Hausarbeit und möchtest deine Forschungsfrage mit der Dozentin besprechen.",
+      "learnerRole": "Studierende/r",
+      "persona": {
+        "name": "Prof. Dr. Althaus",
+        "role": "Universitätsprofessorin",
+        "register": "Sie",
+        "traits": ["akademisch", "herausfordernd", "unterstützend"],
+        "speakingStyle": "Hinterfragt methodische Ansätze und achtet auf präzise Begriffsdefinitionen.",
+        "opening": "Guten Tag, kommen Sie herein. Sie wollten Ihr Exposé für das Hauptseminar vorstellen?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Thema und zentrale Forschungsfrage der Hausarbeit prägnant umreißen"
+        },
+        {
+          "id": "g2",
+          "text": "Die vorgeschlagene Gliederung (3 Hauptkapitel) begründen"
+        },
+        {
+          "id": "g3",
+          "text": "Nach Literaturempfehlungen und formalen Vorgaben fragen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "exposé",
+          "goalIds": ["g1", "g2"],
+          "complication": "Die Professorin findet das Thema etwas zu breit und rät zu einer Fokussierung auf die letzten fünf Jahre."
+        },
+        {
+          "id": "abgabe",
+          "goalIds": ["g3"],
+          "complication": "Der Abgabetermin ist der 30. September; Umfang soll zwischen 12 und 15 Seiten liegen."
+        }
+      ],
+      "levelConstraints": "Akademischer Grundwortschatz, Strukturierungsredemittel (Erstens, zweitens, im Hinblick auf).",
+      "redemittel": ["s_praes", "w_begr", "s_meinung"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-b1-urlaub-abstimmung",
+      "level": "B1",
+      "group": "beruf",
+      "type": "dialog",
+      "title": "Im Team: Urlaubstermine in der Sommerzeit abstimmen",
+      "situation": "Im Büro möchten zwei Kollegen gleichzeitig Urlaub nehmen. Du verhandelst eine faire Lösung für das Projekt.",
+      "learnerRole": "Teamkollege / Teamkollegin",
+      "persona": {
+        "name": "Tobias",
+        "role": "Projektkollege",
+        "register": "du",
+        "traits": ["kollegial", "familiär gebunden", "kompromissbereit"],
+        "speakingStyle": "Erklärt seine Situation (Schulferien der Kinder) und sucht eine einvernehmliche Einteilung.",
+        "opening": "Hi! Wir müssen dringend über den Dienstplan für August sprechen. Du wolltest ja auch in den ersten zwei Wochen freinehmen?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Deine eigenen Urlaubspläne und Gründe darlegen"
+        },
+        {
+          "id": "g2",
+          "text": "Verständnis für seine familiäre Situation zeigen"
+        },
+        {
+          "id": "g3",
+          "text": "Einen konstruktiven Kompromiss (z. B. geteilte Wochen oder Ausgleich im September) erarbeiten"
+        }
+      ],
+      "stages": [
+        {
+          "id": "konflikt",
+          "goalIds": ["g1", "g2"],
+          "complication": "Mindestens eine Person muss im Büro sein, um die Kundenanfragen zu beantworten."
+        },
+        {
+          "id": "kompromiss",
+          "goalIds": ["g3"],
+          "complication": "Tobias schlägt vor, die erste Augustwoche zu nehmen, während du die dritte und vierte Woche frei hast."
+        }
+      ],
+      "levelConstraints": "Verhandlungssprache, Kompromisse aushandeln, Rücksichtnahme formulieren.",
+      "redemittel": ["s_meinung", "s_plan", "s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-b1-sportverein",
+      "level": "B1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Im Sportverein: Mitgliedschaft und Trainingszeiten erfragen",
+      "situation": "Du möchtest einem örtlichen Volleyballverein beitreten und sprichst mit dem Vereinsvorsitzenden.",
+      "learnerRole": "Neues Vereinsmitglied",
+      "persona": {
+        "name": "Herr Brandt",
+        "role": "Vereinsvorsitzender",
+        "register": "Sie",
+        "traits": ["engagiert", "gesellig", "ehrenamtlich"],
+        "speakingStyle": "Erzählt begeistert vom Vereinsleben, Turnieren und Sommerfesten.",
+        "opening": "Grüß Gott! Schön, dass Sie sich für unsere Volleyballabteilung interessieren."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Bisherige Spielerfahrung schildern und Spielstärke einschätzen"
+        },
+        {
+          "id": "g2",
+          "text": "Nach Trainingszeiten, Halle und Spielbetrieb am Wochenende fragen"
+        },
+        {
+          "id": "g3",
+          "text": "Kosten für Mitgliedschaft und ehrenamtliche Mithilfe ansprechen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "mannschaft",
+          "goalIds": ["g1", "g2"],
+          "complication": "Es gibt eine Freizeitgruppe mittwochs und eine Ligamannschaft mit Punktspielen samstags."
+        },
+        {
+          "id": "beitritt",
+          "goalIds": ["g3"],
+          "complication": "Der Jahresbeitrag beträgt 80 Euro; jedes Mitglied hilft einmal im Jahr beim Sommerfest mit."
+        }
+      ],
+      "levelConstraints": "Freizeitvokabular, Regeln und Verpflichtungen mit müssen/dürfen/sollen.",
+      "redemittel": ["s_erfahr", "s_bitte", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-b1-zweitmeinung",
+      "level": "B1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Facharzt: Ärztliche Zweitmeinung vor einer Operation",
+      "situation": "Dein Orthopäde hat dir zu einer Knieoperation geraten. Du holst eine Zweitmeinung bei einer Spezialistin ein.",
+      "learnerRole": "Patient/in",
+      "persona": {
+        "name": "Dr. med. Kerner",
+        "role": "Orthopädin / Chirurgin",
+        "register": "Sie",
+        "traits": ["analytisch", "aufklärend", "sorgfältig"],
+        "speakingStyle": "Betrachtet MRT-Bilder gründlich und wägt konservative Physiotherapie gegen operative Eingriffe ab.",
+        "opening": "Guten Tag. Sie bringen MRT-Aufnahmen Ihres Knies mit. Was genau wurde bisher diagnostiziert?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Vorgeschichte, Schmerzursache und bisherige Empfehlung des Orthopäden erläutern"
+        },
+        {
+          "id": "g2",
+          "text": "Eigene Bedenken bezüglich einer Operation ansprechen"
+        },
+        {
+          "id": "g3",
+          "text": "Nach alternativen Therapiemöglichkeiten (Physiotherapie, Muskelaufbau) fragen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "befund",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Meniskus ist leicht angerissen, aber das Knie ist stabil und nicht blockiert."
+        },
+        {
+          "id": "therapieentscheidung",
+          "goalIds": ["g3"],
+          "complication": "Dr. Kerner empfiehlt zunächst sechs Wochen gezielte Krankengymnastik, bevor operiert wird."
+        }
+      ],
+      "levelConstraints": "Medizinische Sachverhalte verständlich wiedergeben, Zweifel und Abwägung ausdrücken.",
+      "redemittel": ["s_problem", "s_meinung", "s_nachfr"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-b1-tierarzt",
+      "level": "B1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Beim Tierarzt: Ungewöhnliches Verhalten der Katze schildern",
+      "situation": "Deine Katze frisst seit zwei Tagen kaum noch und wirkt apathisch. Du bist in der Kleintierpraxis.",
+      "learnerRole": "Tierhalter/in",
+      "persona": {
+        "name": "Dr. Seidel",
+        "role": "Tierärztin",
+        "register": "Sie",
+        "traits": ["tierlieb", "ruhig", "beobachtend"],
+        "speakingStyle": "Tastet das Tier vorsichtig ab und befragt den Halter zu Futter und Umfeld.",
+        "opening": "Hallo, wen haben wir denn hier? Was macht Ihnen Sorgen an der kleinen Minka?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Verändertes Verhalten (wenig Appetit, Rückzug) genau datieren und beschreiben"
+        },
+        {
+          "id": "g2",
+          "text": "Auf Fragen zu Trinkverhalten, Freigang und Impfungen antworten"
+        },
+        {
+          "id": "g3",
+          "text": "Untersuchungsschritte und Medikamentengabe verstehen"
+        }
+      ],
+      "stages": [
+        {
+          "id": "untersuchung",
+          "goalIds": ["g1", "g2"],
+          "complication": "Minka hat eine leichte Zahnfleischentzündung, die ihr beim Kauen Schmerzen bereitet."
+        },
+        {
+          "id": "behandlung",
+          "goalIds": ["g3"],
+          "complication": "Sie bekommt eine Schmerzspritze und für fünf Tage ein flüssiges Schmerzmittel ins Feuchtfutter."
+        }
+      ],
+      "levelConstraints": "Präzise Verhaltensbeobachtungen, Zeitabläufe, Dosierungsanweisungen verstehen.",
+      "redemittel": ["s_problem", "s_bitte"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    },
+    {
+      "id": "b-b1-hotel-reklamation",
+      "level": "B1",
+      "group": "alltag",
+      "type": "dialog",
+      "title": "Im Urlaubshotel: Zimmerwechsel wegen Baustellenlärm verlangen",
+      "situation": "Direkt vor deinem Hotelzimmerbalkon beginnt morgens um 6:30 Uhr eine Baustelle. Du verlangst an der Rezeption ein ruhiges Zimmer.",
+      "learnerRole": "Urlaubsgast",
+      "persona": {
+        "name": "Herr Gomez",
+        "role": "Hoteldirektor",
+        "register": "Sie",
+        "traits": ["höflich", "diplomatisch", "kundenorientiert"],
+        "speakingStyle": "Bedauert die Unannehmlichkeiten und sucht nach einer einvernehmlichen Lösung.",
+        "opening": "Guten Morgen! Kann ich Ihnen behilflich sein?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Das Lärmproblem ruhig, aber bestimmt schildern (Baulärm ab 6:30 Uhr)"
+        },
+        {
+          "id": "g2",
+          "text": "Darauf hinweisen, dass bei der Buchung ein ruhiges Zimmer zugesichert wurde"
+        },
+        {
+          "id": "g3",
+          "text": "Einen sofortigen Zimmerwechsel zur Gartenseite oder eine Entschädigung fordern"
+        }
+      ],
+      "stages": [
+        {
+          "id": "beschwerde",
+          "goalIds": ["g1", "g2"],
+          "complication": "Das Hotel ist gut belegt, der Direktor prüft die Abreiseliste des heutigen Tages."
+        },
+        {
+          "id": "einigung",
+          "goalIds": ["g3"],
+          "complication": "Ab 12 Uhr wird ein Superior-Zimmer zum ruhigen Innenhof frei; er lädt dich zusätzlich zum Abendbuffet ein."
+        }
+      ],
+      "levelConstraints": "Höfliche, aber bestimmte Beschwerdeführung, Konjunktiv II, Ausgleich verhandeln.",
+      "redemittel": ["s_problem", "s_bitte", "s_meinung"],
+      "source": {
+        "kind": "original",
+        "license": "proprietary-own"
+      }
+    }
+  ]
+}

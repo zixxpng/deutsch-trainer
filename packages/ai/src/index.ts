@@ -66,6 +66,7 @@ export {
   PROVIDER_PRESETS,
   configFromPreset,
   keyRefFor,
+  pickLiteModel,
   presetOf,
   presetsFor,
   type PresetId,
@@ -124,3 +125,35 @@ export {
   TranslateOutputSchema,
   type TranslateInput,
 } from "../prompts/translate/v1.js";
+
+// Roleplay Scripted & Offline tasks owned by WS-04
+export {
+  executeScriptedTurn,
+  getScriptedDialogue,
+  hasScriptedDialogue,
+  normalizeLearnerText,
+  runGuidedTurn,
+  type GuidedTurnResult,
+  type ScriptedDialogue,
+  type ScriptedIntent,
+  type ScriptedNode,
+  type ScriptedTurnResult,
+} from "./tasks/scripted-dialogue.js";
+
+// Roleplay 2.0 AI conversation engine owned by WS-04
+export {
+  MAX_LEARNER_INPUT_CHARS,
+  ROLEPLAY_PROMPT_ID,
+  buildActorTurnMessages,
+  buildCoachMessages,
+  getRecommendedCoachingMode,
+  parseProgress,
+  roleplayCoach,
+  roleplaySimplify,
+  roleplayTurn,
+  visiblePartnerText,
+  type Difficulty,
+  type RoleplayCoachInput,
+  type RoleplayProgress,
+  type RoleplayTurnInput,
+} from "./tasks/roleplay.js";

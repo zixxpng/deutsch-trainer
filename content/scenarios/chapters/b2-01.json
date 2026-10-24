@@ -8,12 +8,26 @@
       "type": "monolog",
       "title": "Von einer Zeit im Ausland erzählen",
       "situation": "Eine Bekannte plant ein Jahr im Ausland und fragt dich nach deinen eigenen Erfahrungen mit einem Neuanfang in einem anderen Land oder einer anderen Stadt.",
-      "points": [
-        "Wo warst du und wie lange?",
-        "Was war am Anfang besonders schwer?",
-        "Was hat dir geholfen, dich einzuleben?",
-        "Was hast du dabei über dich gelernt?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Wo warst du und wie lange?"
+        },
+        {
+          "id": "g2",
+          "text": "Was war am Anfang besonders schwer?"
+        },
+        {
+          "id": "g3",
+          "text": "Was hat dir geholfen, dich einzuleben?"
+        },
+        {
+          "id": "g4",
+          "text": "Was hast du dabei über dich gelernt?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_erfahr"],
       "grammarFocus": "Wortstellung: Zeit – Grund – Art – Ort (Ich bin letztes Jahr aus Neugier ganz spontan nach … gezogen.)",
       "minWords": 100,
@@ -31,7 +45,26 @@
       "type": "text",
       "title": "Tipps für jemanden, der in dein Land ziehen will",
       "situation": "Ein deutscher Kollege möchte für zwei Jahre in dein Herkunftsland ziehen. Schreib ihm eine E-Mail mit den wichtigsten Tipps.",
-      "points": ["Arbeit und Bürokratie", "Wohnen", "Essen und Alltag", "Wie findet man Kontakte?"],
+      "learnerRole": "Mitarbeiter/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Arbeit und Bürokratie"
+        },
+        {
+          "id": "g2",
+          "text": "Wohnen"
+        },
+        {
+          "id": "g3",
+          "text": "Essen und Alltag"
+        },
+        {
+          "id": "g4",
+          "text": "Wie findet man Kontakte?"
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_rat", "w_brief_a", "w_brief_c"],
       "grammarFocus": "Ratschläge mit Konjunktiv II (Du solltest …, An deiner Stelle würde ich …)",
       "minWords": 120,
@@ -49,12 +82,26 @@
       "type": "text",
       "title": "Forumsbeitrag: Sprachen in meinem Land",
       "situation": "Du hast einen Artikel über die Vielsprachigkeit in der Schweiz gelesen und schreibst einen Beitrag in einem Forum.",
-      "points": [
-        "Welche Sprachen braucht man in deinem Land wann und wozu?",
-        "Welche Sprachen sprichst du und warum?",
-        "Welche Sprachen werden in der Schule unterrichtet, welche sollte man lernen?",
-        "Welche Vor- und Nachteile hat Mehrsprachigkeit?"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Welche Sprachen braucht man in deinem Land wann und wozu?"
+        },
+        {
+          "id": "g2",
+          "text": "Welche Sprachen sprichst du und warum?"
+        },
+        {
+          "id": "g3",
+          "text": "Welche Sprachen werden in der Schule unterrichtet, welche sollte man lernen?"
+        },
+        {
+          "id": "g4",
+          "text": "Welche Vor- und Nachteile hat Mehrsprachigkeit?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["w_vergl", "s_meinung", "w_forum"],
       "grammarFocus": "Vergleichen mit während, im Gegensatz zu, ähnlich wie",
       "minWords": 150,
@@ -72,12 +119,26 @@
       "type": "monolog",
       "title": "Ein interkulturelles Missverständnis erzählen",
       "situation": "In einer Gesprächsrunde erzählt jeder von einem Missverständnis zwischen Kulturen, das er selbst erlebt oder gehört hat.",
-      "points": [
-        "Wo und wann ist es passiert?",
-        "Was genau ist passiert?",
-        "Wie wurde das Missverständnis aufgeklärt?",
-        "Was hast du daraus gelernt?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Wo und wann ist es passiert?"
+        },
+        {
+          "id": "g2",
+          "text": "Was genau ist passiert?"
+        },
+        {
+          "id": "g3",
+          "text": "Wie wurde das Missverständnis aufgeklärt?"
+        },
+        {
+          "id": "g4",
+          "text": "Was hast du daraus gelernt?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_erfahr"],
       "grammarFocus": "Negation: nicht, kein, nie, niemand, noch nicht",
       "minWords": 90,
@@ -95,14 +156,46 @@
       "type": "dialog",
       "title": "Diskussion: Kostenlose Sprachkurse für alle?",
       "situation": "Ihr diskutiert in der Pause, ob Deutschkurse für Zugewanderte kostenlos sein sollten. Dein Gegenüber ist anderer Meinung als du.",
-      "partnerRole": "Ein Kurskollege, der findet, dass Sprachkurse etwas kosten sollten. Er argumentiert freundlich, aber hartnäckig, und reagiert auf jedes Argument.",
-      "opening": "Also, ich finde ehrlich gesagt nicht, dass Sprachkurse kostenlos sein müssen. Wer hier leben will, kann doch auch etwas dafür bezahlen. Was meinst du?",
-      "points": [
-        "Deine Meinung klar sagen und begründen",
-        "Auf seine Argumente eingehen",
-        "Ein Beispiel aus deiner Erfahrung nennen",
-        "Am Ende einen Kompromiss vorschlagen"
+      "learnerRole": "Kursteilnehmer/in",
+      "persona": {
+        "name": "Florian",
+        "role": "Kurskollege",
+        "register": "du",
+        "traits": ["freundlich", "hartnäckig"],
+        "speakingStyle": "Florian spricht klar, situationsbezogen und antwortet authentisch auf jede Äußerung.",
+        "opening": "Also, ich finde ehrlich gesagt nicht, dass Sprachkurse kostenlos sein müssen. Wer hier leben will, kann doch auch etwas dafür bezahlen. Was meinst du?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Deine Meinung klar sagen und begründen"
+        },
+        {
+          "id": "g2",
+          "text": "Auf seine Argumente eingehen"
+        },
+        {
+          "id": "g3",
+          "text": "Ein Beispiel aus deiner Erfahrung nennen"
+        },
+        {
+          "id": "g4",
+          "text": "Am Ende einen Kompromiss vorschlagen"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_meinung", "s_zust", "s_wider"],
       "grammarFocus": "Meinung begründen mit weil, da, denn, deshalb",
       "minWords": 0,
@@ -120,11 +213,22 @@
       "type": "text",
       "title": "Kommentar zu einem Integrationsprojekt",
       "situation": "In der Lokalzeitung wird ein Projekt vorgestellt: Ehemalige Lehrkräfte und Handwerker im Ruhestand helfen Schulkindern aus zugewanderten Familien einmal pro Woche ehrenamtlich bei den Hausaufgaben. Schreib einen kurzen Kommentar.",
-      "points": [
-        "Wie findest du solche Projekte?",
-        "Welche Projekte findest du besonders sinnvoll?",
-        "Was würdest du selbst machen, hast du andere Vorschläge?"
+      "learnerRole": "Bürger/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Wie findest du solche Projekte?"
+        },
+        {
+          "id": "g2",
+          "text": "Welche Projekte findest du besonders sinnvoll?"
+        },
+        {
+          "id": "g3",
+          "text": "Was würdest du selbst machen, hast du andere Vorschläge?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["w_leser", "s_meinung", "s_vermut"],
       "grammarFocus": "Konjunktiv II für Vorschläge (Man könnte …, Es wäre gut, wenn …)",
       "minWords": 100,
@@ -142,14 +246,47 @@
       "type": "dialog",
       "title": "Gemeinsam planen: ein multikulturelles Fest",
       "situation": "Deine Sprachschule feiert dieses Jahr ein multikulturelles Fest, das den ganzen Tag dauert. Du planst es mit einer Kursteilnehmerin. (telc Sprechen Teil 3)",
-      "partnerRole": "Eine Kursteilnehmerin, die viele eigene Ideen hat, manche Vorschläge ablehnt und Gegenvorschläge macht, aber kompromissbereit ist.",
-      "opening": "Hallo! Also, wir sollen das Fest planen. Ich hätte da schon eine Idee: Jeder könnte ein Gericht aus seinem Land mitbringen. Was hältst du davon?",
-      "points": [
-        "Programm: Was soll es geben?",
-        "Essen und Getränke",
-        "Wer übernimmt welche Aufgabe?",
-        "Werbung und Einladungen"
+      "learnerRole": "Kursteilnehmer/in",
+      "persona": {
+        "name": "Sara",
+        "role": "Kursteilnehmerin",
+        "register": "du",
+        "traits": ["kompromissbereit", "realistisch"],
+        "speakingStyle": "Sara spricht klar, situationsbezogen und antwortet authentisch auf jede Äußerung.",
+        "hiddenAgenda": "Möchte eigene Vorstellungen durchsetzen, lässt sich aber mit guten Argumenten überzeugen.",
+        "opening": "Hallo! Also, wir sollen das Fest planen. Ich hätte da schon eine Idee: Jeder könnte ein Gericht aus seinem Land mitbringen. Was hältst du davon?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Programm: Was soll es geben?"
+        },
+        {
+          "id": "g2",
+          "text": "Essen und Getränke"
+        },
+        {
+          "id": "g3",
+          "text": "Wer übernimmt welche Aufgabe?"
+        },
+        {
+          "id": "g4",
+          "text": "Werbung und Einladungen"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_plan"],
       "grammarFocus": "Vorschläge machen: Wie wäre es, wenn …? Wir könnten doch …",
       "minWords": 0,

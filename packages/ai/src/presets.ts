@@ -25,6 +25,11 @@ export interface ProviderPreset {
   jsonMode: JsonMode;
   /** Owner decision 1: Gemini is the default provider. */
   isDefault?: true | undefined;
+  /**
+   * The provider's light models (more requests per minute and per day on the free tier). High-volume features such
+   * as role-play use the newest one the learner's key lists (see pickLiteModel); the chosen model stays the fallback.
+   */
+  liteModels?: RegExp | undefined;
   docsUrl: string;
 }
 
@@ -45,6 +50,7 @@ export const PROVIDER_PRESETS: Readonly<Record<PresetId, ProviderPreset>> = {
     keyUrl: "https://aistudio.google.com/apikey",
     jsonMode: "json_schema",
     isDefault: true,
+    liteModels: /^gemini-(?:\d+(?:\.\d+)?-)?flash-lite(?:-[a-z0-9-]+)?$/,
     docsUrl: "https://ai.google.dev/gemini-api/docs/models",
   },
   ollama: {
@@ -177,4 +183,24 @@ export function configFromPreset(
 
 export function presetOf(config: Pick<AIProviderConfig, "id">): ProviderPreset {
   return PROVIDER_PRESETS[(config.id in PROVIDER_PRESETS ? config.id : "custom") as PresetId];
+}
+
+const UNSUITABLE_MODEL = /tts|image|audio|live|embedding|exp/;
+
+function versionOf(id: string): number {
+  const m = /(\d+(?:\.\d+)?)/.exec(id);
+  return m ? Number(m[1]) : 0;
+}
+
+/**
+ * The light model a high-volume feature should use instead of the learner's chosen one: the newest stable light
+ * model among `available` (the ids the learner's key lists), a preview only when there is no stable one.
+ * Undefined when the provider has no light models, the chosen model already is one, or none is available.
+ */
+export function pickLiteModel(config: Pick<AIProviderConfig, "id" | "model">, available: readonly string[]) {
+  const pattern = presetOf(config).liteModels;
+  if (!pattern || (config.model && pattern.test(config.model))) return undefined;
+  const candidates = available.filter((id) => pattern.test(id) && !UNSUITABLE_MODEL.test(id));
+  const rank = (id: string) => (/preview/.test(id) ? 0 : /latest/.test(id) ? 1 : 2);
+  return [...candidates].sort((a, b) => rank(b) - rank(a) || versionOf(b) - versionOf(a))[0];
 }

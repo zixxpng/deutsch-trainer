@@ -253,7 +253,7 @@ test("a search result opens its page", async ({ page }, testInfo) => {
   await h1(page).waitFor();
   await press(page.getByRole("button", { name: "Suchen" }), phone);
   await page.getByRole("searchbox", { name: "Suchbegriff" }).fill("Prüfung");
-  await press(page.getByRole("option", { name: /Prüfung/ }), phone);
+  await press(page.getByRole("option", { name: /^Prüfung/ }), phone);
   await expect(page).toHaveURL(/\/pruefung$/);
   await expect(h1(page)).toBeFocused();
 });

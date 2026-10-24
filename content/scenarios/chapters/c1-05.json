@@ -8,12 +8,26 @@
       "type": "text",
       "title": "Leserkommentar: Machen soziale Netzwerke unglücklich?",
       "situation": "Unter einem Interview mit dem Titel „Soziale Netzwerke machen uns unglücklich“ schreibst du einen Leserkommentar.",
-      "points": [
-        "Auf die These reagieren",
-        "Argumente, die sie stützen",
-        "Gegenargumente",
-        "Eigene Erfahrung und Fazit"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Auf die These reagieren"
+        },
+        {
+          "id": "g2",
+          "text": "Argumente, die sie stützen"
+        },
+        {
+          "id": "g3",
+          "text": "Gegenargumente"
+        },
+        {
+          "id": "g4",
+          "text": "Eigene Erfahrung und Fazit"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["w_leser", "w_these", "w_gegen", "w_fazit"],
       "grammarFocus": "negative Konsekutivsätze: zu …, als dass / zu …, um zu",
       "minWords": 180,
@@ -31,14 +45,46 @@
       "type": "dialog",
       "title": "Gespräch über berufliche Ziele",
       "situation": "In einem Mitarbeitergespräch fragt dich deine Vorgesetzte nach deinen beruflichen Zielen für die nächsten drei Jahre.",
-      "partnerRole": "Die Vorgesetzte Frau Kessler: interessiert und fördernd, fragt konkret nach (Was genau? Bis wann? Was brauchen Sie dafür?) und nennt auch Grenzen des Budgets oder der Abteilung.",
-      "opening": "Schön, dass wir uns die Zeit nehmen. Ich würde gern wissen, wo Sie sich in drei Jahren beruflich sehen. Was sind Ihre Ziele?",
-      "points": [
-        "Konkrete Ziele nennen",
-        "Zwischenschritte beschreiben",
-        "Sagen, welche Unterstützung du brauchst",
-        "Auf Einwände flexibel reagieren"
+      "learnerRole": "Gesprächspartner/in",
+      "persona": {
+        "name": "Frau Kessler",
+        "role": "Vorgesetzte Frau Kessler",
+        "register": "Sie",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "interessiert und fördernd, fragt konkret nach (Was genau? Bis wann? Was brauchen Sie dafür?) und nennt auch Grenzen des Budgets oder der Abteilung.",
+        "opening": "Schön, dass wir uns die Zeit nehmen. Ich würde gern wissen, wo Sie sich in drei Jahren beruflich sehen. Was sind Ihre Ziele?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Konkrete Ziele nennen"
+        },
+        {
+          "id": "g2",
+          "text": "Zwischenschritte beschreiben"
+        },
+        {
+          "id": "g3",
+          "text": "Sagen, welche Unterstützung du brauchst"
+        },
+        {
+          "id": "g4",
+          "text": "Auf Einwände flexibel reagieren"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_erfahr", "s_bitte", "s_plan"],
       "grammarFocus": "Finalsätze: um … zu, damit; zur Verbesserung, für die Weiterentwicklung",
       "minWords": 0,
@@ -56,12 +102,26 @@
       "type": "monolog",
       "title": "Tipps, damit Vorsätze nicht scheitern",
       "situation": "Für einen Podcast über Selbstorganisation sollst du in zwei Minuten erklären, wie man gute Vorsätze tatsächlich umsetzt, gern mit einem eigenen Beispiel.",
-      "points": [
-        "Warum scheitern Vorsätze oft?",
-        "Drei konkrete Tipps",
-        "Eigenes Beispiel (Erfolg oder Misserfolg)",
-        "Abschließender Rat"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Warum scheitern Vorsätze oft?"
+        },
+        {
+          "id": "g2",
+          "text": "Drei konkrete Tipps"
+        },
+        {
+          "id": "g3",
+          "text": "Eigenes Beispiel (Erfolg oder Misserfolg)"
+        },
+        {
+          "id": "g4",
+          "text": "Abschließender Rat"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_rat", "s_erfahr"],
       "grammarFocus": "Konzessiv- und Finalsätze nominal/verbal: trotz guter Absichten / obwohl …; zur Festigung / um … zu festigen",
       "minWords": 150,
@@ -79,12 +139,26 @@
       "type": "text",
       "title": "Aufsatz: Sollte ein soziales Pflichtjahr eingeführt werden?",
       "situation": "In Deutschland wird diskutiert, ob junge Menschen nach der Schule ein verpflichtendes soziales Jahr leisten sollten. Schreib einen argumentativen Aufsatz.",
-      "points": [
-        "Einleitung mit Hinführung zum Thema",
-        "Argumente für ein Pflichtjahr",
-        "Argumente dagegen",
-        "Abwägung und eigene Position"
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Einleitung mit Hinführung zum Thema"
+        },
+        {
+          "id": "g2",
+          "text": "Argumente für ein Pflichtjahr"
+        },
+        {
+          "id": "g3",
+          "text": "Argumente dagegen"
+        },
+        {
+          "id": "g4",
+          "text": "Abwägung und eigene Position"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["w_einl", "w_begr", "w_gegen", "w_ueber", "w_fazit"],
       "grammarFocus": "Textzusammenhang: Verweiswörter, Konnektoren, Nominalisierungen",
       "minWords": 220,

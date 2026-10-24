@@ -96,7 +96,7 @@ test("after the first visit the app reloads and navigates offline", async ({ pag
   await expect(page.getByRole("heading", { level: 1, name: "Kurs" })).toBeVisible();
   await page.getByRole("button", { name: "Suchen" }).click();
   await page.getByRole("searchbox", { name: "Suchbegriff" }).fill("Sprechen");
-  await expect(page.getByRole("option", { name: /Sprechen/ })).toBeVisible();
+  await expect(page.getByRole("option", { name: /^Sprechen/ })).toBeVisible();
   await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
 

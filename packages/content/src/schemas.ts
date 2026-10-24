@@ -169,34 +169,13 @@ export const RedemittelFileSchema = z
   })
   .strict();
 
-// ---------- Scenarios (v1: the legacy shape with v2 field names where they match; WS-04 upgrades to v2) ----------
+// ---------- Scenarios (v2: rich persona, goals, stages, learnerRole) ----------
 
-export const ScenarioV1Schema = z
-  .object({
-    id,
-    level: LevelSchema,
-    group: CoreScenarioSchema.shape.group,
-    chapterId: z.string().optional(),
-    type: CoreScenarioSchema.shape.type,
-    title: z.string(),
-    situation: z.string(),
-    /** Who the partner is and how they behave (legacy `rolle`); v2 splits this into `persona`. */
-    partnerRole: z.string().optional(),
-    /** The partner's first line (legacy `start`); v2: `persona.opening`. */
-    opening: z.string().optional(),
-    /** Checklist for the learner (legacy `pts`); v2: `goals`. */
-    points: z.array(z.string()),
-    redemittel: z.array(z.string()),
-    grammarFocus: z.string().optional(),
-    minWords: z.number().int().nonnegative().optional(),
-    model: z.string().optional(),
-    example: z.string().optional(),
-    source: SourceRefSchema,
-  })
-  .strict();
+export const ScenarioSchema = CoreScenarioSchema.strict();
+export const ScenarioV1Schema = ScenarioSchema;
 
 /** content/scenarios/<name>.json and content/scenarios/chapters/<level>-<NN>.json */
-export const ScenarioFileSchema = z.object({ scenarios: z.array(ScenarioV1Schema) }).strict();
+export const ScenarioFileSchema = z.object({ scenarios: z.array(ScenarioSchema) }).strict();
 
 export const ScenarioGroupSchema = z
   .object({ id: CoreScenarioSchema.shape.group, title: z.string(), description: z.string() })

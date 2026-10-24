@@ -8,12 +8,26 @@
       "type": "monolog",
       "title": "Welche Rolle spielt Musik in deinem Leben?",
       "situation": "Ein Podcast für Deutschlernende sammelt kurze Sprachnachrichten zum Thema „Musik und ich“. Erzähl von dir.",
-      "points": [
-        "Welche Musik hörst du und wann?",
-        "Ein Lied, das dir besonders viel bedeutet, und warum",
-        "Wie wirkt Musik auf dich?",
-        "Spielst du ein Instrument oder würdest du gern eins lernen?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Welche Musik hörst du und wann?"
+        },
+        {
+          "id": "g2",
+          "text": "Ein Lied, das dir besonders viel bedeutet, und warum"
+        },
+        {
+          "id": "g3",
+          "text": "Wie wirkt Musik auf dich?"
+        },
+        {
+          "id": "g4",
+          "text": "Spielst du ein Instrument oder würdest du gern eins lernen?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_erfahr", "s_gefuehl"],
       "grammarFocus": "Nominalisierung: das Hören, die Wirkung, beim Lernen, zur Entspannung",
       "minWords": 90,
@@ -31,12 +45,26 @@
       "type": "monolog",
       "title": "Farben und ihre Bedeutung",
       "situation": "In einem Seminar über interkulturelle Kommunikation sollst du erklären, welche Bedeutungen Farben in deinem Land haben und wie Farben auf dich wirken.",
-      "points": [
-        "Welche Farben haben bei dir eine besondere Bedeutung?",
-        "Unterschiede zu Deutschland",
-        "Deine Lieblingsfarbe und ihre Wirkung auf dich",
-        "Wann achtest du bewusst auf Farben?"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Welche Farben haben bei dir eine besondere Bedeutung?"
+        },
+        {
+          "id": "g2",
+          "text": "Unterschiede zu Deutschland"
+        },
+        {
+          "id": "g3",
+          "text": "Deine Lieblingsfarbe und ihre Wirkung auf dich"
+        },
+        {
+          "id": "g4",
+          "text": "Wann achtest du bewusst auf Farben?"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["w_vergl", "s_meinung"],
       "grammarFocus": "Vergleiche: im Gegensatz zu, während, genauso wie",
       "minWords": 90,
@@ -54,14 +82,46 @@
       "type": "dialog",
       "title": "Gefühle zeigen: auf Neuigkeiten reagieren",
       "situation": "Eine Freundin erzählt dir nacheinander mehrere Neuigkeiten, gute und schlechte. Reagiere jedes Mal passend und mit Gefühl.",
-      "partnerRole": "Die Freundin Elif: erzählt in jeder Nachricht genau eine Neuigkeit (z. B. eine bestandene Prüfung, einen Wohnungsverlust, eine Verlobung, Ärger mit dem Chef) und reagiert auf deine Antwort, bevor sie die nächste erzählt.",
-      "opening": "Du, ich muss dir was erzählen! Ich hab die Stelle bekommen! Die in München, von der ich dir erzählt hatte!",
-      "points": [
-        "Freude, Überraschung, Mitgefühl oder Empörung zeigen",
-        "Modalpartikeln benutzen (ja, doch, aber, denn)",
-        "Nachfragen stellen",
-        "Passend zur Stimmung antworten"
+      "learnerRole": "Gesprächspartner/in",
+      "persona": {
+        "name": "Freundin Elif",
+        "role": "Freundin Elif",
+        "register": "du",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "erzählt in jeder Nachricht genau eine Neuigkeit (z. B. eine bestandene Prüfung, einen Wohnungsverlust, eine Verlobung, Ärger mit dem Chef) und reagiert auf deine Antwort, bevor sie die nächste erzählt.",
+        "opening": "Du, ich muss dir was erzählen! Ich hab die Stelle bekommen! Die in München, von der ich dir erzählt hatte!"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Freude, Überraschung, Mitgefühl oder Empörung zeigen"
+        },
+        {
+          "id": "g2",
+          "text": "Modalpartikeln benutzen (ja, doch, aber, denn)"
+        },
+        {
+          "id": "g3",
+          "text": "Nachfragen stellen"
+        },
+        {
+          "id": "g4",
+          "text": "Passend zur Stimmung antworten"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_gefuehl"],
       "grammarFocus": "Modalpartikeln: Das ist ja toll! Das ist doch unmöglich! Wie war es denn?",
       "minWords": 0,
@@ -79,12 +139,26 @@
       "type": "text",
       "title": "E-Mail: Tipps für eine schwierige Entscheidung",
       "situation": "Deine Freundin Lea kann sich nicht entscheiden: Soll sie ihr sicheres Studium abbrechen und eine Ausbildung als Fotografin machen? Sie bittet dich um Rat.",
-      "points": [
-        "Verständnis zeigen",
-        "Wie sie Vor- und Nachteile abwägen kann",
-        "Deine Meinung oder eigene Erfahrung",
-        "Ermutigender Schluss"
+      "learnerRole": "Studierende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Verständnis zeigen"
+        },
+        {
+          "id": "g2",
+          "text": "Wie sie Vor- und Nachteile abwägen kann"
+        },
+        {
+          "id": "g3",
+          "text": "Deine Meinung oder eigene Erfahrung"
+        },
+        {
+          "id": "g4",
+          "text": "Ermutigender Schluss"
+        }
       ],
+      "levelConstraints": "Differenzierte Meinungsäußerung, Konjunktiv II, gehobener Alltagswortschatz, Redemittel.",
       "redemittel": ["s_rat", "w_brief_a", "w_brief_c"],
       "grammarFocus": "Ratschläge im Konjunktiv II und Nominalisierung (die Entscheidung, das Abwägen)",
       "minWords": 130,

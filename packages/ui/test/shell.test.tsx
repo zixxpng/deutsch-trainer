@@ -189,7 +189,13 @@ describe("SkipLink and DailyStatus", () => {
     renderDe(<DailyStatus goal={{ done: 4, target: 10 }} streakDays={1} variant="row" />);
     const ring = screen.getByRole("progressbar", { name: "Tagesziel" });
     expect(ring).toHaveAttribute("aria-valuetext", "4 von 10 Minuten");
-    expect(screen.getByText("1 Tag in Folge")).toHaveClass("sr-only");
+    // The rail writes the streak out; the compact header variant keeps it for screen readers only.
+    expect(screen.getByText("1 Tag in Folge")).not.toHaveClass("sr-only");
+  });
+
+  it("DailyStatus in the header shows the streak as a number", () => {
+    renderDe(<DailyStatus goal={{ done: 4, target: 10 }} streakDays={3} />);
+    expect(screen.getByText("3 Tage in Folge")).toHaveClass("sr-only");
   });
 });
 

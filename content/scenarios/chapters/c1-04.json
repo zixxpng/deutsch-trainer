@@ -8,12 +8,26 @@
       "type": "monolog",
       "title": "Vortrag: Der wirtschaftliche Wandel einer Region",
       "situation": "Halte einen Kurzvortrag über eine Stadt oder Region, die du kennst, und ihren wirtschaftlichen Wandel. Sprich frei mit Notizen.",
-      "points": [
-        "Ausgangssituation früher",
-        "Welche Veränderungen gab es und warum?",
-        "Folgen für die Menschen",
-        "Heutige Situation und Ausblick"
+      "learnerRole": "Vortragende/r",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Ausgangssituation früher"
+        },
+        {
+          "id": "g2",
+          "text": "Welche Veränderungen gab es und warum?"
+        },
+        {
+          "id": "g3",
+          "text": "Folgen für die Menschen"
+        },
+        {
+          "id": "g4",
+          "text": "Heutige Situation und Ausblick"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_praes", "s_histor", "w_folge"],
       "grammarFocus": "Nominalisierung von Temporalsätzen: seit dem Beginn, nach der Schließung, vor der Krise",
       "minWords": 170,
@@ -31,14 +45,46 @@
       "type": "dialog",
       "title": "Gewissensfrage: Billig oder fair?",
       "situation": "Du bist mit einer Freundin shoppen. Sie will drei T-Shirts für je fünf Euro kaufen. Du sprichst sie auf die Produktionsbedingungen an.",
-      "partnerRole": "Die Freundin Sophie: Studentin mit wenig Geld, findet faire Mode zu teuer und hält Einzelpersonen für machtlos. Sie argumentiert sachlich und ehrlich.",
-      "opening": "Guck mal, die sind im Angebot! Fünf Euro pro Stück. Da nehme ich gleich drei. Ist doch super, oder?",
-      "points": [
-        "Das Thema taktvoll ansprechen",
-        "Argumente zu Produktion und Verantwortung",
-        "Ihre finanzielle Situation ernst nehmen",
-        "Realistische Alternativen vorschlagen"
+      "learnerRole": "Gesprächspartner/in",
+      "persona": {
+        "name": "Freundin Sophie",
+        "role": "Freundin Sophie",
+        "register": "Sie",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "Studentin mit wenig Geld, findet faire Mode zu teuer und hält Einzelpersonen für machtlos. Sie argumentiert sachlich und ehrlich.",
+        "opening": "Guck mal, die sind im Angebot! Fünf Euro pro Stück. Da nehme ich gleich drei. Ist doch super, oder?"
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Das Thema taktvoll ansprechen"
+        },
+        {
+          "id": "g2",
+          "text": "Argumente zu Produktion und Verantwortung"
+        },
+        {
+          "id": "g3",
+          "text": "Ihre finanzielle Situation ernst nehmen"
+        },
+        {
+          "id": "g4",
+          "text": "Realistische Alternativen vorschlagen"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_meinung", "s_wider", "s_rat"],
       "grammarFocus": "Kausalsätze nominal und verbal: wegen der niedrigen Löhne / weil die Löhne so niedrig sind",
       "minWords": 0,
@@ -56,7 +102,26 @@
       "type": "text",
       "title": "Einen Begriff definieren und Stellung nehmen: Globalisierung",
       "situation": "Für ein Glossar zum Thema Wirtschaft sollst du den Begriff „Globalisierung“ definieren und anschließend in einem kurzen Absatz zu ihren Vor- und Nachteilen Stellung nehmen.",
-      "points": ["Definition", "Beispiele aus dem Alltag", "Vorteile", "Nachteile und eigene Stellungnahme"],
+      "learnerRole": "Verfasser/in",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Definition"
+        },
+        {
+          "id": "g2",
+          "text": "Beispiele aus dem Alltag"
+        },
+        {
+          "id": "g3",
+          "text": "Vorteile"
+        },
+        {
+          "id": "g4",
+          "text": "Nachteile und eigene Stellungnahme"
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_begriff", "w_gegen", "w_fazit"],
       "grammarFocus": "Nominalstil: durch die Verlagerung, aufgrund der Vernetzung, infolge des Wettbewerbs",
       "minWords": 170,
@@ -74,14 +139,46 @@
       "type": "dialog",
       "title": "Bankgespräch: einen Gründerkredit beantragen",
       "situation": "Du willst ein kleines Café mit marokkanischen Spezialitäten eröffnen und brauchst 40.000 Euro. Du hast einen Termin bei der Bank.",
-      "partnerRole": "Der Firmenkundenberater Herr Albrecht: höflich, aber vorsichtig. Er fragt nach Businessplan, Erfahrung, Eigenkapital, Sicherheiten, Zielgruppe und Konkurrenz, eine Frage nach der anderen, und äußert Bedenken.",
-      "opening": "Guten Tag, nehmen Sie bitte Platz. Sie möchten also ein Café eröffnen. Erzählen Sie mir doch zuerst, was Ihr Konzept besonders macht.",
-      "points": [
-        "Das Konzept überzeugend vorstellen",
-        "Fragen zu Finanzen und Erfahrung beantworten",
-        "Auf Bedenken eingehen",
-        "Konditionen erfragen und das Ergebnis zusammenfassen"
+      "learnerRole": "Gast",
+      "persona": {
+        "name": "Herr Albrecht",
+        "role": "Firmenkundenberater Herr Albrecht",
+        "register": "Sie",
+        "traits": ["aufmerksam", "sachlich"],
+        "speakingStyle": "höflich, aber vorsichtig. Er fragt nach Businessplan, Erfahrung, Eigenkapital, Sicherheiten, Zielgruppe und Konkurrenz, eine Frage nach der anderen, und äußert Bedenken.",
+        "opening": "Guten Tag, nehmen Sie bitte Platz. Sie möchten also ein Café eröffnen. Erzählen Sie mir doch zuerst, was Ihr Konzept besonders macht."
+      },
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Das Konzept überzeugend vorstellen"
+        },
+        {
+          "id": "g2",
+          "text": "Fragen zu Finanzen und Erfahrung beantworten"
+        },
+        {
+          "id": "g3",
+          "text": "Auf Bedenken eingehen"
+        },
+        {
+          "id": "g4",
+          "text": "Konditionen erfragen und das Ergebnis zusammenfassen"
+        }
       ],
+      "stages": [
+        {
+          "id": "einstieg",
+          "goalIds": ["g1", "g2"],
+          "complication": "Der Gesprächspartner hakt genau nach und bittet um detaillierte Informationen."
+        },
+        {
+          "id": "vertiefung",
+          "goalIds": ["g3", "g4"],
+          "complication": "Es muss ein konkreter Kompromiss oder ein verbindliches Ergebnis vereinbart werden."
+        }
+      ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_praes", "s_bitte", "s_nachfr"],
       "grammarFocus": "Modalsätze nominal/verbal: durch eine gezielte Werbung / indem wir gezielt werben",
       "minWords": 0,
@@ -99,12 +196,26 @@
       "type": "text",
       "title": "Eine Projektidee für eine Crowdfunding-Seite beschreiben",
       "situation": "Du willst ein Projekt über Crowdfunding finanzieren (z. B. eine App, ein Sprachcafé, ein Kurzfilm). Schreib den Text für die Projektseite.",
-      "points": [
-        "Was ist die Idee?",
-        "Warum ist sie wichtig, wem hilft sie?",
-        "Wofür wird das Geld verwendet?",
-        "Welche Gegenleistungen gibt es?"
+      "learnerRole": "Gast",
+      "goals": [
+        {
+          "id": "g1",
+          "text": "Was ist die Idee?"
+        },
+        {
+          "id": "g2",
+          "text": "Warum ist sie wichtig, wem hilft sie?"
+        },
+        {
+          "id": "g3",
+          "text": "Wofür wird das Geld verwendet?"
+        },
+        {
+          "id": "g4",
+          "text": "Welche Gegenleistungen gibt es?"
+        }
       ],
+      "levelConstraints": "Nuancierte Argumentation, idiomatische Wendungen, Registerwechsel, komplexe Satzstrukturen.",
       "redemittel": ["s_ueberz", "s_praes"],
       "grammarFocus": "Finalsätze nominal und verbal: zur Finanzierung / um … zu finanzieren",
       "minWords": 150,
