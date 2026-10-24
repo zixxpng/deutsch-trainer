@@ -5,6 +5,7 @@
 
 import { resolve } from "node:path";
 import { type Page, test } from "@playwright/test";
+import { mockDailySources } from "./fixtures/daily-sources.js";
 import { FEATURE_PATHS, emulateScheme } from "./helpers.js";
 
 const outDir = resolve(import.meta.dirname, "../screenshots");
@@ -36,7 +37,8 @@ test("capture review screenshots", async ({ page }, testInfo) => {
   // Dozens of full-page captures; slow when the whole suite runs in parallel.
   test.setTimeout(120_000);
   // The WS-01 gallery and session screen are not in the nav but are part of every UI review.
-  const hrefs = [...FEATURE_PATHS, "/dev/ui", "/dev/session"];
+  const hrefs = [...FEATURE_PATHS, "/lesen/klexikon-bahnhof", "/dev/ui", "/dev/session"];
+  await mockDailySources(page);
 
   for (const size of sizes) {
     await page.setViewportSize({ width: size.width, height: size.height });
