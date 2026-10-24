@@ -6,6 +6,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { type Page, expect, test } from "@playwright/test";
+import { mockDailySources } from "./fixtures/daily-sources.js";
 import {
   FEATURE_PATHS,
   emulateScheme,
@@ -205,6 +206,7 @@ test("a change in one tab reaches the other tabs", async ({ page, context }) => 
 test("XL text with wide spacing fits 360 px on every page", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "phone", "phone width only");
   await presetMirror(page, { fontSize: "xl", spacing: "wide" });
+  await mockDailySources(page);
   for (const path of [...FEATURE_PATHS, "/dev/ui", "/dev/session", PATH]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();

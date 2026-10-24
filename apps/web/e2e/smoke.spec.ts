@@ -1,8 +1,9 @@
 // Smoke test for every feature route: the shell links it, it renders with an h1, exactly one navigation link marks
 // it as the current page, it passes axe in light and dark, fits 360 px and makes no request beyond the app's own
-// origin. New feature routes are covered once they are in the nav (see FEATURE_PATHS).
+// origin (and the daily reading sources, mocked). New feature routes are covered once they are in the nav (see FEATURE_PATHS).
 
 import { expect, test } from "@playwright/test";
+import { isDailySource, mockDailySources } from "./fixtures/daily-sources.js";
 import {
   FEATURE_PATHS,
   PROFILE_PATHS,
@@ -39,7 +40,9 @@ for (const scheme of ["light", "dark"] as const) {
   test(`every feature route renders and passes axe (${scheme})`, async ({ page, baseURL }) => {
     await emulateScheme(page, scheme);
     const origin = new URL(baseURL ?? "").origin;
-    const external = recordExternalRequests(page, (url) => url.origin === origin);
+    // Lesen fetches the day's texts from its sources (allowed, CLAUDE.md §2), mocked here.
+    await mockDailySources(page);
+    const external = recordExternalRequests(page, (url) => url.origin === origin || isDailySource(url));
 
     for (const href of FEATURE_PATHS) {
       await test.step(href, async () => {
