@@ -1,11 +1,14 @@
 // Where Lesen keeps its texts and the learner's reading: the days in the platform's content cache (not part of
 // backups, they can be fetched again), read articles in the history table, notes and saved words as learner data
-// (part of backups). When the browser refuses IndexedDB, Lesen still works for the visit and keeps nothing.
+// (part of backups), and so are the learner's own texts, highlights and reading progress. When the browser refuses
+// IndexedDB, Lesen still works for the visit and keeps nothing.
 
-import { ArticleSchema, type LearningEvent, type Note } from "@dt/core";
+import { ArticleSchema, type LearningEvent, type NativeBridge, type Note } from "@dt/core";
 import type { DayResult, Fetcher } from "@dt/daily";
+import type { Validator } from "@dt/platform";
 import { z } from "zod";
 import { getPlatform } from "../../../platform/platform.js";
+import { writeSetting } from "../../../platform/settings.js";
 
 const DAY_KIND = "lesen.day";
 const DAYS_KEY = "lesen.days";
@@ -20,7 +23,8 @@ const NotesSchema = z.record(z.string(), z.string());
 export interface LesenStore {
   /** False when nothing survives a reload. */
   readonly persistent: boolean;
-  readonly bridge: Fetcher;
+  /** The platform's fetch, and whether it may read sites that send no CORS headers (only the apps can). */
+  readonly bridge: Fetcher & Pick<NativeBridge, "canFetchCrossOrigin">;
   days(): Promise<DayResult[]>;
   putDay(day: DayResult): Promise<void>;
   readIds(): Promise<Set<string>>;
@@ -30,9 +34,15 @@ export interface LesenStore {
   setNote(id: string, text: string): Promise<void>;
   putNote(note: Note): Promise<void>;
   savedCards(): Promise<Set<string>>;
+  /** A learner setting of Lesen (own texts, highlights, progress), validated; undefined when missing or invalid. */
+  load<T>(key: string, schema: Validator<T>): Promise<T | undefined>;
+  save(key: string, value: unknown): Promise<void>;
+  /** Lesen's learning events since `since` (ms), oldest first. */
+  events(since: number): Promise<LearningEvent[]>;
 }
 
-const fetchBridge: Fetcher = {
+const fetchBridge: LesenStore["bridge"] = {
+  canFetchCrossOrigin: () => false,
   async fetch(url, init) {
     const res = await fetch(url, {
       ...(init?.method ? { method: init.method } : {}),
@@ -48,20 +58,31 @@ function memoryStore(): LesenStore {
   const read = new Set<string>();
   const notes: Record<string, string> = {};
   const cards = new Set<string>();
+  const settings = new Map<string, unknown>();
+  const events: LearningEvent[] = [];
   return {
     persistent: false,
     bridge: fetchBridge,
     days: async () => [...days.values()],
     putDay: async (d) => void days.set(d.date, d),
     readIds: async () => new Set(read),
-    markRead: async (id) => void read.add(id),
-    append: async () => {},
+    markRead: async (id, event) => {
+      read.add(id);
+      events.push(event);
+    },
+    append: async (e) => void events.push(...e),
     notes: async () => ({ ...notes }),
     setNote: async (id, text) => {
       notes[id] = text;
     },
     putNote: async (n) => void cards.add(n.id),
     savedCards: async () => new Set(cards),
+    async load<T>(key: string, schema: Validator<T>) {
+      const parsed = schema.safeParse(settings.get(key));
+      return parsed.success ? parsed.data : undefined;
+    },
+    save: async (key, value) => void settings.set(key, value),
+    events: async (since) => events.filter((e) => e.ts >= since),
   };
 }
 
@@ -107,6 +128,9 @@ export function lesenStore(): Promise<LesenStore> {
         },
         putNote: (note) => cards.putNotes([note]),
         savedCards: async () => new Set((await cards.notes(SAVED_DECK)).map((n) => n.id)),
+        load: async <T>(key: string, schema: Validator<T>) => (await settings.get(key, schema)) ?? undefined,
+        save: (key, value) => writeSetting(platform, key, value),
+        events: (since) => platform.store.query({ feature: "lesen", since }),
       };
     } catch {
       return memoryStore();

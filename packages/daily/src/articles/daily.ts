@@ -21,13 +21,20 @@ export interface BuildDayOptions {
   lexicon?: Lexicon | undefined;
   helper?: string | undefined;
   now?: () => Date;
+  /**
+   * The bridge's `canFetchCrossOrigin`. A source without CORS headers runs only where it says yes (the apps' native
+   * fetch); elsewhere it is left out, not reported as failed, and comes with the daily feed instead. Default: all run.
+   */
+  canFetchCrossOrigin?: (url: string) => boolean;
 }
 
 /** Shortest text worth offering; anything shorter is a stub page. */
 const MIN_WORDS = 50;
 
 export async function buildDay(date: string, bridge: Fetcher, opts: BuildDayOptions = {}): Promise<DayResult> {
-  const sources = opts.sources ?? FULL_TEXT_SOURCES;
+  const sources = (opts.sources ?? FULL_TEXT_SOURCES).filter(
+    (s) => s.cors || (opts.canFetchCrossOrigin?.(s.origin) ?? true),
+  );
   const failed: string[] = [];
   const perSource = await Promise.all(
     sources.map(async (source) => {

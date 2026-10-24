@@ -20,7 +20,16 @@ export const FeatureIdSchema = z.enum([
   "feedback",
 ]);
 
-export const LicenseSchema = z.enum(["proprietary-own", "CC0", "CC-BY", "CC-BY-SA", "PD", "link-only", "user-owned"]);
+export const LicenseSchema = z.enum([
+  "proprietary-own",
+  "CC0",
+  "CC-BY",
+  "CC-BY-SA",
+  "CC-BY-NC",
+  "PD",
+  "link-only",
+  "user-owned",
+]);
 
 /** External items must name attribution and source URL; generated items must name the model (CLAUDE.md §7). */
 export const SourceRefSchema = z

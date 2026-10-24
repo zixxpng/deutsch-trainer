@@ -71,6 +71,19 @@ const ENTITIES: Record<string, string> = {
   ldquo: "“",
   rdquo: "”",
   hellip: "…",
+  sbquo: "‚",
+  lsquo: "‘",
+  rsquo: "’",
+  laquo: "«",
+  raquo: "»",
+  auml: "ä",
+  ouml: "ö",
+  uuml: "ü",
+  Auml: "Ä",
+  Ouml: "Ö",
+  Uuml: "Ü",
+  szlig: "ß",
+  eacute: "é",
 };
 
 export function decodeEntities(s: string): string {
@@ -79,7 +92,7 @@ export function decodeEntities(s: string): string {
       const code = body[1] === "x" || body[1] === "X" ? Number.parseInt(body.slice(2), 16) : Number(body.slice(1));
       return Number.isFinite(code) && code > 0 && code < 0x110000 ? String.fromCodePoint(code) : "";
     }
-    return ENTITIES[body.toLowerCase()] ?? entity;
+    return ENTITIES[body] ?? ENTITIES[body.toLowerCase()] ?? entity;
   });
 }
 
