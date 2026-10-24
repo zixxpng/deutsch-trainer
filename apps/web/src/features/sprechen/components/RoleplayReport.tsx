@@ -84,14 +84,14 @@ export function RoleplayReport({
         <h2 className="type-title">{reached === total ? t.reportAllGoals : t.reportSomeGoals(reached, total)}</h2>
       </header>
 
-      <section aria-labelledby="rep-goals" className="flex flex-col gap-2 rounded-lg bg-surface p-4">
+      <section aria-labelledby="rep-goals" className="flex flex-col gap-2 rounded-lg bg-surface p-5 shadow-card">
         <h3 id="rep-goals" className="type-heading">
           {t.reportGoals}
         </h3>
         <GoalList scenario={scenario} goalsDone={goalsDone} />
       </section>
 
-      <section aria-labelledby="rep-corr" className="flex flex-col gap-3 rounded-lg bg-surface p-4">
+      <section aria-labelledby="rep-corr" className="flex flex-col gap-3 rounded-lg bg-surface p-5 shadow-card">
         <h3 id="rep-corr" className="type-heading">
           {t.reportCorrections}
         </h3>
@@ -133,7 +133,7 @@ export function RoleplayReport({
         )}
       </section>
 
-      <section className="flex flex-col rounded-lg bg-surface">
+      <section className="flex flex-col rounded-lg bg-surface shadow-card">
         <Button
           variant="ghost"
           aria-expanded={showTranscript}

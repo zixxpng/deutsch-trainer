@@ -17,8 +17,9 @@ import {
   sectionScope,
 } from "@dt/ui";
 import { useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Bot, MessageCircle, WifiOff } from "lucide-react";
+import { ArrowRight, Bot, WifiOff } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { SectionIcon } from "../../app/SectionIcon.js";
 import { getAIClient } from "../../platform/index.js";
 import { useChunk } from "../ueben/data/useChunk.js";
 import { PartnerAvatar, RegisterTag } from "./components/Persona.js";
@@ -184,6 +185,9 @@ function Hub({ data }: { data: ScenariosData }) {
           <FreeTalk dailyQuestion={daily?.question} level={freeLevel} onLevel={setFreeLevel} onOpen={openFree} />
         ) : (
           <div className="flex flex-col gap-4">
+            {tab === "scenarios" && daily && (
+              <DailyHero question={daily.question} onStart={() => openFree(DAILY_TOPIC)} />
+            )}
             {tab === "exam" && <p className="text-ink-2">{t.examLead}</p>}
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <SegmentedControl aria-label={t.levelLabel} options={LEVEL_TABS} value={level} onChange={setLevel} />
@@ -255,7 +259,7 @@ function ScenarioRow({ scenario, scripted, onOpen }: { scenario: Scenario; scrip
         type="button"
         onClick={onOpen}
         className={cx(
-          "flex min-h-touch w-full items-start gap-4 rounded-lg bg-surface p-4 text-left transition-colors duration-fast",
+          "flex min-h-touch w-full items-center gap-4 rounded-lg bg-surface p-4 text-left shadow-card transition-colors duration-fast",
           "hover:bg-surface-2 active:bg-surface-3 focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2",
         )}
       >
@@ -275,9 +279,38 @@ function ScenarioRow({ scenario, scripted, onOpen }: { scenario: Scenario; scrip
             )}
           </span>
         </span>
-        <ArrowRight aria-hidden="true" className="mt-3 size-5 shrink-0 text-ink-3" />
+        <span
+          aria-hidden="true"
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-surface-2 text-ink"
+        >
+          <ArrowRight className="size-5" />
+        </span>
       </button>
     </li>
+  );
+}
+
+/** The question of the day as the hub's one feature panel: the quickest way into a conversation. */
+function DailyHero({ question, onStart }: { question: string; onStart: () => void }) {
+  return (
+    <section
+      aria-labelledby="sprechen-daily"
+      className="flex flex-col gap-4 rounded-xl bg-feature p-6 md:flex-row md:items-center md:gap-6 md:p-7"
+    >
+      <SectionIcon section="sprechen" well="surface" />
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <h2 id="sprechen-daily" className="font-semibold text-ink-2 text-sm">
+          {t.dailyTitle}
+        </h2>
+        <p className="font-serif text-xl leading-snug" lang="de">
+          {question}
+        </p>
+        <p className="text-ink-2 text-sm">{t.dailyHint}</p>
+      </div>
+      <Button onPress={onStart} className="self-start md:self-center">
+        {t.dailyStart}
+      </Button>
+    </section>
   );
 }
 
@@ -306,27 +339,13 @@ function FreeTalk({
         />
       </div>
 
-      {dailyQuestion && (
-        <section aria-labelledby="free-daily" className="flex flex-col gap-3 rounded-lg bg-surface p-5">
-          <h2 id="free-daily" className="flex items-center gap-2 font-semibold text-ink-2 text-sm">
-            <MessageCircle aria-hidden="true" className="size-5 text-sprechen" />
-            {t.dailyTitle}
-          </h2>
-          <p className="font-serif text-xl leading-snug" lang="de">
-            {dailyQuestion}
-          </p>
-          <p className="text-ink-2 text-sm">{t.dailyHint}</p>
-          <Button onPress={() => onOpen(DAILY_TOPIC)} className="self-start">
-            {t.dailyStart}
-          </Button>
-        </section>
-      )}
+      {dailyQuestion && <DailyHero question={dailyQuestion} onStart={() => onOpen(DAILY_TOPIC)} />}
 
       <section aria-labelledby="free-topics" className="flex flex-col gap-3">
         <h2 id="free-topics" className="type-heading">
           {t.topicsTitle}
         </h2>
-        <ul className="grid grid-cols-1 gap-x-4 rounded-lg bg-surface p-2 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-x-4 rounded-lg bg-surface p-2 shadow-card md:grid-cols-2">
           {FREE_TOPICS.map((topic) => (
             <li key={topic.id}>
               <button

@@ -34,6 +34,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import { type KeyboardEvent, type RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { SectionIcon } from "../../app/SectionIcon.js";
 import { getHighVolumeClients, usePlatformReady } from "../../platform/index.js";
 import { useChunk } from "../ueben/data/useChunk.js";
 import { GoalList } from "./components/GoalList.js";
@@ -414,7 +415,7 @@ function RoleplaySession({
           />
         }
       >
-        <section aria-label={t.situation} className="flex flex-col gap-2 rounded-lg bg-surface p-4">
+        <section aria-label={t.situation} className="flex flex-col gap-2 rounded-lg bg-surface p-5 shadow-card">
           {scenario.persona && (
             <div className="flex items-center gap-3">
               <PartnerAvatar persona={scenario.persona} />
@@ -458,7 +459,7 @@ function RoleplaySession({
         </ChatLog>
 
         {rp.notice && (
-          <div role="alert" className="flex flex-col gap-3 rounded-lg bg-hl-soft p-4">
+          <div role="alert" className="flex flex-col gap-3 rounded-lg bg-hl-soft p-5">
             <p>{rp.notice.text}</p>
             <div className="flex flex-wrap gap-2">
               <Button variant="raised" onPress={() => void rp.retry()} isDisabled={rp.busy}>
@@ -472,8 +473,11 @@ function RoleplaySession({
         )}
 
         {(allDone || rp.ended) && !rp.busy && (
-          <output className="flex flex-col gap-3 rounded-lg bg-sprechen-soft p-4 sm:flex-row sm:items-center">
-            <span className="flex-1">{rp.ended && !allDone ? t.scriptEnd : t.allGoalsDone}</span>
+          <output className="flex flex-col gap-4 rounded-xl bg-feature p-6 sm:flex-row sm:items-center">
+            <span className="flex flex-1 items-center gap-3 font-semibold">
+              <SectionIcon section="sprechen" well="surface" />
+              {rp.ended && !allDone ? t.scriptEnd : t.allGoalsDone}
+            </span>
             <Button onPress={() => void finish()}>{t.showReport}</Button>
           </output>
         )}
@@ -574,7 +578,7 @@ function MessageItem({
 function CoachNote({ msg }: { msg: Msg }) {
   const corrections = msg.corrections ?? [];
   return (
-    <li className="flex max-w-[86%] flex-col gap-2 self-end rounded-lg bg-surface px-4 py-3 text-sm">
+    <li className="flex max-w-[86%] flex-col gap-2 self-end rounded-lg bg-surface px-4 py-3 text-sm shadow-card">
       <span className="sr-only">{t.coachNote}:</span>
       {corrections.length === 0 ? (
         <span className="flex items-center gap-1.5">
@@ -627,7 +631,7 @@ function SessionAside({
   const vocab = scenario.targetVocab ?? [];
   return (
     <>
-      <section aria-labelledby="aside-goals" className="flex flex-col gap-2 rounded-lg bg-surface p-4">
+      <section aria-labelledby="aside-goals" className="flex flex-col gap-2 rounded-lg bg-surface p-5 shadow-card">
         <h2 id="aside-goals" className="flex items-baseline justify-between gap-2 font-semibold">
           {t.asideGoals}
           <span className="font-normal text-ink-2 text-sm">
@@ -638,7 +642,10 @@ function SessionAside({
         <GoalList scenario={scenario} goalsDone={goalsDone} />
       </section>
       {hints.length > 0 && (
-        <section aria-labelledby="aside-phrases" className="flex flex-col gap-1.5 rounded-lg bg-surface p-4">
+        <section
+          aria-labelledby="aside-phrases"
+          className="flex flex-col gap-1.5 rounded-lg bg-surface p-5 shadow-card"
+        >
           <h2 id="aside-phrases" className="font-semibold">
             {t.asidePhrases}
           </h2>
@@ -658,7 +665,7 @@ function SessionAside({
         </section>
       )}
       {vocab.length > 0 && (
-        <section aria-labelledby="aside-vocab" className="flex flex-col gap-2 rounded-lg bg-surface p-4">
+        <section aria-labelledby="aside-vocab" className="flex flex-col gap-2 rounded-lg bg-surface p-5 shadow-card">
           <h2 id="aside-vocab" className="font-semibold">
             {t.vocabTitle}
           </h2>
@@ -715,7 +722,7 @@ function Composer({
         // On wide screens the phrases are in the side panel; this list serves phones and tablets.
         <fieldset
           aria-labelledby="rp-tips"
-          className="flex min-w-0 flex-col gap-1.5 rounded-lg bg-surface p-2 lg:hidden"
+          className="flex min-w-0 flex-col gap-1.5 rounded-lg bg-surface p-2 shadow-card lg:hidden"
         >
           <span id="rp-tips" className="px-2 pt-1 font-semibold text-ink-2 text-sm">
             {t.tipTitle}
