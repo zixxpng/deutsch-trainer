@@ -10,12 +10,9 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Lavendel: the page is a soft wash (lavender glow on top, blush in the far corner); see bg-wash in tokens.css. */
+  /* Design v5: the page is one calm warm tone; colour comes from the cards, wells and the hero. */
   body {
     background-color: var(--color-bg);
-    background-image: radial-gradient(60rem 32rem at 12% -8%, var(--color-brand-soft), transparent 70%),
-      radial-gradient(48rem 36rem at 108% 104%, var(--color-blush), transparent 70%);
-    background-attachment: fixed;
     min-height: 100dvh;
     color: var(--color-ink);
     font-size: var(--text-base);

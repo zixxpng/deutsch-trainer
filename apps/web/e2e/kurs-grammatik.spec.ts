@@ -57,8 +57,8 @@ test("Kurs: levels, chapter list and an honest empty state for A1–B1", async (
 
 test("Kurs: the reading quiz records a lesen event that survives a reload", async ({ page }) => {
   await page.goto("/kurs/B2-1");
-  const quiz = page.locator("details", { hasText: "Mein erstes Jahr in Leipzig" });
-  await quiz.locator("summary").click();
+  const quiz = page.getByRole("article", { name: "Mein erstes Jahr in Leipzig" });
+  await expect(quiz).toBeVisible();
   const questions = quiz.getByRole("list", { name: "Fragen zum Text" }).locator("> li");
   const n = await questions.count();
   expect(n).toBeGreaterThan(0);
@@ -66,7 +66,7 @@ test("Kurs: the reading quiz records a lesen event that survives a reload", asyn
   await expect(quiz.locator("output")).toContainText(`von ${n} richtig`);
   await expect.poll(() => readingEvents(page)).toBe(1);
   await page.reload();
-  await expect(page.locator("details", { hasText: "Mein erstes Jahr in Leipzig" }).locator("summary")).toContainText(
+  await expect(page.getByRole("article", { name: "Mein erstes Jahr in Leipzig" }).locator("header")).toContainText(
     "richtig",
   );
   await expect(page.getByText(/1\/4\s*Texte gelesen/)).toBeVisible();
@@ -74,7 +74,8 @@ test("Kurs: the reading quiz records a lesen event that survives a reload", asyn
 
 test("Kurs: practice opens the Üben round and Beenden returns to the chapter", async ({ page }) => {
   await page.goto("/kurs/B2-1");
-  await page.getByRole("main").getByRole("link", { name: "Üben", exact: true }).click();
+  await page.getByRole("tab", { name: /Grammatik/ }).click();
+  await page.getByRole("main").getByRole("link", { name: "Üben", exact: true }).first().click();
   await expect(page).toHaveURL(/\/ueben\/neg\?von=B2-1/);
   await expect(page.locator("section[aria-labelledby] h2").first()).toBeVisible();
   await page.getByRole("button", { name: "Beenden" }).click();

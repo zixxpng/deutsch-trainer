@@ -20,6 +20,8 @@ async function cssVar(page: Page, name: string): Promise<string> {
 }
 
 test("every feature is reachable in at most two taps from Heute", async ({ page }, testInfo) => {
+  // One page load per section for every page that sits a level down: slow when the machine is busy.
+  test.slow();
   const phone = isPhone(testInfo.project.name);
   for (const target of FEATURE_PATHS) {
     await test.step(target, async () => {
@@ -32,14 +34,17 @@ test("every feature is reachable in at most two taps from Heute", async ({ page 
         taps = 1;
       }
       if (taps === 0) {
-        // Second level: a section's sub-navigation (phones) …
+        // Second level: a section's pages, under it in the rail (desktops) or in its sub-navigation (phones) …
         const tabs = await mainNav(page).getByRole("link").all();
         for (const tab of tabs) {
           if (taps > 0) break;
           await page.goto("/");
           await h1(page).waitFor();
           await press(mainNav(page).getByRole("link", { name: (await tab.textContent()) ?? "" }), phone);
-          const sub = page.locator(`nav[data-app-subnav] a[href="${target}"]`);
+          const sub = page
+            .locator(`nav[data-app-subnav] a[href="${target}"]`)
+            .or(mainNav(page).locator(`a[href="${target}"]`))
+            .first();
           if (await sub.isVisible()) {
             await press(sub, phone);
             taps = 2;
@@ -73,8 +78,8 @@ test("keyboard only: skip link, rail, focus on the new heading, search and the P
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
 
-  // Tab from the top of the page through the rail to Karteikarten.
-  await page.reload();
+  // Tab from the top of Üben through the rail to Karteikarten, which sits under its section.
+  await page.goto("/ueben");
   await h1(page).waitFor();
   const target = mainNav(page).getByRole("link", { name: "Karteikarten" });
   for (let i = 0; i < 20 && !(await target.evaluate((el) => el === document.activeElement)); i++) {

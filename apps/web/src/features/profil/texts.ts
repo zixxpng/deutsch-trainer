@@ -41,6 +41,18 @@ export const T = {
   profil: {
     title: "Profil",
     lead: "Dein Niveau, deine Ziele und deine Daten. Alles bleibt auf diesem Gerät.",
+    avatar: "Dein Avatar",
+    avatarLead: "Such dir ein Tier aus. Es begrüßt dich auf Heute und bleibt nur auf diesem Gerät.",
+    avatarNames: {
+      owl: "Eule",
+      fox: "Fuchs",
+      panda: "Panda",
+      koala: "Koala",
+      cat: "Katze",
+      bear: "Bär",
+      rabbit: "Hase",
+      penguin: "Pinguin",
+    },
     learning: "Lernen",
     learningLead: "Danach richtet sich dein Tagesplan.",
     level: "Niveau",

@@ -418,7 +418,7 @@ function RoleplaySession({
         <section aria-label={t.situation} className="flex flex-col gap-2 rounded-lg bg-surface p-5 shadow-card">
           {scenario.persona && (
             <div className="flex items-center gap-3">
-              <PartnerAvatar persona={scenario.persona} />
+              <PartnerAvatar scenario={scenario} />
               <span className="flex min-w-0 flex-col">
                 <span className="font-semibold leading-snug">{scenario.persona.name}</span>
                 <span className="text-ink-2 text-sm">{scenario.persona.role}</span>

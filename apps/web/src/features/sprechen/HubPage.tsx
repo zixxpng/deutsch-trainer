@@ -1,11 +1,14 @@
 // Sprechen hub: scenarios (level, area, search), free conversation (question of the day and topics) and exam
 // speaking parts. A row opens the start dialog; the session runs at /sprechen/$scenarioId.
 
+import type { Difficulty } from "@dt/ai";
 import type { Level, Scenario } from "@dt/core";
 import {
   Button,
   Chip,
   ChipGroup,
+  Emoji,
+  EmojiWell,
   EmptyState,
   LevelBadge,
   Link,
@@ -18,14 +21,22 @@ import {
 } from "@dt/ui";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Bot, WifiOff } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 import { SectionIcon } from "../../app/SectionIcon.js";
+import { reportBadge } from "../../app/badges.js";
+import { DESKTOP_QUERY, useMediaQuery } from "../../app/useMediaQuery.js";
 import { getAIClient } from "../../platform/index.js";
 import { useChunk } from "../ueben/data/useChunk.js";
-import { PartnerAvatar, RegisterTag } from "./components/Persona.js";
-import { type AIInfo, ScenarioStartDialog, type StartOptions } from "./components/ScenarioStartDialog.js";
+import { PartnerAvatar, RegisterTag, sceneEmoji } from "./components/Persona.js";
+import {
+  type AIInfo,
+  ScenarioBriefing,
+  ScenarioStartDialog,
+  type StartOptions,
+} from "./components/ScenarioStartDialog.js";
 import { DAILY_TOPIC, FREE_PREFIX, briefingPhrases, dailyQuestionFor, freeTalkScenario } from "./data/extras.js";
 import { type ScenariosData, useScenarios } from "./data/useScenarios.js";
+import type { CoachingMode } from "./session/useRoleplay.js";
 import { FREE_TOPICS, t } from "./strings.js";
 
 type Tab = "scenarios" | "free" | "exam";
@@ -88,7 +99,7 @@ export function HubPage() {
   const data = useScenarios();
   if (data.status === "ready") return <Hub data={data.data} />;
   return (
-    <ListPage title={t.hubTitle} lead={t.hubLead}>
+    <ListPage title={t.hubTitle} lead={t.hubLead} emoji={<EmojiWell name="speech" tone="sprechen" size="lg" />}>
       {data.status === "loading" ? (
         <div aria-busy="true" className="flex flex-col gap-3">
           <output className="sr-only">{t.loading}</output>
@@ -111,6 +122,10 @@ function Hub({ data }: { data: ScenariosData }) {
   const [query, setQuery] = useState("");
   const [freeLevel, setFreeLevel] = useState<Level>("B1");
   const [selected, setSelected] = useState<Scenario | null>(null);
+  const desktop = useMediaQuery(DESKTOP_QUERY);
+  const [focusId, setFocusId] = useState<string | null>(null);
+  const sceneCount = data.scenarios.filter((s) => s.group !== "pruefung" && s.id !== "g-frei").length;
+  useEffect(() => reportBadge("sprechen", String(sceneCount)), [sceneCount]);
   // The phrases for the briefing load with the first opened scenario, not with the hub.
   const [wantsPhrases, setWantsPhrases] = useState(false);
   const redemittel = useChunk(wantsPhrases ? "redemittel" : null);
@@ -131,6 +146,28 @@ function Hub({ data }: { data: ScenariosData }) {
       );
     });
   }, [data.scenarios, tab, level, group, query]);
+
+  const focused = list.find((s) => s.id === focusId) ?? list[0] ?? null;
+  const [wantsPhrasesPanel, setWantsPhrasesPanel] = useState(false);
+  useEffect(() => {
+    if (desktop && focused) setWantsPhrasesPanel(true);
+  }, [desktop, focused]);
+  const panelPhrases = useChunk(wantsPhrasesPanel ? "redemittel" : null);
+  const open = (s: Scenario) => (desktop ? setFocusId(s.id) : setSelected(s));
+
+  const startScenario = (sc: Scenario, opts: StartOptions) => {
+    const id = sc.id;
+    setSelected(null);
+    void navigate({
+      to: "/sprechen/$scenarioId",
+      params: { scenarioId: id },
+      search: {
+        diff: opts.difficulty,
+        mode: opts.coaching,
+        ...(id.startsWith(FREE_PREFIX) ? { level: sc.level } : {}),
+      },
+    });
+  };
 
   const start = (opts: StartOptions) => {
     if (!selected) return;
@@ -163,6 +200,7 @@ function Hub({ data }: { data: ScenariosData }) {
       <ListPage
         title={t.hubTitle}
         lead={t.hubLead}
+        emoji={<EmojiWell name="speech" tone="sprechen" size="lg" />}
         width="wide"
         toolbar={<SegmentedControl aria-label={t.modeLabel} options={TABS} value={tab} onChange={setTab} />}
       >
@@ -228,10 +266,29 @@ function Hub({ data }: { data: ScenariosData }) {
                   </Button>
                 }
               />
+            ) : desktop ? (
+              <div className="grid grid-cols-[minmax(0,24rem)_minmax(0,1fr)] items-start gap-5">
+                <ScenarioList
+                  list={list}
+                  focusedId={focused?.id ?? null}
+                  hasScript={hasScript}
+                  onFocus={(s) => setFocusId(s.id)}
+                />
+                {focused && (
+                  <ScenarioPanel
+                    key={focused.id}
+                    scenario={focused}
+                    ai={ai}
+                    hasScript={hasScript(focused.id)}
+                    phrases={briefingPhrases(focused, panelPhrases.status === "ready" ? panelPhrases.data : null)}
+                    onStart={(opts) => startScenario(focused, opts)}
+                  />
+                )}
+              </div>
             ) : (
-              <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+              <ul className="stagger grid grid-cols-1 gap-3">
                 {list.map((s) => (
-                  <ScenarioRow key={s.id} scenario={s} scripted={hasScript(s.id)} onOpen={() => setSelected(s)} />
+                  <ScenarioRow key={s.id} scenario={s} scripted={hasScript(s.id)} onOpen={() => open(s)} />
                 ))}
               </ul>
             )}
@@ -259,11 +316,11 @@ function ScenarioRow({ scenario, scripted, onOpen }: { scenario: Scenario; scrip
         type="button"
         onClick={onOpen}
         className={cx(
-          "flex min-h-touch w-full items-center gap-4 rounded-lg bg-surface p-4 text-left shadow-card transition-colors duration-fast",
-          "hover:bg-surface-2 active:bg-surface-3 focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2",
+          "lift flex min-h-touch w-full items-center gap-4 rounded-lg bg-surface p-4 text-left shadow-card",
+          "focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2",
         )}
       >
-        <PartnerAvatar persona={p} />
+        <PartnerAvatar scenario={scenario} />
         <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span className="font-semibold leading-snug">{scenario.title}</span>
           <span className="line-clamp-2 text-ink-2 text-sm">{p ? `${p.name}, ${p.role}` : scenario.learnerRole}</span>
@@ -367,5 +424,153 @@ function FreeTalk({
         </ul>
       </section>
     </div>
+  );
+}
+
+/** The scenarios as a compact list beside the panel (desktop): ↑ and ↓ move through it, the focused row is marked. */
+function ScenarioList({
+  list,
+  focusedId,
+  hasScript,
+  onFocus,
+}: {
+  list: readonly Scenario[];
+  focusedId: string | null;
+  hasScript: (id: string) => boolean;
+  onFocus: (s: Scenario) => void;
+}) {
+  const ref = useRef<HTMLUListElement>(null);
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const i = list.findIndex((s) => s.id === focusedId);
+    const next = list[Math.min(list.length - 1, Math.max(0, i + (e.key === "ArrowDown" ? 1 : -1)))];
+    if (!next) return;
+    onFocus(next);
+    ref.current?.querySelector<HTMLButtonElement>(`[data-id="${CSS.escape(next.id)}"]`)?.focus();
+  };
+  return (
+    <div className="sticky top-6 flex max-h-[calc(100dvh-3rem)] flex-col gap-2">
+      <p className="text-ink-2 text-xs">{t.panelKeys}</p>
+      <ul
+        ref={ref}
+        aria-label={t.listLabel}
+        className="flex flex-col gap-1.5 overflow-y-auto rounded-xl bg-surface p-2 shadow-card [scrollbar-width:thin]"
+      >
+        {list.map((s) => {
+          const here = s.id === focusedId;
+          const p = s.persona;
+          return (
+            <li key={s.id}>
+              <button
+                type="button"
+                data-id={s.id}
+                aria-current={here ? "true" : undefined}
+                onClick={() => onFocus(s)}
+                onKeyDown={onKey}
+                className={cx(
+                  "flex w-full items-center gap-3 rounded-lg p-2.5 text-left transition-[background-color,transform] duration-fast",
+                  "focus-visible:outline-2 focus-visible:outline-focus focus-visible:-outline-offset-2 active:scale-[0.99]",
+                  here ? "bg-sprechen-soft" : "hover:bg-surface-2",
+                )}
+              >
+                <PartnerAvatar scenario={s} />
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className={cx("truncate font-semibold", here && "text-ink")}>{s.title}</span>
+                  <span className="truncate text-ink-2 text-sm">{p ? `${p.name}, ${p.role}` : s.learnerRole}</span>
+                </span>
+                <span className="flex shrink-0 flex-col items-end gap-1.5">
+                  <LevelBadge level={s.level} />
+                  <span aria-hidden="true" className="flex gap-1">
+                    {s.goals.slice(0, 4).map((g) => (
+                      <span
+                        key={g.id}
+                        className={cx("size-1.5 rounded-full", here ? "bg-sprechen" : "bg-line-strong/50")}
+                      />
+                    ))}
+                  </span>
+                  {hasScript(s.id) && <span className="sr-only">{t.scriptedTag}</span>}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/** The focused scenario beside the list: who you meet, how it starts, your goals and phrases, and the start. */
+function ScenarioPanel({
+  scenario,
+  ai,
+  hasScript,
+  phrases,
+  onStart,
+}: {
+  scenario: Scenario;
+  ai: AIInfo;
+  hasScript: boolean;
+  phrases: readonly string[];
+  onStart: (opts: StartOptions) => void;
+}) {
+  const [difficulty, setDifficulty] = useState<Difficulty>("normal");
+  const [coaching, setCoaching] = useState<CoachingMode>(ai.recommended);
+  useEffect(() => setCoaching(ai.recommended), [ai.recommended]);
+  const p = scenario.persona;
+  return (
+    <section
+      aria-label={t.panelLabel}
+      className="sticky top-6 flex flex-col overflow-hidden rounded-xl bg-surface shadow-card motion-safe:animate-rise-in"
+    >
+      <div className="bg-hero flex flex-col gap-4 p-6">
+        <div className="flex items-start gap-4">
+          <span className="grid size-16 shrink-0 place-items-center rounded-lg bg-on-hero/10">
+            <Emoji name={sceneEmoji(scenario)} size="lg" className="motion-safe:animate-pop" />
+          </span>
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <h2 className="type-heading text-on-hero">{scenario.title}</h2>
+            <p className="text-on-hero-2 text-sm">{p ? `${p.name}, ${p.role}` : scenario.learnerRole}</p>
+            <p className="mt-1 flex flex-wrap items-center gap-2">
+              <LevelBadge level={scenario.level} />
+              {p && <RegisterTag register={p.register} />}
+            </p>
+          </div>
+        </div>
+        <p className="text-on-hero-2">{scenario.situation}</p>
+      </div>
+      <div className="flex flex-col gap-5 p-6">
+        {p?.opening && (
+          <figure className="flex flex-col gap-1.5">
+            <figcaption className="flex items-center gap-2 text-ink-2 text-sm">
+              <Emoji name={sceneEmoji(scenario)} size="xs" />
+              {t.panelOpening}
+            </figcaption>
+            <blockquote
+              lang="de"
+              className="max-w-[44ch] rounded-lg rounded-tl-xs bg-surface-2 px-4 py-3 font-serif text-lg leading-snug"
+            >
+              {p.opening}
+            </blockquote>
+          </figure>
+        )}
+        <ScenarioBriefing
+          scenario={scenario}
+          ai={ai}
+          hasScript={hasScript}
+          phrases={phrases}
+          difficulty={difficulty}
+          onDifficulty={setDifficulty}
+          coaching={coaching}
+          onCoaching={setCoaching}
+          hidePartner
+          phrasesOpen
+        />
+        <Button size="lg" onPress={() => onStart({ difficulty, coaching })} className="self-start">
+          {t.start}
+          <ArrowRight aria-hidden="true" />
+        </Button>
+      </div>
+    </section>
   );
 }

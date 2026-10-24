@@ -1,8 +1,9 @@
-import { Flame, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import type { ReactNode } from "react";
-import { Button, Link } from "react-aria-components";
+import { ProgressBar as AriaProgressBar, Button, Link } from "react-aria-components";
 import { IconButton } from "../components/Button.js";
 import { ProgressRing } from "../components/Progress.js";
+import { Emoji } from "../emoji/Emoji.js";
 import { cx } from "../lib/cx.js";
 import { uiStrings } from "../strings.js";
 
@@ -27,8 +28,11 @@ export function BrandMark({ className }: { className?: string }) {
 
 export interface BrandLinkProps {
   href?: string;
-  /** `always` shows "Deutsch-Trainer" next to the mark; `sm` only from 640 px (screen readers always hear it). */
-  name?: "always" | "sm";
+  /**
+   * `always` shows "Deutsch-Trainer" next to the mark; `sm` only from 640 px; `none` never (the collapsed rail).
+   * Screen readers always hear it.
+   */
+  name?: "always" | "sm" | "none";
 }
 
 /** The mark and name, linking to Heute ("Deutsch-Trainer, zu Heute"). */
@@ -36,10 +40,19 @@ export function BrandLink({ href = "/", name = "always" }: BrandLinkProps) {
   return (
     <Link
       href={href}
-      className="-ml-1 flex min-h-touch shrink-0 items-center gap-2.5 rounded-md px-1 text-ink outline-none data-focus-visible:focus-ring"
+      className={cx(
+        "flex min-h-touch shrink-0 items-center gap-2.5 rounded-md px-1 text-ink outline-none data-focus-visible:focus-ring",
+        name !== "none" && "-ml-1",
+      )}
     >
       <BrandMark />
-      <span className={cx("font-bold text-lg tracking-tight", name === "sm" && "sr-only sm:not-sr-only")}>
+      <span
+        className={cx(
+          "font-bold text-lg tracking-tight",
+          name === "sm" && "sr-only sm:not-sr-only",
+          name === "none" && "sr-only",
+        )}
+      >
         Deutsch-
         {/* The highlighter stroke under the lower part of "Trainer": a flat bar behind the letters. */}
         <span className="relative isolate px-px">
@@ -114,8 +127,11 @@ export interface DailyStatusProps {
   goal: { done: number; target: number };
   /** Days in a row with practice. */
   streakDays: number;
-  /** `compact` in the phone header (ring and number), `row` in the rail (with the values written out). */
-  variant?: "compact" | "row";
+  /**
+   * `compact` in the phone header (ring and number), `row` in the rail (with the values written out), `ring` the
+   * ring alone (collapsed rail; the streak is in its label).
+   */
+  variant?: "compact" | "row" | "ring";
   className?: string;
 }
 
@@ -137,19 +153,37 @@ export function DailyStatus({ goal, streakDays, variant = "compact", className }
       <span aria-hidden="true">{goal.done}</span>
     </ProgressRing>
   );
+  if (variant === "ring") return <div className={className}>{ring}</div>;
   if (variant === "row") {
+    const percent = goal.target > 0 ? Math.min(100, Math.round((100 * goal.done) / goal.target)) : 0;
     return (
-      <div className={cx("flex items-center gap-3 rounded-lg bg-surface-2 p-3", className)}>
-        {ring}
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5 text-sm leading-tight">
-          <span aria-hidden="true" className="font-semibold text-ink">
-            {uiStrings.goalValue(goal.done, goal.target)}
-          </span>
-          <span className="flex items-center gap-1 text-ink-2">
-            <Flame aria-hidden="true" className={cx("size-4 shrink-0", streakDays > 0 && "text-heute")} />
-            {uiStrings.streak(streakDays)}
+      <div className={cx("flex flex-col gap-2.5 rounded-lg bg-surface-2 p-4", className)}>
+        <div className="flex items-center gap-2.5">
+          <Emoji name="fire" size="sm" className={cx(streakDays === 0 && "opacity-50 grayscale")} />
+          <div className="flex min-w-0 flex-1 flex-col leading-tight">
+            <span className="font-semibold text-ink">{uiStrings.dailyGoal}</span>
+            <span className="whitespace-nowrap text-ink-2 text-sm">{uiStrings.streak(streakDays)}</span>
+          </div>
+          <span className="shrink-0 whitespace-nowrap font-semibold text-ink text-sm tabular-nums">
+            {uiStrings.goalShort(goal.done, goal.target)}
           </span>
         </div>
+        <AriaProgressBar
+          aria-label={uiStrings.dailyGoal}
+          minValue={0}
+          maxValue={goal.target}
+          value={Math.min(goal.done, goal.target)}
+          valueLabel={uiStrings.goalValue(goal.done, goal.target)}
+          className="block h-2 overflow-hidden rounded-full bg-surface-3"
+        >
+          <span
+            className={cx(
+              "block h-full origin-left rounded-full transition-transform duration-slow",
+              reached ? "bg-ok" : "bg-brand",
+            )}
+            style={{ transform: `scaleX(${percent / 100})` }}
+          />
+        </AriaProgressBar>
       </div>
     );
   }
@@ -157,7 +191,7 @@ export function DailyStatus({ goal, streakDays, variant = "compact", className }
     <div className={cx("flex items-center gap-1.5", className)}>
       {ring}
       <span className="flex items-center gap-0.5 pr-1 font-semibold text-ink-2 text-sm">
-        <Flame aria-hidden="true" className="size-5" />
+        <Emoji name="fire" size="xs" className={cx(streakDays === 0 && "opacity-50 grayscale")} />
         <span aria-hidden="true">{streakDays}</span>
         <span className="sr-only">{uiStrings.streak(streakDays)}</span>
       </span>

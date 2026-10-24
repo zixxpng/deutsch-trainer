@@ -6,6 +6,7 @@ import {
   type AppChrome,
   AppChromeContext,
   AppHeader,
+  Avatar,
   BrandLink,
   DailyStatus,
   NavRail,
@@ -23,6 +24,9 @@ import {
 import { useRouter, useRouterState } from "@tanstack/react-router";
 import { type ReactNode, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { buildTarget } from "../target.js";
+import { SECTION_EMOJI } from "./SectionIcon.js";
+import { useAvatar } from "./avatar.js";
+import { primeBadges, useBadges } from "./badges.js";
 import { MAIN_ID, useRouteFocus } from "./focus.js";
 import {
   type SectionId,
@@ -62,6 +66,15 @@ function toItem(entry: ShellEntry, current: ShellNavItem["current"]): ShellNavIt
 const isApple = () =>
   typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
 
+const RAIL_KEY = "dt-rail";
+function readCollapsed(): boolean {
+  try {
+    return localStorage.getItem(RAIL_KEY) === "collapsed";
+  } catch {
+    return false;
+  }
+}
+
 export interface ShellProps {
   nav: NavGroups;
   search: readonly SearchSource[];
@@ -75,7 +88,22 @@ export function Shell({ nav, search, children }: ShellProps) {
   const place = findCurrent(pathname, shellNav);
   const desktop = useMediaQuery(DESKTOP_QUERY);
   const status = useDailyStatus();
+  const avatar = useAvatar();
   const online = useOnline();
+  const badges = useBadges();
+  const [collapsed, setCollapsed] = useState(readCollapsed);
+  const toggleRail = useCallback((next: boolean) => {
+    setCollapsed(next);
+    try {
+      localStorage.setItem(RAIL_KEY, next ? "collapsed" : "open");
+    } catch {
+      // Private mode: the rail still toggles for this visit.
+    }
+  }, []);
+  useEffect(() => {
+    const id = window.setTimeout(primeBadges, 1500);
+    return () => window.clearTimeout(id);
+  }, []);
   useRouteFocus();
   usePageTransitions();
   // Catch the one-time install event early; the Profil screen (WS-09) offers it with useInstallPrompt().
@@ -150,6 +178,7 @@ export function Shell({ nav, search, children }: ShellProps) {
     label: s.label,
     href: tabHref(s, lastVisited.current),
     icon: <Icon name={s.icon} />,
+    emoji: SECTION_EMOJI[s.id],
     tone: s.id,
     current: tabCurrent(s, place),
   }));
@@ -158,10 +187,13 @@ export function Shell({ nav, search, children }: ShellProps) {
     label: s.label,
     href: tabHref(s, lastVisited.current),
     icon: <Icon name={s.icon} />,
+    emoji: SECTION_EMOJI[s.id],
+    badge: badges[s.id],
     tone: s.id,
     current: railCurrent(s, place),
     children: railChildren(s).map((e) => toItem(e, entryCurrent(e, place))),
   }));
+  const profileDetail = menuItems.find((i) => i.current === "page")?.label ?? "Niveau, Ziele, Daten";
   const subNavSection = place.section && hasSubNav(place.section) ? place.section : undefined;
 
   return (
@@ -175,18 +207,39 @@ export function Shell({ nav, search, children }: ShellProps) {
         {!session && desktop && (
           <NavRail
             items={rail}
+            collapsed={collapsed}
+            onCollapsedChange={toggleRail}
             header={
-              <>
-                <BrandLink />
-                <SearchButton variant="field" onPress={openSearch} apple={isApple()} />
-                <OfflineBadge offline={!online} className="self-start" />
-              </>
+              collapsed ? (
+                <>
+                  <BrandLink name="none" />
+                  <SearchButton onPress={openSearch} />
+                </>
+              ) : (
+                <>
+                  <BrandLink />
+                  <SearchButton variant="field" onPress={openSearch} apple={isApple()} />
+                  <OfflineBadge offline={!online} className="self-start" />
+                </>
+              )
             }
             footer={
-              <>
-                <DailyStatus goal={status.goal} streakDays={status.streakDays} variant="row" />
-                <ProfileMenu items={menuItems} variant="row" />
-              </>
+              collapsed ? (
+                <>
+                  <DailyStatus goal={status.goal} streakDays={status.streakDays} variant="ring" />
+                  <ProfileMenu items={menuItems} variant="rail" avatar={<Avatar name={avatar} size="md" />} />
+                </>
+              ) : (
+                <>
+                  <DailyStatus goal={status.goal} streakDays={status.streakDays} variant="row" />
+                  <ProfileMenu
+                    items={menuItems}
+                    variant="row"
+                    avatar={<Avatar name={avatar} size="md" />}
+                    detail={profileDetail}
+                  />
+                </>
+              )
             }
           />
         )}
@@ -199,7 +252,7 @@ export function Shell({ nav, search, children }: ShellProps) {
                   <OfflineBadge offline={!online} className="mr-1" />
                   <SearchButton onPress={openSearch} />
                   <DailyStatus goal={status.goal} streakDays={status.streakDays} className="px-1" />
-                  <ProfileMenu items={menuItems} />
+                  <ProfileMenu items={menuItems} avatar={<Avatar name={avatar} size="sm" />} />
                 </>
               }
             />

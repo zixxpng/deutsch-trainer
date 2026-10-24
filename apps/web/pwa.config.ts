@@ -48,7 +48,7 @@ export const manifest: Partial<ManifestOptions> = {
  * public/content/ (JSON). Daily articles, videos and AI calls stay online-only by design.
  */
 export const workbox: VitePWAOptions["workbox"] = {
-  globPatterns: ["**/*.{js,css,html,woff2,svg,png,webmanifest}", "content/**/*.json"],
+  globPatterns: ["**/*.{js,css,html,woff2,svg,png,webp,webmanifest}", "content/**/*.json"],
   navigateFallback: "index.html",
   navigateFallbackDenylist: [/^\/content\//, /\/[^/?]+\.[^/]+$/],
   cleanupOutdatedCaches: true,

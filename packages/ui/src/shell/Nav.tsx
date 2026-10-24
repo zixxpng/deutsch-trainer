@@ -1,5 +1,7 @@
+import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { type ReactNode, useLayoutEffect, useRef } from "react";
-import { Link } from "react-aria-components";
+import { Button, Link } from "react-aria-components";
+import { Emoji, type EmojiName } from "../emoji/Emoji.js";
 import { cx } from "../lib/cx.js";
 import { type SectionTone, toneClasses } from "../lib/section.js";
 import { uiStrings } from "../strings.js";
@@ -20,6 +22,10 @@ export interface ShellNavItem {
   tone?: SectionTone | undefined;
   /** Secondary destinations of a section, shown under it in the rail. */
   children?: ShellNavItem[] | undefined;
+  /** The 3D emoji of a section (design v5): drawn in a round well in the rail and the tab dock instead of the icon. */
+  emoji?: EmojiName | undefined;
+  /** A short count or state at the end of the rail row ("2 offen", "57"). */
+  badge?: string | undefined;
 }
 
 function ariaCurrent(item: ShellNavItem): { "aria-current"?: "page" | "true" } {
@@ -66,7 +72,7 @@ export function TabBar({ items, onReselect, label = uiStrings.mainNav, className
                 {...ariaCurrent(item)}
                 {...(onReselect && active ? { onPress: () => onReselect(item) } : {})}
                 className={cx(
-                  "flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-0.5 text-xs outline-none",
+                  "group flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-0.5 text-xs outline-none",
                   "transition-colors duration-fast data-focus-visible:focus-ring data-focus-visible:-outline-offset-2",
                   active ? "font-bold text-ink" : "font-semibold text-ink-2 data-hovered:text-ink",
                 )}
@@ -74,11 +80,17 @@ export function TabBar({ items, onReselect, label = uiStrings.mainNav, className
                 <span
                   aria-hidden="true"
                   className={cx(
-                    "grid h-8 w-12 place-items-center rounded-full transition-colors duration-fast [&_svg]:size-5",
-                    active ? cx(tone ? tone.mark : "bg-ink", "text-on-brand") : tone?.icon,
+                    "grid h-8 w-12 place-items-center rounded-full transition-[background-color,transform] duration-fast [&_svg]:size-5",
+                    item.emoji
+                      ? active
+                        ? "scale-105 bg-ink"
+                        : "group-data-pressed:scale-95"
+                      : active
+                        ? cx(tone ? tone.mark : "bg-ink", "text-on-brand")
+                        : tone?.icon,
                   )}
                 >
-                  {item.icon}
+                  {item.emoji ? <Emoji name={item.emoji} size="sm" /> : item.icon}
                 </span>
                 <span className="max-w-full truncate leading-tight">{item.label}</span>
               </Link>
@@ -96,65 +108,140 @@ export interface NavRailProps {
   header?: ReactNode;
   /** Daily status and the Profil menu at the bottom. */
   footer?: ReactNode;
+  /** Icons only, for more room on the page; the learner toggles it with the button at the top. */
+  collapsed?: boolean;
+  onCollapsedChange?: (collapsed: boolean) => void;
   label?: string;
   className?: string;
 }
 
 const railLink =
-  "relative flex min-h-touch items-center gap-3 rounded-full px-3.5 outline-none transition-colors duration-fast " +
-  "data-focus-visible:focus-ring [&_svg]:size-5 [&_svg]:shrink-0";
+  "group relative flex min-h-12 items-center gap-3 rounded-full outline-none transition-[background-color,color,transform] duration-fast " +
+  "data-pressed:scale-[0.98] data-focus-visible:focus-ring [&_svg]:size-5 [&_svg]:shrink-0";
 
-function railTone(item: ShellNavItem, tone: SectionTone | undefined): string {
-  if (item.current === "page") return cx("font-semibold text-ink", tone ? toneClasses(tone)?.soft : "bg-surface-2");
-  if (item.current === "section") return "font-semibold text-ink data-hovered:bg-surface-2";
+function railTone(item: ShellNavItem): string {
+  if (item.current === "page" || item.current === "section") return "bg-ink font-semibold text-on-ink shadow-xs";
   return "text-ink-2 data-hovered:bg-surface-2 data-hovered:text-ink";
 }
 
+/** The section's emoji in a round well: its soft tint at rest, white on the ink pill of the current section. */
+function RailWell({ item }: { item: ShellNavItem }) {
+  const active = item.current !== undefined;
+  return (
+    <span
+      aria-hidden="true"
+      className={cx(
+        "grid size-9 shrink-0 place-items-center rounded-full transition-transform duration-base group-data-hovered:scale-105",
+        active ? "bg-surface" : (toneClasses(item.tone)?.soft ?? "bg-surface-2"),
+        !item.emoji && toneClasses(item.tone)?.icon,
+      )}
+    >
+      {item.emoji ? <Emoji name={item.emoji} size="sm" /> : item.icon}
+    </span>
+  );
+}
+
 /**
- * Left rail for desktops (from 1024 px): every section with its label, the secondary destinations of a section
- * indented under it, the brand and search on top and the Profil menu at the bottom.
+ * Left rail for desktops (from 1024 px), design v5: each section as a row with its emoji in a well, a count at the
+ * end, the current section as an ink pill and its own pages under it; brand and search on top, the daily goal and
+ * Profil at the bottom. Collapsed, only the wells stay (the labels remain for screen readers and as tooltips).
  */
-export function NavRail({ items, header, footer, label = uiStrings.mainNav, className }: NavRailProps) {
+export function NavRail({
+  items,
+  header,
+  footer,
+  collapsed = false,
+  onCollapsedChange,
+  label = uiStrings.mainNav,
+  className,
+}: NavRailProps) {
   return (
     <div
       data-app-rail=""
+      data-collapsed={collapsed || undefined}
       className={cx(
-        "sticky top-3 m-3 mr-0 flex h-[calc(100dvh-1.5rem)] w-64 shrink-0 flex-col gap-5 overflow-y-auto rounded-xl bg-surface shadow-card",
-        "pt-[max(1.25rem,env(safe-area-inset-top))] pr-3 pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))]",
+        "sticky top-0 flex h-dvh shrink-0 flex-col gap-5 overflow-y-auto border-line border-r bg-surface",
+        "pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]",
+        collapsed ? "w-[5.25rem] items-center px-3" : "w-72 pr-4 pl-[max(1rem,env(safe-area-inset-left))]",
         className,
       )}
     >
-      {header && <div className="flex flex-col gap-4">{header}</div>}
-      <nav aria-label={label}>
-        <ul className="flex flex-col gap-0.5">
-          {items.map((item) => (
-            <li key={item.id}>
-              <Link href={item.href} {...ariaCurrent(item)} className={cx(railLink, railTone(item, item.tone))}>
-                <span aria-hidden="true" className={cx("contents", toneClasses(item.tone)?.icon)}>
-                  {item.icon}
-                </span>
-                {item.label}
-              </Link>
-              {item.children && item.children.length > 0 && (
-                <ul className="mt-0.5 mb-1 flex flex-col gap-0.5 pl-8">
-                  {item.children.map((child) => (
-                    <li key={child.id}>
-                      <Link
-                        href={child.href}
-                        {...ariaCurrent(child)}
-                        className={cx(railLink, "text-sm", railTone(child, child.tone ?? item.tone))}
-                      >
-                        {child.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
+      <div className={cx("flex gap-2", collapsed ? "flex-col items-center" : "items-start justify-between")}>
+        {header && <div className={cx("flex min-w-0 flex-col gap-4", !collapsed && "flex-1")}>{header}</div>}
+        {onCollapsedChange && (
+          <Button
+            aria-label={collapsed ? uiStrings.railExpand : uiStrings.railCollapse}
+            aria-expanded={!collapsed}
+            onPress={() => onCollapsedChange(!collapsed)}
+            className={cx(
+              "grid size-touch shrink-0 place-items-center rounded-full text-ink-2 outline-none transition-colors duration-fast",
+              "data-hovered:bg-surface-2 data-hovered:text-ink data-pressed:bg-surface-3 data-focus-visible:focus-ring [&_svg]:size-5",
+            )}
+          >
+            {collapsed ? <PanelLeftOpen aria-hidden="true" /> : <PanelLeftClose aria-hidden="true" />}
+          </Button>
+        )}
+      </div>
+      <nav aria-label={label} className={cx(collapsed && "w-full")}>
+        <ul className="flex flex-col gap-1">
+          {items.map((item) => {
+            const open = !collapsed && item.current !== undefined && item.children && item.children.length > 0;
+            return (
+              <li key={item.id}>
+                <Link
+                  href={item.href}
+                  {...ariaCurrent(item)}
+                  {...(collapsed ? { "aria-label": item.label } : {})}
+                  className={cx(
+                    railLink,
+                    railTone(item),
+                    collapsed ? "mx-auto size-14 justify-center" : "py-1.5 pr-4 pl-1.5",
+                  )}
+                >
+                  <RailWell item={item} />
+                  {!collapsed && (
+                    <>
+                      <span className="min-w-0 flex-1 truncate text-[1.0625rem]">{item.label}</span>
+                      {item.badge && (
+                        <span
+                          className={cx(
+                            "shrink-0 rounded-full px-2 py-0.5 text-sm tabular-nums",
+                            item.current !== undefined ? "bg-surface text-ink" : "text-ink-3",
+                          )}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                    </>
+                  )}
+                </Link>
+                {open && (
+                  <ul className="mt-1 mb-2 ml-[1.375rem] flex flex-col gap-0.5 border-line border-l-2 pl-3 motion-safe:animate-rise-in">
+                    {item.children?.map((child) => (
+                      <li key={child.id}>
+                        <Link
+                          href={child.href}
+                          {...ariaCurrent(child)}
+                          className={cx(
+                            "flex min-h-10 items-center rounded-full px-3.5 text-sm outline-none transition-colors duration-fast",
+                            "data-focus-visible:focus-ring",
+                            child.current === "page"
+                              ? "bg-surface-2 font-semibold text-ink"
+                              : "text-ink-2 data-hovered:bg-surface-2 data-hovered:text-ink",
+                          )}
+                        >
+                          {child.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </nav>
-      {footer && <div className="mt-auto flex flex-col gap-2">{footer}</div>}
+      {footer && <div className={cx("mt-auto flex flex-col gap-3", collapsed && "items-center")}>{footer}</div>}
     </div>
   );
 }

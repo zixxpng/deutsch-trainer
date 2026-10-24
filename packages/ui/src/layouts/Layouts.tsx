@@ -41,20 +41,25 @@ export interface PageHeaderProps {
   actions?: ReactNode;
   /** 1 for a page (default); lower inside the gallery or a pane. */
   level?: HeadingLevel;
+  /** The page's 3D emoji (an EmojiWell), left of the title: the page's face (Lavendel live). */
+  emoji?: ReactNode;
   className?: string;
 }
 
 /** Title block of a page: back, meta, h1, lead and actions. The shell focuses the h1 after each navigation. */
-export function PageHeader({ title, lead, meta, back, actions, level = 1, className }: PageHeaderProps) {
+export function PageHeader({ title, lead, meta, back, actions, level = 1, emoji, className }: PageHeaderProps) {
   const H = headingTag(level);
   return (
     <header className={cx("flex flex-col gap-2", className)}>
       {back && <BackButton {...back} />}
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
-        <div className="flex min-w-0 flex-col gap-2">
-          {meta && <div className="flex flex-wrap items-center gap-2 text-ink-2 text-sm">{meta}</div>}
-          <H className={level === 1 ? "type-display" : "type-heading"}>{title}</H>
-          {lead && <p className="max-w-reader text-ink-2">{lead}</p>}
+        <div className="flex min-w-0 items-start gap-4">
+          {emoji && <span className="mt-1 shrink-0">{emoji}</span>}
+          <div className="flex min-w-0 flex-col gap-2">
+            {meta && <div className="flex flex-wrap items-center gap-2 text-ink-2 text-sm">{meta}</div>}
+            <H className={level === 1 ? "type-display" : "type-heading"}>{title}</H>
+            {lead && <p className="max-w-reader text-ink-2">{lead}</p>}
+          </div>
         </div>
         {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
       </div>

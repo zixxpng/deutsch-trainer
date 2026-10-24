@@ -40,38 +40,40 @@ WS-00 copies this file to the repository root as `CLAUDE.md` so every Claude Cod
 - German content follows current orthography (ß/ss, capitalisation, „typografische Anführungszeichen“).
 - Helper-language texts come from translation files, never hard-coded in components.
 
-## 6. Design rules ("Lavendel", design v4)
+## 6. Design rules ("Klar", design v5)
 
 The full design language, with examples, is in `docs/plan/design-language.md`. The short version:
 
 - Design tokens only (colours, spacing, radii, shadows, type, motion). No raw hex values in components.
-- **Feel:** soft, airy and calm. A pale lavender page with a gentle wash, white cards that float on a soft tinted
-  shadow, generous corners and whitespace, pill-shaped controls. Light is the default theme everywhere (owner decision
-  10, 2026-10-21); "System" and "Dunkel" stay as choices. Dark is a soft plum slate, never pure black.
-- **Shapes:** every control is a pill (`rounded-full`): buttons, chips, tabs, segmented controls, nav items, icon
-  buttons. Cards are `rounded-lg` (24 px), the hero panel `rounded-xl` (32 px). Icons sit in round 44 px wells.
+- **Feel:** clear, warm and spacious (owner request 2026-10-24, replacing Lavendel). A warm off-white page, white
+  cards on a soft shadow, generous corners and whitespace, pill-shaped controls, one dark hero on Heute. Light is the
+  default theme everywhere; "System" and "Dunkel" stay as choices. Dark is a warm charcoal, never pure black.
+- **Navigation:** a collapsible sidebar on desktops (emoji well, label and count per section; the current section an
+  ink pill with its pages under it; Tagesziel and "Dein Lernprofil" at the bottom), the tab dock on phones. Lists sit
+  beside their detail on desktops (Sprechen), chapters are cover cards and a chapter's parts are tabs (Kurs).
+- **Shapes:** every control is a pill (`rounded-full`). Cards are `rounded-lg` (24 px), hero and feature panels
+  `rounded-xl` (32 px). Icons and emoji sit in round 44 px wells.
 - **Colour roles** (tokens in `packages/ui/src/styles/tokens.css`; every pair is checked by the token tests):
-  - **Violet = what to do** (`brand`, `brand-soft`, `on-brand`): primary buttons, the round arrow of the main action,
-    links, focus.
-  - **Ink = where you are**: the selected pill (sub navigation, segmented control, tabs, chips) is filled ink; the
-    `ink` button is the strong second action on a feature panel.
-  - **Section hues** (`heute` = brand, `kurs`, `ueben`, `medien`, `sprechen`, each with a `-soft` tint): the section's
-    icon and its well, its data marks, and the filled pill of the current section in the tab dock. Never a large
-    saturated field behind text.
-  - **Washes** (`brand-soft` into `blush`): the page background (`bg-wash`, set on `body`) and the one feature panel of
-    a screen (`bg-feature`, Card `tone="feature"`). These are the only gradients: no other gradients, no blobs.
-  - **Highlighter yellow** (`hl`): endings, the answer, the current step and the wordmark.
-  - **Green and red** (`ok`, `bad`): right and wrong feedback only; section hues keep a measured distance from them.
-  - **Article colours** (`der`, `die`, `das`): always with the article text; the hues of Kurs, Üben and Medien keep a
-    measured distance from them.
-- **Elevation:** cards use `shadow-card`; things that really float (dock, dialog, sheet, popover, toast) use
-  `shadow-overlay`. Inside a card, structure comes from tone steps (`surface-2`), not borders.
-- **Type:** Atkinson Hyperlegible Next (UI) and Literata (German texts), **self-hosted** woff2 files (both OFL). No
-  Google Fonts requests. Page titles are large and medium weight (`type-display`), section headings semibold; never
-  all caps, never monospace micro-labels. No emoji in the interface.
-- Motion is subtle and purposeful (pills press to 97 %, cards rise in); respect `prefers-reduced-motion`.
-- Accessibility: WCAG 2.2 AA, 44 px touch targets, visible focus, colour never the only signal (der/die/das colours
-  always with the article text, the dock always with labels).
+  - **Royal blue = what to do** (`brand`, `brand-soft`, `on-brand`): primary buttons, links, focus, marked words.
+  - **Ink = where you are**: the selected pill (sidebar, tabs, segmented control, chips) is filled ink.
+  - **Section hues** (`heute` = brand, `kurs`, `ueben`, `medien`, `sprechen`, each with a `-soft` tint): emoji wells,
+    chapter cover tints, data marks. Never a large saturated field behind text.
+  - **Hero** (`hero`, `hero-glow`, `on-hero`): the dark panel of the Heute greeting and the Sprechen scene header.
+  - **Gradients:** only `bg-feature` (brand-soft into blush, one panel per screen) and the hero's corner glow.
+  - **Highlighter yellow** (`hl`): endings, the answer, the selected word and the wordmark.
+  - **Green and red** (`ok`, `bad`): right and wrong feedback only.
+  - **Article colours** (`der`, `die`, `das`): always with the article text.
+- **Elevation:** cards use `shadow-card` (linked cards add `lift`); things that float use `shadow-overlay`. Inside a
+  card, structure comes from tone steps (`surface-2`), not borders.
+- **Type:** Atkinson Hyperlegible Next (UI) and Literata (German texts and hero headlines), **self-hosted** woff2
+  files (both OFL). No Google Fonts requests. Never all caps, never monospace micro-labels.
+- **Life:** 3D emoji (Microsoft Fluent Emoji, MIT, bundled as 128 px WebP in `packages/ui/src/emoji/`, emitted as
+  files and precached, never fetched) give every section, chapter, scene, empty state and result a face. Use `Emoji`,
+  `EmojiWell`, `Avatar` and `Celebration` / `Confetti`. Emoji are decorative (`alt=""`) unless they carry meaning
+  alone. Never use system emoji characters in UI copy. Lucide line icons stay for controls.
+- **Motion** (Hallmark floor rules): `transform` and `opacity` only, never `transition: all`; pills press to 97 %,
+  linked cards lift, lists rise in, feedback pops once, confetti on a good result; respect `prefers-reduced-motion`.
+- Accessibility: WCAG 2.2 AA, 44 px touch targets, visible focus, colour never the only signal.
 - Mobile first: 360 px wide works with no horizontal scrolling; respect safe areas (the dock floats above them).
 
 ## 7. Content rules

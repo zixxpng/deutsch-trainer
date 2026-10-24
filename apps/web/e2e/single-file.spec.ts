@@ -19,10 +19,10 @@ test.describe("single-file build", () => {
     await expect(page.locator("[data-target]")).toHaveAttribute("data-target", "single-file");
     await expect(page.getByRole("heading", { level: 1, name: "Heute" })).toBeVisible();
 
-    // Grammatik sits in the rail on desktops and behind the Üben tab on phones.
+    // Grammatik sits under Üben: in the rail on desktops, in its sub-navigation on phones.
     const nav = page.getByRole("navigation", { name: "Hauptnavigation" });
+    await nav.getByRole("link", { name: "Üben" }).click();
     if (testInfo.project.name === "phone") {
-      await nav.getByRole("link", { name: "Üben" }).click();
       await page.getByRole("navigation", { name: "Üben" }).getByRole("link", { name: "Grammatik" }).click();
     } else {
       await nav.getByRole("link", { name: "Grammatik" }).click();

@@ -21,4 +21,8 @@ export default defineConfig({
     }),
   ],
   define: defineBuildTarget(process.env.BUILD_TARGET ?? "web"),
+  build: {
+    // The 3D emoji stay separate files (precached for offline use); inlined they would fill the entry chunk.
+    assetsInlineLimit: (file) => (file.includes("/emoji/assets/") ? false : undefined),
+  },
 });
