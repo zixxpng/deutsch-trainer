@@ -177,7 +177,13 @@ describe("category sources", () => {
     const raw = await wikivoyage.fetchArticle({ title: "Leipzig", url: "" }, "2026-10-24", bridge);
     expect(raw).toMatchObject({ id: "wikivoyage-leipzig", levels: ["B1", "B2"], license: "CC-BY-SA" });
     expect(raw.attribution).toContain("Wikivoyage");
-    expect(FULL_TEXT_SOURCES.map((s) => s.id)).toEqual(["miniklexikon", "klexikon", "wikivoyage", "wikipedia"]);
+    expect(FULL_TEXT_SOURCES.map((s) => s.id)).toEqual([
+      "miniklexikon",
+      "klexikon",
+      "wikivoyage",
+      "wikipedia",
+      "deutsch-lesen",
+    ]);
   });
 });
 

@@ -7,6 +7,7 @@
 import type { Level, SourceAdapter } from "@dt/core";
 import { createRng } from "@dt/core";
 import type { RawArticle } from "../build.js";
+import { deutschLesen } from "./deutsch-lesen.js";
 import { type Fetcher, categoryTitles, pageUrl, parsePage, randomTitles, titleFromUrl } from "./mediawiki.js";
 import { featuredTitle } from "./wikipedia.js";
 
@@ -17,7 +18,7 @@ export interface Candidate {
 
 export interface FullTextSource extends SourceAdapter {
   tier: "full";
-  license: "CC-BY-SA";
+  license: RawArticle["license"];
   fetchCandidates(date: string, bridge: Fetcher): Promise<Candidate[]>;
   fetchFull(url: string, bridge: Fetcher): Promise<{ text: string; attribution: string }>;
   fetchArticle(candidate: Candidate, date: string, bridge: Fetcher): Promise<RawArticle>;
@@ -180,4 +181,10 @@ export const wikivoyage = wikiSource({
   candidates: (date, bridge) => dailyFromCategory(bridge, WIKIVOYAGE_API, "Kategorie:Ausgewählte Artikel", date, 2),
 });
 
-export const FULL_TEXT_SOURCES: readonly FullTextSource[] = [miniKlexikon, klexikon, wikivoyage, wikipedia];
+export const FULL_TEXT_SOURCES: readonly FullTextSource[] = [
+  miniKlexikon,
+  klexikon,
+  wikivoyage,
+  wikipedia,
+  deutschLesen,
+];

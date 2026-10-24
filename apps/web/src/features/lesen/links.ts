@@ -13,7 +13,8 @@ export interface WebSource {
 
 export const WEB_SOURCES: readonly WebSource[] = [
   {
-    // Texts under CC BY-NC 4.0; shown in full only once the owner allows non-commercial licences (CLAUDE.md §7).
+    // CC BY-NC 4.0: the newest B1–C1 texts also come into Lesen in full (packages/daily, CLAUDE.md §7); the link is
+    // for the other levels and the site's own quizzes.
     name: "Deutsch-Lesen.com",
     url: "https://deutsch-lesen.com/B2/",
     levels: "A1–C2",

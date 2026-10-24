@@ -77,6 +77,14 @@ export {
   wikipedia,
   wikivoyage,
 } from "./articles/sources/index.js";
+export {
+  articleSlugs,
+  DEUTSCH_LESEN_ORIGIN,
+  type DeutschLesenPage,
+  deutschLesen,
+  parseArticlePage,
+  parseArticleUrl,
+} from "./articles/sources/deutsch-lesen.js";
 export { categoryTitles, type Fetcher, SourceError } from "./articles/sources/mediawiki.js";
 export { featuredTitle, featuredUrl } from "./articles/sources/wikipedia.js";
 export {

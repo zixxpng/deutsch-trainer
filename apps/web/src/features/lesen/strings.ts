@@ -4,7 +4,7 @@ import type { MarkCategory } from "@dt/daily";
 
 export const t = {
   title: "Lesen",
-  lead: "Deine Texte und jeden Tag neue aus dem Klexikon, von Wikivoyage und aus der Wikipedia. Markier Wörter in deinen Farben und üb sie gleich.",
+  lead: "Deine Texte und jeden Tag neue von Deutsch-Lesen.com, aus dem Klexikon, von Wikivoyage und aus der Wikipedia. Markier Wörter in deinen Farben und üb sie gleich.",
   forYou: "Heute für dich",
   forYouLead: (level: string) => `Ungelesene Texte um dein Niveau ${level}.`,
   forYouAllRead: "Du hast alle Texte um dein Niveau gelesen. Weiter unten findest du alle Texte.",
@@ -67,6 +67,7 @@ export const t = {
     Klexikon: "Klexikon",
     Wikivoyage: "Wikivoyage",
     Wikipedia: "Wikipedia",
+    "Deutsch-Lesen.com": "Deutsch-Lesen.com",
   } as Record<string, string>,
 
   // reader
@@ -84,6 +85,7 @@ export const t = {
   license: "Lizenz",
   ownLicense: "Dein Text. Er bleibt auf diesem Gerät und in deinen Sicherungen.",
   readOriginal: (name: string) => `Im Original auf ${name} weiterlesen`,
+  quizOriginal: (name: string) => `Quiz und andere Niveaus auf ${name}`,
   progress: "Gelesen",
   pen: "Stift",
   penHint: (label: string) =>

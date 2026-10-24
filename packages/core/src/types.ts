@@ -33,7 +33,8 @@ export interface Rng {
 /** Where a piece of content comes from. Required on everything external. */
 export interface SourceRef {
   kind: "original" | "generated" | "external" | "user";
-  license: "proprietary-own" | "CC0" | "CC-BY" | "CC-BY-SA" | "PD" | "link-only" | "user-owned";
+  /** "CC-BY-NC" only while the app is free and without ads (owner decision, CCR-060). */
+  license: "proprietary-own" | "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "PD" | "link-only" | "user-owned";
   attribution?: string | undefined;
   sourceUrl?: string | undefined;
   generatedBy?: string | undefined;

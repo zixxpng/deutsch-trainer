@@ -1,7 +1,8 @@
 // Lesen (WS-05) with mocked sources: the hub shows the learner's own texts next to the day's texts and filters them,
-// the reader highlights words in five colours (kept across a reload), the word sheet saves a flashcard, own texts
-// bring their highlights and notes, the Selbsttest and telc Teil 1 run and record `lesen` events, and a pasted or
-// imported text can be read and deleted again. Plus axe in light and dark and 360 px without horizontal scrolling.
+// a Deutsch-Lesen.com text comes whole with its sections, the reader highlights words in five colours (kept across a
+// reload), the word sheet saves a flashcard, own texts bring their highlights and notes, the Selbsttest and telc
+// Teil 1 run and record `lesen` events, and a pasted or imported text can be read and deleted again. Plus axe in
+// light and dark and 360 px without horizontal scrolling.
 
 import { type Page, expect, test } from "@playwright/test";
 import { isDailySource, mockDailySources } from "./fixtures/daily-sources.js";
@@ -15,6 +16,7 @@ import {
 const OWN = "/lesen/mein-der-schritt-in-die-selbststandigkeit";
 const OWN_TITLE = "Der Schritt in die Selbstständigkeit";
 const TELC = "/lesen/mein-ki-assistenten-die-stille-revolution-der-menschlichen-kognit";
+const DEUTSCH_LESEN = "/lesen/deutsch-lesen-gruene-daecher-b2";
 
 async function lesenEvents(page: Page): Promise<{ itemKey?: string; meta?: Record<string, unknown> }[]> {
   return page.evaluate(
@@ -58,6 +60,7 @@ for (const scheme of ["light", "dark"] as const) {
       ["/lesen", "Lesen"],
       ["/lesen/klexikon-bahnhof", "Bahnhof"],
       ["/lesen/klexikon-bahnhof/ueben", "Übungen: Bahnhof"],
+      [DEUTSCH_LESEN, "Mehr Grün auf den Dächern"],
       [OWN, OWN_TITLE],
       [`${OWN}/selbsttest`, `Selbsttest: ${OWN_TITLE}`],
       [`${TELC}/telc`, /^telc Teil 1: KI-Assistenten/],
@@ -91,10 +94,12 @@ test("the hub shows own texts and the day's texts and filters them by source, le
   if (await more.isVisible()) await more.click();
   await expect(mine.getByRole("link")).toHaveCount(19);
   const all = page.getByRole("list", { name: /^\d+ Texte$/ });
-  await expect(all.getByRole("link")).toHaveCount(25);
+  await expect(all.getByRole("link")).toHaveCount(27);
   await expect(page.getByText("Leg dein Niveau im Profil fest")).toBeVisible();
 
   const sources = page.getByRole("radiogroup", { name: "Quelle filtern" });
+  await sources.getByRole("radio", { name: "Deutsch-Lesen.com" }).click();
+  await expect(page.getByRole("list", { name: "2 Texte" }).getByRole("link", { name: /Viertagewoche/ })).toBeVisible();
   await sources.getByRole("radio", { name: "Wikivoyage" }).click();
   await expect(page.getByRole("list", { name: "1 Text" }).getByRole("link", { name: /Hafenstadt/ })).toBeVisible();
   await sources.getByRole("radio", { name: "Wikipedia" }).click();
@@ -182,6 +187,27 @@ test("an own text brings its highlights and notes, and its Selbsttest asks them"
   await expect(page.getByRole("button", { name: "Weiter" })).toBeVisible();
   await page.keyboard.press("Enter");
   await expect.poll(async () => (await lesenEvents(page)).filter((e) => e.meta?.article).length).toBe(1);
+});
+
+test("a Deutsch-Lesen.com text comes whole, with its sections, licence and telc Teil 1", async ({ page }) => {
+  await page.goto(DEUTSCH_LESEN);
+  await expect(page.getByRole("heading", { level: 1, name: "Mehr Grün auf den Dächern" })).toBeVisible();
+  for (const h of ["Ein Programm für die ganze Stadt", "Kühler im Sommer", "Nicht jedes Dach ist geeignet"]) {
+    await expect(readerText(page).getByRole("heading", { name: h })).toBeVisible();
+  }
+  await expect(readerText(page)).toContainText("Diese Prüfung bezahlt die Stadt ebenfalls.");
+  await expect(readerText(page)).not.toContainText("Quiz");
+  await expect(page.getByRole("link", { name: "CC BY-NC 4.0" })).toHaveAttribute(
+    "href",
+    "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+  );
+  await expect(page.getByRole("link", { name: "Quiz und andere Niveaus auf Deutsch-Lesen.com" })).toHaveAttribute(
+    "href",
+    "https://deutsch-lesen.com/article/gruene-daecher/B2/",
+  );
+  await page.getByRole("link", { name: /telc B2 Teil 1/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "telc Teil 1: Mehr Grün auf den Dächern" })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Überschrift wählen" })).toHaveCount(3);
 });
 
 test("telc Teil 1 matches headings to sections and records the answers", async ({ page }) => {

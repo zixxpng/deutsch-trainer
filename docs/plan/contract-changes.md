@@ -236,3 +236,13 @@ Template:
 - Affected workstreams: WS-09, WS-10, WS-05, WS-06
 - Additive or breaking: additive
 - Decision: pending
+
+## CCR-060: `CC-BY-NC` licence for non-commercial open texts
+- Requested by: WS-05, 2026-10-24
+- Change: add `"CC-BY-NC"` to `SourceRef["license"]` and `LicenseSchema` (`Article.license` follows).
+- Why: the owner asked for the texts of Deutsch-Lesen.com in the reader (daily news at A1–C2 under CC BY-NC 4.0); no
+  existing value describes a non-commercial licence, and calling it CC BY would hide the restriction.
+- Affected workstreams: WS-05 (source and reader licence line), WS-06 (may use it for transcripts later)
+- Additive or breaking: additive
+- Decision: approved by the owner on 2026-10-24 (decision card in the Lesen thread, together with the CLAUDE.md §7 rule);
+  applied in PR #34

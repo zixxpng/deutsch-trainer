@@ -4,7 +4,7 @@
 // own texts and a writing prompt. Daily texts name their source and licence under the text.
 
 import type { Article } from "@dt/core";
-import { type Mark, canTelc, clearMarks, extend, markAt, selfTest, setMark, tokenize } from "@dt/daily";
+import { type Mark, canTelc, clearMarks, deutschLesen, extend, markAt, selfTest, setMark, tokenize } from "@dt/daily";
 import {
   Button,
   Card,
@@ -50,8 +50,14 @@ const SPACING_CLASS: Record<Spacing, string> = { normal: "", wide: "leading-loos
 const LICENSE_URL: Record<string, string> = {
   "CC-BY-SA": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
   "CC-BY": "https://creativecommons.org/licenses/by/4.0/deed.de",
+  "CC-BY-NC": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
 };
-const LICENSE_NAME: Record<string, string> = { "CC-BY-SA": "CC BY-SA 4.0", "CC-BY": "CC BY 4.0", PD: "gemeinfrei" };
+const LICENSE_NAME: Record<string, string> = {
+  "CC-BY-SA": "CC BY-SA 4.0",
+  "CC-BY": "CC BY 4.0",
+  "CC-BY-NC": "CC BY-NC 4.0",
+  PD: "gemeinfrei",
+};
 
 /** The first word of each glossary noun in the text: suggestions to mark in a text without highlights. */
 function suggestions(article: Article, doc: ReturnType<typeof tokenize>): Range[] {
@@ -258,7 +264,10 @@ function SourceLine({ article, own }: { article: Article; own?: OwnText | undefi
       </p>
       {article.source.url && (
         <Link href={article.source.url} isExternal className="self-start">
-          {t.readOriginal(article.source.name)}
+          {/* Deutsch-Lesen.com texts are shown whole; the page there adds the quiz and the other levels. */}
+          {article.source.name === deutschLesen.name
+            ? t.quizOriginal(article.source.name)
+            : t.readOriginal(article.source.name)}
         </Link>
       )}
     </div>

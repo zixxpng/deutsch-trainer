@@ -10,6 +10,7 @@ const SOURCE: Record<string, LesenEmojiName> = {
   Klexikon: "owl",
   Wikivoyage: "compass",
   Wikipedia: "books",
+  "Deutsch-Lesen.com": "sun",
 };
 
 export const sourceEmoji = (name: string): LesenEmojiName => SOURCE[name] ?? "openbook";
