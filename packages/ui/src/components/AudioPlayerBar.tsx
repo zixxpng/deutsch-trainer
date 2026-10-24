@@ -55,7 +55,10 @@ export function AudioPlayerBar({
     if (next !== undefined) onRateChange?.(next);
   };
   return (
-    <fieldset aria-label={title} className={cx("flex min-w-0 flex-col gap-2 rounded-lg bg-surface p-3", className)}>
+    <fieldset
+      aria-label={title}
+      className={cx("flex min-w-0 flex-col gap-2 rounded-lg bg-surface shadow-card p-3", className)}
+    >
       <div className="flex min-w-0 flex-col px-1">
         <span className="truncate font-semibold text-sm">{title}</span>
         {subtitle && <span className="truncate text-ink-2 text-xs">{subtitle}</span>}
@@ -100,7 +103,7 @@ export function AudioPlayerBar({
             aria-label={uiStrings.speed(rate)}
             onPress={nextRate}
             {...(isDisabled ? { isDisabled } : {})}
-            className="grid min-h-touch min-w-touch place-items-center rounded-md px-2 font-semibold text-sm tabular-nums transition-colors duration-fast data-hovered:bg-surface-2 data-disabled:opacity-40"
+            className="grid min-h-touch min-w-touch place-items-center rounded-full px-2 font-semibold text-sm tabular-nums transition-colors duration-fast data-hovered:bg-surface-2 data-disabled:opacity-40"
           >
             {formatRate(rate)}
           </Button>

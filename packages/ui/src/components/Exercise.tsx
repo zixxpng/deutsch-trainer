@@ -35,7 +35,7 @@ export function ExerciseFrame({ meta, prompt, children, feedback, actions, class
   return (
     <section
       aria-labelledby={promptId}
-      className={cx("flex flex-col gap-4 rounded-lg bg-surface p-4 md:p-6", className)}
+      className={cx("flex flex-col gap-4 rounded-lg bg-surface shadow-card p-4 md:p-6", className)}
     >
       {meta && (
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-ink-2 text-sm">{meta}</div>
@@ -125,7 +125,7 @@ export function ChoiceOption({ status, shortcut, className, children, ...props }
       {...props}
       className={withBase<RadioRenderProps>(className, ({ isSelected, isFocusVisible, isDisabled }) =>
         cx(
-          "flex min-h-[3.375rem] cursor-pointer items-center gap-3 rounded-md px-4 py-2.5 font-serif text-lg leading-snug",
+          "flex min-h-[3.375rem] cursor-pointer items-center gap-3 rounded-lg px-5 py-2.5 font-serif text-lg leading-snug",
           "transition-[background-color,box-shadow] duration-fast",
           status === "correct"
             ? "bg-ok-soft ring-2 ring-ok ring-inset"
@@ -214,7 +214,7 @@ export function TileGroup({
     <fieldset
       aria-label={label}
       className={cx(
-        "flex min-h-16 min-w-0 flex-wrap content-start items-center gap-2 rounded-md p-3",
+        "flex min-h-16 min-w-0 flex-wrap content-start items-center gap-2 rounded-lg p-3",
         tone === "pool" ? "bg-bg" : "bg-surface-2",
         className,
       )}

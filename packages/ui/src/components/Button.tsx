@@ -112,7 +112,7 @@ export function ButtonLink({ variant = "primary", size = "md", fullWidth, classN
           base,
           variants[variant],
           "no-underline outline-none data-focus-visible:focus-ring",
-          size === "lg" ? "min-h-[3.125rem] px-5 text-base" : "min-h-touch px-4 text-base",
+          size === "lg" ? "min-h-[3.25rem] px-6 text-base" : "min-h-touch px-5 text-base",
           fullWidth && "w-full",
         ),
       )}

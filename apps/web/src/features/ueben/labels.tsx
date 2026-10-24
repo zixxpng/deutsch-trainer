@@ -9,7 +9,7 @@ export const tierName = (tier: string): string => (tier === "G" ? "Basis" : tier
 export function TopicLevel({ topic }: { topic: Pick<TopicEntry, "level" | "basis"> }) {
   if (topic.basis)
     return (
-      <span className="inline-flex items-center rounded-xs bg-surface-2 px-1.5 py-0.5 font-bold text-ink-2 text-xs leading-none">
+      <span className="inline-flex items-center rounded-full bg-surface-2 px-2 py-0.5 font-bold text-ink-2 text-xs leading-none">
         <span className="sr-only">Niveau </span>Basis
       </span>
     );

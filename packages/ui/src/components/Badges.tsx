@@ -47,7 +47,7 @@ export function ArticleTag({ article, className }: { article: Article; className
   return (
     <span
       className={cx(
-        "inline-flex items-center rounded-xs px-1.5 py-0.5 font-semibold text-sm leading-tight",
+        "inline-flex items-center rounded-full px-2 py-0.5 font-semibold text-sm leading-tight",
         ARTICLE_TONE[article],
         className,
       )}

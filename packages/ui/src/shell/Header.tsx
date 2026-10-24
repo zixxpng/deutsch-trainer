@@ -68,7 +68,7 @@ export function AppHeader({ start, end, className }: AppHeaderProps) {
   return (
     <header
       data-app-header=""
-      className={cx("sticky top-0 z-30 bg-bg/70 pt-[env(safe-area-inset-top)] backdrop-blur-md", className)}
+      className={cx("sticky top-0 z-30 bg-bg/40 pt-[env(safe-area-inset-top)] backdrop-blur-lg", className)}
     >
       <div className="mx-auto flex h-14 max-w-wide items-center gap-2 pr-[max(0.5rem,env(safe-area-inset-right))] pl-[max(var(--spacing-gutter),env(safe-area-inset-left))]">
         {start}
@@ -100,7 +100,7 @@ export function SkipLink({ targetId = "main", children = uiStrings.skipToContent
         target.scrollIntoView({ block: "start" });
       }}
       className={cx(
-        "fixed top-[max(0.5rem,env(safe-area-inset-top))] left-2 z-70 -translate-y-[200%] rounded-md bg-ink px-4 py-3",
+        "fixed top-[max(0.5rem,env(safe-area-inset-top))] left-2 z-70 -translate-y-[200%] rounded-full bg-ink px-5 py-3",
         "font-semibold text-on-ink shadow-overlay transition-transform duration-fast focus:translate-y-0",
       )}
     >

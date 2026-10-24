@@ -107,7 +107,7 @@ export function DataDemo() {
             chart={<Sparkline title="Gelernte Wörter pro Woche, letzte 8 Wochen" data={WORDS} />}
           />
         </div>
-        <div className="max-w-xl rounded-lg bg-surface p-4">
+        <div className="max-w-xl rounded-lg bg-surface shadow-card p-4">
           <h4 className="mb-3 font-semibold text-sm">Minuten pro Tag, letzte 14 Tage</h4>
           <Bars title="Minuten pro Tag, letzte 14 Tage" data={MINUTES} labelHeader="Tag" valueHeader="Minuten" />
         </div>
@@ -131,7 +131,7 @@ export function DataDemo() {
         </Row>
         <Loading
           isLoading={loading}
-          className="max-w-md rounded-lg bg-surface p-4"
+          className="max-w-md rounded-lg bg-surface shadow-card p-4"
           skeleton={
             <div className="flex flex-col gap-3">
               <Skeleton className="h-6 w-2/5" />

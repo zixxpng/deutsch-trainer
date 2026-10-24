@@ -17,7 +17,7 @@ export function PlaceholderPage({ title, lead, children }: { title: string; lead
       {children ? (
         <>
           <p className="-mt-4 max-w-reader text-ink-2">{lead}</p>
-          <div className="rounded-lg bg-surface p-4 md:p-5">{children}</div>
+          <div className="rounded-lg bg-surface shadow-card p-4 md:p-5">{children}</div>
         </>
       ) : (
         <InProgressState

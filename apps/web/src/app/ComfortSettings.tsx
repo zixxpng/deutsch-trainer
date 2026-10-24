@@ -82,7 +82,7 @@ export function ComfortSettings({ headingLevel = 2, aside, className }: ComfortS
       {...(aside ? { aside } : {})}
       {...(className ? { className } : {})}
     >
-      <div className="rounded-lg bg-surface p-4 md:p-5">
+      <div className="rounded-lg bg-surface shadow-card p-4 md:p-5">
         <ComfortSettingsForm value={prefs} onChange={setPrefs} systemReducesMotion={systemReduces} />
       </div>
     </Section>

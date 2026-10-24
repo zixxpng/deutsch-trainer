@@ -140,7 +140,7 @@ function TopicRow({ topic, practice }: { topic: TopicEntry; practice: Practice }
 /** Topic rows on one panel; two columns from 1024 px when there are at least two rows (no orphan half). */
 function TopicList({ children, count }: { children: ReactNode; count: number }) {
   return (
-    <ul className={cx("grid grid-cols-1 gap-x-4 rounded-lg bg-surface p-2", count > 1 && "lg:grid-cols-2")}>
+    <ul className={cx("grid grid-cols-1 gap-x-4 rounded-lg bg-surface shadow-card p-2", count > 1 && "lg:grid-cols-2")}>
       {children}
     </ul>
   );

@@ -57,8 +57,8 @@ export function ReadingQuiz({
       : t.questions(reading.questions.length);
 
   return (
-    <details className="group rounded-md bg-surface-2">
-      <summary className="flex min-h-touch cursor-pointer list-none items-center gap-3 rounded-md px-4 py-3 [&::-webkit-details-marker]:hidden">
+    <details className="group rounded-lg bg-surface-2">
+      <summary className="flex min-h-touch cursor-pointer list-none items-center gap-3 rounded-lg px-5 py-3 [&::-webkit-details-marker]:hidden">
         <ChevronRight
           aria-hidden="true"
           className="size-5 shrink-0 transition-transform duration-fast group-open:rotate-90"
@@ -92,7 +92,7 @@ export function ReadingQuiz({
                       disabled={p !== null}
                       onClick={() => pick(j, o)}
                       className={cx(
-                        "flex min-h-touch items-center gap-2 rounded-md px-3 py-2 text-left font-serif transition-colors duration-fast",
+                        "flex min-h-touch items-center gap-2 rounded-lg px-4 py-2 text-left font-serif transition-colors duration-fast",
                         status === "correct"
                           ? "bg-ok-soft ring-2 ring-ok ring-inset"
                           : status === "wrong"

@@ -20,7 +20,7 @@ function useNoIndex() {
 function CaseSection({ c, onAppeal }: { c: DemoCase; onAppeal: (e: AppealEvent) => void }) {
   const headingId = useId();
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-3 rounded-lg bg-surface p-4 md:p-6">
+    <section aria-labelledby={headingId} className="flex flex-col gap-3 rounded-lg bg-surface shadow-card p-4 md:p-6">
       <div className="flex flex-col gap-1">
         <h2 id={headingId} className="type-subheading">
           {c.title}

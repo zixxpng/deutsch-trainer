@@ -31,7 +31,7 @@ interface Message {
 }
 
 function Panel({ children }: { children: ReactNode }) {
-  return <div className="flex flex-col gap-4 rounded-lg bg-surface p-4 md:p-5">{children}</div>;
+  return <div className="flex flex-col gap-4 rounded-lg bg-surface shadow-card p-4 md:p-5">{children}</div>;
 }
 
 function Feedback({ message }: { message: Message | null }) {

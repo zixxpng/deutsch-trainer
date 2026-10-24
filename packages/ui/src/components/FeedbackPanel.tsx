@@ -64,7 +64,7 @@ export function FeedbackPanel({
     <div
       data-feedback-motion={motion}
       className={cx(
-        "flex flex-col gap-2.5 rounded-md p-4",
+        "flex flex-col gap-2.5 rounded-lg p-5",
         (motion === "pop" || motion === "rise") && "motion-safe:animate-rise-in",
         motion === "nudge" && "motion-safe:animate-nudge",
         tone.box,

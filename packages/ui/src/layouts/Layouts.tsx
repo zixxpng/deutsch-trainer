@@ -228,7 +228,7 @@ export function SessionLayout({
   return (
     <div data-session-layout="" className={cx("flex flex-col", hideAppChrome && "min-h-dvh", className)}>
       <header
-        className={cx("z-30 bg-bg/90 backdrop-blur-md", hideAppChrome && "sticky top-0 pt-[env(safe-area-inset-top)]")}
+        className={cx("z-30 bg-bg/40 backdrop-blur-lg", hideAppChrome && "sticky top-0 pt-[env(safe-area-inset-top)]")}
       >
         <div className="mx-auto flex max-w-page items-center gap-2 py-2 pr-[max(var(--spacing-gutter),env(safe-area-inset-right))] pl-[max(0.5rem,env(safe-area-inset-left))]">
           <IconButton label={exitLabel} icon={<X />} onPress={exit} tooltip={false} />
@@ -274,7 +274,7 @@ export function SessionLayout({
       {footer && (
         <div
           className={cx(
-            "z-20 bg-bg/90 pt-3 backdrop-blur-md",
+            "z-20 bg-bg/40 pt-3 backdrop-blur-lg",
             hideAppChrome ? "sticky bottom-0 pb-[calc(env(safe-area-inset-bottom)+0.75rem)]" : "pb-3",
           )}
         >
