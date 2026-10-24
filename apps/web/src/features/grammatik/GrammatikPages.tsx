@@ -35,7 +35,7 @@ const FILTERS: readonly { id: GrammarFilter; label: string }[] = [
 function PageLevel({ page }: { page: Pick<GrammarPage, "level" | "basis"> }) {
   if (tierOfPage(page) === "G")
     return (
-      <span className="inline-flex items-center rounded-xs bg-surface-2 px-1.5 py-0.5 font-bold text-ink-2 text-xs leading-none">
+      <span className="inline-flex items-center rounded-full bg-surface-2 px-2 py-0.5 font-bold text-ink-2 text-xs leading-none">
         <span className="sr-only">Niveau </span>
         {t.basis}
       </span>
@@ -175,7 +175,7 @@ export function GrammarRefPage() {
       }
     >
       {page.examples && page.examples.length > 0 && (
-        <ul aria-label={t.examples} className="flex flex-col gap-1 rounded-md border-ueben border-l-4 bg-surface p-4">
+        <ul aria-label={t.examples} className="flex flex-col gap-1 rounded-lg bg-ueben-soft p-5">
           {page.examples.map((x) => (
             <li key={x}>
               <GrammarHtml inline html={x} />

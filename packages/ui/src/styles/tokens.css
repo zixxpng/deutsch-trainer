@@ -15,36 +15,37 @@
 @layer theme {
   @theme static {
     /* ---- Colour: surfaces (elevation by tone: bg < surface; surface-2 and surface-3 are inset/hover steps) ---- */
-    --color-bg: #f6f6f3;
+    --color-bg: #f5f2fc;
     --color-surface: #ffffff;
-    --color-surface-2: #efefea;
-    --color-surface-3: #e3e3dc;
+    --color-surface-2: #f0ebfa;
+    --color-surface-3: #e4ddf3;
 
     /* ---- Colour: ink levels ---- */
-    --color-ink: #16181d;
-    --color-ink-2: #4c515c;
-    --color-ink-3: #62676f;
+    --color-ink: #1c1729;
+    --color-ink-2: #4e4763;
+    --color-ink-3: #625a78;
     --color-on-ink: #ffffff;
     /* Deprecated alias from the WS-00 placeholder; use ink-2. Removed at Gate 1. */
     --color-ink-muted: var(--color-ink-2);
 
     /* ---- Colour: lines (line is decorative; line-strong marks control boundaries at 3:1) ---- */
-    --color-line: #d8d8d0;
-    --color-line-strong: #7a7f88;
+    --color-line: #e2dcef;
+    --color-line-strong: #7c7490;
 
     /* ---- Colour: the highlighter (endings, the answer, the current step, the wordmark) ---- */
     --color-hl: #ffd84a;
-    --color-hl-ink: #14161b;
-    --color-hl-soft: #fff4c2;
+    --color-hl-ink: #1c1729;
+    --color-hl-soft: #fff3c4;
 
     /*
      * ---- Colour: the brand hue (design v3), royal blue: the fountain-pen ink of the German school workbook, next to
      * its highlighter. Primary buttons, links, focus and selection. `brand` reads as text (4.5:1) on every ground;
      * `brand-soft` is the selection tint behind ink text.
      */
-    --color-brand: #2b50d8;
-    --color-brand-soft: #e6ebfb;
+    --color-brand: #6a3fd6;
+    --color-brand-soft: #ece5fe;
     --color-on-brand: #ffffff;
+    --color-blush: #fce5ef;
 
     /*
      * ---- Colour: section hues (design v3). Identity only: the section's icon, its progress and data marks and a
@@ -55,13 +56,13 @@
     --color-heute: var(--color-brand);
     --color-heute-soft: var(--color-brand-soft);
     --color-kurs: #c95a0a;
-    --color-kurs-soft: #fbeadb;
-    --color-ueben: #0a7fa3;
-    --color-ueben-soft: #dcf0f6;
-    --color-medien: #c43b72;
-    --color-medien-soft: #fae4ec;
-    --color-sprechen: #5c55a8;
-    --color-sprechen-soft: #ebe9f6;
+    --color-kurs-soft: #fdebdd;
+    --color-ueben: #0a7d9f;
+    --color-ueben-soft: #ddf1f7;
+    --color-medien: #c13a73;
+    --color-medien-soft: #fce4ee;
+    --color-sprechen: #2f63c9;
+    --color-sprechen-soft: #e2eafb;
 
     /* ---- Colour: the data hue (meters, week strip, current step marks); a section's screens set it to its own hue ---- */
     --color-data: var(--color-brand);
@@ -84,8 +85,8 @@
 
     /* ---- Colour: focus (the brand hue), overlays ---- */
     --color-focus: var(--color-brand);
-    --color-scrim: rgb(16 18 22 / 0.42);
-    --color-shadow: rgb(20 22 27 / 0.12);
+    --color-scrim: rgb(28 23 41 / 0.42);
+    --color-shadow: rgb(76 52 140 / 0.14);
 
     /* ---- Type ---- */
     --font-sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto,
@@ -169,17 +170,23 @@
     --container-wide: 62.5rem;
 
     /* ---- Radii ---- */
-    --radius-xs: 4px;
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
-    --radius-xl: 18px;
+    /* Lavendel: soft, generous corners. Controls are pills (rounded-full); cards are lg, hero panels xl. */
+    --radius-xs: 6px;
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
 
-    /* ---- Elevation: tone first; shadows only for things that float (popover, dialog, sheet, toast) ---- */
+    /*
+     * ---- Elevation (Lavendel): white cards float a little above the lavender page on a soft, tinted shadow; things
+     * that really float (popover, dialog, sheet, toast, the tab dock) take the overlay shadow.
+     */
     --shadow-xs: 0 1px 2px var(--color-shadow);
+    --shadow-card: 0 1px 2px var(--color-shadow), 0 12px 32px -18px var(--color-shadow);
     --shadow-overlay: 0 12px 32px -8px var(--color-shadow), 0 2px 6px var(--color-shadow);
     --blur-sm: 8px;
     --blur-md: 12px;
+    --blur-lg: 20px;
 
     /* ---- Motion: 120-280 ms, decelerate in, accelerate out; zeroed for reduced motion below ---- */
     --transition-duration-fast: 120ms;
@@ -305,43 +312,44 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --color-bg: #1d2027;
-      --color-surface: #262a33;
-      --color-surface-2: #30353f;
-      --color-surface-3: #3a404c;
-      --color-ink: #f0f1f4;
-      --color-ink-2: #bcc2cd;
-      --color-ink-3: #a3aab6;
-      --color-on-ink: #1d2027;
-      --color-line: #434a57;
-      --color-line-strong: #7d8594;
+      --color-bg: #1f1c2a;
+      --color-surface: #29253a;
+      --color-surface-2: #332e46;
+      --color-surface-3: #3e3853;
+      --color-ink: #f4f1fb;
+      --color-ink-2: #c6bfd9;
+      --color-ink-3: #aca4c2;
+      --color-on-ink: #1f1c2a;
+      --color-line: #463f5c;
+      --color-line-strong: #857c9e;
       --color-hl: #f0cf55;
-      --color-hl-ink: #1d2027;
-      --color-hl-soft: #453b1c;
-      --color-brand: #8ea6ff;
-      --color-brand-soft: #2b3560;
-      --color-on-brand: #1d2027;
+      --color-hl-ink: #1f1c2a;
+      --color-hl-soft: #463c1e;
+      --color-brand: #b79dff;
+      --color-brand-soft: #3b3066;
+      --color-on-brand: #1f1c2a;
+      --color-blush: #47283c;
       --color-kurs: #f5a33a;
-      --color-kurs-soft: #45301f;
+      --color-kurs-soft: #47301f;
       --color-ueben: #4fbfdc;
-      --color-ueben-soft: #1b3a45;
+      --color-ueben-soft: #1c3a47;
       --color-medien: #f07fc0;
-      --color-medien-soft: #48253a;
-      --color-sprechen: #b4aed8;
-      --color-sprechen-soft: #35334e;
+      --color-medien-soft: #4a2540;
+      --color-sprechen: #5aa0ff;
+      --color-sprechen-soft: #2a3558;
       --color-ok: #6fd99d;
       --color-ok-soft: #1d3a2a;
-      --color-on-ok: #1d2027;
+      --color-on-ok: #1f1c2a;
       --color-bad: #ff9a8f;
       --color-bad-soft: #47221e;
-      --color-on-bad: #1d2027;
+      --color-on-bad: #1f1c2a;
       --color-der: #22324e;
       --color-der-ink: #a9c8ff;
       --color-die: #43243b;
       --color-die-ink: #f4b2de;
       --color-das: #183b37;
       --color-das-ink: #8fdccf;
-      --color-scrim: rgb(8 9 12 / 0.6);
+      --color-scrim: rgb(10 8 16 / 0.6);
       --color-shadow: rgb(0 0 0 / 0.36);
     }
   }
@@ -349,43 +357,44 @@
   /* Dark palette, part 2: the learner picked dark. Keep in sync with part 1. */
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --color-bg: #1d2027;
-    --color-surface: #262a33;
-    --color-surface-2: #30353f;
-    --color-surface-3: #3a404c;
-    --color-ink: #f0f1f4;
-    --color-ink-2: #bcc2cd;
-    --color-ink-3: #a3aab6;
-    --color-on-ink: #1d2027;
-    --color-line: #434a57;
-    --color-line-strong: #7d8594;
+    --color-bg: #1f1c2a;
+    --color-surface: #29253a;
+    --color-surface-2: #332e46;
+    --color-surface-3: #3e3853;
+    --color-ink: #f4f1fb;
+    --color-ink-2: #c6bfd9;
+    --color-ink-3: #aca4c2;
+    --color-on-ink: #1f1c2a;
+    --color-line: #463f5c;
+    --color-line-strong: #857c9e;
     --color-hl: #f0cf55;
-    --color-hl-ink: #1d2027;
-    --color-hl-soft: #453b1c;
-    --color-brand: #8ea6ff;
-    --color-brand-soft: #2b3560;
-    --color-on-brand: #1d2027;
+    --color-hl-ink: #1f1c2a;
+    --color-hl-soft: #463c1e;
+    --color-brand: #b79dff;
+    --color-brand-soft: #3b3066;
+    --color-on-brand: #1f1c2a;
+    --color-blush: #47283c;
     --color-kurs: #f5a33a;
-    --color-kurs-soft: #45301f;
+    --color-kurs-soft: #47301f;
     --color-ueben: #4fbfdc;
-    --color-ueben-soft: #1b3a45;
+    --color-ueben-soft: #1c3a47;
     --color-medien: #f07fc0;
-    --color-medien-soft: #48253a;
-    --color-sprechen: #b4aed8;
-    --color-sprechen-soft: #35334e;
+    --color-medien-soft: #4a2540;
+    --color-sprechen: #5aa0ff;
+    --color-sprechen-soft: #2a3558;
     --color-ok: #6fd99d;
     --color-ok-soft: #1d3a2a;
-    --color-on-ok: #1d2027;
+    --color-on-ok: #1f1c2a;
     --color-bad: #ff9a8f;
     --color-bad-soft: #47221e;
-    --color-on-bad: #1d2027;
+    --color-on-bad: #1f1c2a;
     --color-der: #22324e;
     --color-der-ink: #a9c8ff;
     --color-die: #43243b;
     --color-die-ink: #f4b2de;
     --color-das: #183b37;
     --color-das-ink: #8fdccf;
-    --color-scrim: rgb(8 9 12 / 0.6);
+    --color-scrim: rgb(10 8 16 / 0.6);
     --color-shadow: rgb(0 0 0 / 0.36);
   }
 
@@ -396,30 +405,31 @@
    * 4.5:1 for the rest, and never less than the standard palette. Keep the two dark blocks in sync.
    */
   :root[data-contrast="high"] {
-    --color-bg: #fbfbf8;
+    --color-bg: #fbfaff;
     --color-surface: #ffffff;
-    --color-surface-2: #ebebe4;
-    --color-surface-3: #dcdcd3;
-    --color-ink: #0c0d10;
-    --color-ink-2: #2e323a;
-    --color-ink-3: #3c4048;
+    --color-surface-2: #eee9f9;
+    --color-surface-3: #e4ddf3;
+    --color-ink: #0e0b16;
+    --color-ink-2: #2f2a3d;
+    --color-ink-3: #3d374c;
     --color-on-ink: #ffffff;
-    --color-line: #8a8f97;
-    --color-line-strong: #3c4048;
+    --color-line: #8b839e;
+    --color-line-strong: #3d374c;
     --color-hl: #ffd84a;
-    --color-hl-ink: #0c0d10;
+    --color-hl-ink: #0e0b16;
     --color-hl-soft: #fff1b0;
-    --color-brand: #1a39a8;
-    --color-brand-soft: #e3e8fb;
+    --color-brand: #4c22b0;
+    --color-brand-soft: #e9e1fd;
     --color-on-brand: #ffffff;
+    --color-blush: #fbe1ec;
     --color-kurs: #9e4700;
     --color-kurs-soft: #fbe6d4;
     --color-ueben: #065f7d;
     --color-ueben-soft: #d8edf4;
     --color-medien: #a3245e;
     --color-medien-soft: #f9e0e9;
-    --color-sprechen: #4f3f8f;
-    --color-sprechen-soft: #e8e6f4;
+    --color-sprechen: #1f4aa3;
+    --color-sprechen-soft: #dee6fa;
     --color-ok: #0a5129;
     --color-ok-soft: #dcefe2;
     --color-on-ok: #ffffff;
@@ -432,42 +442,43 @@
     --color-die-ink: #661c4f;
     --color-das: #d7eee9;
     --color-das-ink: #08443e;
-    --color-scrim: rgb(12 13 16 / 0.6);
-    --color-shadow: rgb(12 13 16 / 0.2);
+    --color-scrim: rgb(14 11 22 / 0.6);
+    --color-shadow: rgb(14 11 22 / 0.2);
   }
 
   @media (prefers-color-scheme: dark) {
     :root[data-contrast="high"]:not([data-theme="light"]) {
-      --color-bg: #191c22;
-      --color-surface: #22262d;
-      --color-surface-2: #2b3038;
-      --color-surface-3: #353b45;
-      --color-ink: #fafbfc;
-      --color-ink-2: #e1e5eb;
-      --color-ink-3: #d0d5dd;
-      --color-on-ink: #191c22;
-      --color-line: #6e7686;
-      --color-line-strong: #b4bbc8;
+      --color-bg: #1b1825;
+      --color-surface: #242031;
+      --color-surface-2: #2d283c;
+      --color-surface-3: #373148;
+      --color-ink: #fbfaff;
+      --color-ink-2: #e4e0ee;
+      --color-ink-3: #d3cee0;
+      --color-on-ink: #1b1825;
+      --color-line: #716a88;
+      --color-line-strong: #b8b1cb;
       --color-hl: #f7da60;
-      --color-hl-ink: #191c22;
+      --color-hl-ink: #1b1825;
       --color-hl-soft: #40371a;
-      --color-brand: #a9bcff;
-      --color-brand-soft: #242c4c;
-      --color-on-brand: #191c22;
+      --color-brand: #d2c2ff;
+      --color-brand-soft: #2f2652;
+      --color-on-brand: #1b1825;
+      --color-blush: #4a2640;
       --color-kurs: #ffad55;
       --color-kurs-soft: #45301e;
       --color-ueben: #5fd0ee;
       --color-ueben-soft: #1a3b47;
       --color-medien: #ff93d2;
       --color-medien-soft: #4a2439;
-      --color-sprechen: #e4bcff;
-      --color-sprechen-soft: #33314f;
+      --color-sprechen: #86b6ff;
+      --color-sprechen-soft: #263252;
       --color-ok: #8ff0b8;
       --color-ok-soft: #1a3a28;
-      --color-on-ok: #191c22;
+      --color-on-ok: #1b1825;
       --color-bad: #ffbab2;
       --color-bad-soft: #4a211d;
-      --color-on-bad: #191c22;
+      --color-on-bad: #1b1825;
       --color-der: #213354;
       --color-der-ink: #c9ddff;
       --color-die: #452440;
@@ -480,36 +491,37 @@
   }
 
   :root[data-contrast="high"][data-theme="dark"] {
-    --color-bg: #191c22;
-    --color-surface: #22262d;
-    --color-surface-2: #2b3038;
-    --color-surface-3: #353b45;
-    --color-ink: #fafbfc;
-    --color-ink-2: #e1e5eb;
-    --color-ink-3: #d0d5dd;
-    --color-on-ink: #191c22;
-    --color-line: #6e7686;
-    --color-line-strong: #b4bbc8;
+    --color-bg: #1b1825;
+    --color-surface: #242031;
+    --color-surface-2: #2d283c;
+    --color-surface-3: #373148;
+    --color-ink: #fbfaff;
+    --color-ink-2: #e4e0ee;
+    --color-ink-3: #d3cee0;
+    --color-on-ink: #1b1825;
+    --color-line: #716a88;
+    --color-line-strong: #b8b1cb;
     --color-hl: #f7da60;
-    --color-hl-ink: #191c22;
+    --color-hl-ink: #1b1825;
     --color-hl-soft: #40371a;
-    --color-brand: #a9bcff;
-    --color-brand-soft: #242c4c;
-    --color-on-brand: #191c22;
+    --color-brand: #d2c2ff;
+    --color-brand-soft: #2f2652;
+    --color-on-brand: #1b1825;
+    --color-blush: #4a2640;
     --color-kurs: #ffad55;
     --color-kurs-soft: #45301e;
     --color-ueben: #5fd0ee;
     --color-ueben-soft: #1a3b47;
     --color-medien: #ff93d2;
     --color-medien-soft: #4a2439;
-    --color-sprechen: #e4bcff;
-    --color-sprechen-soft: #33314f;
+    --color-sprechen: #86b6ff;
+    --color-sprechen-soft: #263252;
     --color-ok: #8ff0b8;
     --color-ok-soft: #1a3a28;
-    --color-on-ok: #191c22;
+    --color-on-ok: #1b1825;
     --color-bad: #ffbab2;
     --color-bad-soft: #4a211d;
-    --color-on-bad: #191c22;
+    --color-on-bad: #1b1825;
     --color-der: #213354;
     --color-der-ink: #c9ddff;
     --color-die: #452440;
@@ -592,19 +604,19 @@
 @utility type-display {
   font-size: var(--text-4xl);
   line-height: var(--text-4xl--line-height);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-medium);
   letter-spacing: var(--text-4xl--letter-spacing);
 }
 @utility type-title {
   font-size: var(--text-3xl);
   line-height: var(--text-3xl--line-height);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-medium);
   letter-spacing: var(--text-3xl--letter-spacing);
 }
 @utility type-heading {
   font-size: var(--text-xl);
   line-height: var(--text-xl--line-height);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   letter-spacing: var(--text-xl--letter-spacing);
 }
 @utility type-subheading {
@@ -699,4 +711,21 @@
 @utility focus-ring {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+/*
+ * ---- Lavendel washes: the only gradients. Built from colour tokens, so they follow light, dark and high contrast.
+ * `bg-wash` is the page: a lavender glow at the top and a blush glow at the far corner, on the page tone.
+ * `bg-feature` is the one hero panel of a screen (lavender into blush); ink text stays readable on both ends
+ * (both are checked as text grounds in pairs.ts). Never behind long text, never more than one feature per screen.
+ */
+@utility bg-wash {
+  background-color: var(--color-bg);
+  background-image: radial-gradient(60rem 32rem at 12% -8%, var(--color-brand-soft), transparent 70%),
+    radial-gradient(48rem 36rem at 108% 104%, var(--color-blush), transparent 70%);
+  background-attachment: fixed;
+}
+@utility bg-feature {
+  background-color: var(--color-brand-soft);
+  background-image: linear-gradient(135deg, var(--color-brand-soft) 0%, var(--color-blush) 100%);
 }

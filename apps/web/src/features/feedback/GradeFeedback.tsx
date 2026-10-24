@@ -127,7 +127,7 @@ export function GradeFeedback({
           href={buildReportUrl({ task, answer, result, level, appeal: appealEvent }, reportBaseUrl ?? undefined)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-touch items-center gap-2 rounded-md bg-surface px-4 font-semibold text-ink transition-colors duration-fast hover:bg-surface-3"
+          className="inline-flex min-h-touch items-center gap-2 rounded-full bg-surface px-5 font-semibold text-ink transition-colors duration-fast hover:bg-surface-3"
         >
           {t.report}
           <ExternalLink aria-hidden="true" className="size-4" />
@@ -247,7 +247,7 @@ function whyContent(explanation: ReactNode, errors: readonly GradeError[], extra
 
 function AiLabel() {
   return (
-    <span className="inline-flex items-center rounded-xs bg-surface-2 px-1.5 py-0.5 font-semibold text-ink-2 text-xs">
+    <span className="inline-flex items-center rounded-full bg-surface-2 px-2 py-0.5 font-semibold text-ink-2 text-xs">
       {t.aiSuggestion}
     </span>
   );
@@ -406,7 +406,7 @@ function CorrectedDiff({ answer, corrected, ai }: { answer: string; corrected: s
   const removed = tokens.filter((x) => x.op === "delete").map((x) => x.text);
   const added = tokens.filter((x) => x.op === "insert").map((x) => x.text);
   return (
-    <div className="flex flex-col gap-1.5 rounded-md bg-surface p-3">
+    <div className="flex flex-col gap-1.5 rounded-lg bg-surface p-4 shadow-card">
       <p className="flex flex-wrap items-center gap-2 text-ink-2 text-sm">
         {t.corrected}
         {ai && <AiLabel />}
@@ -480,7 +480,7 @@ function Rubric({
     );
   };
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-3 rounded-md bg-surface p-3">
+    <section aria-labelledby={headingId} className="flex flex-col gap-3 rounded-lg bg-surface p-4 shadow-card">
       <H id={headingId} className="font-semibold text-sm">
         {t.rubricTitle}
       </H>
@@ -534,7 +534,7 @@ function SelfCheck({
       <span
         aria-hidden="true"
         className={cx(
-          "flex size-6 items-center justify-center rounded-xs border-2 border-line-strong bg-surface transition-colors duration-fast",
+          "flex size-6 items-center justify-center rounded-sm border-2 border-line-strong bg-surface transition-colors duration-fast",
           "group-data-selected:border-brand group-data-selected:bg-brand group-data-focus-visible:focus-ring",
         )}
       >

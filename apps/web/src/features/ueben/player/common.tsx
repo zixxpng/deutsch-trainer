@@ -54,8 +54,8 @@ export function Hints({ items }: { items: readonly { text: string; soft?: boolea
           key={h.text}
           className={
             h.soft
-              ? "rounded-sm bg-surface-2 px-2.5 py-1 text-ink-2 text-sm"
-              : "rounded-sm bg-surface-2 px-2.5 py-1 font-serif text-base"
+              ? "rounded-full bg-surface-2 px-3 py-1 text-ink-2 text-sm"
+              : "rounded-full bg-surface-2 px-3 py-1 font-serif text-base"
           }
         >
           {h.text}
@@ -188,7 +188,7 @@ export function Feedback({ verdict, title, yourAnswer, solution, explanation, er
 /** A neutral panel (Laut-Modus, "Vergleiche mit der Musterlösung"): no verdict yet, the learner decides. */
 export function NeutralPanel({ title, children }: { title?: ReactNode; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-2.5 rounded-md bg-surface-2 p-4 motion-safe:animate-rise-in">
+    <div className="flex flex-col gap-2.5 rounded-lg bg-surface-2 p-5 motion-safe:animate-rise-in">
       {title && <p className="font-bold">{title}</p>}
       {children}
     </div>

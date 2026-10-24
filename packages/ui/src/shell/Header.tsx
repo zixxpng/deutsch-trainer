@@ -15,12 +15,12 @@ export function BrandMark({ className }: { className?: string }) {
     <span
       aria-hidden="true"
       className={cx(
-        "relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-sm bg-ink font-bold font-serif text-base text-on-ink leading-none",
+        "relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-[0.75rem] bg-brand font-bold font-serif text-base text-on-brand leading-none",
         "before:relative before:-mt-0.5 before:content-['de']",
         className,
       )}
     >
-      <span className="absolute inset-x-[5px] bottom-[7px] h-[5px] bg-hl opacity-90 mix-blend-multiply" />
+      <span className="absolute inset-x-[7px] bottom-[7px] h-[3px] rounded-full bg-hl" />
     </span>
   );
 }
@@ -68,7 +68,7 @@ export function AppHeader({ start, end, className }: AppHeaderProps) {
   return (
     <header
       data-app-header=""
-      className={cx("sticky top-0 z-30 bg-bg/90 pt-[env(safe-area-inset-top)] backdrop-blur-md", className)}
+      className={cx("sticky top-0 z-30 bg-bg/40 pt-[env(safe-area-inset-top)] backdrop-blur-lg", className)}
     >
       <div className="mx-auto flex h-14 max-w-wide items-center gap-2 pr-[max(0.5rem,env(safe-area-inset-right))] pl-[max(var(--spacing-gutter),env(safe-area-inset-left))]">
         {start}
@@ -100,7 +100,7 @@ export function SkipLink({ targetId = "main", children = uiStrings.skipToContent
         target.scrollIntoView({ block: "start" });
       }}
       className={cx(
-        "fixed top-[max(0.5rem,env(safe-area-inset-top))] left-2 z-70 -translate-y-[200%] rounded-md bg-ink px-4 py-3",
+        "fixed top-[max(0.5rem,env(safe-area-inset-top))] left-2 z-70 -translate-y-[200%] rounded-full bg-ink px-5 py-3",
         "font-semibold text-on-ink shadow-overlay transition-transform duration-fast focus:translate-y-0",
       )}
     >
@@ -167,13 +167,13 @@ export function SearchButton({ onPress, variant = "icon", apple = false }: Searc
       onPress={onPress}
       aria-keyshortcuts={apple ? "Meta+K" : "Control+K"}
       className={cx(
-        "flex min-h-touch w-full items-center gap-2 rounded-md bg-surface-2 pr-2 pl-3 text-ink-2 outline-none",
+        "flex min-h-touch w-full items-center gap-2 rounded-full bg-surface-2 pr-2 pl-3.5 text-ink-2 outline-none",
         "transition-colors duration-fast data-hovered:bg-surface-3 data-hovered:text-ink data-focus-visible:focus-ring",
       )}
     >
       <Search aria-hidden="true" className="size-5 shrink-0" />
       <span className="flex-1 text-left">{uiStrings.searchOpen}</span>
-      <span aria-hidden="true" className="rounded-xs bg-surface px-1.5 py-0.5 text-ink-2 text-xs">
+      <span aria-hidden="true" className="rounded-full bg-surface px-2 py-0.5 text-ink-2 text-xs">
         {shortcut}
       </span>
     </Button>

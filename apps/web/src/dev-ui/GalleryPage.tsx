@@ -100,7 +100,7 @@ export function GalleryPage() {
             Alle Bausteine aus @dt/ui mit ihren Zuständen. Nur für die Entwicklung; diese Seite ist nicht verlinkt.
           </p>
         </div>
-        <ComfortSettings className="rounded-lg bg-surface p-4 md:p-5" />
+        <ComfortSettings className="rounded-lg bg-surface shadow-card p-4 md:p-5" />
       </header>
 
       <DemoGroup title="Farben" description="Die Tokens im aktuellen Farbschema.">
@@ -111,7 +111,7 @@ export function GalleryPage() {
         title="Schrift"
         description="Atkinson Hyperlegible Next für die Oberfläche, Literata für deutsche Texte."
       >
-        <ul className="flex flex-col gap-4 rounded-lg bg-surface p-4 md:p-5">
+        <ul className="flex flex-col gap-4 rounded-lg bg-surface shadow-card p-4 md:p-5">
           {TEXT_SAMPLES.map((t) => (
             <li key={t.cls} className="flex flex-col gap-1">
               <span className="text-ink-2 text-xs">{t.label}</span>

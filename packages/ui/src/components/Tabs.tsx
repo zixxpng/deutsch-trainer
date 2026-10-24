@@ -32,10 +32,9 @@ export function Tab({ className, ...props }: TabProps) {
       {...props}
       className={withBase<TabRenderProps>(
         className,
-        "relative flex min-h-touch shrink-0 cursor-pointer items-center whitespace-nowrap rounded-md px-3 font-semibold " +
-          "text-ink-2 transition-colors duration-fast data-hovered:text-ink data-selected:text-ink " +
-          "after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-full after:bg-transparent " +
-          "data-selected:after:bg-brand data-disabled:cursor-default data-disabled:opacity-40",
+        "relative flex min-h-touch shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full px-4 font-semibold " +
+          "text-ink-2 transition-colors duration-fast data-hovered:bg-surface-2 data-hovered:text-ink " +
+          "data-selected:bg-ink data-selected:text-on-ink data-disabled:cursor-default data-disabled:opacity-40",
       )}
     />
   );

@@ -99,7 +99,7 @@ export function SearchDialog({
                         id={r.id}
                         textValue={r.title}
                         className={cx(
-                          "group flex min-h-touch cursor-pointer items-center gap-3 rounded-md px-3 py-2 outline-none",
+                          "group flex min-h-touch cursor-pointer items-center gap-3 rounded-full px-4 py-2 outline-none",
                           "transition-colors duration-fast data-focused:bg-surface-2 data-pressed:bg-surface-3",
                           "data-focus-visible:focus-ring",
                         )}

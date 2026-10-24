@@ -26,7 +26,7 @@ import {
   cx,
   sectionScope,
 } from "@dt/ui";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { type ReactNode, useEffect } from "react";
 import { SectionIcon } from "../../app/SectionIcon.js";
 import { reportStreak } from "../../app/status.js";
@@ -92,11 +92,11 @@ function Lead({
     <section
       aria-labelledby={id}
       {...sectionScope(tone)}
-      className="flex flex-col justify-between gap-6 rounded-lg bg-surface p-5 md:col-span-7 md:p-6"
+      className="flex flex-col justify-between gap-6 rounded-xl bg-feature p-6 md:col-span-7 md:p-7"
     >
       <div className="flex flex-col gap-4">
-        <h2 id={id} className="type-subheading flex items-center gap-2">
-          <SectionIcon section={tone} />
+        <h2 id={id} className="type-subheading flex items-center gap-3">
+          <SectionIcon section={tone} well="surface" />
           {title}
         </h2>
         {children}
@@ -130,11 +130,11 @@ function Row({
     <section
       aria-labelledby={id}
       className={cx(
-        "relative flex min-h-16 items-center gap-3 rounded-lg bg-surface px-5 py-3 transition-colors duration-fast has-[a[data-hovered]]:bg-surface-2",
+        "relative flex min-h-20 items-center gap-4 rounded-lg bg-surface px-4 py-3 shadow-card transition-colors duration-fast has-[a[data-hovered]]:bg-surface-2",
         className,
       )}
     >
-      <SectionIcon section={tone} />
+      <SectionIcon section={tone} well="soft" />
       <div className="flex min-w-0 flex-1 flex-col">
         <h2 id={id} className="type-label">
           {title}
@@ -145,10 +145,12 @@ function Row({
         <Link
           href={href}
           variant="quiet"
-          className="flex min-h-touch shrink-0 items-center gap-1 font-semibold text-sm after:absolute after:inset-0 after:rounded-lg"
+          className="flex min-h-touch shrink-0 items-center gap-2 font-semibold text-sm after:absolute after:inset-0 after:rounded-lg"
         >
           <span className="sr-only sm:not-sr-only">{action}</span>
-          <ChevronRight aria-hidden="true" className="size-5 text-ink-2" />
+          <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-surface-2 text-ink">
+            <ArrowUpRight className="size-5" />
+          </span>
         </Link>
       )}
     </section>
@@ -163,9 +165,12 @@ function Day({ practice, clock }: { practice: Practice; clock: Clock }) {
   const pct = work.answers ? Math.round((100 * work.correct) / work.answers) : null;
   useEffect(() => reportStreak(streak), [streak]);
   return (
-    <section aria-labelledby="h-today" className="flex flex-col gap-5 rounded-lg bg-surface p-5 md:col-span-5 md:p-6">
-      <h2 id="h-today" className="type-subheading flex items-center gap-2">
-        <SectionIcon section="heute" />
+    <section
+      aria-labelledby="h-today"
+      className="flex flex-col gap-5 rounded-xl bg-surface p-6 shadow-card md:col-span-5 md:p-7"
+    >
+      <h2 id="h-today" className="type-subheading flex items-center gap-3">
+        <SectionIcon section="heute" well="soft" />
         {t.today}
       </h2>
       <div className="grid grid-cols-3 gap-4">

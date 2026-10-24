@@ -18,6 +18,7 @@ export const COLOR_TOKENS = [
   "brand",
   "brand-soft",
   "on-brand",
+  "blush",
   "kurs",
   "kurs-soft",
   "ueben",

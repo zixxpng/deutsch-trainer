@@ -204,7 +204,7 @@ export function SearchField({
         />
         <Button
           aria-label={clearLabel}
-          className="absolute right-0.5 grid size-11 place-items-center rounded-sm text-ink-2 transition-colors duration-fast data-hovered:text-ink group-data-empty:hidden"
+          className="absolute right-0.5 grid size-11 place-items-center rounded-full text-ink-2 transition-colors duration-fast data-hovered:text-ink group-data-empty:hidden"
         >
           <X aria-hidden="true" className="size-5" />
         </Button>

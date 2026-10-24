@@ -19,7 +19,11 @@ export function List({ className, stagger, ...props }: ListProps) {
     <ul
       {...props}
       data-stagger={staggering || undefined}
-      className={cx("flex flex-col gap-1 rounded-lg bg-surface p-1", staggering && "stagger", className)}
+      className={cx(
+        "flex flex-col gap-0.5 rounded-lg bg-surface p-1.5 shadow-card",
+        staggering && "stagger",
+        className,
+      )}
     />
   );
 }
@@ -39,7 +43,7 @@ export interface ListItemProps {
   className?: string;
 }
 
-const row = "flex min-h-touch w-full items-center gap-3 rounded-md px-3 py-2.5 text-left";
+const row = "flex min-h-touch w-full items-center gap-3 rounded-md px-3.5 py-3 text-left";
 const pressable =
   "transition-colors duration-fast data-hovered:bg-surface-2 data-pressed:bg-surface-3 " +
   "data-disabled:cursor-default data-disabled:opacity-40";

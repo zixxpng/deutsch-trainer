@@ -175,7 +175,7 @@ export function LearningDemo() {
       </Demo>
 
       <Demo title="ChatBubble">
-        <div className="max-w-xl rounded-lg bg-surface p-4">
+        <div className="max-w-xl rounded-lg bg-surface shadow-card p-4">
           <ChatLog label="Rollenspiel beim Bürgeramt">
             <ChatBubble from="partner" name="Frau Keller">
               Guten Tag! Was kann ich für Sie tun?

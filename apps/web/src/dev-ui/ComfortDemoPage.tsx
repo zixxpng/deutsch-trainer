@@ -18,7 +18,7 @@ export function ComfortDemoPage() {
   return (
     <div className="mx-auto flex max-w-page flex-col gap-10 px-gutter py-6 md:py-10">
       <PageHeader title="Darstellung ausprobieren" lead="Jede Änderung gilt sofort für die ganze App." />
-      <ComfortSettings className="rounded-lg bg-surface p-4 md:p-5" />
+      <ComfortSettings className="rounded-lg bg-surface shadow-card p-4 md:p-5" />
       <ActionsDemo />
       <LearningDemo />
     </div>

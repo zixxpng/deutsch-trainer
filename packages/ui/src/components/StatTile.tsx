@@ -21,9 +21,9 @@ const TREND_ICON = { up: ArrowUpRight, down: ArrowDownRight, flat: ArrowRight };
 export function StatTile({ label, value, hint, trend, chart, className }: StatTileProps) {
   const Icon = trend ? TREND_ICON[trend] : null;
   return (
-    <div className={cx("flex min-w-0 flex-col gap-1 rounded-md bg-surface p-4", className)}>
+    <div className={cx("flex min-w-0 flex-col gap-1 rounded-lg bg-surface p-5 shadow-card", className)}>
       <span className="flex items-center gap-1.5">
-        <span className="font-bold text-3xl leading-tight tracking-tighter">{value}</span>
+        <span className="font-medium text-3xl leading-tight tracking-tighter tabular-nums">{value}</span>
         {Icon && trend && (
           <>
             <Icon aria-hidden="true" className="size-5 text-ink-2" />

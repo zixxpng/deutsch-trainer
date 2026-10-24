@@ -34,7 +34,7 @@ export function OptionCards<K extends string>({
     <RadioGroup
       value={value}
       onChange={(v) => onChange(v as K)}
-      className="flex flex-col gap-0.5 rounded-lg bg-surface p-1.5"
+      className="flex flex-col gap-0.5 rounded-lg bg-surface shadow-card p-1.5"
       aria-label={label}
     >
       <Label className="sr-only">{label}</Label>
@@ -66,7 +66,7 @@ export function OptionCards<K extends string>({
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="flex flex-wrap items-center gap-2 font-semibold leading-snug">
                   {o.title}
-                  {o.tag && <span className="rounded-xs bg-hl px-1.5 font-semibold text-hl-ink text-xs">{o.tag}</span>}
+                  {o.tag && <span className="rounded-full bg-hl px-2 font-semibold text-hl-ink text-xs">{o.tag}</span>}
                 </span>
                 <span className={isSelected ? "text-ink-2 text-sm" : "sr-only"}>{o.description}</span>
               </span>

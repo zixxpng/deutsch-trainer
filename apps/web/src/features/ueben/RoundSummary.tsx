@@ -25,7 +25,10 @@ export function RoundSummaryView({
 
   return (
     <>
-      <section aria-labelledby="round-summary" className="flex flex-col overflow-hidden rounded-lg bg-surface">
+      <section
+        aria-labelledby="round-summary"
+        className="flex flex-col overflow-hidden rounded-lg bg-surface shadow-card"
+      >
         {/* The result as the card's head: a band in the Üben tint, the score ring in the section's hue. */}
         <div className="flex items-center gap-4 bg-ueben-soft p-4 md:gap-6 md:p-6">
           <ProgressRing

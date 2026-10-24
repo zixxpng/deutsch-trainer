@@ -96,7 +96,7 @@ export function ActionsDemo() {
       </Demo>
 
       <Demo title="Toggle" note="Ein Schalter für Einstellungen; die ganze Zeile ist die Fläche.">
-        <div className="flex max-w-md flex-col rounded-lg bg-surface px-4 py-2">
+        <div className="flex max-w-md flex-col rounded-lg bg-surface shadow-card px-4 py-2">
           <Toggle defaultSelected description="Jeden Abend um 19 Uhr">
             Erinnerung
           </Toggle>

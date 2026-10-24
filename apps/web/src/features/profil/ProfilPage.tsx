@@ -50,7 +50,7 @@ function ProfilBody() {
       <BackupReminder />
 
       <Section aside title={T.profil.learning} description={T.profil.learningLead}>
-        <div className="flex flex-col gap-6 rounded-lg bg-surface p-4 md:p-5">
+        <div className="flex flex-col gap-6 rounded-lg bg-surface shadow-card p-4 md:p-5">
           <Field label={T.profil.level} hint={v.level === null ? T.profil.levelNone : undefined}>
             <SegmentedControl<Level>
               key={v.level ?? "none"}

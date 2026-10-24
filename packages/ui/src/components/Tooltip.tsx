@@ -20,7 +20,7 @@ export function Tooltip({ offset = 6, className, ...props }: AriaTooltipProps) {
       {...props}
       className={withBase<TooltipRenderProps>(
         className,
-        "max-w-xs rounded-sm bg-ink px-2 py-1 text-on-ink text-sm leading-snug shadow-overlay " +
+        "max-w-xs rounded-md bg-ink px-3 py-1.5 text-on-ink text-sm leading-snug shadow-overlay " +
           "data-entering:animate-fade-in data-exiting:animate-fade-out",
       )}
     />

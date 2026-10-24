@@ -94,7 +94,9 @@ export function KursPage() {
         chapterId ? <ChapterView key={chapterId} chapterId={chapterId} entry={entry} practice={practice} /> : null
       }
       placeholder={
-        <div className="grid min-h-64 place-items-center rounded-lg bg-surface p-6 text-ink-2">{t.pick}</div>
+        <div className="grid min-h-64 place-items-center rounded-lg bg-surface shadow-card p-6 text-ink-2">
+          {t.pick}
+        </div>
       }
     />
   );
@@ -177,7 +179,7 @@ function ChapterList({
         />
       )}
       {entry && next && (
-        <Card className="border-kurs border-l-4">
+        <Card tone="feature">
           <p className="font-semibold">
             {next.id === last ? t.continueWith(next.number, next.title) : t.startWith(next.number, next.title)}
           </p>
@@ -451,7 +453,7 @@ function ChapterView({
                   <p className="flex flex-wrap gap-2 text-sm">
                     <span className="text-ink-2">{t.redemittel}:</span>
                     {m.redemittel.map((k) => (
-                      <span key={k} className="rounded-sm bg-surface-2 px-2 py-0.5">
+                      <span key={k} className="rounded-full bg-surface-2 px-2.5 py-0.5">
                         {categoryTitle(k) ?? k}
                       </span>
                     ))}
@@ -559,7 +561,7 @@ function ChapterView({
         <Section title={t.redemittelTitle} description={t.redemittelNote}>
           <ul className="flex flex-wrap gap-2">
             {c.redemittel.map((k) => (
-              <li key={k} className="rounded-sm bg-surface px-3 py-1.5 text-sm">
+              <li key={k} className="rounded-full bg-surface px-3.5 py-1.5 text-sm shadow-xs">
                 {categoryTitle(k) ?? k}
               </li>
             ))}

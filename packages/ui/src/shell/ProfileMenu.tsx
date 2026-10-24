@@ -60,7 +60,7 @@ export function ProfileMenu({ items, variant = "icon", label = uiStrings.profile
         {...(current ? { "aria-current": "true" as const } : {})}
         onPress={() => setOpen((o) => !o)}
         className={cx(
-          "flex min-h-touch shrink-0 items-center gap-3 rounded-md outline-none transition-colors duration-fast",
+          "flex min-h-touch shrink-0 items-center gap-3 rounded-full outline-none transition-colors duration-fast",
           "data-focus-visible:focus-ring data-pressed:bg-surface-3",
           variant === "icon" ? "size-touch justify-center" : "w-full px-3",
           current ? "bg-brand-soft text-ink" : "text-ink-2 data-hovered:bg-surface-2 data-hovered:text-ink",
@@ -97,7 +97,7 @@ export function ProfileMenu({ items, variant = "icon", label = uiStrings.profile
                 {...(item.current === "page" ? { "aria-current": "page" as const } : {})}
                 onPress={() => setOpen(false)}
                 className={cx(
-                  "flex min-h-touch items-center gap-3 rounded-md px-3 py-1.5 text-ink outline-none",
+                  "flex min-h-touch items-center gap-3 rounded-full px-3 py-1.5 text-ink outline-none",
                   "transition-colors duration-fast data-hovered:bg-surface-2 data-pressed:bg-surface-3",
                   "data-focus-visible:focus-ring",
                   item.current === "page" && "font-semibold",
@@ -106,7 +106,7 @@ export function ProfileMenu({ items, variant = "icon", label = uiStrings.profile
                 <span
                   aria-hidden="true"
                   className={cx(
-                    "grid size-8 shrink-0 place-items-center rounded-sm [&_svg]:size-5",
+                    "grid size-8 shrink-0 place-items-center rounded-full [&_svg]:size-5",
                     item.current === "page" ? "bg-brand-soft text-brand" : "text-ink-2",
                   )}
                 >

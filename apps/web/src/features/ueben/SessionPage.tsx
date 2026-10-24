@@ -63,7 +63,7 @@ export function SessionPage() {
     return (
       <SessionLayout title={t.hubTitle} exitHref={exitHref}>
         {p.status === "loading" ? (
-          <div aria-busy="true" className="flex flex-col gap-4 rounded-lg bg-surface p-4">
+          <div aria-busy="true" className="flex flex-col gap-4 rounded-lg bg-surface shadow-card p-4">
             <output className="sr-only">{t.loading}</output>
             <SkeletonText lines={4} />
           </div>
@@ -231,7 +231,7 @@ function Session_({
           void practice.updateSettings({ speak: on });
           if (run) redraw({ ...run.session, speak: on });
         }}
-        className="grid size-touch place-items-center rounded-md text-ink transition-colors duration-fast data-hovered:bg-surface-2 data-selected:bg-brand data-selected:text-on-brand data-focus-visible:outline-2 data-focus-visible:outline-focus data-focus-visible:outline-offset-2 [&_svg]:size-5"
+        className="grid size-touch place-items-center rounded-full text-ink transition-colors duration-fast data-hovered:bg-surface-2 data-selected:bg-brand data-selected:text-on-brand data-focus-visible:outline-2 data-focus-visible:outline-focus data-focus-visible:outline-offset-2 [&_svg]:size-5"
       >
         <Mic aria-hidden="true" />
       </ToggleButton>,
@@ -248,7 +248,7 @@ function Session_({
 
   const step = run?.step;
   let body: ReactNode = (
-    <div aria-busy="true" className="rounded-lg bg-surface p-4">
+    <div aria-busy="true" className="rounded-lg bg-surface shadow-card p-4">
       <SkeletonText lines={4} />
     </div>
   );

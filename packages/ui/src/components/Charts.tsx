@@ -72,7 +72,7 @@ function ChartTooltip({
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute bottom-full z-10 mb-1 flex -translate-x-1/2 flex-col items-center whitespace-nowrap rounded-sm bg-ink px-2 py-1 text-on-ink text-xs leading-tight shadow-overlay"
+      className="pointer-events-none absolute bottom-full z-10 mb-1 flex -translate-x-1/2 flex-col items-center whitespace-nowrap rounded-md bg-ink px-2.5 py-1 text-on-ink text-xs leading-tight shadow-overlay"
       style={{ left }}
     >
       <strong className="font-bold text-sm">{format(datum.value)}</strong>

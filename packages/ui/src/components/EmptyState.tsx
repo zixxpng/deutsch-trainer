@@ -18,11 +18,16 @@ export interface EmptyStateProps {
 export function EmptyState({ title, description, icon, action, level = 2, className }: EmptyStateProps) {
   const Heading = level === 2 ? "h2" : "h3";
   return (
-    <div className={cx("flex flex-col items-center gap-3 rounded-lg bg-surface px-5 py-8 text-center", className)}>
+    <div
+      className={cx(
+        "flex flex-col items-center gap-3 rounded-lg bg-surface px-6 py-10 text-center shadow-card",
+        className,
+      )}
+    >
       {icon && (
         <span
           aria-hidden="true"
-          className="grid size-12 place-items-center rounded-full bg-surface-2 text-ink-2 [&_svg]:size-6"
+          className="grid size-14 place-items-center rounded-full bg-brand-soft text-brand [&_svg]:size-6"
         >
           {icon}
         </span>
@@ -59,10 +64,7 @@ export function InProgressState({
   const Heading = level === 2 ? "h2" : "h3";
   return (
     <div
-      className={cx(
-        "flex flex-col items-start gap-2 rounded-lg border border-line-strong border-dashed px-5 py-6 md:px-6",
-        className,
-      )}
+      className={cx("flex flex-col items-start gap-2 rounded-lg bg-surface px-6 py-6 shadow-card md:px-7", className)}
     >
       <Heading className="type-subheading">{title}</Heading>
       <p className="max-w-reader text-ink-2">{description}</p>

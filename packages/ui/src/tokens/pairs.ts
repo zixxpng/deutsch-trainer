@@ -25,6 +25,7 @@ const toned = [
   "die",
   "das",
   "brand-soft",
+  "blush",
 ];
 /** The five section hues (design v3); Heute is an alias of the brand hue. */
 export const SECTION_HUES = ["heute", "kurs", "ueben", "medien", "sprechen"] as const;
