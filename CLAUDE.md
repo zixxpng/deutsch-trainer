@@ -94,7 +94,9 @@ The full design language, with examples, is in `docs/plan/design-language.md`. T
 - Textbooks in `books/` are a reference for **structure only** (see `guides/book-extraction.md`). Never copy their texts,
   exercises, dialogues, images or word lists into the repository.
 - Copyrighted web content (news sites, DW, tagesschau …) appears only as headline, short teaser and link. Open-licensed content
-  (CC BY, CC BY-SA, public domain) may appear in full with attribution.
+  (CC BY, CC BY-SA, public domain) may appear in full with attribution. Non-commercial content (CC BY-NC, such as
+  Deutsch-Lesen.com) may too while the app is free and shows no ads (owner decision, 2026-10-24); it has to leave before
+  any paid tier, subscription or advertising.
 - YouTube videos only through the official embedded player or a link to YouTube. Never download, re-host or transcribe them.
 - Imported Anki decks belong to the learner: they stay on the device, are never uploaded, never bundled into the repository.
   The repository may link to recommended public decks but never contains third-party decks.

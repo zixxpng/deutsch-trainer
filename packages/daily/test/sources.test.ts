@@ -1,6 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { klexikon, miniKlexikon, wikipedia } from "../src/articles/sources/index.js";
-import { SourceError, pageUrl, parsePage, randomTitles, titleFromUrl } from "../src/articles/sources/mediawiki.js";
+import {
+  FULL_TEXT_SOURCES,
+  dailyFromCategory,
+  klexikon,
+  miniKlexikon,
+  wikipedia,
+  wikivoyage,
+} from "../src/articles/sources/index.js";
+import {
+  SourceError,
+  categoryTitles,
+  pageUrl,
+  parsePage,
+  randomTitles,
+  titleFromUrl,
+} from "../src/articles/sources/mediawiki.js";
 import { featuredTitle, featuredUrl } from "../src/articles/sources/wikipedia.js";
 import { fakeBridge } from "./bridge.js";
 import { PAGE_HTML } from "./fixtures.js";
@@ -99,6 +113,77 @@ describe("full-text sources", () => {
     const raw = await wikipedia.fetchArticle({ title: "Igel", url: "" }, "2026-10-23", bridge);
     expect(raw.paragraphs).toHaveLength(2);
     await expect(wikipedia.fetchArticle({ title: "Igel", url: "" }, "2026-10-23", fakeBridge([]))).rejects.toThrow();
+  });
+});
+
+const members = (...titles: string[]) => ({
+  query: { categorymembers: [...titles.map((title) => ({ title, ns: 0 })), { title: "Kategorie:X", ns: 14 }] },
+});
+
+describe("category sources", () => {
+  it("reads a category slice from a sort-key prefix", async () => {
+    const bridge = fakeBridge([[/list=categorymembers/, members("Köln", "Bonn")]]);
+    expect(await categoryTitles(bridge, "https://de.wikivoyage.org/w/api.php", "Kategorie:A", 50, "K")).toEqual([
+      "Köln",
+      "Bonn",
+    ]);
+    expect(bridge.calls[0]).toContain("cmstartsortkeyprefix=K");
+    expect(bridge.calls[0]).toContain("cmnamespace=0");
+  });
+
+  it("picks the day's titles, the same on the same day, and tries the next category name when one is empty", async () => {
+    const bridge = fakeBridge([
+      [/cmtitle=Kategorie%3AAlt/, members("A", "B", "C", "D")],
+      [/cmtitle=Kategorie%3ANeu/, members()],
+    ]);
+    const picks = await dailyFromCategory(
+      bridge,
+      "https://x.org/api.php",
+      ["Kategorie:Neu", "Kategorie:Alt"],
+      "2026-10-24",
+      2,
+    );
+    expect(picks).toHaveLength(2);
+    expect(
+      await dailyFromCategory(bridge, "https://x.org/api.php", ["Kategorie:Neu", "Kategorie:Alt"], "2026-10-24", 2),
+    ).toEqual(picks);
+    expect(
+      await dailyFromCategory(fakeBridge([[/./, members()]]), "https://x.org/api.php", "Kategorie:Neu", "d", 2),
+    ).toEqual([]);
+  });
+
+  it("Wikipedia adds two lesenswerte articles to the article of the day", async () => {
+    const bridge = fakeBridge([
+      [/featured/, { tfa: { title: "Igel" } }],
+      [/list=categorymembers/, members("Igel", "Bonn", "Köln")],
+    ]);
+    const titles = (await wikipedia.fetchCandidates("2026-10-24", bridge)).map((c) => c.title);
+    expect(titles[0]).toBe("Igel");
+    expect(new Set(titles).size).toBe(titles.length);
+    expect(titles.length).toBeGreaterThanOrEqual(2);
+    expect(bridge.calls.some((u) => u.includes("Lesenswert"))).toBe(true);
+  });
+
+  it("Wikivoyage: featured travel guides at B1–B2 under CC BY-SA", async () => {
+    const bridge = fakeBridge([
+      [/list=categorymembers/, members("Leipzig", "Lübeck")],
+      [/action=parse/, parsed("Leipzig")],
+    ]);
+    const candidates = await wikivoyage.fetchCandidates("2026-10-24", bridge);
+    expect(candidates.map((c) => c.url).sort()).toEqual([
+      "https://de.wikivoyage.org/wiki/L%C3%BCbeck",
+      "https://de.wikivoyage.org/wiki/Leipzig",
+    ]);
+    const raw = await wikivoyage.fetchArticle({ title: "Leipzig", url: "" }, "2026-10-24", bridge);
+    expect(raw).toMatchObject({ id: "wikivoyage-leipzig", levels: ["B1", "B2"], license: "CC-BY-SA" });
+    expect(raw.attribution).toContain("Wikivoyage");
+    expect(FULL_TEXT_SOURCES.map((s) => s.id)).toEqual([
+      "miniklexikon",
+      "klexikon",
+      "wikivoyage",
+      "wikipedia",
+      "deutsch-lesen",
+    ]);
   });
 });
 

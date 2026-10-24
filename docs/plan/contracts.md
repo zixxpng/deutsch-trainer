@@ -32,7 +32,7 @@ export declare function createRng(seed: string | number): Rng;
  *  The schema enforces: kind "external" needs attribution and sourceUrl; kind "generated" needs generatedBy (CCR-003). */
 export interface SourceRef {
   kind: "original" | "generated" | "external" | "user";   // "user" = imported by the learner (e.g. an Anki deck), never leaves the device
-  license: "proprietary-own" | "CC0" | "CC-BY" | "CC-BY-SA" | "PD" | "link-only" | "user-owned";
+  license: "proprietary-own" | "CC0" | "CC-BY" | "CC-BY-SA" | "CC-BY-NC" | "PD" | "link-only" | "user-owned";
   attribution?: string;           // e.g. "Klexikon, Autoren: …, CC BY-SA 4.0"
   sourceUrl?: string;
   generatedBy?: string;           // model id, when kind = "generated"
