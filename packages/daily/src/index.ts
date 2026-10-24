@@ -16,7 +16,50 @@ export {
   topicsOf,
 } from "./articles/daily.js";
 export { buildExercises, pickGlossary } from "./articles/exercises.js";
+export {
+  type Inline,
+  inlineText,
+  type ListItem,
+  type MdBlock,
+  parseInline,
+  parseMarkdown,
+} from "./articles/markdown.js";
+export {
+  blockSegments,
+  categoryLabel,
+  clearMarks,
+  extend,
+  fromCharMarks,
+  type Mark,
+  markAt,
+  type Piece,
+  phraseOf,
+  type Segment,
+  selfTest,
+  type SelfTestInput,
+  sentenceAround,
+  setMark,
+  type TextBlock,
+  type Token,
+  type Tokenized,
+  tokenize,
+} from "./articles/marks.js";
 export { findNouns, type NounCandidate, suffixGender, withLexicon } from "./articles/nouns.js";
+export {
+  type CharMark,
+  colourCategory,
+  entryArticle,
+  findEntry,
+  MARK_CATEGORIES,
+  type MarkCategory,
+  type NoteEntry,
+  noteEntries,
+  parseStudyNote,
+  plainInline,
+  type StudyNote,
+  termWords,
+} from "./articles/obsidian.js";
+export { bodyParagraphs, buildOwnArticle, type OwnTextInput, ownTextId } from "./articles/own.js";
 export {
   countSyllables,
   estimateLevel,
@@ -26,12 +69,23 @@ export {
 } from "./articles/readability.js";
 export {
   type Candidate,
+  dailyFromCategory,
   FULL_TEXT_SOURCES,
   type FullTextSource,
   klexikon,
   miniKlexikon,
   wikipedia,
+  wikivoyage,
 } from "./articles/sources/index.js";
-export { type Fetcher, SourceError } from "./articles/sources/mediawiki.js";
+export { categoryTitles, type Fetcher, SourceError } from "./articles/sources/mediawiki.js";
 export { featuredTitle, featuredUrl } from "./articles/sources/wikipedia.js";
+export {
+  canTelc,
+  sectionsOf,
+  TELC_MIN_SECTIONS,
+  type TelcHeading,
+  type TelcSection,
+  type TelcTask,
+  telcTeil1,
+} from "./articles/telc.js";
 export { countWords, htmlToParagraphs, paragraphs, splitSentences, words } from "./articles/text.js";

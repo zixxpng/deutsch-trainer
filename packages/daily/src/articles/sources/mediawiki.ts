@@ -11,6 +11,10 @@ const RandomSchema = z.object({
   query: z.object({ random: z.array(z.object({ title: z.string(), ns: z.number() })) }),
 });
 
+const MembersSchema = z.object({
+  query: z.object({ categorymembers: z.array(z.object({ title: z.string(), ns: z.number() })) }),
+});
+
 const ParseSchema = z.object({
   parse: z.object({
     title: z.string(),
@@ -43,6 +47,30 @@ export async function randomTitles(bridge: Fetcher, api: string, limit: number):
     RandomSchema,
   );
   return data.query.random.filter((r) => r.ns === 0).map((r) => r.title);
+}
+
+/**
+ * Article titles in a category, from a sort-key prefix on: a large category ("Lesenswert" has thousands of pages) is
+ * read a slice at a time, starting at a different letter each day.
+ */
+export async function categoryTitles(
+  bridge: Fetcher,
+  api: string,
+  category: string,
+  limit: number,
+  startPrefix?: string,
+): Promise<string[]> {
+  const params: Record<string, string> = {
+    action: "query",
+    list: "categorymembers",
+    cmtitle: category,
+    cmnamespace: "0",
+    cmtype: "page",
+    cmlimit: String(limit),
+  };
+  if (startPrefix) params.cmstartsortkeyprefix = startPrefix;
+  const data = await getJson(bridge, `${api}?${query(params)}`, MembersSchema);
+  return data.query.categorymembers.filter((m) => m.ns === 0).map((m) => m.title);
 }
 
 export interface ParsedPage {
