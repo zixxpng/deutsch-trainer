@@ -191,7 +191,7 @@ test("the tab bar reserves its height; the rail does not need to", async ({ page
   await h1(page).waitFor();
   if (isPhone(testInfo.project.name)) {
     await expect(page.locator("[data-app-tabbar]")).toBeVisible();
-    expect(await cssVar(page, "--app-bottom-inset")).toBe("4rem");
+    expect(await cssVar(page, "--app-bottom-inset")).toBe("4.75rem");
     const bar = await page.locator("[data-app-tabbar]").boundingBox();
     expect(bar?.height).toBeGreaterThanOrEqual(64);
     const padding = await page
