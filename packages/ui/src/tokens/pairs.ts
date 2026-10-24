@@ -44,6 +44,7 @@ export const CONTRAST_PAIRS: readonly ContrastPair[] = [
   ...each(["hl-ink"], ["hl"], TEXT, "Text on the highlighter: mark, current step"),
   ...each(["brand"], [...grounds, "brand-soft"], TEXT, "Links and brand-coloured text"),
   ...each(["on-brand"], ["brand"], TEXT, "Primary button, selected option"),
+  ...each(["on-hero", "on-hero-2"], ["hero", "hero-glow"], TEXT, "Text on the dark hero panel (both ends of its glow)"),
   ...each(["ok"], ["bg", "surface", "surface-2", "ok-soft"], TEXT, "Success text and icons"),
   ...each(["bad"], ["bg", "surface", "surface-2", "bad-soft"], TEXT, "Error text and icons"),
   ...each(["on-ok"], ["ok"], TEXT, "Text on a solid success fill"),

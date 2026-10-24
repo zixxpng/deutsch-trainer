@@ -2,8 +2,18 @@
 // every topic by category with its mastery.
 
 import { clockAt, masteryLabel, weakTopics } from "@dt/engine/light";
-import { Button, EmptyState, ListPage, Meter, SegmentedControl, SkeletonText, cx } from "@dt/ui";
-import { ArrowRight, GraduationCap, RotateCcw, Shuffle } from "lucide-react";
+import {
+  Button,
+  type EmojiName,
+  EmojiWell,
+  EmptyState,
+  ListPage,
+  Meter,
+  SegmentedControl,
+  SkeletonText,
+  cx,
+} from "@dt/ui";
+import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link as AriaLink } from "react-aria-components";
 import type { HubTier, Practice, TopicEntry } from "./data/practice.js";
@@ -45,7 +55,7 @@ function ActionLink({
   title,
   sub,
   figure,
-  icon,
+  emoji,
   primary,
   className,
 }: {
@@ -53,8 +63,8 @@ function ActionLink({
   title: string;
   sub: string;
   figure?: ReactNode;
-  /** A lucide icon element, drawn in the Üben hue (white on the primary block); a figure takes its place. */
-  icon?: ReactNode;
+  /** The 3D emoji in a round well (white on the primary block); a figure takes its place. */
+  emoji?: EmojiName;
   primary?: boolean;
   className?: string;
 }) {
@@ -69,17 +79,7 @@ function ActionLink({
         className,
       )}
     >
-      {icon && !figure && (
-        <span
-          aria-hidden="true"
-          className={cx(
-            "grid size-11 shrink-0 place-items-center rounded-full text-ueben [&_svg]:size-5",
-            primary ? "bg-surface shadow-xs" : "bg-ueben-soft",
-          )}
-        >
-          {icon}
-        </span>
-      )}
+      {emoji && !figure && <EmojiWell name={emoji} tone={primary ? "surface" : "ueben"} size={primary ? "lg" : "md"} />}
       {figure}
       <span className="flex min-w-0 flex-1 flex-col">
         <strong className="font-semibold">{title}</strong>
@@ -146,13 +146,27 @@ function TopicList({ children, count }: { children: ReactNode; count: number }) 
   );
 }
 
-function SectionHead({ id, title, sub }: { id: string; title: string; sub: string }) {
+/** The 3D emoji of each topic group; groups added later fall back to sparkles. */
+const CATEGORY_EMOJI: Record<string, EmojiName> = {
+  weak: "target",
+  kw: "puzzle",
+  vz: "rocket",
+  vp: "globe",
+  sb: "construction",
+  st: "pencil",
+  wo: "bulb",
+};
+
+function SectionHead({ id, emoji, title, sub }: { id: string; emoji: string; title: string; sub: string }) {
   return (
-    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-      <h2 id={id} className="type-heading">
-        {title}
-      </h2>
-      <span className="text-ink-2 text-sm">{sub}</span>
+    <div className="flex items-center gap-3">
+      <EmojiWell name={CATEGORY_EMOJI[emoji] ?? "sparkles"} tone="ueben" size="md" />
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        <h2 id={id} className="type-heading">
+          {title}
+        </h2>
+        <span className="text-ink-2 text-sm">{sub}</span>
+      </div>
     </div>
   );
 }
@@ -172,6 +186,7 @@ function Hub({ practice }: { practice: Practice }) {
     <ListPage
       title={t.hubTitle}
       lead={t.hubLead(visible.length, levelName, practised(visible))}
+      emoji={<EmojiWell name="biceps" tone="ueben" size="lg" />}
       width="wide"
       toolbar={
         <SegmentedControl
@@ -189,7 +204,7 @@ function Hub({ practice }: { practice: Practice }) {
           href="/ueben/mix"
           title={t.mixTitle(levelName)}
           sub={t.mixSub(levelName)}
-          icon={<Shuffle />}
+          emoji="die"
           className="md:col-span-6"
         />
         {due > 0 && (
@@ -197,7 +212,7 @@ function Hub({ practice }: { practice: Practice }) {
             href="/ueben/review"
             title={t.review}
             sub={t.reviewSub(due)}
-            icon={<RotateCcw />}
+            emoji="hourglass"
             figure={
               <span aria-hidden="true" className="type-figure-sm">
                 {due}
@@ -210,13 +225,13 @@ function Hub({ practice }: { practice: Practice }) {
           href="/pruefung"
           title={t.exam}
           sub={t.examSub}
-          icon={<GraduationCap />}
+          emoji="gradcap"
           className={due > 0 ? "md:col-span-3" : "md:col-span-6"}
         />
       </div>
       {weak.length > 0 && (
         <section aria-labelledby="hub-weak" className="flex flex-col gap-3">
-          <SectionHead id="hub-weak" title={t.weak} sub={t.weakSub} />
+          <SectionHead id="hub-weak" emoji="weak" title={t.weak} sub={t.weakSub} />
           <TopicList count={weak.length}>
             {weak.map((topic) => (
               <TopicRow key={topic.id} topic={topic} practice={practice} />
@@ -229,7 +244,12 @@ function Hub({ practice }: { practice: Practice }) {
         if (!ts.length) return null;
         return (
           <section key={c.id} aria-labelledby={`hub-${c.id}`} className="flex flex-col gap-3">
-            <SectionHead id={`hub-${c.id}`} title={c.title} sub={t.categorySummary(ts.length, practised(ts))} />
+            <SectionHead
+              id={`hub-${c.id}`}
+              emoji={c.id}
+              title={c.title}
+              sub={t.categorySummary(ts.length, practised(ts))}
+            />
             <TopicList count={ts.length}>
               {ts.map((topic) => (
                 <TopicRow key={topic.id} topic={topic} practice={practice} />

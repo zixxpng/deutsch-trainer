@@ -2,7 +2,7 @@
 // what comes back, and "Regel noch einmal lesen" below 70 %.
 
 import { ROUND_MESSAGE_TEXT, type RoundSummary, solutionSegments } from "@dt/engine/light";
-import { Button, Link, ProgressBar, ProgressRing } from "@dt/ui";
+import { Button, Confetti, Emoji, type EmojiName, Link, ProgressBar, ProgressRing } from "@dt/ui";
 import { RotateCcw } from "lucide-react";
 import type { Practice } from "./data/practice.js";
 import { AutoFocus, Segments, SessionFooter } from "./player/common.js";
@@ -22,6 +22,7 @@ export function RoundSummaryView({
   const topic = s.topicId ? practice.topic(s.topicId) : undefined;
   const after = s.masteryAfter === null ? null : Math.round(100 * s.masteryAfter);
   const delta = s.masteryDelta;
+  const emoji = resultEmoji(s.percent);
 
   return (
     <>
@@ -30,7 +31,7 @@ export function RoundSummaryView({
         className="flex flex-col overflow-hidden rounded-lg bg-surface shadow-card"
       >
         {/* The result as the card's head: a band in the Üben tint, the score ring in the section's hue. */}
-        <div className="flex items-center gap-4 bg-ueben-soft p-4 md:gap-6 md:p-6">
+        <div className="relative flex items-center gap-4 bg-ueben-soft p-4 md:gap-6 md:p-6">
           <ProgressRing
             aria-label={t.roundScore(s.correct, s.answered)}
             value={s.percent}
@@ -48,6 +49,10 @@ export function RoundSummaryView({
             </h2>
             <p className="text-ink-2">{ROUND_MESSAGE_TEXT[s.message]}</p>
           </div>
+          <span className="absolute top-3 right-3 grid size-12 shrink-0 place-items-center sm:relative sm:top-auto sm:right-auto sm:ml-auto sm:size-24">
+            {s.percent >= 70 && <Confetti />}
+            <Emoji name={emoji} size="xl" className="relative size-11 animate-pop sm:size-16" />
+          </span>
         </div>
         <div className="flex flex-col gap-5 p-4 md:p-6">
           {topic && after !== null && (
@@ -92,4 +97,12 @@ export function RoundSummaryView({
       </SessionFooter>
     </>
   );
+}
+
+/** A picture for the result: the words and the score carry it, the emoji only sets the mood. */
+function resultEmoji(percent: number): EmojiName {
+  if (percent >= 90) return "trophy";
+  if (percent >= 70) return "party";
+  if (percent >= 40) return "biceps";
+  return "seedling";
 }

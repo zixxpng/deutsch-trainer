@@ -190,3 +190,19 @@ export {
 export { countWords, formatTime, insertAtCursor } from "./lib/text.js";
 export { formatRate, uiStrings } from "./strings.js";
 export { COLOR_TOKENS, type ColorToken, TEXT_STYLES } from "./tokens/names.js";
+export {
+  AVATARS,
+  Avatar,
+  type AvatarName,
+  type AvatarProps,
+  EMOJI,
+  Emoji,
+  type EmojiName,
+  type EmojiProps,
+  type EmojiSize,
+  EmojiWell,
+  type EmojiWellProps,
+  isAvatarName,
+  type WellTone,
+} from "./emoji/Emoji.js";
+export { Celebration, type CelebrationProps, Confetti } from "./emoji/Celebration.js";

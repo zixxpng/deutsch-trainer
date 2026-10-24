@@ -6,6 +6,7 @@ import {
   Button,
   ButtonLink,
   Card,
+  EmojiWell,
   EmptyState,
   LevelBadge,
   Link,
@@ -62,6 +63,7 @@ export function GrammarListPage() {
     <ListPage
       title={t.title}
       lead={t.lead}
+      emoji={<EmojiWell name="puzzle" tone="ueben" size="lg" />}
       toolbar={
         <>
           <SearchField

@@ -15,26 +15,26 @@
 @layer theme {
   @theme static {
     /* ---- Colour: surfaces (elevation by tone: bg < surface; surface-2 and surface-3 are inset/hover steps) ---- */
-    --color-bg: #f5f2fc;
+    --color-bg: #f5f3ef;
     --color-surface: #ffffff;
-    --color-surface-2: #f0ebfa;
-    --color-surface-3: #e4ddf3;
+    --color-surface-2: #f2efe9;
+    --color-surface-3: #e6e1d8;
 
     /* ---- Colour: ink levels ---- */
-    --color-ink: #1c1729;
-    --color-ink-2: #4e4763;
-    --color-ink-3: #625a78;
+    --color-ink: #1c1a17;
+    --color-ink-2: #55504a;
+    --color-ink-3: #68625a;
     --color-on-ink: #ffffff;
     /* Deprecated alias from the WS-00 placeholder; use ink-2. Removed at Gate 1. */
     --color-ink-muted: var(--color-ink-2);
 
     /* ---- Colour: lines (line is decorative; line-strong marks control boundaries at 3:1) ---- */
-    --color-line: #e2dcef;
-    --color-line-strong: #7c7490;
+    --color-line: #e6e1d7;
+    --color-line-strong: #847e74;
 
     /* ---- Colour: the highlighter (endings, the answer, the current step, the wordmark) ---- */
     --color-hl: #ffd84a;
-    --color-hl-ink: #1c1729;
+    --color-hl-ink: #1c1a17;
     --color-hl-soft: #fff3c4;
 
     /*
@@ -42,10 +42,15 @@
      * its highlighter. Primary buttons, links, focus and selection. `brand` reads as text (4.5:1) on every ground;
      * `brand-soft` is the selection tint behind ink text.
      */
-    --color-brand: #6a3fd6;
-    --color-brand-soft: #ece5fe;
+    --color-brand: #3047cc;
+    --color-brand-soft: #e8ebfb;
     --color-on-brand: #ffffff;
-    --color-blush: #fce5ef;
+    --color-blush: #fbece2;
+    /* The dark hero panel (design v5): a warm near-black with a rust glow in one corner; text on it is on-hero. */
+    --color-hero: #1f1d1a;
+    --color-hero-glow: #6b3a22;
+    --color-on-hero: #ffffff;
+    --color-on-hero-2: #d9d3ca;
 
     /*
      * ---- Colour: section hues (design v3). Identity only: the section's icon, its progress and data marks and a
@@ -56,13 +61,13 @@
     --color-heute: var(--color-brand);
     --color-heute-soft: var(--color-brand-soft);
     --color-kurs: #c95a0a;
-    --color-kurs-soft: #fdebdd;
+    --color-kurs-soft: #fdece0;
     --color-ueben: #0a7d9f;
-    --color-ueben-soft: #ddf1f7;
+    --color-ueben-soft: #dff2f6;
     --color-medien: #c13a73;
-    --color-medien-soft: #fce4ee;
-    --color-sprechen: #2f63c9;
-    --color-sprechen-soft: #e2eafb;
+    --color-medien-soft: #fce6ee;
+    --color-sprechen: #7446cf;
+    --color-sprechen-soft: #efe8fc;
 
     /* ---- Colour: the data hue (meters, week strip, current step marks); a section's screens set it to its own hue ---- */
     --color-data: var(--color-brand);
@@ -213,6 +218,10 @@
     /* Feedback micro-interactions (task 1.4): a short pop for a correct answer, a small sideways nudge for a wrong one. */
     --animate-pop: pop var(--transition-duration-slow) var(--ease-out) both;
     --animate-nudge: nudge var(--transition-duration-slow) var(--ease-in-out) both;
+    /* Lavendel live: a confetti piece flies out of the celebration (three slow steps, so reduced motion makes it 0). */
+    --animate-confetti: confetti calc(var(--transition-duration-slow) * 3) var(--ease-out) both;
+    /* A 3D emoji bobs once when it appears (greeting wave, hero). */
+    --animate-wave: wave calc(var(--transition-duration-slow) * 3) var(--ease-in-out) both;
 
     @keyframes fade-in {
       from {
@@ -294,6 +303,33 @@
         transform: translateX(-3px);
       }
     }
+    @keyframes confetti {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(0.6);
+      }
+      70% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) rotate(var(--turn)) scale(1);
+      }
+    }
+    @keyframes wave {
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+      20%,
+      60% {
+        transform: rotate(14deg);
+      }
+      40%,
+      80% {
+        transform: rotate(-8deg);
+      }
+    }
     @keyframes indeterminate {
       from {
         transform: translateX(-100%);
@@ -312,37 +348,41 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --color-bg: #1f1c2a;
-      --color-surface: #29253a;
-      --color-surface-2: #332e46;
-      --color-surface-3: #3e3853;
-      --color-ink: #f4f1fb;
-      --color-ink-2: #c6bfd9;
-      --color-ink-3: #aca4c2;
-      --color-on-ink: #1f1c2a;
-      --color-line: #463f5c;
-      --color-line-strong: #857c9e;
+      --color-bg: #1c1b18;
+      --color-surface: #262421;
+      --color-surface-2: #302e2a;
+      --color-surface-3: #3c3934;
+      --color-ink: #f5f2ec;
+      --color-ink-2: #cbc5ba;
+      --color-ink-3: #b1aa9e;
+      --color-on-ink: #1c1b18;
+      --color-line: #3d3a34;
+      --color-line-strong: #8c867b;
       --color-hl: #f0cf55;
-      --color-hl-ink: #1f1c2a;
-      --color-hl-soft: #463c1e;
-      --color-brand: #b79dff;
-      --color-brand-soft: #3b3066;
-      --color-on-brand: #1f1c2a;
-      --color-blush: #47283c;
+      --color-hl-ink: #1c1b18;
+      --color-hl-soft: #453b1d;
+      --color-brand: #95a7ff;
+      --color-brand-soft: #252c50;
+      --color-on-brand: #1c1b18;
+      --color-blush: #3b2a22;
+      --color-hero: #0e0d0c;
+      --color-hero-glow: #5a2c18;
+      --color-on-hero: #ffffff;
+      --color-on-hero-2: #d9d3ca;
       --color-kurs: #f5a33a;
-      --color-kurs-soft: #47301f;
+      --color-kurs-soft: #45301f;
       --color-ueben: #4fbfdc;
-      --color-ueben-soft: #1c3a47;
+      --color-ueben-soft: #1b3942;
       --color-medien: #f07fc0;
-      --color-medien-soft: #4a2540;
-      --color-sprechen: #5aa0ff;
-      --color-sprechen-soft: #2a3558;
+      --color-medien-soft: #48253b;
+      --color-sprechen: #d99cf2;
+      --color-sprechen-soft: #33295a;
       --color-ok: #6fd99d;
       --color-ok-soft: #1d3a2a;
-      --color-on-ok: #1f1c2a;
+      --color-on-ok: #1c1b18;
       --color-bad: #ff9a8f;
       --color-bad-soft: #47221e;
-      --color-on-bad: #1f1c2a;
+      --color-on-bad: #1c1b18;
       --color-der: #22324e;
       --color-der-ink: #a9c8ff;
       --color-die: #43243b;
@@ -357,37 +397,41 @@
   /* Dark palette, part 2: the learner picked dark. Keep in sync with part 1. */
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --color-bg: #1f1c2a;
-    --color-surface: #29253a;
-    --color-surface-2: #332e46;
-    --color-surface-3: #3e3853;
-    --color-ink: #f4f1fb;
-    --color-ink-2: #c6bfd9;
-    --color-ink-3: #aca4c2;
-    --color-on-ink: #1f1c2a;
-    --color-line: #463f5c;
-    --color-line-strong: #857c9e;
+    --color-bg: #1c1b18;
+    --color-surface: #262421;
+    --color-surface-2: #302e2a;
+    --color-surface-3: #3c3934;
+    --color-ink: #f5f2ec;
+    --color-ink-2: #cbc5ba;
+    --color-ink-3: #b1aa9e;
+    --color-on-ink: #1c1b18;
+    --color-line: #3d3a34;
+    --color-line-strong: #8c867b;
     --color-hl: #f0cf55;
-    --color-hl-ink: #1f1c2a;
-    --color-hl-soft: #463c1e;
-    --color-brand: #b79dff;
-    --color-brand-soft: #3b3066;
-    --color-on-brand: #1f1c2a;
-    --color-blush: #47283c;
+    --color-hl-ink: #1c1b18;
+    --color-hl-soft: #453b1d;
+    --color-brand: #95a7ff;
+    --color-brand-soft: #252c50;
+    --color-on-brand: #1c1b18;
+    --color-blush: #3b2a22;
+    --color-hero: #0e0d0c;
+    --color-hero-glow: #5a2c18;
+    --color-on-hero: #ffffff;
+    --color-on-hero-2: #d9d3ca;
     --color-kurs: #f5a33a;
-    --color-kurs-soft: #47301f;
+    --color-kurs-soft: #45301f;
     --color-ueben: #4fbfdc;
-    --color-ueben-soft: #1c3a47;
+    --color-ueben-soft: #1b3942;
     --color-medien: #f07fc0;
-    --color-medien-soft: #4a2540;
-    --color-sprechen: #5aa0ff;
-    --color-sprechen-soft: #2a3558;
+    --color-medien-soft: #48253b;
+    --color-sprechen: #d99cf2;
+    --color-sprechen-soft: #33295a;
     --color-ok: #6fd99d;
     --color-ok-soft: #1d3a2a;
-    --color-on-ok: #1f1c2a;
+    --color-on-ok: #1c1b18;
     --color-bad: #ff9a8f;
     --color-bad-soft: #47221e;
-    --color-on-bad: #1f1c2a;
+    --color-on-bad: #1c1b18;
     --color-der: #22324e;
     --color-der-ink: #a9c8ff;
     --color-die: #43243b;
@@ -405,31 +449,35 @@
    * 4.5:1 for the rest, and never less than the standard palette. Keep the two dark blocks in sync.
    */
   :root[data-contrast="high"] {
-    --color-bg: #fbfaff;
+    --color-bg: #fbfaf7;
     --color-surface: #ffffff;
-    --color-surface-2: #eee9f9;
-    --color-surface-3: #e4ddf3;
-    --color-ink: #0e0b16;
-    --color-ink-2: #2f2a3d;
-    --color-ink-3: #3d374c;
+    --color-surface-2: #efebe4;
+    --color-surface-3: #e3ddd2;
+    --color-ink: #0f0e0c;
+    --color-ink-2: #2f2c27;
+    --color-ink-3: #3e3a34;
     --color-on-ink: #ffffff;
-    --color-line: #8b839e;
-    --color-line-strong: #3d374c;
+    --color-line: #8b857a;
+    --color-line-strong: #3e3a34;
     --color-hl: #ffd84a;
-    --color-hl-ink: #0e0b16;
+    --color-hl-ink: #0f0e0c;
     --color-hl-soft: #fff1b0;
-    --color-brand: #4c22b0;
-    --color-brand-soft: #e9e1fd;
+    --color-brand: #1f33a8;
+    --color-brand-soft: #e5e9fb;
     --color-on-brand: #ffffff;
-    --color-blush: #fbe1ec;
+    --color-blush: #faeadf;
+    --color-hero: #151412;
+    --color-hero-glow: #5e3019;
+    --color-on-hero: #ffffff;
+    --color-on-hero-2: #ece7df;
     --color-kurs: #9e4700;
     --color-kurs-soft: #fbe6d4;
     --color-ueben: #065f7d;
     --color-ueben-soft: #d8edf4;
     --color-medien: #a3245e;
     --color-medien-soft: #f9e0e9;
-    --color-sprechen: #1f4aa3;
-    --color-sprechen-soft: #dee6fa;
+    --color-sprechen: #5527ad;
+    --color-sprechen-soft: #ece4fb;
     --color-ok: #0a5129;
     --color-ok-soft: #dcefe2;
     --color-on-ok: #ffffff;
@@ -448,37 +496,41 @@
 
   @media (prefers-color-scheme: dark) {
     :root[data-contrast="high"]:not([data-theme="light"]) {
-      --color-bg: #1b1825;
-      --color-surface: #242031;
-      --color-surface-2: #2d283c;
-      --color-surface-3: #373148;
-      --color-ink: #fbfaff;
-      --color-ink-2: #e4e0ee;
-      --color-ink-3: #d3cee0;
-      --color-on-ink: #1b1825;
-      --color-line: #716a88;
-      --color-line-strong: #b8b1cb;
+      --color-bg: #1c1b19;
+      --color-surface: #252320;
+      --color-surface-2: #2e2c28;
+      --color-surface-3: #393632;
+      --color-ink: #fbfaf7;
+      --color-ink-2: #e6e1d8;
+      --color-ink-3: #d6d0c5;
+      --color-on-ink: #1c1b19;
+      --color-line: #76705f;
+      --color-line-strong: #bdb6a8;
       --color-hl: #f7da60;
-      --color-hl-ink: #1b1825;
+      --color-hl-ink: #1c1b19;
       --color-hl-soft: #40371a;
-      --color-brand: #d2c2ff;
-      --color-brand-soft: #2f2652;
-      --color-on-brand: #1b1825;
-      --color-blush: #4a2640;
+      --color-brand: #aecbff;
+      --color-brand-soft: #222a4d;
+      --color-on-brand: #1c1b19;
+      --color-blush: #3e2b22;
+      --color-hero: #0b0a09;
+      --color-hero-glow: #55291a;
+      --color-on-hero: #ffffff;
+      --color-on-hero-2: #ece7df;
       --color-kurs: #ffad55;
       --color-kurs-soft: #45301e;
       --color-ueben: #5fd0ee;
       --color-ueben-soft: #1a3b47;
       --color-medien: #ff93d2;
       --color-medien-soft: #4a2439;
-      --color-sprechen: #86b6ff;
-      --color-sprechen-soft: #263252;
+      --color-sprechen: #e8b6f8;
+      --color-sprechen-soft: #30275a;
       --color-ok: #8ff0b8;
       --color-ok-soft: #1a3a28;
-      --color-on-ok: #1b1825;
+      --color-on-ok: #1c1b19;
       --color-bad: #ffbab2;
       --color-bad-soft: #4a211d;
-      --color-on-bad: #1b1825;
+      --color-on-bad: #1c1b19;
       --color-der: #213354;
       --color-der-ink: #c9ddff;
       --color-die: #452440;
@@ -491,37 +543,41 @@
   }
 
   :root[data-contrast="high"][data-theme="dark"] {
-    --color-bg: #1b1825;
-    --color-surface: #242031;
-    --color-surface-2: #2d283c;
-    --color-surface-3: #373148;
-    --color-ink: #fbfaff;
-    --color-ink-2: #e4e0ee;
-    --color-ink-3: #d3cee0;
-    --color-on-ink: #1b1825;
-    --color-line: #716a88;
-    --color-line-strong: #b8b1cb;
+    --color-bg: #1c1b19;
+    --color-surface: #252320;
+    --color-surface-2: #2e2c28;
+    --color-surface-3: #393632;
+    --color-ink: #fbfaf7;
+    --color-ink-2: #e6e1d8;
+    --color-ink-3: #d6d0c5;
+    --color-on-ink: #1c1b19;
+    --color-line: #76705f;
+    --color-line-strong: #bdb6a8;
     --color-hl: #f7da60;
-    --color-hl-ink: #1b1825;
+    --color-hl-ink: #1c1b19;
     --color-hl-soft: #40371a;
-    --color-brand: #d2c2ff;
-    --color-brand-soft: #2f2652;
-    --color-on-brand: #1b1825;
-    --color-blush: #4a2640;
+    --color-brand: #aecbff;
+    --color-brand-soft: #222a4d;
+    --color-on-brand: #1c1b19;
+    --color-blush: #3e2b22;
+    --color-hero: #0b0a09;
+    --color-hero-glow: #55291a;
+    --color-on-hero: #ffffff;
+    --color-on-hero-2: #ece7df;
     --color-kurs: #ffad55;
     --color-kurs-soft: #45301e;
     --color-ueben: #5fd0ee;
     --color-ueben-soft: #1a3b47;
     --color-medien: #ff93d2;
     --color-medien-soft: #4a2439;
-    --color-sprechen: #86b6ff;
-    --color-sprechen-soft: #263252;
+    --color-sprechen: #e8b6f8;
+    --color-sprechen-soft: #30275a;
     --color-ok: #8ff0b8;
     --color-ok-soft: #1a3a28;
-    --color-on-ok: #1b1825;
+    --color-on-ok: #1c1b19;
     --color-bad: #ffbab2;
     --color-bad-soft: #4a211d;
-    --color-on-bad: #1b1825;
+    --color-on-bad: #1c1b19;
     --color-der: #213354;
     --color-der-ink: #c9ddff;
     --color-die: #452440;
@@ -714,18 +770,39 @@
 }
 
 /*
- * ---- Lavendel washes: the only gradients. Built from colour tokens, so they follow light, dark and high contrast.
- * `bg-wash` is the page: a lavender glow at the top and a blush glow at the far corner, on the page tone.
- * `bg-feature` is the one hero panel of a screen (lavender into blush); ink text stays readable on both ends
- * (both are checked as text grounds in pairs.ts). Never behind long text, never more than one feature per screen.
+ * ---- Surfaces with a gradient (design v5). Built from colour tokens, so they follow light, dark and high contrast.
+ * `bg-wash` is the page: the warm page tone, flat (kept as a utility so the page ground has one name).
+ * `bg-feature` is a light feature panel: a faint brand tint into a warm peach; ink text reads on both ends.
+ * `bg-hero` is the one dark hero of a screen: warm near-black with a rust glow in the far corner; text is on-hero.
  */
 @utility bg-wash {
   background-color: var(--color-bg);
-  background-image: radial-gradient(60rem 32rem at 12% -8%, var(--color-brand-soft), transparent 70%),
-    radial-gradient(48rem 36rem at 108% 104%, var(--color-blush), transparent 70%);
-  background-attachment: fixed;
 }
 @utility bg-feature {
   background-color: var(--color-brand-soft);
   background-image: linear-gradient(135deg, var(--color-brand-soft) 0%, var(--color-blush) 100%);
+}
+@utility bg-hero {
+  background-color: var(--color-hero);
+  background-image: radial-gradient(120% 140% at 100% 100%, var(--color-hero-glow) 0%, transparent 60%);
+  color: var(--color-on-hero);
+}
+
+/*
+ * `lift` (design v5): a card or tile you can open rises 2 px on hover with a deeper shadow and presses back on click.
+ * Transform and shadow only; with reduced motion the durations are 0, so only the shadow changes.
+ */
+@utility lift {
+  transition-property: transform, box-shadow, background-color;
+  transition-duration: var(--transition-duration-base);
+  transition-timing-function: var(--ease-out);
+  &:hover,
+  &:has(a[data-hovered]) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-overlay);
+  }
+  &:active {
+    transform: translateY(0) scale(0.99);
+    transition-duration: var(--transition-duration-fast);
+  }
 }

@@ -1,7 +1,8 @@
 // Kurs (WS-02 task 2.6, legacy 55-kurs-view.js): level switcher, chapter list with progress and "Weiter mit",
 // and the chapter page (Auftakt, modules with reading quiz, vocabulary and tasks, grammar points with practice,
-// vocabulary, portrait and film, Redemittel, exam and strategy). MasterDetail: list and chapter side by side from
-// 768 px, one at a time on phones; the chapter is in the URL (/kurs/<chapter id>).
+// vocabulary, portrait and film, Redemittel, exam and strategy). Design v5: the course is a grid of chapter cards
+// with a cover each; a chapter has its own wide page with a strip of the other chapters on top and tabs for
+// reading, words, grammar and the rest. The chapter is in the URL (/kurs/<chapter id>).
 
 import type { CompiledChapterChunk, LevelsChunk } from "@dt/content";
 import { type Level, createRng } from "@dt/core";
@@ -11,27 +12,32 @@ import {
   Button,
   ButtonLink,
   Card,
+  Emoji,
+  EmojiWell,
   EmptyState,
   LevelBadge,
   Link,
-  List,
-  ListItem,
-  MasterDetail,
   Meter,
   PageHeader,
   Section,
   SegmentedControl,
   SkeletonText,
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
+  cx,
 } from "@dt/ui";
-import { useNavigate, useParams } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { type ReactNode, useEffect, useMemo } from "react";
-import { SectionIcon } from "../../app/SectionIcon.js";
+import { useParams } from "@tanstack/react-router";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { type ReactNode, useEffect, useMemo, useRef } from "react";
+import { Link as AriaLink } from "react-aria-components";
 import { GrammarHtml } from "../grammatik/GrammarHtml.js";
 import type { CourseSettings, Practice } from "../ueben/data/practice.js";
 import { useChunk } from "../ueben/data/useChunk.js";
 import { usePractice } from "../ueben/data/usePractice.js";
 import { ReadingQuiz } from "./ReadingQuiz.js";
+import { ChapterCover } from "./covers.js";
 import { t } from "./strings.js";
 
 type CourseLevel = CourseSettings["level"];
@@ -75,62 +81,28 @@ export function KursPage() {
   }, [practice, chapterId, fromUrl]);
 
   const entry = levels.status === "ready" ? levels.data.levels.find((l) => l.level === level) : undefined;
-  const master = (
-    <ChapterList
-      level={level}
-      entry={entry}
-      loading={levels.status === "loading"}
-      practice={practice}
-      current={chapterId ?? null}
-      onLevel={(lv) => void practice?.setCourse({ level: lv })}
-    />
-  );
+  if (chapterId) {
+    return (
+      <Frame>
+        <ChapterView key={chapterId} chapterId={chapterId} entry={entry} practice={practice} />
+      </Frame>
+    );
+  }
   return (
-    <MasterDetail
-      masterLabel={t.chapterList}
-      detailLabel={t.chapterDetail}
-      master={master}
-      detail={
-        chapterId ? <ChapterView key={chapterId} chapterId={chapterId} entry={entry} practice={practice} /> : null
-      }
-      placeholder={
-        <div className="grid min-h-64 place-items-center rounded-lg bg-surface shadow-card p-6 text-ink-2">
-          {t.pick}
-        </div>
-      }
-    />
+    <Frame>
+      <ChapterList
+        level={level}
+        entry={entry}
+        loading={levels.status === "loading"}
+        practice={practice}
+        onLevel={(lv) => void practice?.setCourse({ level: lv })}
+      />
+    </Frame>
   );
 }
 
-const RING_R = 20;
-const RING_C = 2 * Math.PI * RING_R;
-
-/**
- * The chapter number inside a ring of its progress, in the data hue (Kurs on these screens). Decorative: the row
- * says the number and the percentage in words.
- */
-function NumberRing({ n, percent }: { n: number; percent: number }) {
-  return (
-    <span aria-hidden="true" className="relative grid size-10 shrink-0 place-items-center">
-      <svg viewBox="0 0 48 48" aria-hidden="true" className="absolute inset-0 size-full! -rotate-90">
-        <circle cx="24" cy="24" r={RING_R} fill="none" strokeWidth="4" className="stroke-surface-3" />
-        {percent > 0 && (
-          <circle
-            cx="24"
-            cy="24"
-            r={RING_R}
-            fill="none"
-            strokeWidth="4"
-            strokeLinecap="round"
-            strokeDasharray={RING_C}
-            strokeDashoffset={RING_C * (1 - percent / 100)}
-            className="stroke-data"
-          />
-        )}
-      </svg>
-      <span className="relative font-bold text-ink text-sm tabular-nums">{n}</span>
-    </span>
-  );
+function Frame({ children }: { children: ReactNode }) {
+  return <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-gutter py-6 md:py-10">{children}</div>;
 }
 
 function progressOf(practice: Practice | null, c: Summary): number {
@@ -143,85 +115,168 @@ function ChapterList({
   entry,
   loading,
   practice,
-  current,
   onLevel,
 }: {
   level: CourseLevel;
   entry: LevelEntry | undefined;
   loading: boolean;
   practice: Practice | null;
-  current: string | null;
   onLevel: (lv: CourseLevel) => void;
 }) {
-  const navigate = useNavigate();
   const last = practice?.course().lastChapter ?? null;
   const chapters = entry?.chapters ?? [];
   const next = practice ? continueChapter(chapters, (c) => progressOf(practice, c), last) : chapters[0];
   return (
-    <div className="flex flex-col gap-5">
-      <PageHeader title={t.title} lead={t.lead} level={current ? 2 : 1} />
-      <SegmentedControl
-        aria-label={t.level}
-        options={LEVELS}
-        value={level}
-        fullWidth
-        onChange={(lv) => {
-          onLevel(lv);
-          if (current) void navigate({ to: "/kurs" });
-        }}
-      />
+    <>
+      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <PageHeader title={t.title} lead={t.lead} emoji={<EmojiWell name="books" tone="kurs" size="lg" />} />
+        <SegmentedControl
+          aria-label={t.level}
+          options={LEVELS}
+          value={level}
+          onChange={(lv) => onLevel(lv)}
+          className="shrink-0"
+        />
+      </div>
       {loading && <Busy label={t.loading} />}
       {!loading && !entry && (
         <EmptyState
+          emoji="construction"
           title={t.emptyLevel(level)}
           description={t.emptyLevelText}
           action={<Link href="/ueben">{t.toBasis}</Link>}
         />
       )}
-      {entry && next && (
-        <Card tone="feature">
-          <p className="font-semibold">
-            {next.id === last ? t.continueWith(next.number, next.title) : t.startWith(next.number, next.title)}
-          </p>
-          <p className="text-ink-2 text-sm">{next.grammar.join(" · ")}</p>
-          <span className="flex items-center gap-3 text-ink-2 text-sm">
-            <Meter value={Math.round(100 * progressOf(practice, next))} weight="regular" className="w-24" />
-            {t.practised(Math.round(100 * progressOf(practice, next)))}
-          </span>
-          <ButtonLink href={`/kurs/${next.id}`} className="self-start">
-            {t.open}
-            <ChevronRight aria-hidden="true" />
-          </ButtonLink>
-        </Card>
-      )}
+      {entry && next && <ContinueCard chapter={next} practice={practice} isLast={next.id === last} />}
       {entry && (
-        <List aria-label={t.chapters}>
-          {chapters.map((c) => {
-            const pc = Math.round(100 * progressOf(practice, c));
-            return (
-              <ListItem
-                key={c.id}
-                href={`/kurs/${c.id}`}
-                {...(c.id === current ? { className: "rounded-md bg-kurs-soft" } : {})}
-                leading={<NumberRing n={c.number} percent={pc} />}
-                title={
-                  <>
-                    <span className="sr-only">{t.chapterN(c.number)}: </span>
-                    {c.title}
-                  </>
-                }
-                subtitle={
-                  <span className="flex flex-col gap-1">
-                    <span>{c.themes}</span>
-                    <span>{t.practised(pc)}</span>
-                  </span>
-                }
-              />
-            );
-          })}
-        </List>
+        <ul aria-label={t.chapters} className="stagger grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {chapters.map((c) => (
+            <ChapterCard
+              key={c.id}
+              chapter={c}
+              percent={Math.round(100 * progressOf(practice, c))}
+              current={c.id === last}
+            />
+          ))}
+        </ul>
       )}
-    </div>
+    </>
+  );
+}
+
+/** The one feature of the course page: the chapter to continue, large, with its cover. */
+function ContinueCard({ chapter, practice, isLast }: { chapter: Summary; practice: Practice | null; isLast: boolean }) {
+  const pc = Math.round(100 * progressOf(practice, chapter));
+  return (
+    <section
+      aria-labelledby="kurs-next"
+      className="group lift relative grid overflow-hidden rounded-xl bg-surface shadow-card md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+    >
+      <div className="h-48 md:h-full md:min-h-64">
+        <ChapterCover id={chapter.id} number={chapter.number} size="banner" />
+      </div>
+      <div className="flex flex-col gap-4 p-6 md:p-8">
+        <span className="flex items-center gap-2 text-ink-2 text-sm">
+          <Emoji name="bookmark" size="xs" />
+          {isLast ? t.heroContinue : t.heroStart} · {t.chapterN(chapter.number)}
+        </span>
+        <h2 id="kurs-next" className="type-title">
+          {chapter.title}
+        </h2>
+        <p className="text-ink-2">{chapter.themes}</p>
+        <span className="flex items-center gap-3 text-ink-2 text-sm">
+          <Meter value={pc} weight="regular" className="w-32" />
+          {t.practised(pc)}
+        </span>
+        <ButtonLink
+          href={`/kurs/${chapter.id}`}
+          size="lg"
+          className="self-start after:absolute after:inset-0 after:rounded-xl"
+        >
+          {t.open}
+          <ArrowRight aria-hidden="true" />
+        </ButtonLink>
+      </div>
+    </section>
+  );
+}
+
+/** A chapter as a card: cover with its number and progress, title, themes and a thin progress bar. */
+function ChapterCard({ chapter: c, percent, current }: { chapter: Summary; percent: number; current: boolean }) {
+  return (
+    <li className="flex">
+      <AriaLink
+        href={`/kurs/${c.id}`}
+        className={cx(
+          "group lift flex w-full flex-col overflow-hidden rounded-lg bg-surface shadow-card outline-none",
+          "data-focus-visible:focus-ring",
+          current && "ring-2 ring-brand",
+        )}
+      >
+        <span className="relative block h-40">
+          <ChapterCover id={c.id} number={c.number} />
+          <span className="absolute bottom-3 left-3 rounded-full bg-surface/90 px-3 py-1 font-semibold text-ink text-sm shadow-xs">
+            {t.chapterN(c.number)}
+            {current && <span className="font-normal text-ink-2"> · {t.current}</span>}
+          </span>
+          {percent > 0 && (
+            <span className="absolute right-3 bottom-3 rounded-full bg-ink px-2.5 py-1 font-semibold text-on-ink text-xs tabular-nums">
+              {percent} %
+            </span>
+          )}
+        </span>
+        <span className="flex flex-1 flex-col gap-1.5 p-5">
+          <span className="type-subheading">{c.title}</span>
+          <span className="line-clamp-2 text-ink-2 text-sm">{c.themes}</span>
+          <span className="mt-auto flex items-center gap-3 pt-3 text-ink-2 text-xs">
+            <Meter value={percent} weight="regular" className="flex-1" />
+            {t.practised(percent)}
+          </span>
+        </span>
+      </AriaLink>
+    </li>
+  );
+}
+
+/** The other chapters of the level as a scrolling strip at the top of a chapter, the open one in ink. */
+function ChapterStrip({ chapters, current }: { chapters: readonly Summary[]; current: string }) {
+  const ref = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const el = ref.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    el?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, []);
+  return (
+    <nav aria-label={t.otherChapters}>
+      <ul
+        ref={ref}
+        className="-mx-gutter flex gap-2.5 overflow-x-auto px-gutter pb-2 [scrollbar-width:thin] md:mx-0 md:px-0"
+      >
+        {chapters.map((c) => {
+          const here = c.id === current;
+          return (
+            <li key={c.id} className="shrink-0">
+              <AriaLink
+                href={`/kurs/${c.id}`}
+                {...(here ? { "aria-current": "page" as const } : {})}
+                className={cx(
+                  "flex min-h-14 w-56 items-center gap-3 rounded-full p-1.5 pr-4 outline-none transition-[background-color,transform] duration-fast",
+                  "data-pressed:scale-[0.98] data-focus-visible:focus-ring",
+                  here ? "bg-ink text-on-ink" : "bg-surface text-ink shadow-xs data-hovered:bg-surface-2",
+                )}
+              >
+                <span className="size-11 shrink-0 overflow-hidden rounded-full">
+                  <ChapterCover id={c.id} number={c.number} size="thumb" />
+                </span>
+                <span className="flex min-w-0 flex-col leading-tight">
+                  <span className={cx("text-xs", here ? "text-on-ink/75" : "text-ink-2")}>{t.chapterN(c.number)}</span>
+                  <span className="truncate font-semibold text-sm">{c.title}</span>
+                </span>
+              </AriaLink>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
 
@@ -338,253 +393,310 @@ function ChapterView({
   const wsTopic = `ws-${c.id}`;
   const hasWsTopic = topics.status === "ready" && topics.data.topics.some((x) => x.id === wsTopic);
 
-  return (
-    <article className="flex flex-col gap-8">
-      <PageHeader
-        back={{ href: "/kurs", label: t.allChapters }}
-        meta={
+  const moduleCards = c.modules.map((m, i) => {
+    const skills = m.skills.map((s) => t.skills[s]).filter(Boolean);
+    const tasks = m.scenarioIds.map((id) => scenarioById.get(id)).filter((s) => s !== undefined);
+    return (
+      // biome-ignore lint/suspicious/noArrayIndexKey: modules have a fixed order (reading keys use it)
+      <Card as="section" key={i} aria-labelledby={`mod-${i}`} padding="lg" className="gap-6">
+        <div className="flex items-start gap-3">
+          <span
+            aria-hidden="true"
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-kurs-soft font-bold text-ink"
+          >
+            {i + 1}
+          </span>
+          <div className="flex min-w-0 flex-col gap-1">
+            <h2 id={`mod-${i}`} className="type-heading">
+              {t.module(i + 1)}
+            </h2>
+            <ul className="flex flex-wrap gap-1.5">
+              {skills.map((sk) => (
+                <li key={sk} className="rounded-full bg-surface-2 px-2.5 py-0.5 text-ink-2 text-xs">
+                  {sk}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="max-w-reader text-ink-2">{m.summary}</p>
+        {m.reading ? (
+          <ReadingQuiz
+            reading={m.reading}
+            words={m.words}
+            chapterId={c.id}
+            moduleIndex={i}
+            level={c.level}
+            practice={practice}
+            result={reads.get(readingKey(c.id, i))}
+            rng={rng}
+          />
+        ) : (
+          m.words.length > 0 && (
+            <Disclosure
+              summary={
+                <>
+                  {t.moduleWords} <small className="font-normal text-ink-2">{m.words.length}</small>
+                </>
+              }
+            >
+              <Vocab words={m.words} />
+            </Disclosure>
+          )
+        )}
+        {m.everyday && (
+          <p className="max-w-reader text-sm">
+            <b>{t.everyday}:</b> {m.everyday}
+          </p>
+        )}
+        {(tasks.length > 0 || m.redemittel.length > 0) && (
+          <div className="flex flex-col gap-2 border-line border-t pt-4">
+            {tasks.length > 0 && (
+              <ul aria-label={t.scenarios} className="flex flex-col gap-1">
+                {tasks.map((sc) => (
+                  <li key={sc.id}>
+                    <Link href={`/sprechen?szenario=${encodeURIComponent(sc.id)}`}>
+                      {t.scenarioKind[sc.type] ?? t.scenarioKind.monolog}: {sc.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {m.redemittel.length > 0 && (
+              <p className="flex flex-wrap gap-2 text-sm">
+                <span className="text-ink-2">{t.redemittel}:</span>
+                {m.redemittel.map((k) => (
+                  <span key={k} className="rounded-full bg-surface-2 px-2.5 py-0.5">
+                    {categoryTitle(k) ?? k}
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
+        )}
+      </Card>
+    );
+  });
+
+  const grammarCards = c.grammar.map((g) => {
+    const page = pageOf(g.refId);
+    const first = g.practice[0];
+    const lw = first ? levelWord(first.topicId) : null;
+    return (
+      <Card key={g.title} className="lift">
+        <div className="flex items-start gap-3">
+          <EmojiWell name="puzzle" tone="ueben" size="sm" />
+          <h3 className="type-subheading pt-1.5">
+            {g.title} {lw && <small className="font-normal text-ink-2 text-sm">· {lw}</small>}
+          </h3>
+        </div>
+        {page && (
           <>
-            <SectionIcon section="kurs" />
+            <p className="max-w-reader">
+              <GrammarHtml inline html={page.short} />
+            </p>
+            {page.examples && page.examples.length > 0 && (
+              <ul className="flex flex-col gap-1 rounded-md bg-surface-2 p-3 font-serif">
+                {page.examples.map((x) => (
+                  <li key={x}>
+                    <GrammarHtml inline html={x} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
+        <div className="flex flex-wrap gap-2">
+          {g.practice.map((pr, pi) => (
+            <ButtonLink
+              key={`${pr.topicId}-${pi}`}
+              href={practiceHref(pr.topicId, c.id, pr.generatorIdx, g.title)}
+              variant={pi ? "secondary" : "primary"}
+            >
+              {pi
+                ? t.practiceMore(topicTitle(pr.topicId))
+                : g.practice.length > 1
+                  ? t.practiceFirst(topicTitle(pr.topicId))
+                  : t.practiceOne}
+            </ButtonLink>
+          ))}
+          {g.refId && (
+            <ButtonLink href={`/grammatik/${g.refId}`} variant="ghost">
+              {t.rulePage}
+            </ButtonLink>
+          )}
+        </div>
+        {page?.bodyHtml && (
+          <Disclosure summary={t.fullRule}>
+            <GrammarHtml html={page.bodyHtml} />
+          </Disclosure>
+        )}
+      </Card>
+    );
+  });
+
+  const tabLabel = (emoji: Parameters<typeof Emoji>[0]["name"], label: string, n?: number) => (
+    <span className="flex items-center gap-2">
+      <Emoji name={emoji} size="xs" />
+      {label}
+      {n !== undefined && <span className="rounded-full bg-surface px-1.5 text-ink-2 text-xs tabular-nums">{n}</span>}
+    </span>
+  );
+
+  return (
+    <article className="flex flex-col gap-6">
+      <div className="flex flex-col gap-3">
+        <Link href="/kurs" variant="quiet" className="flex min-h-touch items-center gap-1 self-start text-sm">
+          <ChevronLeft aria-hidden="true" className="size-4" />
+          {t.allChapters}
+        </Link>
+        <ChapterStrip chapters={list} current={c.id} />
+      </div>
+
+      <header className="grid overflow-hidden rounded-xl bg-surface shadow-card md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div className="group h-44 md:h-full md:min-h-60">
+          <ChapterCover id={c.id} number={c.number} size="banner" />
+        </div>
+        <div className="flex flex-col gap-3 p-6 md:p-8">
+          <p className="flex flex-wrap items-center gap-2 text-ink-2 text-sm">
             <LevelBadge level={c.level} />
             <span>{t.chapterOf(c.number, list.length)}</span>
-          </>
-        }
-        title={c.title}
-        lead={c.themes}
-      />
-      <dl className="-mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-        <div className="flex items-center gap-2">
-          <dt className="sr-only">{t.statsProgress}</dt>
-          <dd className="flex items-center gap-2">
-            <Meter value={progress} weight="regular" className="w-24" />
-            <span>
-              <b className="tabular-nums">{progress} %</b> {t.statsProgress}
-            </span>
-          </dd>
-        </div>
-        {nReadAll > 0 && (
-          <div className="flex gap-1.5">
-            <dt className="sr-only">{t.statsRead}</dt>
-            <dd>
-              <b>
-                {nRead}/{nReadAll}
-              </b>{" "}
-              {t.statsRead}
-            </dd>
-          </div>
-        )}
-        {chapterScenarios.length > 0 && (
-          <div className="flex gap-1.5">
-            <dt className="sr-only">{t.statsScenarios}</dt>
-            <dd>
-              <b>{chapterScenarios.length}</b> {t.statsScenarios}
-            </dd>
-          </div>
-        )}
-      </dl>
-
-      <Section title={t.intro}>
-        <p className="max-w-reader">{c.intro.summary}</p>
-        {c.intro.words.length > 0 && <Vocab words={c.intro.words} />}
-      </Section>
-
-      {c.modules.map((m, i) => {
-        const skills = m.skills.map((s) => t.skills[s]).filter(Boolean);
-        const tasks = m.scenarioIds.map((id) => scenarioById.get(id)).filter((s) => s !== undefined);
-        return (
-          // biome-ignore lint/suspicious/noArrayIndexKey: modules have a fixed order (reading keys use it)
-          <Card as="section" key={i} aria-labelledby={`mod-${i}`} padding="lg">
-            <div className="flex items-start gap-3">
-              <span
-                aria-hidden="true"
-                className="grid size-9 shrink-0 place-items-center rounded-full bg-kurs-soft font-bold text-ink"
-              >
-                {i + 1}
-              </span>
-              <div className="flex flex-col">
-                <h2 id={`mod-${i}`} className="type-subheading">
-                  {t.module(i + 1)}
-                </h2>
-                <span className="text-ink-2 text-sm">{skills.join(" · ")}</span>
-              </div>
+          </p>
+          <h1 className="type-display" tabIndex={-1}>
+            {c.title}
+          </h1>
+          <p className="text-ink-2">{c.themes}</p>
+          <dl className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+            <div className="flex items-center gap-2">
+              <dt className="sr-only">{t.statsProgress}</dt>
+              <dd className="flex items-center gap-2">
+                <Meter value={progress} weight="regular" className="w-24" />
+                <span>
+                  <b className="tabular-nums">{progress} %</b> {t.statsProgress}
+                </span>
+              </dd>
             </div>
-            <p className="max-w-reader">{m.summary}</p>
-            {m.reading && (
-              <ReadingQuiz
-                reading={m.reading}
-                chapterId={c.id}
-                moduleIndex={i}
-                level={c.level}
-                practice={practice}
-                result={reads.get(readingKey(c.id, i))}
-                rng={rng}
-              />
-            )}
-            {m.words.length > 0 && (
-              <Disclosure
-                summary={
-                  <>
-                    {t.moduleWords} <small className="font-normal text-ink-2">{m.words.length}</small>
-                  </>
-                }
-              >
-                <Vocab words={m.words} />
-              </Disclosure>
-            )}
-            {m.everyday && (
-              <p className="max-w-reader text-sm">
-                <b>{t.everyday}:</b> {m.everyday}
-              </p>
-            )}
-            {(tasks.length > 0 || m.redemittel.length > 0) && (
-              <div className="flex flex-col gap-2">
-                {tasks.length > 0 && (
-                  <ul aria-label={t.scenarios} className="flex flex-col gap-1">
-                    {tasks.map((s) => (
-                      <li key={s.id}>
-                        <Link href={`/sprechen?szenario=${encodeURIComponent(s.id)}`}>
-                          {t.scenarioKind[s.type] ?? t.scenarioKind.monolog}: {s.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {m.redemittel.length > 0 && (
-                  <p className="flex flex-wrap gap-2 text-sm">
-                    <span className="text-ink-2">{t.redemittel}:</span>
-                    {m.redemittel.map((k) => (
-                      <span key={k} className="rounded-full bg-surface-2 px-2.5 py-0.5">
-                        {categoryTitle(k) ?? k}
-                      </span>
-                    ))}
-                  </p>
-                )}
+            {nReadAll > 0 && (
+              <div className="flex gap-1.5">
+                <dt className="sr-only">{t.statsRead}</dt>
+                <dd>
+                  <b>
+                    {nRead}/{nReadAll}
+                  </b>{" "}
+                  {t.statsRead}
+                </dd>
               </div>
             )}
-          </Card>
-        );
-      })}
-
-      <Section title={t.grammar}>
-        {c.grammar.map((g) => {
-          const page = pageOf(g.refId);
-          const first = g.practice[0];
-          const lw = first ? levelWord(first.topicId) : null;
-          return (
-            <Card key={g.title}>
-              <h3 className="type-subheading">
-                {g.title} {lw && <small className="font-normal text-ink-2 text-sm">· {lw}</small>}
-              </h3>
-              {page && (
-                <>
-                  <p className="max-w-reader">
-                    <GrammarHtml inline html={page.short} />
-                  </p>
-                  {page.examples && page.examples.length > 0 && (
-                    <ul className="flex flex-col gap-1 rounded-md bg-surface-2 p-3 font-serif">
-                      {page.examples.map((x) => (
-                        <li key={x}>
-                          <GrammarHtml inline html={x} />
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </>
-              )}
-              <div className="flex flex-wrap gap-2">
-                {g.practice.map((pr, pi) => (
-                  <ButtonLink
-                    key={`${pr.topicId}-${pi}`}
-                    href={practiceHref(pr.topicId, c.id, pr.generatorIdx, g.title)}
-                    variant={pi ? "secondary" : "primary"}
-                  >
-                    {pi
-                      ? t.practiceMore(topicTitle(pr.topicId))
-                      : g.practice.length > 1
-                        ? t.practiceFirst(topicTitle(pr.topicId))
-                        : t.practiceOne}
-                  </ButtonLink>
-                ))}
-                {g.refId && (
-                  <ButtonLink href={`/grammatik/${g.refId}`} variant="ghost">
-                    {t.rulePage}
-                  </ButtonLink>
-                )}
+            {chapterScenarios.length > 0 && (
+              <div className="flex gap-1.5">
+                <dt className="sr-only">{t.statsScenarios}</dt>
+                <dd>
+                  <b>{chapterScenarios.length}</b> {t.statsScenarios}
+                </dd>
               </div>
-              {page?.bodyHtml && (
-                <Disclosure summary={t.fullRule}>
-                  <GrammarHtml html={page.bodyHtml} />
-                </Disclosure>
-              )}
-            </Card>
-          );
-        })}
-      </Section>
+            )}
+          </dl>
+        </div>
+      </header>
 
-      {c.vocabulary.length > 0 && (
-        <Section
-          title={t.vocabulary}
-          description={[t.vocabCount(c.vocabulary.length), hasWsTopic ? levelWord(wsTopic) : null]
-            .filter(Boolean)
-            .join(" · ")}
-          actions={hasWsTopic && <ButtonLink href={practiceHref(wsTopic, c.id)}>{t.practiseWords}</ButtonLink>}
+      <Tabs defaultSelectedKey="read" className="gap-6">
+        <TabList
+          aria-label={t.chapterTabs}
+          className="sticky top-[var(--app-top-inset,0px)] z-10 -mx-1 rounded-full bg-surface p-1.5 shadow-card"
         >
-          <Disclosure summary={t.allWords}>
-            <Vocab words={c.vocabulary} />
-          </Disclosure>
-        </Section>
-      )}
+          <Tab id="read">{tabLabel("openbook", t.tabRead, nReadAll || undefined)}</Tab>
+          <Tab id="words">{tabLabel("cardindex", t.tabWords, c.vocabulary.length || undefined)}</Tab>
+          <Tab id="grammar">{tabLabel("puzzle", t.tabGrammar, c.grammar.length || undefined)}</Tab>
+          <Tab id="more">{tabLabel("sparkles", t.tabMore)}</Tab>
+        </TabList>
 
-      {(c.portrait || c.film) && (
-        <Section title={t.more}>
-          <div className="grid gap-4 md:grid-cols-2 md:items-start">
-            {c.portrait && (
-              <Card tone="inset">
-                <p className="text-ink-2 text-sm">{t.portrait}</p>
-                <h3 className="type-subheading">{c.portrait.title}</h3>
-                <p>{c.portrait.summary}</p>
-              </Card>
-            )}
-            {c.film && (
-              <Card tone="inset">
-                <p className="text-ink-2 text-sm">{t.film}</p>
-                <h3 className="type-subheading">{c.film.title}</h3>
-                <p>{c.film.summary}</p>
-                {c.film.words.length > 0 && <Vocab compact words={c.film.words} />}
-              </Card>
-            )}
-          </div>
-        </Section>
-      )}
-
-      {c.redemittel.length > 0 && (
-        <Section title={t.redemittelTitle} description={t.redemittelNote}>
-          <ul className="flex flex-wrap gap-2">
-            {c.redemittel.map((k) => (
-              <li key={k} className="rounded-full bg-surface px-3.5 py-1.5 text-sm shadow-xs">
-                {categoryTitle(k) ?? k}
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
-
-      {(c.exam || c.strategy) && (
-        <Section title={t.exam}>
-          <Card tone="highlight">
-            {c.exam && (
-              <p>
-                <b>{t.examFits}:</b> {c.exam}
-              </p>
-            )}
-            {c.strategy && (
-              <p>
-                <b>{c.strategy.title}:</b> {c.strategy.tip}
-              </p>
-            )}
+        <TabPanel id="read" className="flex flex-col gap-6 motion-safe:animate-rise-in">
+          <Card tone="feature" padding="lg">
+            <h2 className="type-heading flex items-center gap-2">
+              <Emoji name="seedling" size="sm" />
+              {t.intro}
+            </h2>
+            <p className="max-w-reader">{c.intro.summary}</p>
+            {c.intro.words.length > 0 && <Vocab words={c.intro.words} />}
           </Card>
-        </Section>
-      )}
+          {moduleCards}
+        </TabPanel>
+
+        <TabPanel id="words" className="flex flex-col gap-4 motion-safe:animate-rise-in">
+          <Section
+            title={t.vocabulary}
+            description={[t.vocabCount(c.vocabulary.length), hasWsTopic ? levelWord(wsTopic) : null]
+              .filter(Boolean)
+              .join(" · ")}
+            actions={hasWsTopic && <ButtonLink href={practiceHref(wsTopic, c.id)}>{t.practiseWords}</ButtonLink>}
+          >
+            <Card>
+              <Vocab words={c.vocabulary} />
+            </Card>
+          </Section>
+        </TabPanel>
+
+        <TabPanel id="grammar" className="grid gap-4 motion-safe:animate-rise-in lg:grid-cols-2 lg:items-start">
+          {grammarCards}
+        </TabPanel>
+
+        <TabPanel id="more" className="flex flex-col gap-8 motion-safe:animate-rise-in">
+          {(c.portrait || c.film) && (
+            <Section title={t.more}>
+              <div className="grid gap-4 md:grid-cols-2 md:items-start">
+                {c.portrait && (
+                  <Card tone="inset">
+                    <p className="flex items-center gap-2 text-ink-2 text-sm">
+                      <Emoji name="woman" size="xs" />
+                      {t.portrait}
+                    </p>
+                    <h3 className="type-subheading">{c.portrait.title}</h3>
+                    <p>{c.portrait.summary}</p>
+                  </Card>
+                )}
+                {c.film && (
+                  <Card tone="inset">
+                    <p className="flex items-center gap-2 text-ink-2 text-sm">
+                      <Emoji name="film" size="xs" />
+                      {t.film}
+                    </p>
+                    <h3 className="type-subheading">{c.film.title}</h3>
+                    <p>{c.film.summary}</p>
+                    {c.film.words.length > 0 && <Vocab compact words={c.film.words} />}
+                  </Card>
+                )}
+              </div>
+            </Section>
+          )}
+          {c.redemittel.length > 0 && (
+            <Section title={t.redemittelTitle} description={t.redemittelNote}>
+              <ul className="flex flex-wrap gap-2">
+                {c.redemittel.map((k) => (
+                  <li key={k} className="rounded-full bg-surface px-3.5 py-1.5 text-sm shadow-xs">
+                    {categoryTitle(k) ?? k}
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )}
+          {(c.exam || c.strategy) && (
+            <Section title={t.exam}>
+              <Card tone="highlight">
+                {c.exam && (
+                  <p>
+                    <b>{t.examFits}:</b> {c.exam}
+                  </p>
+                )}
+                {c.strategy && (
+                  <p>
+                    <b>{c.strategy.title}:</b> {c.strategy.tip}
+                  </p>
+                )}
+              </Card>
+            </Section>
+          )}
+        </TabPanel>
+      </Tabs>
 
       <nav aria-label={t.prevNext} className="flex flex-wrap justify-between gap-2">
         {prev ? (

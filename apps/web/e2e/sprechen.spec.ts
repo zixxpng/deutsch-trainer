@@ -51,12 +51,16 @@ async function setUpGemini(page: Page) {
   await expect(page.getByText("Google AI Studio (Gemini) ist eingerichtet.")).toBeVisible();
 }
 
+/** The start dialog on phones, the scenario panel beside the list on desktops. */
+const briefing = (page: Page) =>
+  page.getByRole("dialog").or(page.getByRole("region", { name: "Ausgewähltes Szenario" }));
+
 async function openScenario(page: Page, search: string, title: RegExp) {
   await page.goto("/sprechen");
   await expect(page.getByRole("heading", { level: 1, name: "Sprechen" })).toBeVisible();
   await page.getByRole("searchbox", { name: "Szenarien durchsuchen" }).fill(search);
   await page.getByRole("button", { name: title }).first().click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(briefing(page)).toBeVisible();
 }
 
 for (const scheme of ["light", "dark"] as const) {
@@ -82,7 +86,7 @@ for (const scheme of ["light", "dark"] as const) {
 
 test("without AI: a scripted dialogue answers, ticks goals and ends in an honest report", async ({ page }) => {
   await openScenario(page, "Bäcker", /Beim Bäcker/);
-  await expect(page.getByRole("dialog")).toContainText("vorbereiteten Dialog");
+  await expect(briefing(page)).toContainText("vorbereiteten Dialog");
   await page.getByRole("button", { name: "Gespräch starten" }).click();
 
   const log = page.getByRole("log", { name: "Gespräch mit Frau Becker" });
@@ -168,7 +172,7 @@ test("with AI: the light model answers in one request per message and the progre
   );
 
   await openScenario(page, "Bäcker", /Beim Bäcker/);
-  await expect(page.getByRole("dialog")).toContainText("KI: Gemini");
+  await expect(briefing(page)).toContainText("KI: Gemini");
   await expect(page.getByRole("radio", { name: "Am Ende" })).toBeChecked();
   await page.getByRole("button", { name: "Gespräch starten" }).click();
 

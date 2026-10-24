@@ -46,6 +46,8 @@ export const uiStrings = {
   trend: { up: "gestiegen", down: "gesunken", flat: "gleich geblieben" },
   // App shell and page templates
   mainNav: "Hauptnavigation",
+  railCollapse: "Seitenleiste einklappen",
+  railExpand: "Seitenleiste ausklappen",
   skipToContent: "Zum Inhalt springen",
   back: "Zurück",
   exitSession: "Beenden",
@@ -56,6 +58,8 @@ export const uiStrings = {
   inProgress: "Entsteht gerade",
   dailyGoal: "Tagesziel",
   goalValue: (done: number, target: number) => `${done} von ${target} Minuten`,
+  goalShort: (done: number, target: number) => `${done} / ${target} Min.`,
+  profileRow: "Dein Lernprofil",
   streak: (days: number) => (days === 1 ? "1 Tag in Folge" : `${days} Tage in Folge`),
   searchOpen: "Suchen",
   searchTitle: "Suche",

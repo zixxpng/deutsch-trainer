@@ -154,7 +154,7 @@ describe("ProfileMenu", () => {
         <p>Außen</p>
       </Wrapper>,
     );
-    const button = screen.getByRole("button", { name: "Profil" });
+    const button = screen.getByRole("button", { name: "Dein Lernprofil" });
     await user.click(button);
     await user.click(screen.getByRole("link", { name: "Feedback" }));
     expect(navigate).toHaveBeenCalledWith("/feedback", undefined);

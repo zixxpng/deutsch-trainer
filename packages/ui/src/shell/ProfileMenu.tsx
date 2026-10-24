@@ -1,5 +1,5 @@
 import { ChevronsUpDown, CircleUser } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Button, Link } from "react-aria-components";
 import { cx } from "../lib/cx.js";
 import { uiStrings } from "../strings.js";
@@ -7,9 +7,16 @@ import type { ShellNavItem } from "./Nav.js";
 
 export interface ProfileMenuProps {
   items: ShellNavItem[];
-  /** `icon` in the phone header (opens below), `row` at the bottom of the desktop rail (opens above). */
-  variant?: "icon" | "row";
+  /**
+   * `icon` in the phone header (opens below), `row` at the bottom of the desktop rail (opens above), `rail` the
+   * avatar alone at the bottom of the collapsed rail (opens above).
+   */
+  variant?: "icon" | "row" | "rail";
+  /** One line under the label in the `row` variant (level and goals). */
+  detail?: ReactNode;
   label?: string;
+  /** The learner's avatar in place of the person icon (Lavendel live). */
+  avatar?: ReactNode;
 }
 
 /**
@@ -18,7 +25,7 @@ export interface ProfileMenuProps {
  * because these are places to go; Tab moves through them, Escape or a click outside closes the panel and returns
  * focus to the button. While one of its pages is open the button carries `aria-current="true"` and the highlighter.
  */
-export function ProfileMenu({ items, variant = "icon", label = uiStrings.profile }: ProfileMenuProps) {
+export function ProfileMenu({ items, variant = "icon", label = uiStrings.profile, avatar, detail }: ProfileMenuProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -54,7 +61,8 @@ export function ProfileMenu({ items, variant = "icon", label = uiStrings.profile
     <div ref={rootRef} className={cx("relative", variant === "row" && "w-full")}>
       <Button
         ref={buttonRef}
-        aria-label={label}
+        // The row shows its name ("Dein Lernprofil"); the round variants need one.
+        {...(variant === "row" ? {} : { "aria-label": label })}
         aria-expanded={open}
         aria-controls={panelId}
         {...(current ? { "aria-current": "true" as const } : {})}
@@ -62,16 +70,23 @@ export function ProfileMenu({ items, variant = "icon", label = uiStrings.profile
         className={cx(
           "flex min-h-touch shrink-0 items-center gap-3 rounded-full outline-none transition-colors duration-fast",
           "data-focus-visible:focus-ring data-pressed:bg-surface-3",
-          variant === "icon" ? "size-touch justify-center" : "w-full px-3",
+          variant === "row" ? "w-full py-1.5 pr-3 pl-1.5" : "size-touch justify-center",
           current ? "bg-brand-soft text-ink" : "text-ink-2 data-hovered:bg-surface-2 data-hovered:text-ink",
           current && variant === "row" && "font-semibold",
         )}
       >
-        <CircleUser aria-hidden="true" className="size-6 shrink-0" />
+        {avatar ? (
+          <span aria-hidden="true" className="contents">
+            {avatar}
+          </span>
+        ) : (
+          <CircleUser aria-hidden="true" className="size-6 shrink-0" />
+        )}
         {variant === "row" && (
           <>
-            <span aria-hidden="true" className="flex-1 text-left">
-              {label}
+            <span className="flex min-w-0 flex-1 flex-col text-left leading-tight">
+              <span className="font-semibold text-ink">{uiStrings.profileRow}</span>
+              {detail && <span className="truncate text-ink-2 text-sm">{detail}</span>}
             </span>
             <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0" />
           </>

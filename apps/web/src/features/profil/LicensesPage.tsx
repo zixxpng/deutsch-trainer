@@ -24,6 +24,7 @@ const LIBRARIES: readonly [string, string][] = [
   ["Zod", "MIT"],
   ["fflate", "MIT"],
   ["Lucide Icons", "ISC"],
+  ["Microsoft Fluent Emoji (3D-Bilder)", "MIT"],
   ["Tailwind CSS", "MIT"],
 ];
 

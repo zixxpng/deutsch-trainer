@@ -13,8 +13,12 @@ import type { LevelsChunk } from "@dt/content";
 import type { Clock } from "@dt/engine/light";
 import { chapterRefProgress, clockAt, continueChapter, masteryLabel, todayWork } from "@dt/engine/light";
 import {
+  Avatar,
   Button,
   ButtonLink,
+  Emoji,
+  type EmojiName,
+  EmojiWell,
   EmptyState,
   Figure,
   Link,
@@ -22,14 +26,14 @@ import {
   PageHeader,
   type SectionTone,
   SkeletonText,
-  WeekStrip,
   cx,
   sectionScope,
 } from "@dt/ui";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { type ReactNode, useEffect } from "react";
-import { SectionIcon } from "../../app/SectionIcon.js";
-import { reportStreak } from "../../app/status.js";
+import { PAGE_EMOJI, SectionIcon } from "../../app/SectionIcon.js";
+import { useAvatar } from "../../app/avatar.js";
+import { reportStreak, useDailyStatus } from "../../app/status.js";
 import type { Practice } from "../ueben/data/practice.js";
 import { useChunk } from "../ueben/data/useChunk.js";
 import { usePractice } from "../ueben/data/usePractice.js";
@@ -78,11 +82,14 @@ function Lead({
   id,
   title,
   tone,
+  emoji,
   children,
   action,
 }: {
   id: string;
   title: string;
+  /** The big 3D emoji floating at the top right of the panel. */
+  emoji: EmojiName;
   /** The section the step leads into: its icon and hue mark the block, and its meter takes the hue. */
   tone: SectionTone;
   children: ReactNode;
@@ -92,11 +99,16 @@ function Lead({
     <section
       aria-labelledby={id}
       {...sectionScope(tone)}
-      className="flex flex-col justify-between gap-6 rounded-xl bg-feature p-6 md:col-span-7 md:p-7"
+      className="lift relative flex flex-col justify-between gap-6 overflow-hidden rounded-xl bg-surface p-6 shadow-card md:col-span-7 md:p-7"
     >
-      <div className="flex flex-col gap-4">
+      <Emoji
+        name={emoji}
+        size="hero"
+        className="pointer-events-none absolute -top-2 -right-3 rotate-12 opacity-95 motion-safe:animate-pop max-sm:size-20"
+      />
+      <div className="flex flex-col gap-4 pr-20 sm:pr-28">
         <h2 id={id} className="type-subheading flex items-center gap-3">
-          <SectionIcon section={tone} well="surface" />
+          <SectionIcon section={tone} well="soft" />
           {title}
         </h2>
         {children}
@@ -130,7 +142,7 @@ function Row({
     <section
       aria-labelledby={id}
       className={cx(
-        "relative flex min-h-20 items-center gap-4 rounded-lg bg-surface px-4 py-3 shadow-card transition-colors duration-fast has-[a[data-hovered]]:bg-surface-2",
+        "lift relative flex min-h-20 items-center gap-4 rounded-lg bg-surface px-4 py-3 shadow-card",
         className,
       )}
     >
@@ -157,43 +169,89 @@ function Row({
   );
 }
 
-function Day({ practice, clock }: { practice: Practice; clock: Clock }) {
+/** The dark hero: avatar, greeting, date and streak, the day's question and the last seven days as chips. */
+function Hero({ practice, clock, goal }: { practice: Practice; clock: Clock; goal: number }) {
+  const avatar = useAvatar();
   const events = practice.events();
   const work = todayWork(events, clock);
   const streak = streakDays(events, clock);
   const days = recentDays(events, clock);
+  const due = practice.engine().dueCount(practice.state(), clock);
   const pct = work.answers ? Math.round((100 * work.correct) / work.answers) : null;
   useEffect(() => reportStreak(streak), [streak]);
+  const line = due > 0 ? t.heroDue(due) : work.answers > 0 ? t.heroDone(work.answers, pct) : t.heroStart;
   return (
     <section
-      aria-labelledby="h-today"
-      className="flex flex-col gap-5 rounded-xl bg-surface p-6 shadow-card md:col-span-5 md:p-7"
+      aria-labelledby="h-title"
+      className="bg-hero relative flex flex-col gap-6 overflow-hidden rounded-xl p-6 shadow-card md:gap-8 md:p-10"
     >
-      <h2 id="h-today" className="type-subheading flex items-center gap-3">
-        <SectionIcon section="heute" well="soft" />
-        {t.today}
-      </h2>
-      <div className="grid grid-cols-3 gap-4">
-        <Figure value={work.answers} label={t.tasks} muted={work.answers === 0} />
-        <Figure
-          value={pct === null ? "–" : `${pct} %`}
-          label={pct === null ? t.correct : t.correctOf(work.correct, work.answers)}
-          missing={pct === null}
-        />
-        <Figure value={streak} label={t.streak(streak)} muted={streak === 0} />
+      <div className="flex flex-wrap items-start justify-between gap-5">
+        <div className="flex flex-wrap items-center gap-3 motion-safe:animate-rise-in">
+          <span className="grid size-16 place-items-center rounded-lg bg-on-hero/10">
+            <Avatar name={avatar} size="lg" className="ring-0" />
+          </span>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full bg-on-hero/10 px-4 py-2 text-on-hero text-sm">
+            <span className="flex items-center gap-1.5">
+              <Emoji name="wave" size="xs" className="origin-[70%_80%] motion-safe:animate-wave" />
+              {greetingFor(clock.now)}
+            </span>
+            <span>{dateLine(clock.now)}</span>
+            <span className="flex items-center gap-1">
+              <Emoji name="fire" size="xs" className={cx(streak === 0 && "opacity-50 grayscale")} />
+              {t.streakChip(streak)}
+            </span>
+          </p>
+        </div>
+        <ol
+          aria-label={t.weekShort}
+          className="grid w-full grid-cols-7 gap-1.5 rounded-lg bg-on-hero/8 p-2 sm:w-auto sm:gap-2"
+        >
+          {days.map((d, i) => {
+            const today = i === days.length - 1;
+            return (
+              <li
+                key={d.day}
+                style={{ animationDelay: `${i * 40}ms` }}
+                className={cx(
+                  "flex min-w-11 flex-col items-center gap-1.5 rounded-md px-1 py-2.5 motion-safe:animate-rise-in sm:min-w-13",
+                  today ? "bg-surface text-ink" : "bg-on-hero/8 text-on-hero",
+                )}
+              >
+                <span className="text-xs">{today ? t.weekToday : shortDay(d.day)}</span>
+                <span
+                  aria-hidden="true"
+                  className={cx(
+                    "grid size-6 place-items-center rounded-full text-xs tabular-nums",
+                    d.count > 0
+                      ? today
+                        ? "bg-brand font-semibold text-on-brand"
+                        : "bg-ok text-on-ok"
+                      : today
+                        ? "border-2 border-line-strong"
+                        : "border border-on-hero/30",
+                  )}
+                >
+                  {d.count > 0 ? today ? d.count : <Check className="size-3.5" /> : null}
+                </span>
+                <span className="sr-only">
+                  {longDay(d.day)}: {d.count > 0 ? t.tasksN(d.count) : t.dayOpen}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
       </div>
-      <WeekStrip
-        title={t.week}
-        todayLabel={t.weekToday}
-        formatValue={t.tasksN}
-        days={days.map((d, i) => ({
-          short: shortDay(d.day),
-          name: i === days.length - 1 ? `${t.weekToday}, ${longDay(d.day)}` : longDay(d.day),
-          value: d.count,
-          isToday: i === days.length - 1,
-        }))}
-      />
-      {work.readings > 0 && <p className="type-meta -mt-2 text-ink-2">{t.readings(work.readings)}</p>}
+      <div className="flex flex-col gap-4 motion-safe:animate-rise-in">
+        <h1
+          id="h-title"
+          tabIndex={-1}
+          className="max-w-[24ch] text-balance font-serif text-4xl leading-tight md:text-[3.25rem]"
+        >
+          <span className="sr-only">{t.title}: </span>
+          {t.heroAsk(goal)}
+        </h1>
+        <p className="max-w-[60ch] text-lg text-on-hero-2">{line}</p>
+      </div>
     </section>
   );
 }
@@ -220,6 +278,7 @@ function Heute({ practice, levels }: { practice: Practice; levels: LevelsChunk |
       id="h-review"
       title={t.review}
       tone="ueben"
+      emoji="hourglass"
       action={
         <ButtonLink size="lg" href="/ueben/review">
           {t.reviewStart}
@@ -236,6 +295,7 @@ function Heute({ practice, levels }: { practice: Practice; levels: LevelsChunk |
       id="h-continue"
       title={t.continuePractice}
       tone="ueben"
+      emoji={isMix ? "die" : "target"}
       action={
         <ButtonLink size="lg" href={lastHref}>
           {isMix ? t.mix : t.continueGo}
@@ -268,10 +328,14 @@ function Heute({ practice, levels }: { practice: Practice; levels: LevelsChunk |
 
   return (
     <Frame>
-      <PageHeader title={t.title} lead={dateLine(clock.now)} />
+      <Hero practice={practice} clock={clock} goal={useDailyStatus().goal.target} />
+      <h2 className="type-heading -mb-2 flex items-center gap-2">
+        <Emoji name="sparkles" size="sm" />
+        {t.plan}
+      </h2>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
         {due > 0 ? reviewLead : continueLead}
-        <Day practice={practice} clock={clock} />
+        <TodayCard practice={practice} clock={clock} />
         {due > 0 ? (
           <Row
             id="h-continue"
@@ -287,7 +351,90 @@ function Heute({ practice, levels }: { practice: Practice; levels: LevelsChunk |
         )}
         {courseRow}
       </div>
+      <Explore />
       {!practice.storage.persistent && <p className="text-sm">{t.notKept}</p>}
     </Frame>
+  );
+}
+
+/** Today in figures beside the next step: tasks, accuracy and readings. */
+function TodayCard({ practice, clock }: { practice: Practice; clock: Clock }) {
+  const work = todayWork(practice.events(), clock);
+  const pct = work.answers ? Math.round((100 * work.correct) / work.answers) : null;
+  return (
+    <section
+      aria-labelledby="h-today"
+      className="flex flex-col gap-5 rounded-xl bg-surface p-6 shadow-card md:col-span-5 md:p-7"
+    >
+      <h2 id="h-today" className="type-subheading flex items-center gap-3">
+        <SectionIcon section="heute" well="soft" />
+        {t.today}
+      </h2>
+      <div className="grid grid-cols-2 gap-4">
+        <Figure value={work.answers} label={t.tasks} muted={work.answers === 0} />
+        <Figure
+          value={pct === null ? "–" : `${pct} %`}
+          label={pct === null ? t.correct : t.correctOf(work.correct, work.answers)}
+          missing={pct === null}
+        />
+      </div>
+      <p className="text-ink-2 text-sm">{work.readings > 0 ? t.readings(work.readings) : t.mixWhy}</p>
+    </section>
+  );
+}
+
+function greetingFor(now: number): string {
+  const hour = new Date(now).getHours();
+  if (hour < 11) return t.morning;
+  if (hour < 18) return t.day;
+  return t.evening;
+}
+
+const EXPLORE = [
+  { id: "lesen", href: "/lesen", tone: "medien" },
+  { id: "hoeren", href: "/hoeren", tone: "medien" },
+  { id: "grammatik", href: "/grammatik", tone: "ueben" },
+  { id: "sprechen", href: "/sprechen", tone: "sprechen" },
+] as const;
+
+/** Four tiles into the other parts of the app, each with its 3D emoji and a round arrow (as in a launcher). */
+function Explore() {
+  return (
+    <section aria-labelledby="h-explore" className="flex flex-col gap-3">
+      <h2 id="h-explore" className="type-heading flex items-center gap-2">
+        <Emoji name="compass" size="sm" />
+        {t.explore}
+      </h2>
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+        {EXPLORE.map((e) => (
+          <li key={e.id}>
+            <Link
+              href={e.href}
+              variant="quiet"
+              className="lift group flex h-full min-h-44 flex-col justify-between gap-6 rounded-lg bg-surface p-5 no-underline shadow-card"
+            >
+              <span className="flex items-start justify-between">
+                <EmojiWell
+                  name={PAGE_EMOJI[e.id]}
+                  tone={e.tone}
+                  size="lg"
+                  className="transition-transform duration-base group-hover:scale-110 group-hover:-rotate-6"
+                />
+                <span
+                  aria-hidden="true"
+                  className="grid size-9 place-items-center rounded-full bg-surface-2 text-ink transition-colors duration-fast group-hover:bg-ink group-hover:text-on-ink"
+                >
+                  <ArrowUpRight className="size-4" />
+                </span>
+              </span>
+              <span className="flex flex-col">
+                <span className="font-semibold text-ink">{t.exploreItems[e.id].title}</span>
+                <span className="text-ink-2 text-sm">{t.exploreItems[e.id].sub}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

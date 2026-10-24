@@ -3,6 +3,27 @@
 
 export const t = {
   title: "Heute",
+  morning: "Guten Morgen",
+  day: "Hallo",
+  evening: "Guten Abend",
+  explore: "Entdecken und vertiefen",
+  heroAsk: (min: number) => `Bereit für deine ${min} Minuten Deutsch?`,
+  heroDue: (n: number) =>
+    `${n === 1 ? "Eine Aufgabe wartet" : `${n} Aufgaben warten`} auf die Wiederholung. Danach geht es mit deinem Thema weiter.`,
+  heroDone: (n: number, pct: number | null) =>
+    `Heute schon ${n === 1 ? "1 Aufgabe" : `${n} Aufgaben`}${pct === null ? "" : `, ${pct} % richtig`}. Mach weiter, solange es Spaß macht.`,
+  heroStart: "Eine kurze Runde reicht für heute. Fang mit dem nächsten Schritt unten an.",
+  streakChip: (n: number) => (n === 1 ? "1 Tag in Folge" : `${n} Tage in Folge`),
+  plan: "Dein nächster Schritt",
+  weekShort: "Deine Woche",
+  dayDone: "geübt",
+  dayOpen: "nicht geübt",
+  exploreItems: {
+    lesen: { title: "Lesen", sub: "Echte Texte mit Wörterhilfe" },
+    hoeren: { title: "Hören", sub: "Podcasts und Videos" },
+    grammatik: { title: "Grammatik", sub: "Regeln mit Beispielen" },
+    sprechen: { title: "Sprechen", sub: "Rollenspiele für Alltag und Beruf" },
+  },
   loading: "Dein Tag wird geladen …",
   loadFailed: "Deine Übersicht konnte nicht geladen werden.",
   retry: "Erneut versuchen",

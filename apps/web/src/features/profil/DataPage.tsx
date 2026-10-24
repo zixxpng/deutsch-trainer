@@ -14,6 +14,7 @@ import { Button, Dialog, ListPage, Section, SegmentedControl, TextArea, TextFiel
 import { FileUp, HardDrive, Trash2 } from "lucide-react";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { comfortStore } from "../../app/ComfortSettings.js";
+import { resetAvatar } from "../../app/avatar.js";
 import { usePlatform } from "../../platform/PlatformProvider.js";
 import type { WebPlatform } from "../../platform/platform.js";
 import { notifySettingsChanged } from "../../platform/settings.js";
@@ -403,6 +404,7 @@ function DeleteSection({ platform, onDeleted }: { platform: WebPlatform; onDelet
     try {
       await platform.deleteAllData();
       await comfortStore.reset();
+      resetAvatar();
       try {
         sessionStorage.removeItem(PKCE_STORAGE_KEY);
       } catch {

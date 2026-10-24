@@ -15,15 +15,11 @@ import {
   recordExternalRequests,
 } from "./helpers.js";
 
-test("the shell links every placeholder route", async ({ page }, testInfo) => {
+test("the shell links every placeholder route", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("main h1")).toBeVisible();
   const fromStart = new Set(await navLinkHrefs(page));
-  if (testInfo.project.name === "desktop") {
-    // The rail lists every section page; the Profil menu the rest.
-    expect([...fromStart].sort()).toEqual([...FEATURE_PATHS].sort());
-  }
-  // On phones a section's pages appear in its sub-navigation once the tab is open.
+  // A section's pages appear once the section is open: under it in the rail, in its sub-navigation on phones.
   const all = new Set(fromStart);
   for (const href of await mainNav(page)
     .getByRole("link")
