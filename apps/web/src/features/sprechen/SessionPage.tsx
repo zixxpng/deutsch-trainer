@@ -775,7 +775,7 @@ function Composer({
             variant={listening ? "primary" : "secondary"}
             aria-pressed={listening}
             onPress={() => (listening ? dictation.stop() : dictation.start(input))}
-            isDisabled={busy || dictation.state === "installing"}
+            isDisabled={busy || dictation.state === "installing" || dictation.state === "checking"}
           />
         )}
         {streaming ? (

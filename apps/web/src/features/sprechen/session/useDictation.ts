@@ -1,7 +1,8 @@
 // Speaking instead of typing, with the browser's on-device speech recognition only. Recognition that sends audio to a
-// server is never used (data stays on the device): without on-device German the mic button is not shown and the
-// learner types as before. Where the German language pack can be installed, the first press installs it (a download
-// of the browser's model; no learner audio leaves the device).
+// server is never used (data stays on the device). The button shows where the browser offers on-device recognition;
+// the first press asks whether German is there (asking early, on mount, crashes some headless Chromium builds), installs
+// the language pack where it can (a download of the browser's model; no learner audio leaves the device), and hides
+// the button for good when German cannot run on the device.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -47,7 +48,7 @@ export function joinDictation(before: string, spoken: string): string {
   return `${before.replace(/\s+$/, "")} ${words}`;
 }
 
-export type DictationState = "unsupported" | "idle" | "installing" | "listening";
+export type DictationState = "unsupported" | "idle" | "checking" | "installing" | "listening";
 
 export interface Dictation {
   state: DictationState;
@@ -61,29 +62,14 @@ export interface Dictation {
  */
 export function useDictation(onText: (value: string) => void, onError: () => void): Dictation {
   const [state, setState] = useState<DictationState>("unsupported");
-  const needsInstall = useRef(false);
+  const checked = useRef(false);
   const rec = useRef<Recognition | null>(null);
   const callbacks = useRef({ onText, onError });
   callbacks.current = { onText, onError };
 
   useEffect(() => {
-    const Ctor = recognitionCtor();
-    if (!Ctor?.available) return;
-    let live = true;
-    Ctor.available({ langs: [LANG], processLocally: true })
-      .then((a) => {
-        if (!live) return;
-        if (a === "available") setState("idle");
-        else if ((a === "downloadable" || a === "downloading") && Ctor.install) {
-          needsInstall.current = true;
-          setState("idle");
-        }
-      })
-      .catch(() => undefined);
-    return () => {
-      live = false;
-      rec.current?.abort();
-    };
+    if (recognitionCtor()?.available) setState("idle");
+    return () => rec.current?.abort();
   }, []);
 
   const listen = useCallback((Ctor: RecognitionCtor, before: string) => {
@@ -112,16 +98,25 @@ export function useDictation(onText: (value: string) => void, onError: () => voi
   const start = useCallback(
     (before: string) => {
       const Ctor = recognitionCtor();
-      if (!Ctor || rec.current) return;
-      if (!needsInstall.current) {
+      if (!Ctor?.available || rec.current) return;
+      if (checked.current) {
         listen(Ctor, before);
         return;
       }
-      setState("installing");
-      (Ctor.install?.({ langs: [LANG], processLocally: true }) ?? Promise.resolve(false))
-        .then((ok) => {
-          if (!ok) throw new Error("install failed");
-          needsInstall.current = false;
+      const opts = { langs: [LANG], processLocally: true };
+      setState("checking");
+      Ctor.available(opts)
+        .then(async (a) => {
+          if (a === "unavailable" || ((a === "downloadable" || a === "downloading") && !Ctor.install)) {
+            setState("unsupported");
+            callbacks.current.onError();
+            return;
+          }
+          if (a !== "available") {
+            setState("installing");
+            if (!(await Ctor.install?.(opts))) throw new Error("install failed");
+          }
+          checked.current = true;
           listen(Ctor, before);
         })
         .catch(() => {
