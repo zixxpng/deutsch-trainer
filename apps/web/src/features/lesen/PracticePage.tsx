@@ -54,7 +54,7 @@ function Summary({ article, steps, onAgain }: { article: Article; steps: Step[];
   const missed = article.exercises.filter((_, i) => steps[i] && !steps[i]?.ok);
   return (
     <>
-      <section aria-labelledby="lesen-done" className="flex flex-col overflow-hidden rounded-lg bg-surface">
+      <section aria-labelledby="lesen-done" className="flex flex-col overflow-hidden rounded-lg bg-surface shadow-card">
         <div className="flex items-center gap-4 bg-medien-soft p-4 md:gap-6 md:p-6">
           <ProgressRing
             aria-label={t.doneScore(ok, steps.length)}
@@ -115,7 +115,7 @@ export function PracticePage() {
   if (library.status === "loading") {
     return (
       <SessionLayout title={t.title} exitHref={exitHref} exitLabel={t.exit}>
-        <div aria-busy="true" className="rounded-lg bg-surface p-4">
+        <div aria-busy="true" className="rounded-lg bg-surface p-5 shadow-card">
           <SkeletonText lines={4} />
         </div>
       </SessionLayout>

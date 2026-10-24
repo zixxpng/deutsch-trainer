@@ -34,25 +34,32 @@ function ReadMark() {
   );
 }
 
-/** A suggested text: a card with the Medien stripe, its level, source and reading time, and the opening lines. */
+/**
+ * A suggested text on the "Heute für dich" panel: a white card with its level, source and reading time, the opening
+ * lines and the round arrow of the entry-card pattern.
+ */
 function ForYouCard({ article }: { article: Article }) {
   return (
     <li className="min-w-0">
       <AriaLink
         href={`/lesen/${article.id}`}
-        className="flex h-full flex-col gap-2 rounded-lg border-medien border-l-4 bg-surface px-5 py-4 transition-colors duration-fast data-hovered:bg-surface-2 data-pressed:bg-surface-3 data-focus-visible:outline-2 data-focus-visible:outline-focus data-focus-visible:outline-offset-2"
+        className="flex h-full items-start gap-4 rounded-lg bg-surface px-4 py-4 shadow-card transition-colors duration-fast data-hovered:bg-surface-2 data-pressed:bg-surface-3 data-focus-visible:outline-2 data-focus-visible:outline-focus data-focus-visible:outline-offset-2"
       >
-        <span className="flex flex-wrap items-center gap-2 text-ink-2 text-sm">
-          <LevelBadge level={article.level} />
-          {meta(article)}
+        <span className="flex min-w-0 flex-1 flex-col gap-2">
+          <span className="flex flex-wrap items-center gap-2 text-ink-2 text-sm">
+            <LevelBadge level={article.level} />
+            {meta(article)}
+          </span>
+          <strong className="type-subheading">{article.title}</strong>
+          <span lang="de" className="line-clamp-3 text-ink-2">
+            {article.teaser}
+          </span>
         </span>
-        <strong className="type-subheading">{article.title}</strong>
-        <span lang="de" className="line-clamp-3 text-ink-2">
-          {article.teaser}
-        </span>
-        <span className="mt-auto inline-flex items-center gap-1 pt-1 font-semibold text-brand text-sm">
-          {t.title}
-          <ArrowRight aria-hidden="true" className="size-4" />
+        <span
+          aria-hidden="true"
+          className="grid size-11 shrink-0 place-items-center self-center rounded-full bg-brand text-on-brand shadow-xs"
+        >
+          <ArrowRight className="size-5" />
         </span>
       </AriaLink>
     </li>
@@ -112,18 +119,21 @@ export function LesenHubPage() {
   return (
     <ListPage title={t.title} lead={t.lead} actions={refresh}>
       {(!online || failed.length > 0 || !library.persistent) && (
-        <output className="block rounded-md bg-surface-2 px-4 py-3 text-ink-2 text-sm">
+        <output className="block rounded-lg bg-surface-2 px-5 py-3 text-ink-2 text-sm">
           {!online ? t.offline : !library.persistent ? t.storageBlocked : t.failed(failed)}
         </output>
       )}
 
-      <section aria-labelledby="lesen-for-you" className="flex flex-col gap-3">
-        <h2 id="lesen-for-you" className="type-heading flex items-center gap-2">
-          <SectionIcon section="medien" />
+      {/* The screen's one feature panel: the next thing to read. */}
+      <section aria-labelledby="lesen-for-you" className="flex flex-col gap-4 rounded-xl bg-feature p-5 md:p-7">
+        <h2 id="lesen-for-you" className="type-heading flex items-center gap-3">
+          <SectionIcon section="medien" well="surface" />
           {t.forYou}
         </h2>
         {learnerLevel ? (
-          forYou.length > 0 && (
+          forYou.length === 0 ? (
+            <p className="text-ink-2">{t.forYouAllRead}</p>
+          ) : (
             <>
               <p className="text-ink-2">{t.forYouLead(learnerLevel)}</p>
               <ul className="grid gap-3 md:grid-cols-2">

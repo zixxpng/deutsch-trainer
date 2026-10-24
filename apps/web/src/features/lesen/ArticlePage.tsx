@@ -21,6 +21,7 @@ import { useParams } from "@tanstack/react-router";
 import { BookOpenCheck, Check, ExternalLink, Plus } from "lucide-react";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod";
+import { SectionIcon } from "../../app/SectionIcon.js";
 import { useSetting } from "../../platform/index.js";
 import { noteIdFor, saveWord } from "./data/actions.js";
 import { markRead, useLibrary } from "./data/library.js";
@@ -114,7 +115,7 @@ function Glossary({
   onSave: (entry: VocabEntry) => void;
 }) {
   return (
-    <Card tone="inset" className="flex flex-col gap-3">
+    <Card className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
         <h2 id="lesen-glossary" className="type-subheading">
           {t.glossary}
@@ -287,8 +288,10 @@ export function ArticlePage() {
       </ReaderLayout>
 
       <div className="mx-auto flex w-full max-w-wide flex-col gap-4 px-gutter xl:max-w-6xl">
-        <Card as="section" aria-labelledby="lesen-after" className="flex max-w-reader flex-col gap-3">
-          <h2 id="lesen-after" className="type-heading">
+        {/* The screen's one feature panel: the next step after reading. */}
+        <Card as="section" tone="feature" aria-labelledby="lesen-after" className="max-w-reader gap-4">
+          <h2 id="lesen-after" className="type-heading flex items-center gap-3">
+            <SectionIcon section="medien" well="surface" />
             {t.afterReading}
           </h2>
           <p className="text-ink-2">{n > 0 ? t.practice(n) : t.noPractice}</p>
@@ -302,7 +305,7 @@ export function ArticlePage() {
               </ButtonLink>
             )}
             <Button
-              variant="secondary"
+              variant="raised"
               isDisabled={isRead}
               onPress={() => void markRead(article, Date.now() - openedAt.current)}
               className="data-disabled:opacity-100"

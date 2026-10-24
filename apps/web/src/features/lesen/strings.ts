@@ -5,6 +5,7 @@ export const t = {
   lead: "Echte Texte aus dem Klexikon, dem MiniKlexikon und der Wikipedia, jeden Tag neu und nach Niveau sortiert.",
   forYou: "Heute für dich",
   forYouLead: (level: string) => `Ungelesene Texte um dein Niveau ${level}.`,
+  forYouAllRead: "Du hast alle Texte um dein Niveau gelesen. Weiter unten findest du alle Texte.",
   forYouNoLevel: "Leg dein Niveau im Profil fest, dann schlagen wir dir passende Texte vor.",
   allTexts: "Alle Texte",
   filterLevel: "Niveau filtern",
