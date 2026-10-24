@@ -191,13 +191,14 @@ test("the tab bar reserves its height; the rail does not need to", async ({ page
   await h1(page).waitFor();
   if (isPhone(testInfo.project.name)) {
     await expect(page.locator("[data-app-tabbar]")).toBeVisible();
-    expect(await cssVar(page, "--app-bottom-inset")).toBe("4rem");
+    // The floating dock: 64 px pill plus its 12 px gap above the bottom edge.
+    expect(await cssVar(page, "--app-bottom-inset")).toBe("4.75rem");
     const bar = await page.locator("[data-app-tabbar]").boundingBox();
-    expect(bar?.height).toBeGreaterThanOrEqual(64);
+    expect(bar?.height).toBeGreaterThanOrEqual(76);
     const padding = await page
       .getByRole("main")
       .evaluate((el) => Number.parseFloat(getComputedStyle(el).paddingBottom));
-    expect(padding).toBeGreaterThanOrEqual(64);
+    expect(padding).toBeGreaterThanOrEqual(76);
     // Every tab is a 44 px target at least.
     for (const link of await mainNav(page).getByRole("link").all()) {
       const box = await link.boundingBox();
