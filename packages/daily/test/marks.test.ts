@@ -149,6 +149,21 @@ describe("Selbsttest", () => {
     expect(selfTest({ articleId: "x", doc, marks, level: "B2", source: SOURCE, max: 2 })).toHaveLength(2);
   });
 
+  it("asks for a choice when the note's term is the word from the text", () => {
+    const items = selfTest({
+      articleId: "x",
+      doc,
+      marks,
+      level: "B2",
+      source: SOURCE,
+      entries: [{ term: "Vernunft (die)", meaning: "reason" }],
+    });
+    const vernunft = items.find((e) => e.kind === "gap" && e.sentence === "Die ___ hat Grenzen.");
+    expect(vernunft).toBeDefined();
+    expect(vernunft?.lemmaHint).toBeUndefined();
+    expect(vernunft && "options" in vernunft && vernunft.options?.[0]).toBe("Vernunft");
+  });
+
   it("skips highlights that cannot become a fair item", () => {
     // Two highlights only, no notes: not enough distractors.
     expect(selfTest({ articleId: "x", doc, marks: marks.slice(0, 2), level: "B2", source: SOURCE })).toEqual([]);

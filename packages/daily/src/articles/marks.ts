@@ -5,7 +5,7 @@
 
 import type { Exercise, Level, SourceRef } from "@dt/core";
 import { createRng } from "@dt/core";
-import { type CharMark, type MarkCategory, type NoteEntry, findEntry } from "./obsidian.js";
+import { type CharMark, type MarkCategory, type NoteEntry, findEntry, termWords } from "./obsidian.js";
 import { splitSentences } from "./text.js";
 
 export interface Token {
@@ -229,7 +229,9 @@ export function selfTest(input: SelfTestInput): Exercise[] {
     const distractors = [...new Set(rng.shuffle([...(sameKind.length >= 2 ? sameKind : pool)]).map((p) => p.phrase))]
       .filter((p) => p.toLowerCase() !== key)
       .slice(0, 2);
-    const hint = entry && entry.term.toLowerCase() !== key ? entry.term : undefined;
+    // The base form is a hint only when it differs from the words in the text ("gegenüber (+ Dat.)" for "gegenüber"
+    // would give the answer away).
+    const hint = entry && termWords(entry.term).join(" ") !== termWords(phrase).join(" ") ? entry.term : undefined;
     const typed = !!hint && wordCount <= 4;
     if (!typed && distractors.length < 2) continue;
     const explanation = [`Im Text: „${sentence.text}“`, entry?.meaning ? `${entry.term}: ${entry.meaning}` : ""]

@@ -3,7 +3,7 @@
 
 import type { Page, Route } from "@playwright/test";
 
-const HOSTS = ["api.wikimedia.org", "de.wikipedia.org", "klexikon.zum.de", "miniklexikon.zum.de"];
+const HOSTS = ["api.wikimedia.org", "de.wikipedia.org", "de.wikivoyage.org", "klexikon.zum.de", "miniklexikon.zum.de"];
 
 /** True for the hosts of the daily reading sources (allowed external requests, CLAUDE.md §2). */
 export const isDailySource = (url: URL): boolean => HOSTS.includes(url.hostname);
@@ -77,6 +77,30 @@ const PAGES: Record<string, Record<string, { text: string; categories?: string[]
   },
 };
 
+// Wikivoyage: a travel guide with sections, as on the wiki (lead, then "Hintergrund", "Anreise" and so on).
+PAGES["de.wikivoyage.org"] = {
+  Hafenstadt: [
+    {
+      text: p(
+        "Die Hafenstadt liegt an einer breiten Flussmündung und ist mit rund 80.000 Einwohnern die größte Stadt der Region. Ihre Altstadt mit den schmalen Gassen und den alten Speicherhäusern wird jedes Jahr von vielen Reisenden besucht, die meisten kommen im Sommer.",
+        "Wer nur einen Tag Zeit hat, sollte mit einem Spaziergang am Hafen beginnen. Von dort erreicht man zu Fuß den Marktplatz, das Rathaus und die Kirche, deren Turm man besteigen kann. Bei klarem Wetter sieht man von oben bis zum Meer.",
+      ),
+    },
+    {
+      text: p(
+        "Die Stadt ist mit dem Zug gut zu erreichen. Vom Hauptbahnhof fahren stündlich Regionalzüge in die Landeshauptstadt, die Fahrt dauert etwas mehr als eine Stunde. Der Bahnhof liegt am Rand der Altstadt, sodass man die meisten Hotels in wenigen Minuten zu Fuß erreicht.",
+        "Mit dem Auto sollte man nicht in die Altstadt fahren, denn dort gibt es kaum Parkplätze und viele Straßen sind für Autos gesperrt. Am Stadtrand gibt es große Parkplätze, von denen ein Bus ins Zentrum fährt. Das Ticket für den Bus ist im Parkpreis schon enthalten.",
+      ),
+    },
+  ],
+};
+
+// Category members: Wikivoyage's "Ausgewählte Artikel"; Wikipedia's "Lesenswert" is empty here, so its featured
+// article stays the only Wikipedia text.
+const MEMBERS: Record<string, string[]> = {
+  "de.wikivoyage.org": ["Hafenstadt"],
+};
+
 const RANDOM: Record<string, string[]> = {
   "miniklexikon.zum.de": ["Igel", "Apfel"],
   "klexikon.zum.de": ["Bahnhof", "Wochenmarkt"],
@@ -96,6 +120,10 @@ async function answer(route: Route): Promise<void> {
   if (q.get("list") === "random") {
     const titles = (RANDOM[url.hostname] ?? []).slice(0, Number(q.get("rnlimit") ?? 3));
     return json({ query: { random: titles.map((title) => ({ title, ns: 0 })) } });
+  }
+  if (q.get("list") === "categorymembers") {
+    const titles = MEMBERS[url.hostname] ?? [];
+    return json({ query: { categorymembers: titles.map((title) => ({ title, ns: 0 })) } });
   }
   const sections = PAGES[url.hostname]?.[q.get("page") ?? ""];
   const section = sections?.[Number(q.get("section") ?? 0)];

@@ -1,7 +1,9 @@
-// Exercises after reading (WS-05 task 5.8): the article's items one at a time in the SessionLayout, on the Üben
-// players and graded by @dt/grader, each answer stored as a `lesen` LearningEvent; then a short summary.
+// Exercises after reading (WS-05 task 5.8): the article's items, or the Selbsttest built from the learner's
+// highlights, one at a time in the SessionLayout, on the Üben players and graded by @dt/grader, each answer stored as
+// a `lesen` LearningEvent; then a short summary.
 
 import { type Article, type Exercise, type LearningEvent, createRng, createUuid } from "@dt/core";
+import { selfTest, tokenize } from "@dt/daily";
 import type { AnswerInput } from "@dt/engine";
 import { solutionSegments } from "@dt/engine/light";
 import { createGrader } from "@dt/grader";
@@ -15,7 +17,8 @@ import { TilesPlayer } from "../ueben/player/TilesPlayer.js";
 import { TypePlayer } from "../ueben/player/TypePlayer.js";
 import { AutoFocus, FooterSlotContext, Segments, SessionFooter } from "../ueben/player/common.js";
 import type { GradeFn, PlayerProps } from "../ueben/player/types.js";
-import { useLibrary } from "./data/library.js";
+import { findText, useLibrary } from "./data/library.js";
+import { useMarks } from "./data/marks.js";
 import { lesenStore } from "./data/store.js";
 import { t } from "./strings.js";
 
@@ -49,9 +52,14 @@ function eventFor(article: Article, ex: Exercise, input: AnswerInput): LearningE
   };
 }
 
-function Summary({ article, steps, onAgain }: { article: Article; steps: Step[]; onAgain: () => void }) {
+function Summary({
+  article,
+  exercises,
+  steps,
+  onAgain,
+}: { article: Article; exercises: readonly Exercise[]; steps: Step[]; onAgain: () => void }) {
   const ok = steps.filter((s) => s.ok).length;
-  const missed = article.exercises.filter((_, i) => steps[i] && !steps[i]?.ok);
+  const missed = exercises.filter((_, i) => steps[i] && !steps[i]?.ok);
   return (
     <>
       <section aria-labelledby="lesen-done" className="flex flex-col overflow-hidden rounded-lg bg-surface shadow-card">
@@ -101,7 +109,7 @@ function Summary({ article, steps, onAgain }: { article: Article; steps: Step[];
   );
 }
 
-export function PracticePage() {
+export function PracticePage({ mode = "ueben" }: { mode?: "ueben" | "selbsttest" }) {
   const { articleId = "" } = useParams({ strict: false }) as { articleId?: string };
   const library = useLibrary();
   const grader = useMemo(() => createGrader(), []);
@@ -109,10 +117,35 @@ export function PracticePage() {
   const [round, setRound] = useState(0);
   const [footer, setFooter] = useState<HTMLElement | null>(null);
   const rng = useMemo(() => createRng(`lesen:${articleId}:${round}`), [articleId, round]);
-  const article = library.status === "ready" ? library.articles.find((a) => a.id === articleId) : undefined;
+  const found = findText(library, articleId);
+  const article = found?.article;
+  const marks = useMarks(articleId, found?.own?.fileMarks);
   const exitHref = `/lesen/${articleId}`;
+  const ownEntries = found?.own?.entries;
 
-  if (library.status === "loading") {
+  // The Selbsttest is fixed for a round: highlights changed meanwhile count from the next round on.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: marks are read once per round, when they have loaded
+  const exercises = useMemo(() => {
+    if (!article) return [];
+    if (mode === "ueben") return article.exercises;
+    return selfTest({
+      articleId: article.id,
+      doc: tokenize(article.text ?? ""),
+      marks: marks.marks,
+      level: article.level,
+      entries: ownEntries ?? [],
+      source: { kind: "user", license: "user-owned" },
+      round,
+    });
+  }, [article, mode, round, marks.loaded, ownEntries]);
+
+  const title = article
+    ? mode === "ueben"
+      ? t.practiceTitle(article.title)
+      : t.selfTestTitle(article.title)
+    : t.title;
+
+  if (library.status === "loading" || (mode === "selbsttest" && !marks.loaded && !!article)) {
     return (
       <SessionLayout title={t.title} exitHref={exitHref} exitLabel={t.exit}>
         <div aria-busy="true" className="rounded-lg bg-surface p-5 shadow-card">
@@ -121,18 +154,21 @@ export function PracticePage() {
       </SessionLayout>
     );
   }
-  if (!article || article.exercises.length === 0) {
+  if (!article || exercises.length === 0) {
     return (
-      <SessionLayout title={t.title} exitHref="/lesen" exitLabel={t.back}>
-        <EmptyState title={article ? t.noPractice : t.notFound} action={<Link href="/lesen">{t.toList}</Link>} />
+      <SessionLayout title={title} exitHref={article ? exitHref : "/lesen"} exitLabel={article ? t.exit : t.back}>
+        <EmptyState
+          title={!article ? t.notFound : mode === "ueben" ? t.noPractice : t.noSelfTest}
+          action={<Link href={article ? exitHref : "/lesen"}>{article ? t.backToText : t.toList}</Link>}
+        />
       </SessionLayout>
     );
   }
 
-  const total = article.exercises.length;
-  const current = article.exercises[steps.length];
-  const grade: GradeFn = (task, answer, { mode, startedAt }) =>
-    grader.grade(task, answer, { level: article.level, mode, durationMs: Date.now() - startedAt });
+  const total = exercises.length;
+  const current = exercises[steps.length];
+  const grade: GradeFn = (task, answer, { mode: m, startedAt }) =>
+    grader.grade(task, answer, { level: article.level, mode: m, durationMs: Date.now() - startedAt });
   const onDone = (ex: Exercise) => (input: AnswerInput) => {
     const ok = input.ok ?? input.verdict !== "wrong";
     setSteps((s) => [...s, { ok }]);
@@ -143,7 +179,7 @@ export function PracticePage() {
   return (
     <FooterSlotContext.Provider value={footer}>
       <SessionLayout
-        title={t.practiceTitle(article.title)}
+        title={title}
         exitHref={exitHref}
         exitLabel={t.exit}
         progress={{
@@ -166,6 +202,7 @@ export function PracticePage() {
         ) : (
           <Summary
             article={article}
+            exercises={exercises}
             steps={steps}
             onAgain={() => {
               setSteps([]);
@@ -176,4 +213,8 @@ export function PracticePage() {
       </SessionLayout>
     </FooterSlotContext.Provider>
   );
+}
+
+export function SelfTestPage() {
+  return <PracticePage mode="selbsttest" />;
 }
