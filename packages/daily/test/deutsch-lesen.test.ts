@@ -10,24 +10,32 @@ import { SourceError } from "../src/articles/sources/mediawiki.js";
 import { canTelc } from "../src/articles/telc.js";
 import { fakeBridge } from "./bridge.js";
 
-// Shaped like the site's pages (navigation, image credit, date and category above the title, headed sections, the
-// source note and licence line, then quiz, related articles and footer). The text is written for this test.
+// Shaped like the site's pages (checked against live pages on 2026-10-24): navigation, image credit, date and category
+// above the title, headed sections in #content, the source note and licence in the article's footer, then rating,
+// comments, sharing, quiz, related articles and the page footer. The text is written for this test.
 const ARTICLE = `<!doctype html><html lang="de"><head><title>Neue Radwege in der Stadt</title></head><body>
 <header><nav><a href="/B2/">Artikel</a><a href="/info/B2/">Info</a></nav></header>
 <main>
 <ul><li>Sprachniveau: B2</li><li><a href="/article/neue-radwege/A1/">A1</a></li></ul>
+<article>
 <figure><img src="/img/rad.jpg" alt=""><figcaption>Bild: Beispiel, CC BY 3.0</figcaption></figure>
-<p>23. Oktober 2026, 09:51</p>
-<a href="/category/Gesellschaft/B2/">Gesellschaft</a>
-<h1>Neue Radwege in der Stadt</h1>
+<div><div><time>23. Oktober 2026, 09:51</time>
+<span><a href="/category/Gesellschaft/B2/" title="Artikel zum Thema Gesellschaft">Gesellschaft</a></span></div>
+<h1><span>Neue Radwege in der Stadt</span></h1>
+<div id="content">
 <h1>Mehr Platz f&uuml;r Fahrr&auml;der</h1>
 <p>Die Stadtverwaltung hat beschlossen, in den kommenden zwei Jahren zahlreiche neue Radwege zu bauen. Damit reagiert sie auf die wachsende Zahl von Menschen, die t&auml;glich mit dem Fahrrad zur Arbeit oder zur Schule fahren.</p>
 <h1>Kritik von Autofahrern</h1>
 <p>Nicht alle sind mit den Pl&auml;nen zufrieden. Einige Autofahrer bef&uuml;rchten, dass durch die neuen Wege Parkpl&auml;tze verloren gehen und der Verkehr in der Innenstadt langsamer wird.</p>
 <h1>Erste Ergebnisse im Fr&uuml;hjahr</h1>
 <p>Die ersten Abschnitte sollen bereits im Fr&uuml;hjahr fertig sein. Die Stadt will danach pr&uuml;fen, ob tats&auml;chlich mehr Menschen auf das Fahrrad umsteigen und ob die Zahl der Unf&auml;lle sinkt.</p>
-<p>Dieser Text greift Themen und Fakten aus einer Quelle auf und gibt sie in eigenen Worten wieder. <a href="https://example.org">Quelle</a></p>
-<p>Lizenz des Textes und des Quiz: <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+</div>
+<footer><p>Dieser Text greift Themen und Fakten aus einer <a href="https://example.org">Quelle</a> auf und gibt sie in eigenen Worten wieder, angepasst an Sprachniveau B2.</p>
+<p>Lizenz des Textes und des Quiz: <a href="/license/B2/" rel="license">CC BY-NC 4.0</a></p></footer>
+</div>
+</article>
+<div data-feedback><span>Text bewerten:</span><button type="button" aria-label="Ja, hilfreich"></button>
+<div hidden><label>Deine Nachricht an die Redaktion (optional)</label><p>Dein Feedback geht direkt an die Redaktion und wird nicht ver&ouml;ffentlicht.</p></div></div>
 <h2>Quiz</h2><p>Mehrere Antworten pro Frage k&ouml;nnen richtig sein.</p>
 <h2>Weiterlesen</h2><p><a href="/article/alte-bruecke/">Alte Br&uuml;cke wird saniert</a></p>
 </main>
@@ -56,7 +64,7 @@ describe("Deutsch-Lesen.com", () => {
     ]);
     expect(page.paragraphs).toHaveLength(6);
     const text = page.paragraphs.join("\n");
-    expect(text).not.toMatch(/Oktober 2026|Bild:|Dieser Text greift|Lizenz|Quiz|Alte Brücke|Sprachniveau/);
+    expect(text).not.toMatch(/Oktober 2026|Bild:|Dieser Text greift|Lizenz|Feedback|Quiz|Alte Brücke|Sprachniveau/);
     expect(canTelc(page.paragraphs.join("\n\n"))).toBe(true);
   });
 

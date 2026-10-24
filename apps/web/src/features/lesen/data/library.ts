@@ -66,7 +66,10 @@ async function fetchToday(store: LesenStore): Promise<void> {
   const readIds = state.status === "ready" ? state.readIds : new Set<string>();
   const known = new Set([...mergeDays(days).map((a) => a.id), ...readIds]);
   ready({ fetching: true });
-  const fresh = await buildDay(date, store.bridge, { exclude: known });
+  const fresh = await buildDay(date, store.bridge, {
+    exclude: known,
+    canFetchCrossOrigin: (url) => store.bridge.canFetchCrossOrigin(url),
+  });
   const existing = days.find((d) => d.date === date);
   const day: DayResult = {
     date,

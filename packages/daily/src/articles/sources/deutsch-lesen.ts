@@ -53,7 +53,7 @@ const DROP = /<(script|style|noscript|svg|nav|header|footer|form|figure|button|a
 /** Headings that end the article: the quiz, related articles, the newsletter, comments. */
 const END_HEADING = /^(quiz|weiterlesen|verpasse|newsletter|kommentare|mehr artikel)/i;
 /** Paragraphs that end the article: the source note and the licence line. */
-const END_PARAGRAPH = /^(dieser text greift|lizenz|quelle\b|text bewerten)/i;
+const END_PARAGRAPH = /^(dieser text greift|lizenz|quelle\b|text bewerten|dein feedback)/i;
 /** Lines around the text that are not part of it: image credit, level switch, date. */
 const META = /^(bild\b|foto\b|sprachniveau|\d{1,2}\.\s*\p{L}+\s+\d{4})/iu;
 
@@ -67,7 +67,9 @@ export interface DeutschLesenPage {
 
 /** The title, the text with its section headings and the category of an article page. */
 export function parseArticlePage(html: string): DeutschLesenPage {
-  const body = html.replace(DROP, " ");
+  // The article ends with its <footer> (source note, licence); rating, comments and sharing come after it.
+  const end = html.search(/<\/article\s*>/i);
+  const body = (end > 0 ? html.slice(0, end) : html).replace(DROP, " ");
   let title = "";
   let titleAt = -1;
   const out: string[] = [];
@@ -111,10 +113,10 @@ async function load(url: string, bridge: Fetcher): Promise<DeutschLesenPage> {
 export const deutschLesen: FullTextSource = {
   id: "deutsch-lesen",
   name: NAME,
+  origin: DEUTSCH_LESEN_ORIGIN,
   tier: "full",
   license: "CC-BY-NC",
-  // Not verified: the build environment could not reach the site, and it may not send CORS headers. The apps fetch it
-  // natively; the web build reports it as not reachable if the browser blocks it.
+  // The site sends no CORS headers (checked 2026-10-24), so only a native fetch or the daily feed can read it.
   cors: false,
   levels: ["B1", "B2", "C1"],
   async fetchCandidates(_date, bridge) {

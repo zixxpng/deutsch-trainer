@@ -18,6 +18,8 @@ export interface Candidate {
 
 export interface FullTextSource extends SourceAdapter {
   tier: "full";
+  /** Where the requests go; asked against `NativeBridge.canFetchCrossOrigin` when the source has no CORS headers. */
+  origin: string;
   license: RawArticle["license"];
   fetchCandidates(date: string, bridge: Fetcher): Promise<Candidate[]>;
   fetchFull(url: string, bridge: Fetcher): Promise<{ text: string; attribution: string }>;
@@ -69,6 +71,7 @@ function wikiSource(spec: WikiSpec): FullTextSource {
   return {
     id: spec.id,
     name: spec.name,
+    origin: spec.origin,
     tier: "full",
     license: "CC-BY-SA",
     cors: true,

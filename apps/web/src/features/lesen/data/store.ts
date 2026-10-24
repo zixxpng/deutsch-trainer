@@ -3,7 +3,7 @@
 // (part of backups), and so are the learner's own texts, highlights and reading progress. When the browser refuses
 // IndexedDB, Lesen still works for the visit and keeps nothing.
 
-import { ArticleSchema, type LearningEvent, type Note } from "@dt/core";
+import { ArticleSchema, type LearningEvent, type NativeBridge, type Note } from "@dt/core";
 import type { DayResult, Fetcher } from "@dt/daily";
 import type { Validator } from "@dt/platform";
 import { z } from "zod";
@@ -23,7 +23,8 @@ const NotesSchema = z.record(z.string(), z.string());
 export interface LesenStore {
   /** False when nothing survives a reload. */
   readonly persistent: boolean;
-  readonly bridge: Fetcher;
+  /** The platform's fetch, and whether it may read sites that send no CORS headers (only the apps can). */
+  readonly bridge: Fetcher & Pick<NativeBridge, "canFetchCrossOrigin">;
   days(): Promise<DayResult[]>;
   putDay(day: DayResult): Promise<void>;
   readIds(): Promise<Set<string>>;
@@ -40,7 +41,8 @@ export interface LesenStore {
   events(since: number): Promise<LearningEvent[]>;
 }
 
-const fetchBridge: Fetcher = {
+const fetchBridge: LesenStore["bridge"] = {
+  canFetchCrossOrigin: () => false,
   async fetch(url, init) {
     const res = await fetch(url, {
       ...(init?.method ? { method: init.method } : {}),

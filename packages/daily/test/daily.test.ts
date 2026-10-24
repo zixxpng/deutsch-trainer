@@ -18,13 +18,14 @@ const raw = (id: string, text: string, levels: Level[], topics: string[] = []) =
   topics,
 });
 
-function fakeSource(name: string, items: ReturnType<typeof raw>[], fail = false): FullTextSource {
+function fakeSource(name: string, items: ReturnType<typeof raw>[], fail = false, cors = true): FullTextSource {
   return {
     id: name.toLowerCase(),
     name,
+    origin: `https://${name.toLowerCase()}.example`,
     tier: "full",
     license: "CC-BY-SA",
-    cors: true,
+    cors,
     levels: ["A1"],
     fetchCandidates: async () => {
       if (fail) throw new Error("offline");
@@ -100,6 +101,39 @@ describe("a day of reading", () => {
     );
     expect(day.articles.map((a) => a.id)).toEqual(["a", "c"]);
     expect(day.failed).toEqual(["Kaputt"]);
+  });
+
+  it("leaves out sources without CORS where the bridge cannot fetch across origins, without calling them failed", async () => {
+    const asked: string[] = [];
+    const sources = [
+      fakeSource("Offen", [raw("a", EASY, ["A2"])]),
+      fakeSource("Ohne", [raw("n", EASY, ["A2"])], false, false),
+    ];
+    const web = await buildDay(
+      "2026-10-23",
+      { fetch: async () => Promise.reject(new Error()) },
+      {
+        now,
+        sources,
+        canFetchCrossOrigin: (url) => {
+          asked.push(url);
+          return false;
+        },
+      },
+    );
+    expect(web.articles.map((a) => a.id)).toEqual(["a"]);
+    expect(web.failed).toEqual([]);
+    expect(asked).toEqual(["https://ohne.example"]);
+    const app = await buildDay(
+      "2026-10-23",
+      { fetch: async () => Promise.reject(new Error()) },
+      {
+        now,
+        sources,
+        canFetchCrossOrigin: () => true,
+      },
+    );
+    expect(app.articles.map((a) => a.id)).toEqual(["a", "n"]);
   });
 });
 
