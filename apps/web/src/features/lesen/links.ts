@@ -1,5 +1,5 @@
 // "Mehr lesen im Netz": real German sites for learners, as links only (their texts are copyrighted, CLAUDE.md §7).
-// Most come from the learner's own telc B2 study page; nothing is fetched from them.
+// Most come from the learner's own telc B2 study page or were named by them; nothing is fetched from them.
 
 import type { LesenEmojiName } from "./ui/emoji.js";
 
@@ -12,6 +12,21 @@ export interface WebSource {
 }
 
 export const WEB_SOURCES: readonly WebSource[] = [
+  {
+    // Texts under CC BY-NC 4.0; shown in full only once the owner allows non-commercial licences (CLAUDE.md §7).
+    name: "Deutsch-Lesen.com",
+    url: "https://deutsch-lesen.com/B2/",
+    levels: "A1–C2",
+    lead: "Jeden Tag neue Nachrichten, jede auf sechs Niveaus, mit Quiz.",
+    emoji: "sun",
+  },
+  {
+    name: "deutschlesen.com",
+    url: "https://www.deutschlesen.com/b2",
+    levels: "A1–C1",
+    lead: "Lesetexte nach Niveau, dazu Übungen zu Hören, Sprechen und Wortschatz.",
+    emoji: "openbook",
+  },
   {
     name: "nachrichtenleicht",
     url: "https://www.nachrichtenleicht.de/",
