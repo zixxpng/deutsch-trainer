@@ -2,9 +2,9 @@
 // every topic by category with its mastery.
 
 import { clockAt, masteryLabel, weakTopics } from "@dt/engine/light";
-import { Button, EmptyState, ListPage, Meter, SegmentedControl, SkeletonText, cx } from "@dt/ui";
-import { ArrowRight, GraduationCap, RotateCcw, Shuffle } from "lucide-react";
-import type { ReactNode } from "react";
+import { Button, EmptyState, ListPage, Meter, SearchField, SegmentedControl, SkeletonText, cx } from "@dt/ui";
+import { ChevronRight, GraduationCap, RotateCcw, Shuffle } from "lucide-react";
+import { type ReactNode, useState } from "react";
 import { Link as AriaLink } from "react-aria-components";
 import type { HubTier, Practice, TopicEntry } from "./data/practice.js";
 import { usePractice } from "./data/usePractice.js";
@@ -64,8 +64,8 @@ function ActionLink({
       className={cx(
         "flex min-h-touch items-center gap-4 px-4 py-4 text-ink transition-[filter,background-color] duration-fast data-focus-visible:outline-2 data-focus-visible:outline-focus data-focus-visible:outline-offset-2",
         primary
-          ? "rounded-xl bg-feature py-5 data-hovered:brightness-[0.98]"
-          : "rounded-lg bg-surface shadow-card data-hovered:bg-surface-2",
+          ? "rounded-lg bg-ink text-on-ink data-hovered:opacity-90"
+          : "rounded-lg bg-surface data-hovered:bg-surface-2",
         className,
       )}
     >
@@ -73,8 +73,8 @@ function ActionLink({
         <span
           aria-hidden="true"
           className={cx(
-            "grid size-11 shrink-0 place-items-center rounded-full text-ueben [&_svg]:size-5",
-            primary ? "bg-surface shadow-xs" : "bg-ueben-soft",
+            "grid size-11 shrink-0 place-items-center rounded-md [&_svg]:size-6",
+            primary ? "bg-on-ink/10" : "bg-surface-2",
           )}
         >
           {icon}
@@ -83,16 +83,13 @@ function ActionLink({
       {figure}
       <span className="flex min-w-0 flex-1 flex-col">
         <strong className="font-semibold">{title}</strong>
-        <span className="text-ink-2 text-sm">{sub}</span>
+        <span className={primary ? "text-sm" : "text-ink-2 text-sm"}>{sub}</span>
       </span>
       <span
         aria-hidden="true"
-        className={cx(
-          "grid size-11 shrink-0 place-items-center rounded-full [&_svg]:size-5",
-          primary ? "bg-brand text-on-brand shadow-xs" : "bg-surface-2 text-ink",
-        )}
+        className={cx("grid size-6 shrink-0 place-items-center [&_svg]:size-5", !primary && "text-ink-3")}
       >
-        <ArrowRight />
+        <ChevronRight />
       </span>
     </AriaLink>
   );
@@ -157,12 +154,31 @@ function SectionHead({ id, title, sub }: { id: string; title: string; sub: strin
   );
 }
 
+function searchKey(value: string) {
+  return value
+    .toLowerCase()
+    .replaceAll("ä", "ae")
+    .replaceAll("ö", "oe")
+    .replaceAll("ü", "ue")
+    .replaceAll("ß", "ss")
+    .replaceAll("-", "");
+}
+
 function Hub({ practice }: { practice: Practice }) {
   const settings = practice.settings();
   const engine = practice.engine();
   const state = practice.state();
   const tier = settings.hubTier;
   const visible = engine.topics.visible(tier).map((x) => practice.topic(x.id) as TopicEntry);
+  const [query, setQuery] = useState("");
+  const terms = searchKey(query).split(/\s+/).filter(Boolean);
+  const matches = terms.length
+    ? visible.filter((topic) => {
+        const category = practice.categories.find((c) => c.id === topic.category);
+        const key = searchKey(`${category?.title ?? ""} ${topic.title} ${topic.subtitle}`);
+        return terms.every((term) => key.includes(term));
+      })
+    : visible;
   const levelName = tier ? tierName(tier) : "";
   const due = engine.dueCount(state, clockAt(Date.now()));
   const weak = weakTopics(state, engine.topics).map((id) => practice.topic(id) as TopicEntry);
@@ -183,7 +199,7 @@ function Hub({ practice }: { practice: Practice }) {
       }
     >
       {!practice.storage.persistent && <output className="block rounded-md bg-hl-soft p-3 text-sm">{t.notKept}</output>}
-      <div className="grid gap-4 md:grid-cols-12">
+      <div className="grid gap-2 md:grid-cols-12">
         <ActionLink
           primary
           href="/ueben/mix"
@@ -214,7 +230,17 @@ function Hub({ practice }: { practice: Practice }) {
           className={due > 0 ? "md:col-span-3" : "md:col-span-6"}
         />
       </div>
-      {weak.length > 0 && (
+      <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
+        <SearchField
+          aria-label={t.searchTopics}
+          placeholder={t.searchTopics}
+          value={query}
+          onChange={setQuery}
+          className="md:w-96 md:shrink-0"
+        />
+        <output className="text-sm text-ink-2">{terms.length > 0 && t.searchResults(matches.length, levelName)}</output>
+      </div>
+      {terms.length === 0 && weak.length > 0 && (
         <section aria-labelledby="hub-weak" className="flex flex-col gap-3">
           <SectionHead id="hub-weak" title={t.weak} sub={t.weakSub} />
           <TopicList count={weak.length}>
@@ -225,7 +251,7 @@ function Hub({ practice }: { practice: Practice }) {
         </section>
       )}
       {practice.categories.map((c) => {
-        const ts = visible.filter((x) => x.category === c.id);
+        const ts = matches.filter((x) => x.category === c.id);
         if (!ts.length) return null;
         return (
           <section key={c.id} aria-labelledby={`hub-${c.id}`} className="flex flex-col gap-3">

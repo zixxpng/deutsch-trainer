@@ -9,3 +9,19 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "@dt/ui/styles.css";
 @import "./shell.css";
+
+/* The activity display keeps the same dark ground in both appearance modes. */
+.activity-session {
+  --activity-move: #ff567d;
+  --activity-accuracy: #b7fa42;
+  --activity-days: #51d9ff;
+  --color-brand: var(--activity-accuracy);
+  --color-on-brand: #15181b;
+  --color-ink: #fafbfd;
+  --color-ink-2: #c8cbd1;
+  --color-focus: var(--activity-days);
+  --color-surface-3: #45484c;
+  --color-data: var(--activity-days);
+  background-color: #121316;
+  color: var(--color-ink);
+}

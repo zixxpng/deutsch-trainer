@@ -23,6 +23,7 @@ import { SectionIcon } from "../../app/SectionIcon.js";
 import { useChunk } from "../ueben/data/useChunk.js";
 import { GrammarHtml } from "./GrammarHtml.js";
 import { type GrammarFilter, type GrammarPage, courseChapters, filterPages, findPage, tierOfPage } from "./grammar.js";
+import { selfChecks } from "./selfChecks.js";
 import { t } from "./strings.js";
 
 const FILTERS: readonly { id: GrammarFilter; label: string }[] = [
@@ -133,6 +134,7 @@ export function GrammarRefPage() {
     topics.status === "ready" ? topics.data.topics.find((x) => x.id === id)?.title : undefined;
   const practice = (page.topicIds ?? []).filter((id) => topics.status !== "ready" || !!titleOf(id));
   const chapters = courseChapters(page.bookChapter);
+  const check = selfChecks[page.id];
 
   return (
     <ReaderLayout
@@ -182,6 +184,17 @@ export function GrammarRefPage() {
             </li>
           ))}
         </ul>
+      )}
+      {check && (
+        <section key={page.id} className="flex flex-col gap-2 rounded-lg bg-ueben-soft p-5">
+          <h2 className="type-subheading">{t.selfCheck}</h2>
+          <p>{check.prompt}</p>
+          <details>
+            <summary className="min-h-touch cursor-pointer rounded-sm py-3 font-semibold text-sm">{t.solution}</summary>
+            <p className="font-semibold">{check.solution}</p>
+            <p className="mt-2">{check.explanation}</p>
+          </details>
+        </section>
       )}
       <GrammarHtml html={page.bodyHtml} />
     </ReaderLayout>

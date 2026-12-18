@@ -1,17 +1,6 @@
-// Basic Heute for Gate 1 (WS-02, interim until WS-10 builds the learner model and the real plan): due reviews,
-// "Weiter üben" (last topic), "Kurs fortsetzen" (last chapter) and today's progress. Ported pieces of legacy
-// 52-heute-view.js; kept small on purpose.
-//
-// Design v2 (WS-01). The screen answers "What should I do now, and how is today going?":
-// - one lead block, the next step: due reviews when there are any, else the last topic (or a mixed round), with
-//   its figure and one primary action;
-// - "Dein Tag" beside it: today's tasks, accuracy and streak as figures, the last seven days as columns
-//   (the signature element: the streak is the unbroken run of columns, today under the highlighter);
-// - the other entry points as compact rows below, on the same column lines (7 + 5 of a 12-column grid).
-
 import type { LevelsChunk } from "@dt/content";
 import type { Clock } from "@dt/engine/light";
-import { chapterRefProgress, clockAt, continueChapter, masteryLabel, todayWork } from "@dt/engine/light";
+import { ROUND_SIZE, chapterRefProgress, continueChapter, masteryLabel, todayWork } from "@dt/engine/light";
 import {
   Button,
   ButtonLink,
@@ -23,13 +12,13 @@ import {
   type SectionTone,
   SkeletonText,
   WeekStrip,
-  cx,
   sectionScope,
 } from "@dt/ui";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { type ReactNode, useEffect } from "react";
+import { ChevronRight, Play } from "lucide-react";
+import type { ReactNode } from "react";
 import { SectionIcon } from "../../app/SectionIcon.js";
-import { reportStreak } from "../../app/status.js";
+import { useToday } from "../../app/useToday.js";
+
 import type { Practice } from "../ueben/data/practice.js";
 import { useChunk } from "../ueben/data/useChunk.js";
 import { usePractice } from "../ueben/data/usePractice.js";
@@ -89,19 +78,16 @@ function Lead({
   action: ReactNode;
 }) {
   return (
-    <section
-      aria-labelledby={id}
-      {...sectionScope(tone)}
-      className="flex flex-col justify-between gap-6 rounded-xl bg-feature p-6 md:col-span-7 md:p-7"
-    >
-      <div className="flex flex-col gap-4">
-        <h2 id={id} className="type-subheading flex items-center gap-3">
-          <SectionIcon section={tone} well="surface" />
-          {title}
-        </h2>
-        {children}
+    <section aria-labelledby={id} {...sectionScope(tone)} className="flex min-w-0 flex-col justify-center gap-5">
+      <div className="flex justify-between gap-2">
+        <div className="flex min-w-0 flex-col gap-3 [overflow-wrap:anywhere]">
+          <h2 id={id} className="flex items-center gap-2 font-semibold text-sm">
+            {title}
+          </h2>
+          {children}
+        </div>
       </div>
-      <div className="flex">{action}</div>
+      <div className="flex [&_a]:w-full sm:[&_a]:w-auto">{action}</div>
     </section>
   );
 }
@@ -114,7 +100,6 @@ function Row({
   href,
   action,
   tone,
-  className,
 }: {
   id: string;
   title: string;
@@ -124,22 +109,18 @@ function Row({
   action?: string;
   /** The section the row leads into. */
   tone: SectionTone;
-  className?: string;
 }) {
   return (
     <section
       aria-labelledby={id}
-      className={cx(
-        "relative flex min-h-20 items-center gap-4 rounded-lg bg-surface px-4 py-3 shadow-card transition-colors duration-fast has-[a[data-hovered]]:bg-surface-2",
-        className,
-      )}
+      className="relative flex min-h-20 items-center gap-4 px-4 py-3 sm:px-5 transition-colors duration-fast has-[a[data-hovered]]:bg-surface-2"
     >
       <SectionIcon section={tone} well="soft" />
       <div className="flex min-w-0 flex-1 flex-col">
         <h2 id={id} className="type-label">
           {title}
         </h2>
-        <p className="truncate text-ink-2 text-sm">{detail}</p>
+        <p className="text-ink-2 text-sm [overflow-wrap:anywhere]">{detail}</p>
       </div>
       {href && (
         <Link
@@ -147,9 +128,9 @@ function Row({
           variant="quiet"
           className="flex min-h-touch shrink-0 items-center gap-2 font-semibold text-sm after:absolute after:inset-0 after:rounded-lg"
         >
-          <span className="sr-only sm:not-sr-only">{action}</span>
-          <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-surface-2 text-ink">
-            <ArrowUpRight className="size-5" />
+          <span className="sr-only">{action}</span>
+          <span aria-hidden="true" className="grid size-11 place-items-center text-ink-3">
+            <ChevronRight className="size-5" />
           </span>
         </Link>
       )}
@@ -160,29 +141,81 @@ function Row({
 function Day({ practice, clock }: { practice: Practice; clock: Clock }) {
   const events = practice.events();
   const work = todayWork(events, clock);
-  const streak = streakDays(events, clock);
   const days = recentDays(events, clock);
+  const activeDays = days.filter((d) => d.count > 0).length;
   const pct = work.answers ? Math.round((100 * work.correct) / work.answers) : null;
-  useEffect(() => reportStreak(streak), [streak]);
+
+  const rings = [
+    {
+      label: t.tasks,
+      value: `${work.answers}/${ROUND_SIZE}`,
+      ratio: work.answers / ROUND_SIZE,
+      color: "var(--activity-move)",
+    },
+    {
+      label: t.correct,
+      value: pct === null ? "–" : `${pct} %`,
+      ratio: work.answers ? work.correct / work.answers : 0,
+      color: "var(--activity-accuracy)",
+    },
+    { label: t.active, value: `${activeDays}/7`, ratio: activeDays / 7, color: "var(--activity-days)" },
+  ];
   return (
-    <section
-      aria-labelledby="h-today"
-      className="flex flex-col gap-5 rounded-xl bg-surface p-6 shadow-card md:col-span-5 md:p-7"
-    >
-      <h2 id="h-today" className="type-subheading flex items-center gap-3">
-        <SectionIcon section="heute" well="soft" />
-        {t.today}
+    <section aria-label={t.today} className="flex min-w-0 items-center justify-center gap-5 md:gap-6">
+      <svg
+        viewBox="0 0 160 160"
+        aria-hidden="true"
+        className="w-[48%] max-w-52 shrink-0 -rotate-90"
+        fill="none"
+        strokeWidth="15"
+      >
+        {rings.map(({ label, color, ratio }, i) => {
+          const r = 71 - i * 18;
+          return (
+            <g key={label} stroke={color}>
+              <circle cx="80" cy="80" r={r} opacity="0.22" />
+              {ratio > 0 && (
+                <circle
+                  cx="80"
+                  cy="80"
+                  r={r}
+                  pathLength="100"
+                  strokeDasharray={`${Math.min(1, ratio) * 100} 100`}
+                  strokeLinecap="round"
+                />
+              )}
+              <circle cx={80 + r} cy="80" r="7.5" stroke="none" fill={color} />
+            </g>
+          );
+        })}
+      </svg>
+      <dl className="flex min-w-0 flex-col gap-3">
+        {rings.map(({ label, value, color }) => (
+          <div key={label}>
+            <dt className="font-medium text-sm leading-tight">{label}</dt>
+            <dd style={{ color }} className="font-bold text-2xl tabular-nums leading-tight [overflow-wrap:anywhere]">
+              {value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function Week({ practice, clock }: { practice: Practice; clock: Clock }) {
+  const events = practice.events();
+  const days = recentDays(events, clock);
+  const streak = streakDays(events, clock);
+  const work = todayWork(events, clock);
+  return (
+    <section aria-labelledby="h-week" className="flex flex-col gap-4 rounded-lg bg-surface p-5">
+      <h2 id="h-week" className="type-heading">
+        {t.weekEmpty}
       </h2>
-      <div className="grid grid-cols-3 gap-4">
-        <Figure value={work.answers} label={t.tasks} muted={work.answers === 0} />
-        <Figure
-          value={pct === null ? "–" : `${pct} %`}
-          label={pct === null ? t.correct : t.correctOf(work.correct, work.answers)}
-          missing={pct === null}
-        />
-        <Figure value={streak} label={t.streak(streak)} muted={streak === 0} />
-      </div>
+      {!days.some((day) => day.count) && <p className="text-sm text-ink-2">{t.weekHint}</p>}
       <WeekStrip
+        height={days.some((day) => day.count) ? 56 : 4}
         title={t.week}
         todayLabel={t.weekToday}
         formatValue={t.tasksN}
@@ -193,13 +226,16 @@ function Day({ practice, clock }: { practice: Practice; clock: Clock }) {
           isToday: i === days.length - 1,
         }))}
       />
-      {work.readings > 0 && <p className="type-meta -mt-2 text-ink-2">{t.readings(work.readings)}</p>}
+      <p className="border-line border-t pt-3 font-medium text-ink-2 text-sm">
+        {streak} {t.streak(streak)}
+        {work.readings > 0 && ` · ${t.readings(work.readings)}`}
+      </p>
     </section>
   );
 }
 
 function Heute({ practice, levels }: { practice: Practice; levels: LevelsChunk | null }) {
-  const clock = clockAt(Date.now());
+  const clock = useToday();
   const engine = practice.engine();
   const state = practice.state();
   const due = engine.dueCount(state, clock);
@@ -214,7 +250,7 @@ function Heute({ practice, levels }: { practice: Practice; levels: LevelsChunk |
     : "/ueben/mix";
   const mastery = lastTopic ? masteryLabel(state, engine.topics, lastTopic.id) : null;
 
-  const arrow = <ArrowRight aria-hidden="true" />;
+  const play = <Play aria-hidden="true" className="fill-current" />;
   const reviewLead = (
     <Lead
       id="h-review"
@@ -222,8 +258,8 @@ function Heute({ practice, levels }: { practice: Practice; levels: LevelsChunk |
       tone="ueben"
       action={
         <ButtonLink size="lg" href="/ueben/review">
+          {play}
           {t.reviewStart}
-          {arrow}
         </ButtonLink>
       }
     >
@@ -234,16 +270,18 @@ function Heute({ practice, levels }: { practice: Practice; levels: LevelsChunk |
   const continueLead = (
     <Lead
       id="h-continue"
-      title={t.continuePractice}
+      title={last ? t.continuePractice : t.firstRound}
       tone="ueben"
       action={
         <ButtonLink size="lg" href={lastHref}>
+          {play}
           {isMix ? t.mix : t.continueGo}
-          {arrow}
         </ButtonLink>
       }
     >
-      <p className="type-heading">{isMix ? (last ? t.mix : t.noLast) : lastTopic?.title}</p>
+      <p className="font-bold text-3xl tracking-tight">
+        {isMix ? (last ? t.mix : t.firstTasks(ROUND_SIZE)) : lastTopic?.title}
+      </p>
       {mastery && !isMix ? (
         <div className="flex max-w-sm flex-col gap-2">
           <Meter value={mastery.isNew ? null : mastery.percent} weight="regular" />
@@ -262,30 +300,42 @@ function Heute({ practice, levels }: { practice: Practice; levels: LevelsChunk |
       href={chapter ? `/kurs/${chapter.id}` : "/kurs"}
       action={chapter ? t.courseGo : t.courseOpen}
       tone="kurs"
-      className="md:col-span-5"
     />
   );
 
   return (
     <Frame>
       <PageHeader title={t.title} lead={dateLine(clock.now)} />
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-        {due > 0 ? reviewLead : continueLead}
+      <div className="activity-session grid items-center gap-6 rounded-xl p-5 sm:grid-cols-2 sm:p-8 lg:p-9">
         <Day practice={practice} clock={clock} />
-        {due > 0 ? (
+        {due > 0 ? reviewLead : continueLead}
+      </div>
+      <div className="grid items-start gap-5 md:grid-cols-[1.4fr_1fr]">
+        <div className="divide-y divide-line rounded-lg bg-surface">
+          {courseRow}
+          {due > 0 ? (
+            <Row
+              id="h-continue"
+              title={last ? t.continuePractice : t.firstRound}
+              detail={isMix ? (last ? t.mix : t.firstTasks(ROUND_SIZE)) : (lastTopic?.title ?? "")}
+              href={lastHref}
+              action={isMix ? t.mix : t.continueGo}
+              tone="ueben"
+            />
+          ) : (
+            <Row id="h-review" title={t.review} detail={t.reviewNone} tone="ueben" />
+          )}
+          <Row id="h-read" title={t.read} detail={t.readDetail} href="/lesen" action={t.readGo} tone="medien" />
           <Row
-            id="h-continue"
-            title={t.continuePractice}
-            detail={isMix ? (last ? t.mix : t.noLast) : (lastTopic?.title ?? "")}
-            href={lastHref}
-            action={isMix ? t.mix : t.continueGo}
-            tone="ueben"
-            className="md:col-span-7"
+            id="h-speak"
+            title={t.speak}
+            detail={t.speakDetail}
+            href="/sprechen"
+            action={t.speakGo}
+            tone="sprechen"
           />
-        ) : (
-          <Row id="h-review" title={t.review} detail={t.reviewNone} tone="ueben" className="md:col-span-7" />
-        )}
-        {courseRow}
+        </div>
+        <Week practice={practice} clock={clock} />
       </div>
       {!practice.storage.persistent && <p className="text-sm">{t.notKept}</p>}
     </Frame>

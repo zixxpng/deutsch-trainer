@@ -113,6 +113,11 @@ test.describe("Üben", () => {
     await expect(page.getByRole("button", { name: "Nächste Runde" })).toBeFocused();
     expect(await eventCount(page)).toBeGreaterThanOrEqual(10);
 
+    await page.goto("/");
+    const activity = page.getByRole("region", { name: "Dein Tag" });
+    await expect(activity).toContainText("10/10");
+    await expect(activity).toContainText("1/7");
+    await expect(page.getByRole("progressbar", { name: "Tagesrunde" })).toHaveAttribute("aria-valuenow", "10");
     await page.goto("/ueben");
     await page.reload();
     const tile = page.getByRole("link", { name: /Passiv-Ersatz|Passiversatz/ }).first();
@@ -231,4 +236,19 @@ test("capture Üben session screenshots", async ({ page }, testInfo) => {
       }
     }
   }
+});
+
+test("topic search filters the practice list and clears with Escape", async ({ page }) => {
+  await page.goto("/ueben");
+  const field = page.getByRole("searchbox", { name: "Übungsthemen suchen" });
+  const topic = page.getByRole("link", { name: /Passiv-Ersatz|Passiversatz/ }).first();
+  await field.fill("praeposition");
+  await expect(page.getByRole("heading", { name: "Präpositionen", exact: true })).toBeVisible();
+  await field.fill("  ERSATZ passiv ");
+  await expect(topic).toBeVisible();
+  await field.fill("xyzxyz");
+  await expect(page.getByText(/Kein Treffer/)).toBeVisible();
+  await expect(topic).toHaveCount(0);
+  await field.press("Escape");
+  await expect(topic).toBeVisible();
 });

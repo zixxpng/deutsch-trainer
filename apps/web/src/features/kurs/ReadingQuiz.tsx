@@ -114,6 +114,12 @@ export function ReadingQuiz({
         <output className="block text-sm empty:hidden">
           {done && `${t.readResult(correct, picked.length)}. ${correct === picked.length ? t.readAll : t.readAgain}`}
         </output>
+        {done && (
+          <div className="flex max-w-reader flex-col gap-2 rounded-md bg-surface p-4">
+            <h3 className="font-semibold">{t.retell}</h3>
+            <p>{t.retellTask(level === "C1")}</p>
+          </div>
+        )}
       </div>
     </details>
   );

@@ -7,7 +7,6 @@ import {
   AppChromeContext,
   AppHeader,
   BrandLink,
-  DailyStatus,
   NavRail,
   OfflineBadge,
   ProfileMenu,
@@ -41,10 +40,10 @@ import { installStore } from "./install.js";
 import type { NavGroups } from "./nav.js";
 import { useOnline } from "./online.js";
 import type { SearchSource } from "./search.js";
-import { useDailyStatus } from "./status.js";
 import { prefersReducedMotion, usePageTransitions } from "./transitions.js";
 import { DESKTOP_QUERY, useMediaQuery } from "./useMediaQuery.js";
 
+const ActivityStatus = lazy(() => import("./status.js"));
 /** Loaded on the first search, so React Aria's autocomplete stays out of the initial bundle. */
 const GlobalSearch = lazy(() => import("./GlobalSearch.js"));
 /** Service worker registration and update prompts; only the hosted web app has a service worker. */
@@ -74,7 +73,6 @@ export function Shell({ nav, search, children }: ShellProps) {
   const shellNav = useMemo(() => buildShellNav(nav), [nav]);
   const place = findCurrent(pathname, shellNav);
   const desktop = useMediaQuery(DESKTOP_QUERY);
-  const status = useDailyStatus();
   const online = useOnline();
   useRouteFocus();
   usePageTransitions();
@@ -156,7 +154,8 @@ export function Shell({ nav, search, children }: ShellProps) {
   const rail: ShellNavItem[] = shellNav.sections.map((s) => ({
     id: s.id,
     label: s.label,
-    href: tabHref(s, lastVisited.current),
+    // The rail exposes each destination separately. Üben is the only link back to Training.
+    href: s.href,
     icon: <Icon name={s.icon} />,
     tone: s.id,
     current: railCurrent(s, place),
@@ -184,7 +183,9 @@ export function Shell({ nav, search, children }: ShellProps) {
             }
             footer={
               <>
-                <DailyStatus goal={status.goal} streakDays={status.streakDays} variant="row" />
+                <Suspense fallback={null}>
+                  <ActivityStatus variant="row" />
+                </Suspense>
                 <ProfileMenu items={menuItems} variant="row" />
               </>
             }
@@ -198,7 +199,9 @@ export function Shell({ nav, search, children }: ShellProps) {
                 <>
                   <OfflineBadge offline={!online} className="mr-1" />
                   <SearchButton onPress={openSearch} />
-                  <DailyStatus goal={status.goal} streakDays={status.streakDays} className="px-1" />
+                  <Suspense fallback={null}>
+                    <ActivityStatus className="px-1" />
+                  </Suspense>
                   <ProfileMenu items={menuItems} />
                 </>
               }

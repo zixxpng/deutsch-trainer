@@ -40,12 +40,7 @@ export function BrandLink({ href = "/", name = "always" }: BrandLinkProps) {
     >
       <BrandMark />
       <span className={cx("font-bold text-lg tracking-tight", name === "sm" && "sr-only sm:not-sr-only")}>
-        Deutsch-
-        {/* The highlighter stroke under the lower part of "Trainer": a flat bar behind the letters. */}
-        <span className="relative isolate px-px">
-          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-[28%] bg-hl" />
-          Trainer
-        </span>
+        Deutsch-Trainer
         <span className="sr-only">{uiStrings.brandHomeSuffix}</span>
       </span>
     </Link>
@@ -68,7 +63,7 @@ export function AppHeader({ start, end, className }: AppHeaderProps) {
   return (
     <header
       data-app-header=""
-      className={cx("sticky top-0 z-30 bg-bg/40 pt-[env(safe-area-inset-top)] backdrop-blur-lg", className)}
+      className={cx("sticky top-0 z-30 bg-bg/95 pt-[env(safe-area-inset-top)] backdrop-blur-lg", className)}
     >
       <div className="mx-auto flex h-14 max-w-wide items-center gap-2 pr-[max(0.5rem,env(safe-area-inset-right))] pl-[max(var(--spacing-gutter),env(safe-area-inset-left))]">
         {start}
@@ -110,7 +105,7 @@ export function SkipLink({ targetId = "main", children = uiStrings.skipToContent
 }
 
 export interface DailyStatusProps {
-  /** Minutes practised today and the daily goal (from the learner model, WS-10). */
+  /** Answers today and the length of one practice round. */
   goal: { done: number; target: number };
   /** Days in a row with practice. */
   streakDays: number;
@@ -184,7 +179,7 @@ export function SearchButton({ onPress, variant = "icon", apple = false }: Searc
       onPress={onPress}
       aria-keyshortcuts={apple ? "Meta+K" : "Control+K"}
       className={cx(
-        "flex min-h-touch w-full items-center gap-2 rounded-full bg-surface-2 pr-2 pl-3.5 text-ink-2 outline-none",
+        "flex min-h-touch w-full items-center gap-2 rounded-sm bg-surface-2 pr-2 pl-3.5 text-ink-2 outline-none",
         "transition-colors duration-fast data-hovered:bg-surface-3 data-hovered:text-ink data-focus-visible:focus-ring",
       )}
     >

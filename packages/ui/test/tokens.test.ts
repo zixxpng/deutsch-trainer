@@ -98,7 +98,7 @@ describe("colour tokens", () => {
   }
 
   it("fails the check when a token loses contrast", () => {
-    const broken: TokenSheet = readTokenSheet(css.replace("--color-ink-2: #4e4763;", "--color-ink-2: #a0a0a0;"));
+    const broken: TokenSheet = readTokenSheet(css.replace(/--color-ink-2: #[0-9a-f]{6};/, "--color-ink-2: #a0a0a0;"));
     const failures = checkPairs(broken, "light").filter((r) => !r.pass);
     expect(failures.map((r) => `${r.fg} on ${r.bg}`)).toContain("ink-2 on surface");
   });

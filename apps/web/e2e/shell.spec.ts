@@ -151,6 +151,22 @@ test("the platform back button returns to the previous page and its scroll posit
   await expect(h1(page)).toHaveText("Kurs");
 });
 
+test("training destinations stay visible and Training remains reachable from Grammatik", async ({ page }, testInfo) => {
+  const phone = isPhone(testInfo.project.name);
+  await page.goto("/grammatik");
+  await h1(page).waitFor();
+  const nav = phone ? page.getByRole("navigation", { name: "Üben" }) : mainNav(page);
+  for (const href of ["/ueben", "/karteikarten", "/pruefung", "/grammatik"]) {
+    const link = nav.locator(`a[href="${href}"]`);
+    await expect(link).toHaveCount(1);
+    if (phone) await expect(link).toBeInViewport({ ratio: 1 });
+  }
+  const training = nav.getByRole("link", { name: phone ? "Training" : "Üben", exact: true });
+  await press(training, phone);
+  await expect(page).toHaveURL(/\/ueben$/);
+  await expect(training).toHaveAttribute("aria-current", "page");
+});
+
 test("tabs keep their place: Medien returns to Hören", async ({ page }, testInfo) => {
   test.skip(!isPhone(testInfo.project.name), "phone tab bar");
   await page.goto("/");

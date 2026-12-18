@@ -1,4 +1,4 @@
-import { type ReactNode, useLayoutEffect, useRef } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-aria-components";
 import { cx } from "../lib/cx.js";
 import { type SectionTone, toneClasses } from "../lib/section.js";
@@ -36,29 +36,25 @@ export interface TabBarProps {
   className?: string;
 }
 
-/**
- * Bottom tab dock for phones and tablets (Lavendel): a white pill floating above the home indicator. The current
- * section's icon sits in a filled pill of its hue. The app reserves the dock's height and margin with
- * `--app-bottom-inset` (set while `[data-app-tabbar]` is in the page, see apps/web/src/styles).
- */
+/** Fixed tab bar. Its minimum height matches the inset reserved by the app shell. */
 export function TabBar({ items, onReselect, label = uiStrings.mainNav, className }: TabBarProps) {
   return (
     <nav
       aria-label={label}
       data-app-tabbar=""
       className={cx(
-        "pointer-events-none fixed inset-x-0 bottom-0 z-40",
+        "fixed inset-x-0 bottom-0 z-40 border-line border-t bg-surface",
         "pr-[max(0.75rem,env(safe-area-inset-right))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))]",
         className,
       )}
     >
       <ul
-        className="pointer-events-auto mx-auto grid h-16 max-w-xl rounded-full bg-surface px-1.5 shadow-overlay"
+        className="mx-auto grid h-16 max-w-xl"
         style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
       >
         {items.map((item) => {
           const active = item.current !== undefined;
-          const tone = toneClasses(item.tone);
+
           return (
             <li key={item.id} className="flex">
               <Link
@@ -68,14 +64,14 @@ export function TabBar({ items, onReselect, label = uiStrings.mainNav, className
                 className={cx(
                   "flex flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-0.5 text-xs outline-none",
                   "transition-colors duration-fast data-focus-visible:focus-ring data-focus-visible:-outline-offset-2",
-                  active ? "font-bold text-ink" : "font-semibold text-ink-2 data-hovered:text-ink",
+                  active ? "font-bold text-brand" : "font-medium text-ink-3 data-hovered:text-ink",
                 )}
               >
                 <span
                   aria-hidden="true"
                   className={cx(
                     "grid h-8 w-12 place-items-center rounded-full transition-colors duration-fast [&_svg]:size-5",
-                    active ? cx(tone ? tone.mark : "bg-ink", "text-on-brand") : tone?.icon,
+                    active && "[&_svg]:stroke-[2.6]",
                   )}
                 >
                   {item.icon}
@@ -101,7 +97,7 @@ export interface NavRailProps {
 }
 
 const railLink =
-  "relative flex min-h-touch items-center gap-3 rounded-full px-3.5 outline-none transition-colors duration-fast " +
+  "relative flex min-h-touch items-center gap-3 rounded-sm px-3 outline-none transition-colors duration-fast " +
   "data-focus-visible:focus-ring [&_svg]:size-5 [&_svg]:shrink-0";
 
 function railTone(item: ShellNavItem, tone: SectionTone | undefined): string {
@@ -119,7 +115,7 @@ export function NavRail({ items, header, footer, label = uiStrings.mainNav, clas
     <div
       data-app-rail=""
       className={cx(
-        "sticky top-3 m-3 mr-0 flex h-[calc(100dvh-1.5rem)] w-64 shrink-0 flex-col gap-5 overflow-y-auto rounded-xl bg-surface shadow-card",
+        "sticky top-0 flex h-dvh w-64 shrink-0 flex-col gap-5 overflow-y-auto border-line border-r bg-surface",
         "pt-[max(1.25rem,env(safe-area-inset-top))] pr-3 pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))]",
         className,
       )}
@@ -144,6 +140,11 @@ export function NavRail({ items, header, footer, label = uiStrings.mainNav, clas
                         {...ariaCurrent(child)}
                         className={cx(railLink, "text-sm", railTone(child, child.tone ?? item.tone))}
                       >
+                        {child.icon && (
+                          <span aria-hidden="true" className="contents">
+                            {child.icon}
+                          </span>
+                        )}
                         {child.label}
                       </Link>
                     </li>
@@ -168,44 +169,33 @@ export interface SubNavProps {
   className?: string;
 }
 
-/**
- * The destinations of one section as a row of pills under the header, on phones and tablets (the rail shows them
- * on desktops). The row scrolls sideways when it does not fit; the current pill is scrolled into view.
- */
-export function SubNav({ label, items, className }: SubNavProps) {
-  const listRef = useRef<HTMLUListElement>(null);
-  const currentId = items.find((i) => i.current === "page")?.id;
-  // biome-ignore lint/correctness/useExhaustiveDependencies: runs again when another pill becomes the current one
-  useLayoutEffect(() => {
-    const list = listRef.current;
-    const current = list?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!list || !current) return;
-    const overflowEnd = current.offsetLeft + current.offsetWidth - (list.scrollLeft + list.clientWidth);
-    const overflowStart = list.scrollLeft - current.offsetLeft;
-    if (overflowEnd > 0) list.scrollLeft += overflowEnd + 16;
-    else if (overflowStart > 0) list.scrollLeft -= overflowStart + 16;
-  }, [currentId]);
-
+/** Show every destination without horizontal scrolling, including all four training choices on phones. */
+export function SubNav({ label, items, className, tone }: SubNavProps) {
   return (
     <nav aria-label={label} data-app-subnav="" className={className}>
-      <ul
-        ref={listRef}
-        className="mx-auto flex max-w-wide gap-1.5 overflow-x-auto px-gutter py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
+      <ul className="mx-auto grid max-w-wide grid-cols-2 gap-1.5 px-gutter py-2 sm:flex sm:flex-wrap">
         {items.map((item) => (
-          <li key={item.id} className="shrink-0">
+          <li key={item.id}>
             <Link
               href={item.href}
               {...ariaCurrent(item)}
               className={cx(
-                "flex min-h-touch items-center whitespace-nowrap rounded-full px-4 font-semibold text-sm outline-none",
+                "flex min-h-touch items-center justify-center gap-2 rounded-sm px-2 text-center font-semibold text-sm outline-none sm:px-4",
                 "transition-colors duration-fast data-focus-visible:focus-ring",
                 item.current === "page"
                   ? "bg-ink text-on-ink shadow-xs"
-                  : "bg-surface text-ink-2 shadow-xs data-hovered:bg-surface-2 data-hovered:text-ink",
+                  : "text-ink-2 data-hovered:bg-surface data-hovered:text-ink",
               )}
             >
-              {item.label}
+              {item.icon && (
+                <span
+                  aria-hidden="true"
+                  className={cx("shrink-0 [&_svg]:size-4", item.current !== "page" && toneClasses(tone)?.icon)}
+                >
+                  {item.icon}
+                </span>
+              )}
+              <span className="min-w-0 [overflow-wrap:anywhere]">{item.label}</span>
             </Link>
           </li>
         ))}

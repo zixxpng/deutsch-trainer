@@ -20,4 +20,6 @@ export const t = {
   practiceOne: "Üben",
   practiceTopic: (title: string) => `${title} üben`,
   examples: "Beispiele",
+  selfCheck: "Probier’s aus",
+  solution: "Lösung und Erklärung",
 } as const;

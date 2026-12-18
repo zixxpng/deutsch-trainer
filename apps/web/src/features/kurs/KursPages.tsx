@@ -24,7 +24,7 @@ import {
   SkeletonText,
 } from "@dt/ui";
 import { useNavigate, useParams } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
 import { type ReactNode, useEffect, useMemo } from "react";
 import { SectionIcon } from "../../app/SectionIcon.js";
 import { GrammarHtml } from "../grammatik/GrammarHtml.js";
@@ -32,6 +32,7 @@ import type { CourseSettings, Practice } from "../ueben/data/practice.js";
 import { useChunk } from "../ueben/data/useChunk.js";
 import { usePractice } from "../ueben/data/usePractice.js";
 import { ReadingQuiz } from "./ReadingQuiz.js";
+import { Workshop } from "./Workshop.js";
 import { t } from "./strings.js";
 
 type CourseLevel = CourseSettings["level"];
@@ -180,7 +181,8 @@ function ChapterList({
       )}
       {entry && next && (
         <Card tone="feature">
-          <p className="font-semibold">
+          <BookOpen aria-hidden="true" className="size-6 text-kurs" />
+          <p className="type-heading">
             {next.id === last ? t.continueWith(next.number, next.title) : t.startWith(next.number, next.title)}
           </p>
           <p className="text-ink-2 text-sm">{next.grammar.join(" · ")}</p>
@@ -188,7 +190,7 @@ function ChapterList({
             <Meter value={Math.round(100 * progressOf(practice, next))} weight="regular" className="w-24" />
             {t.practised(Math.round(100 * progressOf(practice, next)))}
           </span>
-          <ButtonLink href={`/kurs/${next.id}`} className="self-start">
+          <ButtonLink href={`/kurs/${next.id}`} className="w-full">
             {t.open}
             <ChevronRight aria-hidden="true" />
           </ButtonLink>
@@ -388,6 +390,8 @@ function ChapterView({
         {c.intro.words.length > 0 && <Vocab words={c.intro.words} />}
       </Section>
 
+      <Workshop key={c.id} chapter={c.id} />
+
       {c.modules.map((m, i) => {
         const skills = m.skills.map((s) => t.skills[s]).filter(Boolean);
         const tasks = m.scenarioIds.map((id) => scenarioById.get(id)).filter((s) => s !== undefined);
@@ -403,11 +407,14 @@ function ChapterView({
               </span>
               <div className="flex flex-col">
                 <h2 id={`mod-${i}`} className="type-subheading">
-                  {t.module(i + 1)}
+                  {t.module(i + 1)} · {m.title}
                 </h2>
                 <span className="text-ink-2 text-sm">{skills.join(" · ")}</span>
               </div>
             </div>
+            <p className="max-w-reader">
+              <strong>{t.goal}</strong> {m.goal}
+            </p>
             <p className="max-w-reader">{m.summary}</p>
             {m.reading && (
               <ReadingQuiz

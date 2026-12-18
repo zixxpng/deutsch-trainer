@@ -2,7 +2,7 @@
 
 export const t = {
   title: "Kurs",
-  lead: "Kapitel mit Modulen, Lesetexten, Wortschatz und Grammatik. Jede Grammatik führt direkt zur passenden Übung.",
+  lead: "Wähle dein Niveau und ein Kapitel.",
   level: "Niveau",
   chapters: "Kapitel",
   chapterList: "Kapitelliste",
@@ -55,6 +55,19 @@ export const t = {
   plural: (p: string) => `die ${p}`,
   pluralOnly: "nur Plural",
   kind: { V: "Verb", Adj: "Adjektiv", A: "Ausdruck" } as Record<string, string>,
+  goal: "Lernziel",
+  workshop: "Vertiefung",
+  drafts:
+    "Schreib zuerst deine eigene Antwort und vergleiche sie dann mit dem Vorschlag. Deine Notizen werden beim Verlassen des Kapitels gelöscht. Diese Aufgaben zählen nicht zum Quiz.",
+  comprehension: "Den Text erschließen",
+  applyRule: "Die Regel anwenden",
+  transfer: "Selbst formulieren",
+  model: (n: number) => `Lösung und Erklärung zu Aufgabe ${n}`,
+  retell: "In eigenen Worten",
+  retellTask: (advanced: boolean) =>
+    advanced
+      ? "Fasse die Kernaussage in zwei Sätzen zusammen. Unterscheide dabei zwischen dem, was im Text steht, und deiner Deutung. Belege deine Deutung mit einer Textstelle."
+      : "Schau kurz weg und erzähle den Inhalt in drei Sätzen nach. Worum geht es? Welches Detail ist besonders wichtig? Warum? Vergleiche deine Antwort danach mit dem Text.",
   // reading quiz
   readingText: "Lesetext",
   questions: (n: number) => (n === 1 ? "1 Frage" : `${n} Fragen`),

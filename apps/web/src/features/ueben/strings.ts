@@ -2,6 +2,13 @@
 // views (legacy/src/js/40-generic.js, 42-adapt.js, 50-hub.js, 30-kasus-engine.js); "du", sentence case, short.
 
 export const t = {
+  searchTopics: "Übungsthemen suchen",
+  searchResults: (n: number, level: string) => {
+    if (n) return n === 1 ? "1 Thema gefunden" : `${n} Themen gefunden`;
+    return level
+      ? `Kein Treffer auf Niveau ${level}. Wähle „Alle“ oder ändere deine Suche.`
+      : "Kein Treffer. Versuche ein anderes Stichwort.";
+  },
   hubTitle: "Üben",
   hubLead: (n: number, level: string, practised: number) =>
     `${n} Themen${level ? ` auf Niveau ${level}` : ""}, ${practised} davon geübt`,

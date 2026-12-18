@@ -8,110 +8,110 @@ fall below the standard palette.
 
 | Foreground | Background | Light | Dark | Light HC | Dark HC | Required | Result | Use |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `ink` | `bg` | 15.77:1 | 14.96:1 | 18.75:1 | 16.79:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `surface` | 17.44:1 | 13.25:1 | 19.47:1 | 15.24:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `surface-2` | 14.92:1 | 11.61:1 | 16.37:1 | 13.65:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `surface-3` | 13.23:1 | 9.93:1 | 14.78:1 | 11.92:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `hl-soft` | 15.67:1 | 9.77:1 | 17.12:1 | 11.36:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `ok-soft` | 14.86:1 | 11.13:1 | 16.22:1 | 12.03:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `bad-soft` | 14.56:1 | 12.41:1 | 15.76:1 | 13.24:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `der` | 14.27:1 | 11.51:1 | 15.50:1 | 12.13:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `die` | 14.25:1 | 12.11:1 | 15.56:1 | 12.80:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `das` | 14.71:1 | 10.94:1 | 16.04:1 | 11.19:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `brand-soft` | 14.29:1 | 10.45:1 | 15.44:1 | 13.30:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `blush` | 14.61:1 | 11.49:1 | 15.84:1 | 12.31:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `heute-soft` | 14.29:1 | 10.45:1 | 15.44:1 | 13.30:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `kurs-soft` | 15.03:1 | 11.00:1 | 16.11:1 | 11.93:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `ueben-soft` | 14.95:1 | 10.78:1 | 16.08:1 | 11.48:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `medien-soft` | 14.51:1 | 11.54:1 | 15.64:1 | 12.61:1 | 4.5:1 | pass | Body text and headings |
-| `ink` | `sprechen-soft` | 14.44:1 | 10.76:1 | 15.58:1 | 12.17:1 | 4.5:1 | pass | Body text and headings |
-| `ink-2` | `bg` | 7.89:1 | 9.42:1 | 13.30:1 | 13.45:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `surface` | 8.73:1 | 8.34:1 | 13.82:1 | 12.21:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `surface-2` | 7.47:1 | 7.31:1 | 11.62:1 | 10.94:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `surface-3` | 6.62:1 | 6.25:1 | 10.48:1 | 9.55:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `hl-soft` | 7.84:1 | 6.15:1 | 12.14:1 | 9.10:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `ok-soft` | 7.43:1 | 7.01:1 | 11.50:1 | 9.64:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `bad-soft` | 7.28:1 | 7.82:1 | 11.18:1 | 10.60:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `der` | 7.14:1 | 7.25:1 | 10.99:1 | 9.72:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `die` | 7.13:1 | 7.62:1 | 11.04:1 | 10.25:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `das` | 7.36:1 | 6.89:1 | 11.38:1 | 8.96:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `brand-soft` | 7.15:1 | 6.58:1 | 10.96:1 | 10.65:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `blush` | 7.31:1 | 7.24:1 | 11.24:1 | 9.86:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `heute-soft` | 7.15:1 | 6.58:1 | 10.96:1 | 10.65:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `kurs-soft` | 7.52:1 | 6.93:1 | 11.43:1 | 9.55:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `ueben-soft` | 7.48:1 | 6.79:1 | 11.41:1 | 9.19:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `medien-soft` | 7.26:1 | 7.27:1 | 11.10:1 | 10.10:1 | 4.5:1 | pass | Secondary text |
-| `ink-2` | `sprechen-soft` | 7.23:1 | 6.77:1 | 11.06:1 | 9.75:1 | 4.5:1 | pass | Secondary text |
-| `ink-3` | `bg` | 5.83:1 | 7.03:1 | 10.93:1 | 11.35:1 | 4.5:1 | pass | Tertiary text: hints, placeholders |
-| `ink-3` | `surface` | 6.45:1 | 6.22:1 | 11.35:1 | 10.31:1 | 4.5:1 | pass | Tertiary text: hints, placeholders |
-| `ink-3` | `surface-2` | 5.52:1 | 5.45:1 | 9.54:1 | 9.23:1 | 4.5:1 | pass | Tertiary text: hints, placeholders |
-| `on-ink` | `ink` | 17.44:1 | 14.96:1 | 19.47:1 | 16.79:1 | 4.5:1 | pass | Inverted chip, tooltip |
-| `hl-ink` | `hl` | 12.60:1 | 10.94:1 | 14.07:1 | 12.58:1 | 4.5:1 | pass | Text on the highlighter: mark, current step |
-| `brand` | `bg` | 5.76:1 | 7.37:1 | 9.34:1 | 10.71:1 | 4.5:1 | pass | Links and brand-coloured text |
-| `brand` | `surface` | 6.37:1 | 6.53:1 | 9.70:1 | 9.72:1 | 4.5:1 | pass | Links and brand-coloured text |
-| `brand` | `surface-2` | 5.45:1 | 5.72:1 | 8.16:1 | 8.71:1 | 4.5:1 | pass | Links and brand-coloured text |
-| `brand` | `brand-soft` | 5.22:1 | 5.15:1 | 7.69:1 | 8.48:1 | 4.5:1 | pass | Links and brand-coloured text |
-| `on-brand` | `brand` | 6.37:1 | 7.37:1 | 9.70:1 | 10.71:1 | 4.5:1 | pass | Primary button, selected option |
-| `ok` | `bg` | 5.57:1 | 9.61:1 | 9.10:1 | 12.72:1 | 4.5:1 | pass | Success text and icons |
-| `ok` | `surface` | 6.16:1 | 8.51:1 | 9.45:1 | 11.55:1 | 4.5:1 | pass | Success text and icons |
-| `ok` | `surface-2` | 5.27:1 | 7.46:1 | 7.94:1 | 10.35:1 | 4.5:1 | pass | Success text and icons |
+| `ink` | `bg` | 15.97:1 | 15.47:1 | 18.75:1 | 16.79:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `surface` | 17.58:1 | 13.72:1 | 19.47:1 | 15.24:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `surface-2` | 15.26:1 | 11.78:1 | 16.37:1 | 13.65:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `surface-3` | 13.79:1 | 9.70:1 | 15.28:1 | 11.92:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `hl-soft` | 15.80:1 | 9.91:1 | 17.12:1 | 11.36:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `ok-soft` | 14.98:1 | 11.29:1 | 16.22:1 | 12.03:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `bad-soft` | 14.67:1 | 12.59:1 | 15.76:1 | 13.24:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `der` | 14.39:1 | 11.68:1 | 15.50:1 | 12.13:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `die` | 14.37:1 | 12.28:1 | 15.56:1 | 12.80:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `das` | 14.83:1 | 11.10:1 | 16.04:1 | 11.19:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `brand-soft` | 14.15:1 | 10.49:1 | 15.44:1 | 13.30:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `blush` | 14.83:1 | 12.04:1 | 15.84:1 | 13.50:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `heute-soft` | 14.15:1 | 10.49:1 | 15.44:1 | 13.30:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `kurs-soft` | 15.15:1 | 11.16:1 | 16.11:1 | 11.93:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `ueben-soft` | 15.07:1 | 10.93:1 | 16.08:1 | 11.48:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `medien-soft` | 14.62:1 | 11.71:1 | 15.64:1 | 12.61:1 | 4.5:1 | pass | Body text and headings |
+| `ink` | `sprechen-soft` | 14.56:1 | 10.91:1 | 15.58:1 | 12.17:1 | 4.5:1 | pass | Body text and headings |
+| `ink-2` | `bg` | 7.61:1 | 10.47:1 | 13.30:1 | 13.45:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `surface` | 8.37:1 | 9.28:1 | 13.82:1 | 12.21:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `surface-2` | 7.27:1 | 7.97:1 | 11.62:1 | 10.94:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `surface-3` | 6.57:1 | 6.56:1 | 10.84:1 | 9.55:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `hl-soft` | 7.52:1 | 6.70:1 | 12.14:1 | 9.10:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `ok-soft` | 7.13:1 | 7.64:1 | 11.50:1 | 9.64:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `bad-soft` | 6.99:1 | 8.52:1 | 11.18:1 | 10.60:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `der` | 6.85:1 | 7.90:1 | 10.99:1 | 9.72:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `die` | 6.84:1 | 8.31:1 | 11.04:1 | 10.25:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `das` | 7.06:1 | 7.51:1 | 11.38:1 | 8.96:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `brand-soft` | 6.74:1 | 7.10:1 | 10.96:1 | 10.65:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `blush` | 7.07:1 | 8.15:1 | 11.24:1 | 10.82:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `heute-soft` | 6.74:1 | 7.10:1 | 10.96:1 | 10.65:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `kurs-soft` | 7.22:1 | 7.55:1 | 11.43:1 | 9.55:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `ueben-soft` | 7.18:1 | 7.40:1 | 11.41:1 | 9.19:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `medien-soft` | 6.97:1 | 7.92:1 | 11.10:1 | 10.10:1 | 4.5:1 | pass | Secondary text |
+| `ink-2` | `sprechen-soft` | 6.94:1 | 7.38:1 | 11.06:1 | 9.75:1 | 4.5:1 | pass | Secondary text |
+| `ink-3` | `bg` | 5.57:1 | 8.19:1 | 10.93:1 | 11.35:1 | 4.5:1 | pass | Tertiary text: hints, placeholders |
+| `ink-3` | `surface` | 6.13:1 | 7.26:1 | 11.35:1 | 10.31:1 | 4.5:1 | pass | Tertiary text: hints, placeholders |
+| `ink-3` | `surface-2` | 5.32:1 | 6.23:1 | 9.54:1 | 9.23:1 | 4.5:1 | pass | Tertiary text: hints, placeholders |
+| `on-ink` | `ink` | 17.58:1 | 15.47:1 | 19.47:1 | 16.79:1 | 4.5:1 | pass | Inverted chip, tooltip |
+| `hl-ink` | `hl` | 12.70:1 | 11.15:1 | 14.07:1 | 12.58:1 | 4.5:1 | pass | Text on the highlighter: mark, current step |
+| `brand` | `bg` | 14.30:1 | 13.48:1 | 18.07:1 | 17.10:1 | 4.5:1 | pass | Links and brand-coloured text |
+| `brand` | `surface` | 15.74:1 | 11.95:1 | 18.77:1 | 15.52:1 | 4.5:1 | pass | Links and brand-coloured text |
+| `brand` | `surface-2` | 13.66:1 | 10.26:1 | 15.78:1 | 13.90:1 | 4.5:1 | pass | Links and brand-coloured text |
+| `brand` | `brand-soft` | 12.67:1 | 9.14:1 | 14.88:1 | 13.54:1 | 4.5:1 | pass | Links and brand-coloured text |
+| `on-brand` | `brand` | 15.74:1 | 13.48:1 | 18.77:1 | 17.10:1 | 4.5:1 | pass | Primary button, selected option |
+| `ok` | `bg` | 5.59:1 | 9.79:1 | 9.10:1 | 12.72:1 | 4.5:1 | pass | Success text and icons |
+| `ok` | `surface` | 6.16:1 | 8.69:1 | 9.45:1 | 11.55:1 | 4.5:1 | pass | Success text and icons |
+| `ok` | `surface-2` | 5.34:1 | 7.46:1 | 7.94:1 | 10.35:1 | 4.5:1 | pass | Success text and icons |
 | `ok` | `ok-soft` | 5.24:1 | 7.14:1 | 7.87:1 | 9.12:1 | 4.5:1 | pass | Success text and icons |
-| `bad` | `bg` | 5.91:1 | 8.16:1 | 9.03:1 | 10.72:1 | 4.5:1 | pass | Error text and icons |
-| `bad` | `surface` | 6.53:1 | 7.23:1 | 9.38:1 | 9.74:1 | 4.5:1 | pass | Error text and icons |
-| `bad` | `surface-2` | 5.59:1 | 6.34:1 | 7.88:1 | 8.72:1 | 4.5:1 | pass | Error text and icons |
+| `bad` | `bg` | 5.93:1 | 8.32:1 | 9.03:1 | 10.72:1 | 4.5:1 | pass | Error text and icons |
+| `bad` | `surface` | 6.53:1 | 7.38:1 | 9.38:1 | 9.74:1 | 4.5:1 | pass | Error text and icons |
+| `bad` | `surface-2` | 5.67:1 | 6.33:1 | 7.88:1 | 8.72:1 | 4.5:1 | pass | Error text and icons |
 | `bad` | `bad-soft` | 5.45:1 | 6.77:1 | 7.59:1 | 8.46:1 | 4.5:1 | pass | Error text and icons |
-| `on-ok` | `ok` | 6.16:1 | 9.61:1 | 9.45:1 | 12.72:1 | 4.5:1 | pass | Text on a solid success fill |
-| `on-bad` | `bad` | 6.53:1 | 8.16:1 | 9.38:1 | 10.72:1 | 4.5:1 | pass | Text on a solid error fill |
+| `on-ok` | `ok` | 6.16:1 | 9.79:1 | 9.45:1 | 12.72:1 | 4.5:1 | pass | Text on a solid success fill |
+| `on-bad` | `bad` | 6.53:1 | 8.32:1 | 9.38:1 | 10.72:1 | 4.5:1 | pass | Text on a solid error fill |
 | `der-ink` | `der` | 6.63:1 | 7.58:1 | 8.85:1 | 9.16:1 | 4.5:1 | pass | Article der, coloured |
-| `der-ink` | `bg` | 7.33:1 | 9.85:1 | 10.71:1 | 12.68:1 | 4.5:1 | pass | Article der, coloured |
-| `der-ink` | `surface` | 8.11:1 | 8.72:1 | 11.12:1 | 11.51:1 | 4.5:1 | pass | Article der, coloured |
+| `der-ink` | `bg` | 7.37:1 | 10.04:1 | 10.71:1 | 12.68:1 | 4.5:1 | pass | Article der, coloured |
+| `der-ink` | `surface` | 8.11:1 | 8.91:1 | 11.12:1 | 11.51:1 | 4.5:1 | pass | Article der, coloured |
 | `die-ink` | `die` | 6.49:1 | 7.89:1 | 9.09:1 | 9.86:1 | 4.5:1 | pass | Article die, coloured |
-| `die-ink` | `bg` | 7.18:1 | 9.75:1 | 10.96:1 | 12.94:1 | 4.5:1 | pass | Article die, coloured |
-| `die-ink` | `surface` | 7.94:1 | 8.64:1 | 11.38:1 | 11.75:1 | 4.5:1 | pass | Article die, coloured |
+| `die-ink` | `bg` | 7.22:1 | 9.94:1 | 10.96:1 | 12.94:1 | 4.5:1 | pass | Article die, coloured |
+| `die-ink` | `surface` | 7.94:1 | 8.82:1 | 11.38:1 | 11.75:1 | 4.5:1 | pass | Article die, coloured |
 | `das-ink` | `das` | 6.17:1 | 7.73:1 | 9.07:1 | 9.02:1 | 4.5:1 | pass | Article das, coloured |
-| `das-ink` | `bg` | 6.61:1 | 10.57:1 | 10.60:1 | 13.54:1 | 4.5:1 | pass | Article das, coloured |
-| `das-ink` | `surface` | 7.31:1 | 9.37:1 | 11.01:1 | 12.29:1 | 4.5:1 | pass | Article das, coloured |
-| `focus` | `bg` | 5.76:1 | 7.37:1 | 9.34:1 | 10.71:1 | 3:1 | pass | Focus ring |
-| `focus` | `surface` | 6.37:1 | 6.53:1 | 9.70:1 | 9.72:1 | 3:1 | pass | Focus ring |
-| `focus` | `surface-2` | 5.45:1 | 5.72:1 | 8.16:1 | 8.71:1 | 3:1 | pass | Focus ring |
-| `focus` | `surface-3` | 4.83:1 | 4.89:1 | 7.36:1 | 7.60:1 | 3:1 | pass | Focus ring |
-| `focus` | `brand-soft` | 5.22:1 | 5.15:1 | 7.69:1 | 8.48:1 | 3:1 | pass | Focus ring |
-| `focus` | `heute-soft` | 5.22:1 | 5.15:1 | 7.69:1 | 8.48:1 | 3:1 | pass | Focus ring |
-| `focus` | `kurs-soft` | 5.49:1 | 5.42:1 | 8.03:1 | 7.61:1 | 3:1 | pass | Focus ring |
-| `focus` | `ueben-soft` | 5.46:1 | 5.31:1 | 8.01:1 | 7.32:1 | 3:1 | pass | Focus ring |
-| `focus` | `medien-soft` | 5.30:1 | 5.69:1 | 7.79:1 | 8.05:1 | 3:1 | pass | Focus ring |
-| `focus` | `sprechen-soft` | 5.27:1 | 5.30:1 | 7.76:1 | 7.76:1 | 3:1 | pass | Focus ring |
-| `line-strong` | `bg` | 3.99:1 | 4.27:1 | 10.93:1 | 8.46:1 | 3:1 | pass | Input and control borders |
-| `line-strong` | `surface` | 4.41:1 | 3.78:1 | 11.35:1 | 7.68:1 | 3:1 | pass | Input and control borders |
-| `line-strong` | `surface-2` | 3.77:1 | 3.31:1 | 9.54:1 | 6.88:1 | 3:1 | pass | Input and control borders |
-| `ink` | `surface-3` | 13.23:1 | 9.93:1 | 14.78:1 | 11.92:1 | 3:1 | pass | Progress fill on its track |
-| `ok` | `surface-3` | 4.67:1 | 6.37:1 | 7.17:1 | 9.03:1 | 3:1 | pass | Progress fill on its track |
-| `brand` | `surface-3` | 4.83:1 | 4.89:1 | 7.36:1 | 7.60:1 | 3:1 | pass | Progress fill on its track |
-| `data` | `surface-3` | 4.83:1 | 4.89:1 | 7.36:1 | 7.60:1 | 3:1 | pass | Progress fill on its track |
-| `heute` | `bg` | 5.76:1 | 7.37:1 | 9.34:1 | 10.71:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `heute` | `surface` | 6.37:1 | 6.53:1 | 9.70:1 | 9.72:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `heute` | `surface-2` | 5.45:1 | 5.72:1 | 8.16:1 | 8.71:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `heute` | `surface-3` | 4.83:1 | 4.89:1 | 7.36:1 | 7.60:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `heute` | `heute-soft` | 5.22:1 | 5.15:1 | 7.69:1 | 8.48:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `kurs` | `bg` | 3.83:1 | 8.09:1 | 6.02:1 | 9.43:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `kurs` | `surface` | 4.24:1 | 7.17:1 | 6.25:1 | 8.56:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `kurs` | `surface-2` | 3.62:1 | 6.28:1 | 5.26:1 | 7.67:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `kurs` | `surface-3` | 3.21:1 | 5.37:1 | 4.74:1 | 6.70:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `das-ink` | `bg` | 6.64:1 | 10.78:1 | 10.60:1 | 13.54:1 | 4.5:1 | pass | Article das, coloured |
+| `das-ink` | `surface` | 7.31:1 | 9.56:1 | 11.01:1 | 12.29:1 | 4.5:1 | pass | Article das, coloured |
+| `focus` | `bg` | 14.30:1 | 13.48:1 | 18.07:1 | 17.10:1 | 3:1 | pass | Focus ring |
+| `focus` | `surface` | 15.74:1 | 11.95:1 | 18.77:1 | 15.52:1 | 3:1 | pass | Focus ring |
+| `focus` | `surface-2` | 13.66:1 | 10.26:1 | 15.78:1 | 13.90:1 | 3:1 | pass | Focus ring |
+| `focus` | `surface-3` | 12.35:1 | 8.45:1 | 14.72:1 | 12.14:1 | 3:1 | pass | Focus ring |
+| `focus` | `brand-soft` | 12.67:1 | 9.14:1 | 14.88:1 | 13.54:1 | 3:1 | pass | Focus ring |
+| `focus` | `heute-soft` | 12.67:1 | 9.14:1 | 14.88:1 | 13.54:1 | 3:1 | pass | Focus ring |
+| `focus` | `kurs-soft` | 13.57:1 | 9.72:1 | 15.52:1 | 12.15:1 | 3:1 | pass | Focus ring |
+| `focus` | `ueben-soft` | 13.49:1 | 9.52:1 | 15.50:1 | 11.69:1 | 3:1 | pass | Focus ring |
+| `focus` | `medien-soft` | 13.09:1 | 10.20:1 | 15.07:1 | 12.84:1 | 3:1 | pass | Focus ring |
+| `focus` | `sprechen-soft` | 13.04:1 | 9.51:1 | 15.02:1 | 12.40:1 | 3:1 | pass | Focus ring |
+| `line-strong` | `bg` | 3.98:1 | 5.09:1 | 10.93:1 | 8.46:1 | 3:1 | pass | Input and control borders |
+| `line-strong` | `surface` | 4.38:1 | 4.52:1 | 11.35:1 | 7.68:1 | 3:1 | pass | Input and control borders |
+| `line-strong` | `surface-2` | 3.80:1 | 3.88:1 | 9.54:1 | 6.88:1 | 3:1 | pass | Input and control borders |
+| `ink` | `surface-3` | 13.79:1 | 9.70:1 | 15.28:1 | 11.92:1 | 3:1 | pass | Progress fill on its track |
+| `ok` | `surface-3` | 4.83:1 | 6.14:1 | 7.41:1 | 9.03:1 | 3:1 | pass | Progress fill on its track |
+| `brand` | `surface-3` | 12.35:1 | 8.45:1 | 14.72:1 | 12.14:1 | 3:1 | pass | Progress fill on its track |
+| `data` | `surface-3` | 12.35:1 | 8.45:1 | 14.72:1 | 12.14:1 | 3:1 | pass | Progress fill on its track |
+| `heute` | `bg` | 14.30:1 | 13.48:1 | 18.07:1 | 17.10:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `heute` | `surface` | 15.74:1 | 11.95:1 | 18.77:1 | 15.52:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `heute` | `surface-2` | 13.66:1 | 10.26:1 | 15.78:1 | 13.90:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `heute` | `surface-3` | 12.35:1 | 8.45:1 | 14.72:1 | 12.14:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `heute` | `heute-soft` | 12.67:1 | 9.14:1 | 14.88:1 | 13.54:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `kurs` | `bg` | 3.85:1 | 8.25:1 | 6.02:1 | 9.43:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `kurs` | `surface` | 4.24:1 | 7.32:1 | 6.25:1 | 8.56:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `kurs` | `surface-2` | 3.68:1 | 6.28:1 | 5.26:1 | 7.67:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `kurs` | `surface-3` | 3.32:1 | 5.17:1 | 4.91:1 | 6.70:1 | 3:1 | pass | Section icon, stripe and data marks |
 | `kurs` | `kurs-soft` | 3.65:1 | 5.95:1 | 5.17:1 | 6.70:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `ueben` | `bg` | 4.27:1 | 7.80:1 | 6.87:1 | 9.75:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `ueben` | `surface` | 4.72:1 | 6.91:1 | 7.14:1 | 8.85:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `ueben` | `surface-2` | 4.04:1 | 6.06:1 | 6.00:1 | 7.93:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `ueben` | `surface-3` | 3.58:1 | 5.18:1 | 5.41:1 | 6.92:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `ueben` | `bg` | 4.29:1 | 7.95:1 | 6.87:1 | 9.75:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `ueben` | `surface` | 4.72:1 | 7.05:1 | 7.14:1 | 8.85:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `ueben` | `surface-2` | 4.09:1 | 6.06:1 | 6.00:1 | 7.93:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `ueben` | `surface-3` | 3.70:1 | 4.99:1 | 5.60:1 | 6.92:1 | 3:1 | pass | Section icon, stripe and data marks |
 | `ueben` | `ueben-soft` | 4.04:1 | 5.62:1 | 5.89:1 | 6.67:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `medien` | `bg` | 4.60:1 | 6.75:1 | 6.80:1 | 8.60:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `medien` | `surface` | 5.09:1 | 5.98:1 | 7.06:1 | 7.81:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `medien` | `surface-2` | 4.36:1 | 5.24:1 | 5.94:1 | 6.99:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `medien` | `surface-3` | 3.86:1 | 4.48:1 | 5.36:1 | 6.10:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `medien` | `bg` | 4.63:1 | 6.89:1 | 6.80:1 | 8.60:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `medien` | `surface` | 5.09:1 | 6.11:1 | 7.06:1 | 7.81:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `medien` | `surface-2` | 4.42:1 | 5.24:1 | 5.94:1 | 6.99:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `medien` | `surface-3` | 3.99:1 | 4.32:1 | 5.54:1 | 6.10:1 | 3:1 | pass | Section icon, stripe and data marks |
 | `medien` | `medien-soft` | 4.24:1 | 5.21:1 | 5.67:1 | 6.46:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `sprechen` | `bg` | 5.06:1 | 6.28:1 | 7.87:1 | 8.42:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `sprechen` | `surface` | 5.60:1 | 5.56:1 | 8.18:1 | 7.65:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `sprechen` | `surface-2` | 4.79:1 | 4.88:1 | 6.88:1 | 6.85:1 | 3:1 | pass | Section icon, stripe and data marks |
-| `sprechen` | `surface-3` | 4.25:1 | 4.17:1 | 6.20:1 | 5.98:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `sprechen` | `bg` | 5.08:1 | 6.40:1 | 7.87:1 | 8.42:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `sprechen` | `surface` | 5.60:1 | 5.68:1 | 8.18:1 | 7.65:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `sprechen` | `surface-2` | 4.86:1 | 4.88:1 | 6.88:1 | 6.85:1 | 3:1 | pass | Section icon, stripe and data marks |
+| `sprechen` | `surface-3` | 4.39:1 | 4.01:1 | 6.41:1 | 5.98:1 | 3:1 | pass | Section icon, stripe and data marks |
 | `sprechen` | `sprechen-soft` | 4.64:1 | 4.52:1 | 6.54:1 | 6.11:1 | 3:1 | pass | Section icon, stripe and data marks |
 
 ## Hues that stay apart
@@ -121,9 +121,9 @@ and, on the screens that show articles, the article colours). About 0.02 is a ju
 
 | Hue | Against | Light | Dark | Light HC | Dark HC | Required | Result | Why |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `brand` | `ok` | 0.312 | 0.258 | 0.279 | 0.197 | 0.100 | pass | Not taken for feedback or the highlighter |
-| `brand` | `bad` | 0.301 | 0.191 | 0.274 | 0.117 | 0.100 | pass | Not taken for feedback or the highlighter |
-| `brand` | `hl` | 0.532 | 0.296 | 0.599 | 0.229 | 0.100 | pass | Not taken for feedback or the highlighter |
+| `brand` | `ok` | 0.255 | 0.153 | 0.223 | 0.152 | 0.100 | pass | Not taken for feedback or the highlighter |
+| `brand` | `bad` | 0.307 | 0.281 | 0.277 | 0.165 | 0.100 | pass | Not taken for feedback or the highlighter |
+| `brand` | `hl` | 0.658 | 0.121 | 0.729 | 0.161 | 0.100 | pass | Not taken for feedback or the highlighter |
 | `kurs` | `ok` | 0.251 | 0.198 | 0.216 | 0.201 | 0.100 | pass | Not taken for feedback or the highlighter |
 | `kurs` | `bad` | 0.112 | 0.100 | 0.103 | 0.100 | 0.100 | pass | Not taken for feedback or the highlighter |
 | `kurs` | `hl` | 0.319 | 0.104 | 0.404 | 0.108 | 0.100 | pass | Not taken for feedback or the highlighter |
@@ -145,10 +145,10 @@ and, on the screens that show articles, the article colours). About 0.02 is a ju
 | `medien` | `der-ink` | 0.268 | 0.192 | 0.247 | 0.181 | 0.080 | pass | Not taken for an article colour |
 | `medien` | `die-ink` | 0.120 | 0.115 | 0.134 | 0.144 | 0.080 | pass | Not taken for an article colour |
 | `medien` | `das-ink` | 0.277 | 0.253 | 0.263 | 0.239 | 0.080 | pass | Not taken for an article colour |
-| `heute` | `kurs` | 0.336 | 0.266 | 0.311 | 0.208 | 0.080 | pass | Sections tell apart |
-| `heute` | `ueben` | 0.197 | 0.156 | 0.179 | 0.132 | 0.080 | pass | Sections tell apart |
-| `heute` | `medien` | 0.232 | 0.129 | 0.230 | 0.123 | 0.080 | pass | Sections tell apart |
-| `heute` | `sprechen` | 0.103 | 0.112 | 0.093 | 0.105 | 0.080 | pass | Sections tell apart |
+| `heute` | `kurs` | 0.382 | 0.218 | 0.350 | 0.223 | 0.080 | pass | Sections tell apart |
+| `heute` | `ueben` | 0.308 | 0.282 | 0.285 | 0.219 | 0.080 | pass | Sections tell apart |
+| `heute` | `medien` | 0.354 | 0.378 | 0.347 | 0.256 | 0.080 | pass | Sections tell apart |
+| `heute` | `sprechen` | 0.309 | 0.388 | 0.293 | 0.256 | 0.080 | pass | Sections tell apart |
 | `kurs` | `ueben` | 0.267 | 0.250 | 0.226 | 0.244 | 0.080 | pass | Sections tell apart |
 | `kurs` | `medien` | 0.144 | 0.205 | 0.135 | 0.187 | 0.080 | pass | Sections tell apart |
 | `kurs` | `sprechen` | 0.323 | 0.315 | 0.282 | 0.259 | 0.080 | pass | Sections tell apart |

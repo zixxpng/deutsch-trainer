@@ -15,37 +15,36 @@
 @layer theme {
   @theme static {
     /* ---- Colour: surfaces (elevation by tone: bg < surface; surface-2 and surface-3 are inset/hover steps) ---- */
-    --color-bg: #f5f2fc;
+    --color-bg: #f3f4f6;
     --color-surface: #ffffff;
-    --color-surface-2: #f0ebfa;
-    --color-surface-3: #e4ddf3;
+    --color-surface-2: #edeff2;
+    --color-surface-3: #e1e4e9;
 
     /* ---- Colour: ink levels ---- */
-    --color-ink: #1c1729;
-    --color-ink-2: #4e4763;
-    --color-ink-3: #625a78;
+    --color-ink: #17191e;
+    --color-ink-2: #484e58;
+    --color-ink-3: #5c626d;
     --color-on-ink: #ffffff;
     /* Deprecated alias from the WS-00 placeholder; use ink-2. Removed at Gate 1. */
     --color-ink-muted: var(--color-ink-2);
 
     /* ---- Colour: lines (line is decorative; line-strong marks control boundaries at 3:1) ---- */
-    --color-line: #e2dcef;
-    --color-line-strong: #7c7490;
+    --color-line: #dadddf;
+    --color-line-strong: #737983;
 
     /* ---- Colour: the highlighter (endings, the answer, the current step, the wordmark) ---- */
     --color-hl: #ffd84a;
-    --color-hl-ink: #1c1729;
+    --color-hl-ink: #17191e;
     --color-hl-soft: #fff3c4;
 
     /*
-     * ---- Colour: the brand hue (design v3), royal blue: the fountain-pen ink of the German school workbook, next to
-     * its highlighter. Primary buttons, links, focus and selection. `brand` reads as text (4.5:1) on every ground;
+     * ---- Colour: graphite on paper and lime on slate. Primary buttons, links, focus and selection. `brand` reads as text (4.5:1) on every ground;
      * `brand-soft` is the selection tint behind ink text.
      */
-    --color-brand: #6a3fd6;
-    --color-brand-soft: #ece5fe;
+    --color-brand: #202329;
+    --color-brand-soft: #e3e7ec;
     --color-on-brand: #ffffff;
-    --color-blush: #fce5ef;
+    --color-blush: #e9ecf0;
 
     /*
      * ---- Colour: section hues (design v3). Identity only: the section's icon, its progress and data marks and a
@@ -85,12 +84,12 @@
 
     /* ---- Colour: focus (the brand hue), overlays ---- */
     --color-focus: var(--color-brand);
-    --color-scrim: rgb(28 23 41 / 0.42);
-    --color-shadow: rgb(76 52 140 / 0.14);
+    --color-scrim: rgb(12 17 25 / 0.42);
+    --color-shadow: rgb(12 17 25 / 0.09);
 
     /* ---- Type ---- */
-    --font-sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto,
-      sans-serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui,
+      -apple-system, "Segoe UI", Roboto, sans-serif;
     --font-serif: "Literata", "Iowan Old Style", Charter, Georgia, serif;
 
     /*
@@ -116,10 +115,10 @@
     --text-2xl: clamp(1.375rem, 1.2772rem + 0.435vw, 1.625rem);
     --text-2xl--line-height: 1.2;
     --text-2xl--letter-spacing: -0.015em;
-    --text-3xl: clamp(1.625rem, 1.4783rem + 0.652vw, 2rem);
+    --text-3xl: clamp(2rem, 1.8rem + 1vw, 2.5rem);
     --text-3xl--line-height: 1.1;
     --text-3xl--letter-spacing: -0.02em;
-    --text-4xl: clamp(1.875rem, 1.6304rem + 1.087vw, 2.5rem);
+    --text-4xl: clamp(2.25rem, 2rem + 1.2vw, 3rem);
     --text-4xl--line-height: 1.05;
     --text-4xl--letter-spacing: -0.025em;
     /* German example sentence in an exercise (serif). */
@@ -173,16 +172,16 @@
     /* Lavendel: soft, generous corners. Controls are pills (rounded-full); cards are lg, hero panels xl. */
     --radius-xs: 6px;
     --radius-sm: 10px;
-    --radius-md: 16px;
-    --radius-lg: 24px;
-    --radius-xl: 32px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
 
     /*
      * ---- Elevation (Lavendel): white cards float a little above the lavender page on a soft, tinted shadow; things
      * that really float (popover, dialog, sheet, toast, the tab dock) take the overlay shadow.
      */
     --shadow-xs: 0 1px 2px var(--color-shadow);
-    --shadow-card: 0 1px 2px var(--color-shadow), 0 12px 32px -18px var(--color-shadow);
+    --shadow-card: 0 1px 2px var(--color-shadow);
     --shadow-overlay: 0 12px 32px -8px var(--color-shadow), 0 2px 6px var(--color-shadow);
     --blur-sm: 8px;
     --blur-md: 12px;
@@ -312,23 +311,23 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --color-bg: #1f1c2a;
-      --color-surface: #29253a;
-      --color-surface-2: #332e46;
-      --color-surface-3: #3e3853;
-      --color-ink: #f4f1fb;
-      --color-ink-2: #c6bfd9;
-      --color-ink-3: #aca4c2;
-      --color-on-ink: #1f1c2a;
-      --color-line: #463f5c;
-      --color-line-strong: #857c9e;
+      --color-bg: #1b1c20;
+      --color-surface: #25262b;
+      --color-surface-2: #303137;
+      --color-surface-3: #3c3e45;
+      --color-ink: #f3f4f7;
+      --color-ink-2: #c8cbd1;
+      --color-ink-3: #b0b4bd;
+      --color-on-ink: #1b1c20;
+      --color-line: #424449;
+      --color-line-strong: #878d97;
       --color-hl: #f0cf55;
-      --color-hl-ink: #1f1c2a;
+      --color-hl-ink: #1b1c20;
       --color-hl-soft: #463c1e;
-      --color-brand: #b79dff;
-      --color-brand-soft: #3b3066;
-      --color-on-brand: #1f1c2a;
-      --color-blush: #47283c;
+      --color-brand: #c0f745;
+      --color-brand-soft: #333c29;
+      --color-on-brand: #1b1c20;
+      --color-blush: #2c3037;
       --color-kurs: #f5a33a;
       --color-kurs-soft: #47301f;
       --color-ueben: #4fbfdc;
@@ -339,10 +338,10 @@
       --color-sprechen-soft: #2a3558;
       --color-ok: #6fd99d;
       --color-ok-soft: #1d3a2a;
-      --color-on-ok: #1f1c2a;
+      --color-on-ok: #1b1c20;
       --color-bad: #ff9a8f;
       --color-bad-soft: #47221e;
-      --color-on-bad: #1f1c2a;
+      --color-on-bad: #1b1c20;
       --color-der: #22324e;
       --color-der-ink: #a9c8ff;
       --color-die: #43243b;
@@ -357,23 +356,23 @@
   /* Dark palette, part 2: the learner picked dark. Keep in sync with part 1. */
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --color-bg: #1f1c2a;
-    --color-surface: #29253a;
-    --color-surface-2: #332e46;
-    --color-surface-3: #3e3853;
-    --color-ink: #f4f1fb;
-    --color-ink-2: #c6bfd9;
-    --color-ink-3: #aca4c2;
-    --color-on-ink: #1f1c2a;
-    --color-line: #463f5c;
-    --color-line-strong: #857c9e;
+    --color-bg: #1b1c20;
+    --color-surface: #25262b;
+    --color-surface-2: #303137;
+    --color-surface-3: #3c3e45;
+    --color-ink: #f3f4f7;
+    --color-ink-2: #c8cbd1;
+    --color-ink-3: #b0b4bd;
+    --color-on-ink: #1b1c20;
+    --color-line: #424449;
+    --color-line-strong: #878d97;
     --color-hl: #f0cf55;
-    --color-hl-ink: #1f1c2a;
+    --color-hl-ink: #1b1c20;
     --color-hl-soft: #463c1e;
-    --color-brand: #b79dff;
-    --color-brand-soft: #3b3066;
-    --color-on-brand: #1f1c2a;
-    --color-blush: #47283c;
+    --color-brand: #c0f745;
+    --color-brand-soft: #333c29;
+    --color-on-brand: #1b1c20;
+    --color-blush: #2c3037;
     --color-kurs: #f5a33a;
     --color-kurs-soft: #47301f;
     --color-ueben: #4fbfdc;
@@ -384,10 +383,10 @@
     --color-sprechen-soft: #2a3558;
     --color-ok: #6fd99d;
     --color-ok-soft: #1d3a2a;
-    --color-on-ok: #1f1c2a;
+    --color-on-ok: #1b1c20;
     --color-bad: #ff9a8f;
     --color-bad-soft: #47221e;
-    --color-on-bad: #1f1c2a;
+    --color-on-bad: #1b1c20;
     --color-der: #22324e;
     --color-der-ink: #a9c8ff;
     --color-die: #43243b;
@@ -408,7 +407,7 @@
     --color-bg: #fbfaff;
     --color-surface: #ffffff;
     --color-surface-2: #eee9f9;
-    --color-surface-3: #e4ddf3;
+    --color-surface-3: #e1e4e9;
     --color-ink: #0e0b16;
     --color-ink-2: #2f2a3d;
     --color-ink-3: #3d374c;
@@ -418,7 +417,7 @@
     --color-hl: #ffd84a;
     --color-hl-ink: #0e0b16;
     --color-hl-soft: #fff1b0;
-    --color-brand: #4c22b0;
+    --color-brand: #101214;
     --color-brand-soft: #e9e1fd;
     --color-on-brand: #ffffff;
     --color-blush: #fbe1ec;
@@ -461,10 +460,10 @@
       --color-hl: #f7da60;
       --color-hl-ink: #1b1825;
       --color-hl-soft: #40371a;
-      --color-brand: #d2c2ff;
+      --color-brand: #f9fff0;
       --color-brand-soft: #2f2652;
       --color-on-brand: #1b1825;
-      --color-blush: #4a2640;
+      --color-blush: #382635;
       --color-kurs: #ffad55;
       --color-kurs-soft: #45301e;
       --color-ueben: #5fd0ee;
@@ -504,10 +503,10 @@
     --color-hl: #f7da60;
     --color-hl-ink: #1b1825;
     --color-hl-soft: #40371a;
-    --color-brand: #d2c2ff;
+    --color-brand: #f9fff0;
     --color-brand-soft: #2f2652;
     --color-on-brand: #1b1825;
-    --color-blush: #4a2640;
+    --color-blush: #382635;
     --color-kurs: #ffad55;
     --color-kurs-soft: #45301e;
     --color-ueben: #5fd0ee;
@@ -604,13 +603,13 @@
 @utility type-display {
   font-size: var(--text-4xl);
   line-height: var(--text-4xl--line-height);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   letter-spacing: var(--text-4xl--letter-spacing);
 }
 @utility type-title {
   font-size: var(--text-3xl);
   line-height: var(--text-3xl--line-height);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   letter-spacing: var(--text-3xl--letter-spacing);
 }
 @utility type-heading {
@@ -713,19 +712,10 @@
   outline-offset: 2px;
 }
 
-/*
- * ---- Lavendel washes: the only gradients. Built from colour tokens, so they follow light, dark and high contrast.
- * `bg-wash` is the page: a lavender glow at the top and a blush glow at the far corner, on the page tone.
- * `bg-feature` is the one hero panel of a screen (lavender into blush); ink text stays readable on both ends
- * (both are checked as text grounds in pairs.ts). Never behind long text, never more than one feature per screen.
- */
+/* Flat surfaces keep the contrast independent of position. */
 @utility bg-wash {
   background-color: var(--color-bg);
-  background-image: radial-gradient(60rem 32rem at 12% -8%, var(--color-brand-soft), transparent 70%),
-    radial-gradient(48rem 36rem at 108% 104%, var(--color-blush), transparent 70%);
-  background-attachment: fixed;
 }
 @utility bg-feature {
-  background-color: var(--color-brand-soft);
-  background-image: linear-gradient(135deg, var(--color-brand-soft) 0%, var(--color-blush) 100%);
+  background-color: var(--color-surface);
 }

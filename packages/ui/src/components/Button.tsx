@@ -14,7 +14,7 @@ import { Tooltip, TooltipTrigger } from "./Tooltip.js";
 
 /**
  * `raised` is the secondary action on a tinted panel (feedback, highlight card), where `secondary` would vanish.
- * `ink` is the strong second action on a feature panel ("Weiter"), a dark pill next to the violet one.
+ * `ink` is the strong second action on a feature panel ("Weiter"), a solid ink control.
  */
 export type ButtonVariant = "primary" | "secondary" | "raised" | "ink" | "ghost" | "danger";
 
@@ -28,7 +28,7 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const base =
-  "relative inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold " +
+  "relative inline-flex select-none items-center justify-center gap-2 rounded-md font-semibold " +
   "transition-[background-color,color,transform] duration-fast data-pressed:scale-[0.97] " +
   "data-disabled:cursor-default data-disabled:opacity-40 [&_svg]:size-5 [&_svg]:shrink-0";
 

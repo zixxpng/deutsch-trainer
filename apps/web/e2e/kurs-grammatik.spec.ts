@@ -64,6 +64,7 @@ test("Kurs: the reading quiz records a lesen event that survives a reload", asyn
   expect(n).toBeGreaterThan(0);
   for (let i = 0; i < n; i++) await questions.nth(i).getByRole("button").first().click();
   await expect(quiz.locator("output")).toContainText(`von ${n} richtig`);
+  await expect(quiz.getByRole("heading", { name: "In eigenen Worten" })).toBeVisible();
   await expect.poll(() => readingEvents(page)).toBe(1);
   await page.reload();
   await expect(page.locator("details", { hasText: "Mein erstes Jahr in Leipzig" }).locator("summary")).toContainText(
@@ -147,5 +148,37 @@ test("capture Kurs and Grammatik screenshots", async ({ page }, testInfo) => {
         });
       }
     }
+  }
+});
+
+test("grammar self-check reveals a worked solution on demand", async ({ page }) => {
+  await page.goto("/grammatik/r_signal");
+  const solution = page.getByText("Ich zeige dem Gast sein Zimmer.", { exact: true });
+  await expect(solution).toBeHidden();
+  await page.getByText("Lösung und Erklärung", { exact: true }).click();
+  await expect(solution).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  await expectNoSeriousA11yViolations(page);
+});
+
+test("Vertiefung offers six independent writing and feedback steps per lesson", async ({ page }) => {
+  for (const id of ["B2-1", "B2-2", "C1-1", "C1-2"]) {
+    await page.goto(`/kurs/${id}`);
+    const summary = page.locator("summary").filter({ hasText: "Vertiefung ·" });
+    await summary.click();
+    await expect(page.getByText("Lernziel", { exact: true })).toHaveCount(4);
+    const notes = page.getByRole("textbox");
+    await expect(notes).toHaveCount(6);
+    await notes.first().fill("Mein Entwurf");
+    const solutions = page
+      .locator("details")
+      .filter({ has: page.locator(":scope > summary").filter({ hasText: "Lösung und Erklärung zu Aufgabe" }) });
+    await expect(solutions).toHaveCount(6);
+    await solutions.first().locator("summary").click();
+    await expect(solutions.first().locator("p").first()).toBeVisible();
+    await expect(solutions.nth(1).locator("p").first()).toBeHidden();
+    await expect(notes.first()).toHaveValue("Mein Entwurf");
+    await expectNoHorizontalScroll(page);
+    if (id === "B2-1") await expectNoSeriousA11yViolations(page);
   }
 });
